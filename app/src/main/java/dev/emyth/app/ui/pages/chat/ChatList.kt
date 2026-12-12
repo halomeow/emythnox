@@ -30,6 +30,23 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -533,6 +550,20 @@ private fun ChatListNormal(
 
             val captureProgress = LocalScrollCaptureInProgress.current
 
+            // 极速滚动条：贴右边，只在滚动或拖动时明显
+            if (!captureProgress && !selecting) {
+                FastScroller(
+                    state = state,
+                    itemCount = displayNodes.size,
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(
+                            top = innerPadding.calculateTopPadding(),
+                            bottom = innerPadding.calculateBottomPadding() + 24.dp,
+                        ),
+                )
+            }
+
             // 消息快速跳转
             MessageJumper(
                 show = isRecentScroll && !state.isScrollInProgress && settings.displaySetting.showMessageJumper && !captureProgress,
@@ -615,6 +646,110 @@ private fun buildHighlightedText(
         if (startIndex < text.length) {
             append(text.substring(startIndex))
         }
+    }
+}
+
+/**
+ * 极速滚动条（会话页专用）。
+ *
+ * 贴着屏幕右缘的一条 1dp 银灰虚线轨道，滑块是一枚小蝴蝶。
+ * 拖动滑块按手指在轨道上的绝对高度换算目标项，直接 scrollToItem，长会话一路拽到底；
+ * 不拖的时候滑块跟着列表走，并且淡到几乎看不见。
+ */
+@Composable
+private fun FastScroller(
+    state: LazyListState,
+    itemCount: Int,
+    modifier: Modifier = Modifier,
+) {
+    if (itemCount <= 1) return
+    val scope = rememberCoroutineScope()
+    var dragging by remember { mutableStateOf(false) }
+    var dragRatio by remember { mutableFloatStateOf(-1f) }
+
+    val thumbAlpha by animateFloatAsState(
+        targetValue = if (dragging) 0.95f else 0.30f,
+        animationSpec = tween(220),
+        label = "scroller-alpha",
+    )
+    val thumbScale by animateFloatAsState(
+        targetValue = if (dragging) 1.25f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "scroller-scale",
+    )
+
+    // 位置比例：首项索引 + 当前项已滚过的比例，避免长列表里跳格
+    val ratio = if (dragRatio >= 0f) {
+        dragRatio
+    } else {
+        val info = state.layoutInfo
+        val index = state.firstVisibleItemIndex
+        val size = info.visibleItemsInfo.firstOrNull { it.index == index }?.size ?: 1
+        val within = if (size > 0) state.firstVisibleItemScrollOffset.toFloat() / size else 0f
+        ((index + within) / (itemCount - 1).coerceAtLeast(1)).coerceIn(0f, 1f)
+    }
+
+    BoxWithConstraints(
+        modifier = modifier
+            .fillMaxHeight()
+            .width(28.dp)
+            .pointerInput(itemCount) {
+                detectVerticalDragGestures(
+                    onDragStart = { offset ->
+                        dragging = true
+                        dragRatio = (offset.y / size.height.toFloat().coerceAtLeast(1f)).coerceIn(0f, 1f)
+                        val target = (dragRatio * (itemCount - 1)).toInt().coerceIn(0, itemCount - 1)
+                        scope.launch { state.scrollToItem(target) }
+                    },
+                    onDragEnd = { dragging = false; dragRatio = -1f },
+                    onDragCancel = { dragging = false; dragRatio = -1f },
+                ) { change, _ ->
+                    val r = (change.position.y / size.height.toFloat().coerceAtLeast(1f)).coerceIn(0f, 1f)
+                    dragRatio = r
+                    val target = (r * (itemCount - 1)).toInt().coerceIn(0, itemCount - 1)
+                    scope.launch { state.scrollToItem(target) }
+                }
+            },
+    ) {
+        val trackHeight = maxHeight
+
+        // 轨道：银灰虚线
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val x = size.width - 9.dp.toPx()
+            val dash = 3.dp.toPx()
+            val gap = 4.dp.toPx()
+            val top = 8.dp.toPx()
+            val bottom = size.height - 8.dp.toPx()
+            var y = top
+            while (y < bottom) {
+                drawLine(
+                    color = Color(0xFFCBD3E2).copy(alpha = 0.14f),
+                    start = Offset(x, y),
+                    end = Offset(x, (y + dash).coerceAtMost(bottom)),
+                    strokeWidth = 1.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+                y += dash + gap
+            }
+        }
+
+        // 滑块：小蝴蝶
+        Image(
+            painter = painterResource(R.drawable.home_moth),
+            contentDescription = "快速滚动",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .size(12.dp)
+                .graphicsLayer {
+                    translationX = (-3).dp.toPx()
+                    translationY = (trackHeight.toPx() - 12.dp.toPx()) * ratio
+                    scaleX = thumbScale
+                    scaleY = thumbScale
+                    rotationZ = 6f
+                }
+                .alpha(thumbAlpha),
+        )
     }
 }
 

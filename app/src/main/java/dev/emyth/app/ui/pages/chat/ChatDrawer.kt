@@ -339,14 +339,13 @@ fun ChatDrawerContent(
                 onDelete = { folderToDelete = it },
             )
 
-            FastScrollColumn(listState = conversationListState) { listModifier ->
             ConversationList(
                 current = current,
                 conversations = conversations,
                 conversationJobs = conversationJobs.keys,
                 listState = conversationListState,
                 drawerItemAlpha = settings.displaySetting.drawerItemAlpha,
-                modifier = listModifier
+                modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
                 onClick = {
@@ -380,7 +379,6 @@ fun ChatDrawerContent(
                     conversationToRename = it
                 }
             )
-            }
 
             // 助手选择器
             AssistantPicker(
@@ -934,105 +932,6 @@ private fun CurtainVeil() {
                     strokeWidth = 1.dp.toPx(),
                 )
             }
-        }
-    }
-}
-
-/**
- * 极速滚动条。
- *
- * 外层 Box 盖住列表，右侧边缘一条 1dp 的银灰虚线轨道，滑块是一枚小蝴蝶。
- * 拖动滑块时用 scrollToItem 同步 LazyListState；不拖动时滑块跟着列表滚。
- * 手指一离开就淡下去，不挡内容。
- */
-@Composable
-private fun FastScrollColumn(
-    listState: LazyListState,
-    content: @Composable (Modifier) -> Unit,
-) {
-    val scope = rememberCoroutineScope()
-    Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
-        content(Modifier.fillMaxSize())
-
-        val layoutInfo = listState.layoutInfo
-        val total = layoutInfo.totalItemsCount
-        if (total <= 1) return@Box
-
-        var dragging by remember { mutableStateOf(false) }
-        val thumbAlpha by animateFloatAsState(
-            targetValue = if (dragging) 0.95f else 0.35f,
-            animationSpec = tween(220),
-            label = "thumb-alpha",
-        )
-        // 当前位置：以「首个可见项 + 已滚比例」近似，够顺滑
-        val ratio = remember(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset, total) {
-            val base = listState.firstVisibleItemIndex.toFloat()
-            val offset = listState.layoutInfo.visibleItemsInfo
-                .firstOrNull { it.index == listState.firstVisibleItemIndex }
-                ?.let { (listState.firstVisibleItemScrollOffset.toFloat() / it.size.coerceAtLeast(1)) }
-                ?: 0f
-            ((base + offset) / (total - 1).coerceAtLeast(1)).coerceIn(0f, 1f)
-        }
-
-        BoxWithConstraints(
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .fillMaxHeight()
-                .width(26.dp),
-        ) {
-            val trackHeight = maxHeight
-            // 轨道：一段银灰虚线
-            Canvas(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .width(26.dp)
-            ) {
-                val x = size.width - 8.dp.toPx()
-                val dash = 3.dp.toPx()
-                val gap = 4.dp.toPx()
-                var y = 10.dp.toPx()
-                val bottom = size.height - 10.dp.toPx()
-                while (y < bottom) {
-                    drawLine(
-                        color = Color(0xFFCBD3E2).copy(alpha = 0.16f),
-                        start = Offset(x, y),
-                        end = Offset(x, (y + dash).coerceAtMost(bottom)),
-                        strokeWidth = 1.dp.toPx(),
-                        cap = StrokeCap.Round,
-                    )
-                    y += dash + gap
-                }
-            }
-
-            // 滑块：小蝴蝶，沿轨道上下走
-            Image(
-                painter = painterResource(R.drawable.home_moth),
-                contentDescription = "快速滚动",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .size(11.dp)
-                    .graphicsLayer {
-                        translationX = (-4).dp.toPx()
-                        translationY = trackHeight.toPx() * ratio - 6.dp.toPx()
-                        rotationZ = 8f
-                    }
-                    .alpha(thumbAlpha)
-                    .pointerInput(total) {
-                        detectVerticalDragGestures(
-                            onDragStart = { dragging = true },
-                            onDragEnd = { dragging = false },
-                            onDragCancel = { dragging = false },
-                        ) { change, _ ->
-                            val h = size.height.toFloat().coerceAtLeast(1f)
-                            // 用绝对位置换算，避免累积误差
-                            val target = (change.position.y / (trackHeight.toPx().coerceAtLeast(1f)))
-                                .coerceIn(0f, 1f)
-                            val index = (target * (total - 1)).toInt().coerceIn(0, total - 1)
-                            scope.launch { listState.scrollToItem(index) }
-                        }
-                    },
-            )
         }
     }
 }
