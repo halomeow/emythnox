@@ -23,6 +23,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -105,15 +106,19 @@ private data class Chime(
     val tilt: Float,
     val swayMs: Int,
     val swayAmp: Float,
+    /** 横向权重，故意不等，破坏均分 */
+    val weight: Float,
+    /** 额外横向偏移，制造错落 */
+    val xOffset: Dp,
     val screen: Screen,
 )
 
 private val chimes = listOf(
-    Chime("记忆柜", "MEMORY", R.drawable.home_tag_memory, 34.dp, 62.dp, -6f, 2650, 1.9f, Screen.MemoryBank),
-    Chime("烛火账", "LEDGER", R.drawable.home_tag_stats, 58.dp, 58.dp, 3.5f, 3180, 2.4f, Screen.Stats),
-    Chime("工坊", "WORKSHOP", R.drawable.home_tag_workspace, 24.dp, 64.dp, -2f, 2400, 1.6f, Screen.Workspaces),
-    Chime("机枢", "PACT", R.drawable.home_tag_settings, 68.dp, 58.dp, 5f, 2960, 2.6f, Screen.Setting),
-    Chime("伴生", "COMPANION", R.drawable.home_tag_assistant, 42.dp, 60.dp, -4.5f, 2760, 2.1f, Screen.Assistant),
+    Chime("记忆柜", "MEMORY", R.drawable.home_tag_memory, 28.dp, 62.dp, -7f, 2650, 1.9f, 1.02f, 0.dp, Screen.MemoryBank),
+    Chime("烛火账", "LEDGER", R.drawable.home_tag_stats, 108.dp, 56.dp, 4f, 3180, 2.4f, 0.84f, 6.dp, Screen.Stats),
+    Chime("工坊", "WORKSHOP", R.drawable.home_tag_workspace, 14.dp, 72.dp, -2.5f, 2400, 1.6f, 1.18f, (-4).dp, Screen.Workspaces),
+    Chime("机枢", "PACT", R.drawable.home_tag_settings, 126.dp, 54.dp, 6f, 2960, 2.6f, 0.78f, 8.dp, Screen.Setting),
+    Chime("伴生", "COMPANION", R.drawable.home_tag_assistant, 62.dp, 58.dp, -4.5f, 2760, 2.1f, 1.00f, (-3).dp, Screen.Assistant),
 )
 
 /** 底部挂坠：收藏 / 玩具箱 / 音乐 / 咒文 */
@@ -139,6 +144,7 @@ fun HomePage() {
 
     Box(modifier = Modifier.fillMaxSize().background(Ink)) {
         HomeGround(settings)
+        MidLayers()
 
         Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
             // ---- 风铃吊牌 ----
@@ -148,17 +154,19 @@ fun HomePage() {
                     .heightIn(max = screenHeight * 0.4f)
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.SpaceEvenly,
+                horizontalArrangement = Arrangement.Start,
             ) {
                 chimes.forEachIndexed { index, chime ->
-                    ChimeTag(
-                        chime = chime,
-                        index = index,
-                        onOpen = {
-                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                            nav.navigate(chime.screen)
-                        },
-                    )
+                    Box(modifier = Modifier.weight(chime.weight), contentAlignment = Alignment.TopCenter) {
+                        ChimeTag(
+                            chime = chime,
+                            index = index,
+                            onOpen = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                nav.navigate(chime.screen)
+                            },
+                        )
+                    }
                 }
             }
 
@@ -199,7 +207,7 @@ private fun HomeGround(settings: Settings) {
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color(0xFF171418), Color(0xFF221D21), Color(0xFF0A090B))
+                        listOf(Color(0xFF15100F), Color(0xFF1F1917), Color(0xFF080709))
                     )
                 )
         )
@@ -216,13 +224,13 @@ private fun HomeGround(settings: Settings) {
                 painter = painterResource(R.drawable.home_bg_stone),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().alpha(0.22f),
+                modifier = Modifier.fillMaxSize().alpha(0.11f),
             )
             Image(
                 painter = painterResource(R.drawable.home_bg_damask),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().alpha(0.10f),
+                modifier = Modifier.fillMaxSize().alpha(0.15f),
             )
             Image(
                 painter = painterResource(R.drawable.home_bg_collage),
@@ -231,9 +239,24 @@ private fun HomeGround(settings: Settings) {
                 modifier = Modifier
                     .fillMaxSize()
                     .graphicsLayer { rotationZ = 180f }
-                    .alpha(0.30f),
+                    .alpha(0.05f),
             )
         }
+
+        // 暖色覆盖：压掉纹理里的冷蓝，暗部带一点烛火的棕
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF5A3A22).copy(alpha = 0.12f),
+                            Color(0xFF3A2418).copy(alpha = 0.06f),
+                            Color(0xFF6B3A1C).copy(alpha = 0.10f),
+                        )
+                    )
+                )
+        )
 
         // 上下压暗，中间留出呼吸区
         Box(
@@ -252,8 +275,114 @@ private fun HomeGround(settings: Settings) {
             painter = painterResource(R.drawable.home_bg_grunge),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().alpha(0.30f),
+            modifier = Modifier.fillMaxSize().alpha(0.20f),
         )
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * 中间层：垂挂长链 + 烛光光晕
+ *
+ * 上下两块之间的空档不填东西会显得空。这里放两样很淡的东西：
+ * 一条从吊牌下缘一直垂到相框上方的银链（纵深上的连接），
+ * 以及左下角一团暖光（烛火），让暗底有明暗呼吸。
+ * ------------------------------------------------------------------------- */
+
+@Composable
+private fun MidLayers() {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val w = maxWidth
+        val h = maxHeight
+
+        // 烛光：两团叠起来的径向渐变，暖色极淡
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFFFFD9A8).copy(alpha = 0.16f),
+                        Color(0xFFE9A46B).copy(alpha = 0.06f),
+                        Color.Transparent,
+                    ),
+                    center = Offset(size.width * 0.20f, size.height * 0.52f),
+                    radius = size.height * 0.26f,
+                ),
+                radius = size.height * 0.26f,
+                center = Offset(size.width * 0.20f, size.height * 0.52f),
+            )
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFFBBD2E8).copy(alpha = 0.10f),
+                        Color.Transparent,
+                    ),
+                    center = Offset(size.width * 0.86f, size.height * 0.34f),
+                    radius = size.height * 0.18f,
+                ),
+                radius = size.height * 0.18f,
+                center = Offset(size.width * 0.86f, size.height * 0.34f),
+            )
+        }
+
+        // 长链：右侧一根垂到相框上方，左侧一根更短，破坏对称
+        BeadedChain(
+            modifier = Modifier
+                .width(8.dp)
+                .height(h * 0.20f)
+                .offset(x = w * 0.665f, y = h * 0.335f),
+            headAlpha = 0.34f,
+            beadCount = 8,
+        )
+        BeadedChain(
+            modifier = Modifier
+                .width(8.dp)
+                .height(h * 0.075f)
+                .offset(x = w * 0.225f, y = h * 0.425f),
+            headAlpha = 0.20f,
+            beadCount = 3,
+        )
+    }
+}
+
+/** 一串珠子：细线 + 沿线递减的珍珠，末端带坠子 */
+@Composable
+private fun BeadedChain(
+    modifier: Modifier = Modifier,
+    headAlpha: Float,
+    beadCount: Int,
+) {
+    Canvas(modifier = modifier) {
+        val cx = size.width / 2f
+        val bottom = size.height
+        // 细银线
+        val path = Path().apply {
+            moveTo(cx, 0f)
+            quadraticTo(cx + 3.5f, bottom * 0.5f, cx, bottom)
+        }
+        drawPath(
+            path = path,
+            brush = Brush.verticalGradient(
+                listOf(
+                    SilverLine.copy(alpha = 0f),
+                    SilverLine.copy(alpha = headAlpha),
+                    SilverLine.copy(alpha = headAlpha * 0.45f),
+                )
+            ),
+            style = Stroke(width = 0.9.dp.toPx(), cap = StrokeCap.Round),
+        )
+        // 串珠：越往下越稀、越暗
+        val step = bottom / (beadCount + 1).toFloat()
+        repeat(beadCount) { i ->
+            val y = step * (i + 1)
+            val r = if (i % 3 == 0) 2.4f else 1.6f
+            drawCircle(
+                color = Silver.copy(alpha = (headAlpha * 1.3f - i * 0.035f).coerceIn(0f, 1f)),
+                radius = r.dp.toPx(),
+                center = Offset(cx + 3.5f * (1f - abs(2f * (y / bottom) - 1f)), y),
+            )
+        }
+        // 尾部坠子
+        drawCircle(color = Silver.copy(alpha = headAlpha * 1.9f), radius = 2.8.dp.toPx(), center = Offset(cx, bottom))
+        drawCircle(color = Ink.copy(alpha = 0.6f), radius = 1.3.dp.toPx(), center = Offset(cx, bottom))
     }
 }
 
@@ -302,7 +431,8 @@ private fun ChimeTag(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .widthIn(min = 48.dp, max = 72.dp)
+            .widthIn(min = 44.dp, max = 72.dp)
+            .offset(x = chime.xOffset)
             .graphicsLayer {
                 alpha = enter
                 translationY = (1f - enter) * -56f
@@ -408,7 +538,7 @@ private fun HomeDialPanel(
         modifier = Modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(bottom = 10.dp, start = 12.dp, end = 12.dp)
+            .padding(bottom = 4.dp, start = 12.dp, end = 12.dp)
             .graphicsLayer {
                 alpha = enter
                 translationY = (1f - enter) * 60f
@@ -434,13 +564,24 @@ private fun HomeDialPanel(
                 painter = painterResource(R.drawable.home_plate_chat),
                 contentDescription = null,
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize().alpha(0.94f),
+                modifier = Modifier.fillMaxSize().alpha(0.84f),
+            )
+            // 蝴蝶结骑在相框上沿，靠金属高光衬出黑色缎面的轮廓
+            Image(
+                painter = painterResource(R.drawable.home_bow),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .offset(y = (-24).dp)
+                    .width(78.dp)
+                    .graphicsLayer { rotationZ = -1.5f },
             )
             // 框内里衬：让文字压在暗底上，不跟金属反光打架
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 34.dp, vertical = 30.dp)
+                    .padding(horizontal = 40.dp, vertical = 36.dp)
                     .clip(RoundedCornerShape(2.dp))
                     .background(
                         Brush.verticalGradient(
@@ -455,13 +596,8 @@ private fun HomeDialPanel(
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Image(
-                        painter = painterResource(R.drawable.home_bow),
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.width(46.dp).alpha(0.9f),
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    ThinRule(width = 78.dp)
+                    Spacer(modifier = Modifier.height(12.dp))
                     Text(
                         text = "推门入梦",
                         color = Silver,
@@ -477,6 +613,8 @@ private fun HomeDialPanel(
                         fontSize = 8.sp,
                         letterSpacing = 2.sp,
                     )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    ThinRule(width = 78.dp)
                 }
             }
         }
@@ -485,7 +623,7 @@ private fun HomeDialPanel(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .offset(y = (-6).dp)
+                .offset(y = (-22).dp)
                 .padding(horizontal = 18.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
@@ -495,6 +633,25 @@ private fun HomeDialPanel(
             }
         }
     }
+}
+
+/** 一条两端渐隐的细银线，用来在留白里做节奏 */
+@Composable
+private fun ThinRule(width: Dp) {
+    Box(
+        modifier = Modifier
+            .width(width)
+            .height(1.dp)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        Color.Transparent,
+                        SilverLine.copy(alpha = 0.55f),
+                        Color.Transparent,
+                    )
+                )
+            )
+    )
 }
 
 @Composable
