@@ -25,6 +25,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -87,6 +88,7 @@ import dev.emyth.app.data.music.MusicRepository
 import dev.emyth.app.data.music.PlayMode
 import dev.emyth.app.data.music.Playlist
 import dev.emyth.app.data.music.Song
+import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.theme.CustomColors
@@ -98,8 +100,8 @@ import me.rerere.hugeicons.stroke.Delete02
 import me.rerere.hugeicons.stroke.MusicNote01
 import me.rerere.hugeicons.stroke.Pause
 import me.rerere.hugeicons.stroke.Play
-import me.rerere.hugeicons.stroke.SkipBack
-import me.rerere.hugeicons.stroke.SkipForward
+import me.rerere.hugeicons.stroke.Next
+import me.rerere.hugeicons.stroke.Previous
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.math.abs
@@ -618,7 +620,7 @@ private fun TransportRow(
             )
         }
         IconButton(onClick = onPrev) {
-            Icon(HugeIcons.SkipBack, "上一首", tint = SilverDim)
+            Icon(HugeIcons.Previous, "上一首", tint = SilverDim)
         }
         // 主按钮：按下缩放
         Box(
@@ -650,7 +652,7 @@ private fun TransportRow(
             )
         }
         IconButton(onClick = onNext) {
-            Icon(HugeIcons.SkipForward, "下一首", tint = SilverDim)
+            Icon(HugeIcons.Next, "下一首", tint = SilverDim)
         }
         // 占位，跟左边的模式键对称
         Box(modifier = Modifier.size(48.dp))
@@ -748,7 +750,7 @@ private fun SongList(
                         alpha = if (dragging) 0.85f else 1f
                     }
                     .pointerInput(songs.size) {
-                        androidx.compose.foundation.gestures.detectVerticalDragGestures(
+                        detectVerticalDragGestures(
                             onDragStart = {
                                 draggingIndex = index
                                 dragOffset = 0f
