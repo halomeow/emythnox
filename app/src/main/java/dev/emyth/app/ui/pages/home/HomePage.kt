@@ -65,6 +65,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -94,10 +95,16 @@ import kotlinx.coroutines.delay
  * 视觉取自 user 素材库（app/src/main/res/drawable-nodpi/home_*.webp）。
  */
 
-private val Silver = Color(0xFFEDE7F0)
-private val SilverDim = Color(0xFFA69EAC)
-private val SilverLine = Color(0xFFD8D0DE)
-private val Ink = Color(0xFF100E11)
+private val Silver = Color(0xFFE8ECF4)
+private val SilverDim = Color(0xFF9AA3B4)
+private val SilverLine = Color(0xFFCBD3E2)
+private val Ink = Color(0xFF0A0B0E)
+
+/** 无自定义壁纸时的冷调纯底 */
+private val HomeBase = Color(0xFF101219)
+
+/** 英文花体：主入口与手账盖印共用 */
+private val ScriptFont = FontFamily(Font(R.font.great_vibes))
 
 /** 吊牌菜单项：五个功能自己起的名字 + 说明用的小字 */
 private data class Chime(
@@ -207,65 +214,69 @@ fun HomePage() {
  */
 @Composable
 private fun HomeGround(settings: Settings) {
-    val wallpaper = settings.getCurrentAssistant().background
-    val wallpaperAlpha = settings.getCurrentAssistant().backgroundOpacity.coerceIn(0f, 1f)
+    val assistant = settings.getCurrentAssistant()
+    val wallpaper = assistant.background
+    val wallpaperAlpha = assistant.backgroundOpacity.coerceIn(0f, 1f)
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color(0xFF15100F), Color(0xFF1F1917), Color(0xFF080709))
-                    )
-                )
-        )
-
+    Box(modifier = Modifier.fillMaxSize().background(HomeBase)) {
         if (!wallpaper.isNullOrBlank()) {
+            // 用户设了自定义壁纸：它就是最底层，压到接近全黑，只留一点点形
             AsyncImage(
                 model = wallpaper,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize().alpha(wallpaperAlpha),
             )
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0f to Color.Black.copy(alpha = 0.55f),
+                            0.45f to Color.Black.copy(alpha = 0.28f),
+                            1f to Color.Black.copy(alpha = 0.72f),
+                        )
+                    )
+            )
         } else {
+            // 没有壁纸：纯黑深灰 + 一线极暗的银蓝，冷到底
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color(0xFF0B0C10),
+                                Color(0xFF12141A),
+                                Color(0xFF08080A),
+                            )
+                        )
+                    )
+            )
+            // 极淡的石纹，只当作纸的颗粒感
             Image(
                 painter = painterResource(R.drawable.home_bg_stone),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().alpha(0.11f),
+                modifier = Modifier.fillMaxSize().alpha(0.05f),
             )
-            Image(
-                painter = painterResource(R.drawable.home_bg_damask),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().alpha(0.15f),
-            )
-            Image(
-                painter = painterResource(R.drawable.home_bg_collage),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
+            // 银蓝冷光：从右上角斜下来的一层，极暗
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer { rotationZ = 180f }
-                    .alpha(0.05f),
-            )
-        }
-
-        // 暖色覆盖：压掉纹理里的冷蓝，暗部带一点烛火的棕
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xFF5A3A22).copy(alpha = 0.12f),
-                            Color(0xFF3A2418).copy(alpha = 0.06f),
-                            Color(0xFF6B3A1C).copy(alpha = 0.10f),
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(
+                                Color(0xFF26303F).copy(alpha = 0.30f),
+                                Color(0xFF14171F).copy(alpha = 0.10f),
+                                Color.Transparent,
+                            ),
+                            center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
+                            radius = 1400f,
                         )
                     )
-                )
-        )
+            )
+        }
 
         // 上下压暗，中间留出呼吸区
         Box(
@@ -273,18 +284,12 @@ private fun HomeGround(settings: Settings) {
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.62f),
-                        0.42f to Color.Black.copy(alpha = 0.10f),
-                        0.75f to Color.Black.copy(alpha = 0.34f),
-                        1f to Color.Black.copy(alpha = 0.80f),
+                        0f to Color.Black.copy(alpha = 0.58f),
+                        0.40f to Color.Black.copy(alpha = 0.06f),
+                        0.78f to Color.Black.copy(alpha = 0.28f),
+                        1f to Color.Black.copy(alpha = 0.74f),
                     )
                 )
-        )
-        Image(
-            painter = painterResource(R.drawable.home_bg_grunge),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize().alpha(0.20f),
         )
     }
 }
@@ -303,25 +308,25 @@ private fun MidLayers() {
         val w = maxWidth
         val h = maxHeight
 
-        // 烛光：两团叠起来的径向渐变，暖色极淡
+        // 冷光：两团极暗的银蓝雾，只在暗底上留一点起伏
         Canvas(modifier = Modifier.fillMaxSize()) {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFFFFD9A8).copy(alpha = 0.16f),
-                        Color(0xFFE9A46B).copy(alpha = 0.06f),
+                        Color(0xFF3A4A63).copy(alpha = 0.20f),
+                        Color(0xFF1C2430).copy(alpha = 0.07f),
                         Color.Transparent,
                     ),
-                    center = Offset(size.width * 0.20f, size.height * 0.52f),
+                    center = Offset(size.width * 0.22f, size.height * 0.54f),
                     radius = size.height * 0.26f,
                 ),
                 radius = size.height * 0.26f,
-                center = Offset(size.width * 0.20f, size.height * 0.52f),
+                center = Offset(size.width * 0.22f, size.height * 0.54f),
             )
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFFBBD2E8).copy(alpha = 0.10f),
+                        Color(0xFF4A5C7A).copy(alpha = 0.13f),
                         Color.Transparent,
                     ),
                     center = Offset(size.width * 0.86f, size.height * 0.34f),
@@ -486,36 +491,74 @@ private fun ScrapLayer() {
             )
         }
 
-        // 打字机文本：手账上的盖印，两句，一上一下斜着
-        StampText(
-            text = "A lifetime of memories",
-            fontSize = 13.sp,
-            modifier = Modifier
-                .offset(x = w * 0.075f, y = h * 0.487f)
-                .graphicsLayer { rotationZ = -3.5f },
+        // 手账盖印：花体英文，两张不同笔迹斜贴着，慢慢浮起再沉下
+        ScriptStamp(
+            drawable = R.drawable.home_script_family,
+            alpha = 0.30f,
+            width = 128.dp,
+            tilt = -5f,
+            modifier = Modifier.offset(x = w * 0.045f, y = h * 0.482f),
             delayMs = 900,
+            bobDp = 3.dp,
+            period = 7200,
         )
-        StampText(
-            text = "Sanctuary",
-            fontSize = 20.sp,
-            letterSpacing = 4.sp,
-            color = Silver.copy(alpha = 0.5f),
-            modifier = Modifier
-                .offset(x = w * 0.70f, y = h * 0.712f)
-                .graphicsLayer { rotationZ = 2.5f },
-            delayMs = 1200,
-        )
-        StampText(
-            text = "— est. 2026 —",
-            fontSize = 8.sp,
-            letterSpacing = 2.sp,
-            color = SilverDim.copy(alpha = 0.55f),
-            modifier = Modifier
-                .offset(x = w * 0.685f, y = h * 0.757f)
-                .graphicsLayer { rotationZ = 2.5f },
-            delayMs = 1450,
+        ScriptStamp(
+            drawable = R.drawable.home_script_moments,
+            alpha = 0.24f,
+            width = 108.dp,
+            tilt = 3.5f,
+            modifier = Modifier.offset(x = w * 0.615f, y = h * 0.716f),
+            delayMs = 1250,
+            bobDp = -3.dp,
+            period = 8400,
         )
     }
+}
+
+/** 一张花体盖印贴纸：淡入 + 极慢起伏 */
+@Composable
+private fun ScriptStamp(
+    drawable: Int,
+    alpha: Float,
+    width: Dp,
+    tilt: Float,
+    modifier: Modifier = Modifier,
+    delayMs: Long = 0L,
+    bobDp: Dp = 3.dp,
+    period: Int = 7600,
+) {
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(delayMs)
+        shown = true
+    }
+    val reveal by animateFloatAsState(
+        targetValue = if (shown) 1f else 0f,
+        animationSpec = tween(1100, easing = FastOutSlowInEasing),
+        label = "stamp-reveal-$drawable",
+    )
+    val drift = rememberInfiniteTransition(label = "stamp-drift-$drawable")
+    val bob by drift.animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(period, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "stamp-bob-$drawable",
+    )
+    Image(
+        painter = painterResource(drawable),
+        contentDescription = null,
+        contentScale = ContentScale.Fit,
+        modifier = modifier
+            .width(width)
+            .graphicsLayer {
+                this.alpha = alpha * reveal
+                rotationZ = tilt
+                translationY = bobDp.toPx() * bob + (1f - reveal) * -14f
+            },
+    )
 }
 
 /** 逐字打出来的盖印文字，打完留在原地 */
@@ -765,70 +808,41 @@ private fun HomeDialPanel(
                     .graphicsLayer { scaleX = pressScale; scaleY = pressScale },
                 contentAlignment = Alignment.Center,
             ) {
-                // 版画式排布：左窄栏放装饰线，右侧主文案上下错落，不再居中堆叠
-                Row(
+                // 两行居中：英文花体主句 + 一行小字副题
+                Column(
                     modifier = Modifier.fillMaxSize(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    // 左栏：竖线 + 小字，做出「门牌」的感觉
-                    Column(
-                        modifier = Modifier.fillMaxHeight().width(1.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
+                    Text(
+                        text = "Enter the Dream",
+                        color = Silver,
+                        fontSize = 30.sp,
+                        fontFamily = ScriptFont,
+                        maxLines = 1,
+                        modifier = Modifier.padding(bottom = 2.dp),
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(
                             modifier = Modifier
-                                .width(1.dp)
-                                .weight(1f)
-                                .background(
-                                    Brush.verticalGradient(
-                                        listOf(Color.Transparent, SilverLine.copy(alpha = 0.5f), Color.Transparent)
-                                    )
-                                )
+                                .width(18.dp)
+                                .height(1.dp)
+                                .background(SilverLine.copy(alpha = 0.45f))
                         )
-                    }
-                    Spacer(modifier = Modifier.width(14.dp))
-                    Column(
-                        modifier = Modifier.weight(1f),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.Start,
-                    ) {
+                        Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "推门入梦",
-                            color = Silver,
-                            fontSize = 18.sp,
-                            fontFamily = FontFamily.Serif,
-                            fontWeight = FontWeight.Medium,
-                            letterSpacing = 6.sp,
+                            text = "进入对话",
+                            color = SilverDim.copy(alpha = 0.9f),
+                            fontSize = 9.sp,
+                            letterSpacing = 3.sp,
                             maxLines = 1,
                         )
-                        Spacer(modifier = Modifier.height(7.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(
-                                modifier = Modifier
-                                    .width(22.dp)
-                                    .height(1.dp)
-                                    .background(SilverLine.copy(alpha = 0.55f))
-                            )
-                            Spacer(modifier = Modifier.width(7.dp))
-                            Text(
-                                text = "进入对话",
-                                color = SilverDim.copy(alpha = 0.85f),
-                                fontSize = 8.5.sp,
-                                letterSpacing = 2.4.sp,
-                                maxLines = 1,
-                            )
-                        }
-                    }
-                    // 右栏：一枚小小的入场指示，靠边站着
-                    Column(
-                        modifier = Modifier.fillMaxHeight(),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(
-                            text = "✦",
-                            color = SilverLine.copy(alpha = 0.6f),
-                            fontSize = 10.sp,
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Box(
+                            modifier = Modifier
+                                .width(18.dp)
+                                .height(1.dp)
+                                .background(SilverLine.copy(alpha = 0.45f))
                         )
                     }
                 }

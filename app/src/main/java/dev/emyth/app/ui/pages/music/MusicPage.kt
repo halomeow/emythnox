@@ -24,16 +24,20 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -76,6 +80,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -83,24 +88,29 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.R
+import androidx.compose.foundation.border
+import androidx.compose.ui.window.Dialog
+import dev.emyth.app.data.music.MusicLibrary
+import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.data.music.MusicPlayer
 import dev.emyth.app.data.music.MusicRepository
 import dev.emyth.app.data.music.PlayMode
 import dev.emyth.app.data.music.Playlist
 import dev.emyth.app.data.music.Song
 import dev.emyth.app.data.datastore.getCurrentAssistant
-import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.theme.CustomColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.Delete02
 import me.rerere.hugeicons.stroke.MusicNote01
 import me.rerere.hugeicons.stroke.Pause
 import me.rerere.hugeicons.stroke.Play
 import me.rerere.hugeicons.stroke.Next
+import me.rerere.hugeicons.stroke.Repeat
+import me.rerere.hugeicons.stroke.RepeatOne01
+import me.rerere.hugeicons.stroke.Shuffle
 import me.rerere.hugeicons.stroke.Previous
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -135,6 +145,13 @@ fun MusicPage() {
     var renaming by remember { mutableStateOf<Song?>(null) }
     var renameText by remember { mutableStateOf("") }
     var pendingDelete by remember { mutableStateOf<Song?>(null) }
+    // 长按菜单：先选歌/歌单，再选动作
+    var menuSong by remember { mutableStateOf<Song?>(null) }
+    var menuPlaylist by remember { mutableStateOf<Playlist?>(null) }
+    // 歌单的重命名 / 删除
+    var renamingPlaylist by remember { mutableStateOf<Playlist?>(null) }
+    var renamePlaylistText by remember { mutableStateOf("") }
+    var pendingDeletePlaylist by remember { mutableStateOf<Playlist?>(null) }
 
     // 进页面把库读出来
     suspend fun reload() {
@@ -186,7 +203,7 @@ fun MusicPage() {
                         fontSize = 16.sp,
                     )
                 },
-                navigationIcon = { BackButton() },
+                navigationIcon = { BowBack() },
                 actions = {
                     IconButton(onClick = {
                         val perm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
@@ -198,7 +215,8 @@ fun MusicPage() {
                         Icon(
                             imageVector = HugeIcons.MusicNote01,
                             contentDescription = "导入音乐",
-                            tint = Silver,
+                            tint = Silver.copy(alpha = 0.9f),
+                            modifier = Modifier.size(21.dp),
                         )
                     }
                 },
@@ -304,6 +322,10 @@ fun MusicPage() {
                         playlists = repo.playlists()
                         player.setPlaylist(p.id)
                     },
+                    onLongPress = { playlist ->
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        menuPlaylist = playlist
+                    },
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -329,11 +351,10 @@ fun MusicPage() {
                         currentId = state.currentSong?.id,
                         isPlaying = state.isPlaying,
                         onPlay = { player.playSong(it) },
-                        onRename = {
-                            renaming = it
-                            renameText = it.title
+                        onLongPress = { song ->
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            menuSong = song
                         },
-                        onDelete = { pendingDelete = it },
                         onMove = { from, to ->
                             repo.moveSong(state.playlistId, from, to)
                             scope.launch { reload() }
@@ -371,6 +392,90 @@ fun MusicPage() {
         )
     }
 
+    // 歌的长按菜单
+    menuSong?.let { song ->
+        ItemMenu(
+            title = song.title,
+            subtitle = "歌曲",
+            actions = listOf(
+                "重命名" to {
+                    renaming = song
+                    renameText = song.title
+                },
+                "删除" to { pendingDelete = song },
+            ),
+            onDismiss = { menuSong = null },
+        )
+    }
+
+    // 歌单的长按菜单
+    menuPlaylist?.let { playlist ->
+        ItemMenu(
+            title = playlist.name,
+            subtitle = "歌单 · ${repo.songs(playlist.id).size} 首",
+            actions = listOf(
+                "重命名" to {
+                    renamingPlaylist = playlist
+                    renamePlaylistText = playlist.name
+                },
+                "删除" to { pendingDeletePlaylist = playlist },
+            ),
+            onDismiss = { menuPlaylist = null },
+        )
+    }
+
+    renamingPlaylist?.let { playlist ->
+        AlertDialog(
+            onDismissRequest = { renamingPlaylist = null },
+            title = { Text("重命名歌单") },
+            text = {
+                OutlinedTextField(
+                    value = renamePlaylistText,
+                    onValueChange = { renamePlaylistText = it },
+                    singleLine = true,
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (renamePlaylistText.isNotBlank()) {
+                        repo.renamePlaylist(playlist.id, renamePlaylistText.trim())
+                        playlists = repo.playlists()
+                    }
+                    renamingPlaylist = null
+                }) { Text("确定") }
+            },
+            dismissButton = {
+                TextButton(onClick = { renamingPlaylist = null }) { Text("取消") }
+            },
+        )
+    }
+
+    pendingDeletePlaylist?.let { playlist ->
+        AlertDialog(
+            onDismissRequest = { pendingDeletePlaylist = null },
+            title = { Text("删除歌单") },
+            text = { Text("「${playlist.name}」和里面的歌曲文件会一起删掉。") },
+            confirmButton = {
+                TextButton(onClick = {
+                    val playing = state.currentSong?.playlistId == playlist.id
+                    if (playing) player.pause()
+                    val ok = repo.deletePlaylist(playlist.id)
+                    playlists = repo.playlists()
+                    if (ok) {
+                        val next = player.state.value.playlistId
+                        val fallback = playlists.firstOrNull()?.id ?: MusicLibrary.DEFAULT_ID
+                        player.setPlaylist(if (playlists.any { it.id == next }) next else fallback)
+                        scope.launch { reload() }
+                    }
+                    pendingDeletePlaylist = null
+                }) { Text("删除", color = Color(0xFFB86A6A)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDeletePlaylist = null }) { Text("取消") }
+            },
+        )
+    }
+
     pendingDelete?.let { song ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
@@ -403,7 +508,7 @@ private fun MusicBackdrop(settings: dev.emyth.app.data.datastore.Settings) {
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        listOf(Color(0xFF15100F), Color(0xFF1F1917), Color(0xFF080709))
+                        listOf(Color(0xFF0B0C10), Color(0xFF12141A), Color(0xFF08080A))
                     )
                 )
         )
@@ -511,7 +616,12 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
     }
 }
 
-/** 银线进度条，滑块是白珍珠 */
+/**
+ * 银线进度条：轨道是一条 1dp 的银线，滑块换成素材里那颗银宝石。
+ *
+ * 滑块用 Image 而不是 Canvas 里的圆，是为了让它跟吊牌、挂坠那批素材是同一套质感；
+ * 位置靠 BoxWithConstraints 的宽度算，跟 Canvas 画的线共用一个 shown 值，不会错位。
+ */
 @Composable
 private fun PearlSeekBar(
     progress: Float,
@@ -523,10 +633,17 @@ private fun PearlSeekBar(
     var dragProgress by remember { mutableStateOf(0f) }
     val shown = if (dragging) dragProgress else progress
 
-    Box(
+    val knobSize = if (dragging) 16.dp else 13.dp
+    val scale by animateFloatAsState(
+        targetValue = if (dragging) 1.18f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "pearl-scale",
+    )
+
+    BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
-            .height(28.dp)
+            .height(34.dp)
             .pointerInput(Unit) {
                 widthPx = size.width.toFloat().coerceAtLeast(1f)
                 detectHorizontalDragGestures(
@@ -548,45 +665,60 @@ private fun PearlSeekBar(
                 indication = null,
             ) { },
     ) {
+        val trackWidth = maxWidth
+
         Canvas(modifier = Modifier.fillMaxSize()) {
             val y = size.height / 2f
             val x = size.width * shown
-            // 未播放的极细银线
+            // 未播放：一条 1dp 的银线
             drawLine(
-                color = SilverLine.copy(alpha = 0.22f),
+                color = SilverLine.copy(alpha = 0.20f),
                 start = Offset(0f, y),
                 end = Offset(size.width, y),
-                strokeWidth = 0.9.dp.toPx(),
+                strokeWidth = 1.dp.toPx(),
                 cap = StrokeCap.Round,
             )
-            // 已播放的一段更亮
-            drawLine(
-                brush = Brush.horizontalGradient(
-                    listOf(SilverLine.copy(alpha = 0.55f), Silver.copy(alpha = 0.95f)),
-                    startX = 0f,
-                    endX = size.width.coerceAtLeast(1f),
-                ),
-                start = Offset(0f, y),
-                end = Offset(x, y),
-                strokeWidth = 0.9.dp.toPx(),
-                cap = StrokeCap.Round,
-            )
-            // 珍珠滑块
-            val r = if (dragging) 5.4.dp.toPx() else 4.2.dp.toPx()
-            drawCircle(color = Silver.copy(alpha = 0.12f), radius = r * 2.1f, center = Offset(x, y))
-            drawCircle(
-                brush = Brush.radialGradient(
-                    listOf(Color.White, Color(0xFFE5DFE9), Color(0xFFB9B2BF)),
-                    center = Offset(x - r * 0.3f, y - r * 0.3f),
-                    radius = r * 1.6f,
-                ),
-                radius = r,
-                center = Offset(x, y),
-            )
+            // 已播放：同一根线，左侧渐亮
+            if (x > 0f) {
+                drawLine(
+                    brush = Brush.horizontalGradient(
+                        listOf(SilverLine.copy(alpha = 0.40f), Silver.copy(alpha = 0.92f)),
+                        startX = 0f,
+                        endX = size.width.coerceAtLeast(1f),
+                    ),
+                    start = Offset(0f, y),
+                    end = Offset(x, y),
+                    strokeWidth = 1.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
         }
+
+        // 滑块：银宝石素材，压在连线正中
+        Image(
+            painter = painterResource(R.drawable.home_pearl),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .size(knobSize)
+                .align(Alignment.CenterStart)
+                .offset(x = (trackWidth - knobSize) * shown)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
+                .alpha(if (dragging) 1f else 0.88f),
+        )
     }
 }
 
+/**
+ * 走带控制。
+ *
+ * 三个次要键统一压成同一规格：同一尺寸的点击区、同一个图标大小、同一种银灰。
+ * 之前大小不一是因为直接放了 IconButton 默认的 24dp 图标 + 一个 Unicode 字符，
+ * 字符的视觉重量跟矢量图标差一档。现在模式键也换成图标，全部走 20dp。
+ */
 @Composable
 private fun TransportRow(
     isPlaying: Boolean,
@@ -606,21 +738,31 @@ private fun TransportRow(
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(22.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        IconButton(onClick = onMode) {
-            Text(
-                text = when (mode) {
-                    PlayMode.Sequence -> "↻"
-                    PlayMode.Single -> "①"
-                    PlayMode.Shuffle -> "⤨"
+        SideKey(onClick = onMode) {
+            Icon(
+                imageVector = when (mode) {
+                    PlayMode.Sequence -> HugeIcons.Repeat
+                    PlayMode.Single -> HugeIcons.RepeatOne01
+                    PlayMode.Shuffle -> HugeIcons.Shuffle
                 },
-                color = SilverDim,
-                fontSize = 14.sp,
+                contentDescription = when (mode) {
+                    PlayMode.Sequence -> "列表循环"
+                    PlayMode.Single -> "单曲循环"
+                    PlayMode.Shuffle -> "随机播放"
+                },
+                tint = if (mode == PlayMode.Sequence) SilverDim.copy(alpha = 0.55f) else Silver.copy(alpha = 0.82f),
+                modifier = Modifier.size(18.dp),
             )
         }
-        IconButton(onClick = onPrev) {
-            Icon(HugeIcons.Previous, "上一首", tint = SilverDim)
+        SideKey(onClick = onPrev) {
+            Icon(
+                imageVector = HugeIcons.Previous,
+                contentDescription = "上一首",
+                tint = SilverDim.copy(alpha = 0.9f),
+                modifier = Modifier.size(20.dp),
+            )
         }
         // 主按钮：按下缩放
         Box(
@@ -630,7 +772,7 @@ private fun TransportRow(
                 .clip(RoundedCornerShape(percent = 50))
                 .background(
                     Brush.radialGradient(
-                        listOf(Color(0xFF2A252A), Color(0xFF151216))
+                        listOf(Color(0xFF232830), Color(0xFF0E1014))
                     )
                 )
                 .clickable(interactionSource = interaction, indication = null, onClick = onToggle),
@@ -639,7 +781,7 @@ private fun TransportRow(
             // 外圈一道银边
             Canvas(modifier = Modifier.fillMaxSize()) {
                 drawCircle(
-                    color = SilverLine.copy(alpha = 0.45f),
+                    color = SilverLine.copy(alpha = 0.42f),
                     radius = size.minDimension / 2f - 0.6.dp.toPx(),
                     style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.8.dp.toPx()),
                 )
@@ -648,23 +790,50 @@ private fun TransportRow(
                 imageVector = if (isPlaying) HugeIcons.Pause else HugeIcons.Play,
                 contentDescription = if (isPlaying) "暂停" else "播放",
                 tint = Silver,
-                modifier = Modifier.size(26.dp),
+                modifier = Modifier.size(24.dp),
             )
         }
-        IconButton(onClick = onNext) {
-            Icon(HugeIcons.Next, "下一首", tint = SilverDim)
+        SideKey(onClick = onNext) {
+            Icon(
+                imageVector = HugeIcons.Next,
+                contentDescription = "下一首",
+                tint = SilverDim.copy(alpha = 0.9f),
+                modifier = Modifier.size(20.dp),
+            )
         }
         // 占位，跟左边的模式键对称
-        Box(modifier = Modifier.size(48.dp))
+        Box(modifier = Modifier.size(44.dp))
     }
 }
 
+/** 走带两侧的次要键：固定的 44dp 点击区，图标尺寸由调用方给 */
+@Composable
+private fun SideKey(onClick: () -> Unit, content: @Composable () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .clip(RoundedCornerShape(percent = 50))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        content()
+    }
+}
+
+/**
+ * 歌单横条。
+ *
+ * 长按一个歌单弹菜单（重命名 / 删除），短按切过去。
+ * 「＋」造出来的歌单直接在后面追加，并立刻切过去，省一步点击。
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PlaylistStrip(
     playlists: List<Playlist>,
     currentId: String,
     onSelect: (String) -> Unit,
     onCreate: () -> Unit,
+    onLongPress: (Playlist) -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -683,15 +852,19 @@ private fun PlaylistStrip(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(2.dp))
-                        .background(if (selected) Silver.copy(alpha = 0.14f) else Color.Transparent)
-                        .clickable { onSelect(playlist.id) }
+                        .background(if (selected) Silver.copy(alpha = 0.12f) else Color.Transparent)
+                        .combinedClickable(
+                            onClick = { onSelect(playlist.id) },
+                            onLongClick = { onLongPress(playlist) },
+                        )
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                 ) {
                     Text(
                         text = playlist.name,
                         color = if (selected) Silver else SilverDim.copy(alpha = 0.7f),
+                        fontFamily = FontFamily.Serif,
                         fontSize = 10.sp,
-                        letterSpacing = 1.2.sp,
+                        letterSpacing = 1.4.sp,
                         maxLines = 1,
                     )
                 }
@@ -714,15 +887,16 @@ private fun PlaylistStrip(
  *
  * 排序用长按后上下拖：不引入第三方库，靠 lazy 列表内的逐项拖拽位移判断，
  * 松手时把 from/to 交给仓库重排 order。
+ * 重命名和删除都收进长按菜单，行尾不再挂按钮，列表干净一档。
  */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SongList(
     songs: List<Song>,
     currentId: String?,
     isPlaying: Boolean,
     onPlay: (Song) -> Unit,
-    onRename: (Song) -> Unit,
-    onDelete: (Song) -> Unit,
+    onLongPress: (Song) -> Unit,
     onMove: (Int, Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -771,7 +945,10 @@ private fun SongList(
                             dragOffset += delta
                         }
                     }
-                    .clickable { onPlay(song) },
+                    .combinedClickable(
+                        onClick = { onPlay(song) },
+                        onLongClick = { onLongPress(song) },
+                    ),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 // 正在播的一首：左侧一颗亮珍珠
@@ -798,22 +975,6 @@ private fun SongList(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                Text(
-                    text = "改",
-                    color = SilverDim.copy(alpha = 0.55f),
-                    fontSize = 10.sp,
-                    modifier = Modifier
-                        .clickable { onRename(song) }
-                        .padding(horizontal = 7.dp, vertical = 6.dp),
-                )
-                Icon(
-                    imageVector = HugeIcons.Delete02,
-                    contentDescription = "删除",
-                    tint = SilverDim.copy(alpha = 0.55f),
-                    modifier = Modifier
-                        .size(15.dp)
-                        .clickable { onDelete(song) },
-                )
             }
             // 分隔：一条极淡的银线
             Box(
@@ -827,6 +988,117 @@ private fun SongList(
                     )
             )
         }
+    }
+}
+
+/**
+ * 长按菜单：一块压暗的黑底、一道银边，两行字。
+ *
+ * 自己搭而不是用 DropdownMenu，是因为窗口级菜单一定带 Material 的圆角和米白底，
+ * 跟这页的黑银调对不上；Dialog 里套一个 Box 能完全控制。
+ */
+@Composable
+private fun ItemMenu(
+    title: String,
+    subtitle: String,
+    actions: List<Pair<String, () -> Unit>>,
+    onDismiss: () -> Unit,
+) {
+    val dark = actions.firstOrNull { it.first == "删除" } != null
+    Dialog(onDismissRequest = onDismiss) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(3.dp))
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF15181F).copy(alpha = 0.98f), Color(0xFF08090C))
+                    )
+                )
+                .border(
+                    width = 1.dp,
+                    brush = Brush.verticalGradient(
+                        listOf(SilverLine.copy(alpha = 0.42f), SilverLine.copy(alpha = 0.10f))
+                    ),
+                    shape = RoundedCornerShape(3.dp),
+                )
+                .padding(vertical = 16.dp, horizontal = 18.dp),
+        ) {
+            Column {
+                Text(
+                    text = title,
+                    color = Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 1.2.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(3.dp))
+                Text(
+                    text = subtitle,
+                    color = SilverDim.copy(alpha = 0.55f),
+                    fontSize = 9.sp,
+                    letterSpacing = 1.8.sp,
+                )
+                Spacer(modifier = Modifier.height(14.dp))
+                actions.forEach { (label, run) ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(2.dp))
+                            .clickable {
+                                onDismiss()
+                                run()
+                            }
+                            .padding(vertical = 11.dp, horizontal = 4.dp),
+                    ) {
+                        Text(
+                            text = label,
+                            color = if (dark && label == "删除") Color(0xFFC98A8A) else Silver.copy(alpha = 0.88f),
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 13.sp,
+                            letterSpacing = 2.sp,
+                        )
+                    }
+                    Spacer(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(Color.Transparent, SilverLine.copy(alpha = 0.14f), Color.Transparent)
+                                )
+                            )
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 返回键：素材库里的那只蝴蝶结。
+ *
+ * 不再用 FilledTonalIconButton——那个白色圆底是 Material 的默认观感，
+ * 跟这页的黑银一点也不搭。这里只保留一个 40dp 的点击区，图形全交给素材。
+ */
+@Composable
+private fun BowBack(modifier: Modifier = Modifier) {
+    val nav = LocalNavController.current
+    Box(
+        modifier = modifier
+            .size(44.dp)
+            .clip(RoundedCornerShape(percent = 50))
+            .clickable { nav.popBackStack() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.home_bow_back),
+            contentDescription = "返回",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(22.dp).alpha(0.85f),
+        )
     }
 }
 
