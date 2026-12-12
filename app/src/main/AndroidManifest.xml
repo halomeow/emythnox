@@ -29,6 +29,8 @@
     tools:ignore="ScopedStorage" />
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
     android:maxSdkVersion="32" />
+  <!-- 本地音乐：Android 13 起读音频走 READ_MEDIA_AUDIO，旧版本回落到 READ_EXTERNAL_STORAGE -->
+  <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
   <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
     android:maxSdkVersion="32"
     tools:ignore="ScopedStorage" />

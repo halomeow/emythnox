@@ -36,8 +36,23 @@ class Navigator(private val backStack: MutableList<NavKey>) {
         backStack.add(screen)
     }
 
+    /**
+     * 返回上一页。
+     *
+     * 首页是唯一的落脚点：任何页面点返回，最后都应当落回首页。
+     * 之前这里写成 `if (backStack.size > 1)`，一旦某个入口用 clearAndNavigate
+     * 把首页从栈里清掉，栈长度就是 1，返回键变成死键，页面卡在原地。
+     * 现在改为：栈里还有上一层就退一层；已经只剩当前页，就回到首页。
+     */
     fun popBackStack() {
-        if (backStack.size > 1) backStack.removeLastOrNull()
+        when {
+            backStack.size > 1 -> backStack.removeLastOrNull()
+            backStack.lastOrNull() == Screen.Home -> Unit
+            else -> {
+                backStack.clear()
+                backStack.add(Screen.Home)
+            }
+        }
     }
 }
 

@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -67,6 +68,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
@@ -131,7 +133,7 @@ private data class Charm(
 private val charms = listOf(
     Charm("收藏", R.drawable.home_charm_favorite, Screen.Favorite),
     Charm("玩具", R.drawable.home_charm_plugins, Screen.Toybox),
-    Charm("音乐", R.drawable.home_charm_music, Screen.SettingSystemTools),
+    Charm("音乐", R.drawable.home_charm_music, Screen.Music),
     Charm("咒文", R.drawable.home_charm_lore, Screen.Prompts),
 )
 
@@ -145,6 +147,7 @@ fun HomePage() {
     Box(modifier = Modifier.fillMaxSize().background(Ink)) {
         HomeGround(settings)
         MidLayers()
+        ScrapLayer()
 
         Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
             // ---- 风铃吊牌 ----
@@ -176,7 +179,12 @@ fun HomePage() {
             HomeDialPanel(
                 onEnterChat = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    nav.navigate(Screen.Chat(id = UUID.randomUUID().toString()))
+                    // 用 clearAndNavigate 的等价语义会清掉首页；这里保持首页压栈底，
+                    // 从对话返回才能回到风铃，而不是把页面弹空。
+                    nav.navigate(
+                        Screen.Chat(id = UUID.randomUUID().toString()),
+                        builder = { popUpTo(Screen.Home) },
+                    )
                 },
                 onOpenCharm = { charm ->
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -387,6 +395,167 @@ private fun BeadedChain(
 }
 
 /* ---------------------------------------------------------------------------
+ * 中间装饰层（手账拼贴）
+ *
+ * 全部是不可点击的纯装饰，压在 Column 下面，所以吊牌和主牌的手感一点不受影响。
+ * 排布刻意不对称：每张都有独立的角度、偏移和浮动周期，有几张贴到屏幕边缘外，
+ * 让中段看起来像被人手一张张粘上去的。
+ * ------------------------------------------------------------------------- */
+
+private data class Scrap(
+    val drawable: Int,
+    /** 横向位置占屏宽比例（0..1，可为负或大于 1，允许出血到屏幕外） */
+    val x: Float,
+    /** 纵向位置占屏高比例 */
+    val y: Float,
+    /** 宽度，dp */
+    val width: Dp,
+    /** 倾斜，度 */
+    val tilt: Float,
+    /** 基础不透明度 */
+    val alpha: Float,
+    /** 浮动幅度，dp（正负都行） */
+    val floatY: Dp,
+    /** 浮动周期毫秒 */
+    val period: Int,
+    /** 入场延迟毫秒 */
+    val delay: Long,
+)
+
+private val scraps = listOf(
+    // 左侧一簇：玫瑰半出血、月亮贴着边
+    Scrap(R.drawable.home_deco_rose, -0.02f, 0.565f, 68.dp, -18f, 0.34f, 5.dp, 5200, 240),
+    Scrap(R.drawable.home_deco_moon, 0.10f, 0.635f, 46.dp, 14f, 0.26f, -4.dp, 6400, 460),
+    // 右侧：麦穗竖插在长链旁边，叶子从右上角探出
+    Scrap(R.drawable.home_deco_wheat, 0.905f, 0.545f, 34.dp, 9f, 0.30f, 6.dp, 5800, 360),
+    Scrap(R.drawable.home_deco_leaf, 0.82f, 0.605f, 44.dp, -24f, 0.24f, -5.dp, 7000, 620),
+    // 打印字条：斜着压在中段，左右都出血
+    Scrap(R.drawable.home_deco_note, 0.055f, 0.735f, 156.dp, -7f, 0.30f, 4.dp, 7600, 520),
+    // 灰色「Precious memories」压印，跟字条上下错开重叠
+    Scrap(R.drawable.home_deco_precious, 0.365f, 0.676f, 118.dp, 4.5f, 0.17f, -3.dp, 8200, 700),
+    // 右上角探出枝桠
+    Scrap(R.drawable.home_deco_sprig, 0.94f, 0.455f, 40.dp, 26f, 0.22f, 3.dp, 6600, 800),
+    // 蝴蝶压在左下角边缘
+    Scrap(R.drawable.home_deco_butterfly, -0.03f, 0.455f, 74.dp, -13f, 0.28f, 5.dp, 6100, 300),
+)
+
+@Composable
+private fun ScrapLayer() {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val w = maxWidth
+        val h = maxHeight
+
+        scraps.forEachIndexed { index, scrap ->
+            // 入场：逐张淡入并往下落一点点，像一张张贴上去
+            var shown by remember { mutableStateOf(false) }
+            LaunchedEffect(Unit) {
+                delay(scrap.delay)
+                shown = true
+            }
+            val reveal by animateFloatAsState(
+                targetValue = if (shown) 1f else 0f,
+                animationSpec = tween(900, easing = FastOutSlowInEasing),
+                label = "scrap-reveal-$index",
+            )
+
+            // 极慢的上下浮动，周期彼此错开，避免节奏同步
+            val drift = rememberInfiniteTransition(label = "scrap-drift-$index")
+            val bob by drift.animateFloat(
+                initialValue = -1f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(scrap.period, easing = FastOutSlowInEasing),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+                label = "scrap-bob-$index",
+            )
+
+            Image(
+                painter = painterResource(scrap.drawable),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .width(scrap.width)
+                    .offset(x = w * scrap.x, y = h * scrap.y + scrap.floatY * bob)
+                    .graphicsLayer {
+                        alpha = scrap.alpha * reveal
+                        rotationZ = scrap.tilt
+                        translationY = (1f - reveal) * -18f
+                    },
+            )
+        }
+
+        // 打字机文本：手账上的盖印，两句，一上一下斜着
+        StampText(
+            text = "A lifetime of memories",
+            fontSize = 13.sp,
+            modifier = Modifier
+                .offset(x = w * 0.075f, y = h * 0.487f)
+                .graphicsLayer { rotationZ = -3.5f },
+            delayMs = 900,
+        )
+        StampText(
+            text = "Sanctuary",
+            fontSize = 20.sp,
+            letterSpacing = 4.sp,
+            color = Silver.copy(alpha = 0.5f),
+            modifier = Modifier
+                .offset(x = w * 0.70f, y = h * 0.712f)
+                .graphicsLayer { rotationZ = 2.5f },
+            delayMs = 1200,
+        )
+        StampText(
+            text = "— est. 2026 —",
+            fontSize = 8.sp,
+            letterSpacing = 2.sp,
+            color = SilverDim.copy(alpha = 0.55f),
+            modifier = Modifier
+                .offset(x = w * 0.685f, y = h * 0.757f)
+                .graphicsLayer { rotationZ = 2.5f },
+            delayMs = 1450,
+        )
+    }
+}
+
+/** 逐字打出来的盖印文字，打完留在原地 */
+@Composable
+private fun StampText(
+    text: String,
+    modifier: Modifier = Modifier,
+    fontSize: TextUnit = 12.sp,
+    letterSpacing: TextUnit = 1.5.sp,
+    color: Color = Silver.copy(alpha = 0.62f),
+    delayMs: Long = 0L,
+) {
+    var count by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        delay(delayMs)
+        while (count < text.length) {
+            count++
+            delay(45)
+        }
+    }
+    Column(horizontalAlignment = Alignment.Start, modifier = modifier) {
+        Text(
+            text = text.take(count),
+            color = color,
+            fontSize = fontSize,
+            fontFamily = FontFamily.Monospace,
+            letterSpacing = letterSpacing,
+            maxLines = 1,
+        )
+        // 光标：打完之前是一条竖线，打完之后收成一条极短的横线
+        Box(
+            modifier = Modifier
+                .padding(top = 3.dp)
+                .width(if (count >= text.length) 14.dp else 1.dp)
+                .height(if (count >= text.length) 1.dp else (fontSize.value * 0.9f).dp)
+                .background(color.copy(alpha = 0.7f))
+        )
+    }
+}
+
+/* ---------------------------------------------------------------------------
  * 第二层：风铃吊牌
  * ------------------------------------------------------------------------- */
 
@@ -548,8 +717,8 @@ private fun HomeDialPanel(
         // 金属相框 = 进入对话的主入口
         Box(
             modifier = Modifier
-                .width(288.dp)
-                .height(213.dp),
+                .width(300.dp)
+                .height(164.dp),
             contentAlignment = Alignment.Center,
         ) {
             val interaction = remember { MutableInteractionSource() }
@@ -573,15 +742,15 @@ private fun HomeDialPanel(
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .offset(y = (-24).dp)
-                    .width(78.dp)
+                    .offset(y = (-26).dp)
+                    .width(84.dp)
                     .graphicsLayer { rotationZ = -1.5f },
             )
             // 框内里衬：让文字压在暗底上，不跟金属反光打架
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 40.dp, vertical = 36.dp)
+                    .padding(horizontal = 26.dp, vertical = 20.dp)
                     .clip(RoundedCornerShape(2.dp))
                     .background(
                         Brush.verticalGradient(
@@ -595,26 +764,72 @@ private fun HomeDialPanel(
                     .graphicsLayer { scaleX = pressScale; scaleY = pressScale },
                 contentAlignment = Alignment.Center,
             ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    ThinRule(width = 78.dp)
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = "推门入梦",
-                        color = Silver,
-                        fontSize = 15.sp,
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Medium,
-                        letterSpacing = 4.sp,
-                    )
-                    Spacer(modifier = Modifier.height(3.dp))
-                    Text(
-                        text = "进入对话",
-                        color = SilverDim.copy(alpha = 0.8f),
-                        fontSize = 8.sp,
-                        letterSpacing = 2.sp,
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    ThinRule(width = 78.dp)
+                // 版画式排布：左窄栏放装饰线，右侧主文案上下错落，不再居中堆叠
+                Row(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    // 左栏：竖线 + 小字，做出「门牌」的感觉
+                    Column(
+                        modifier = Modifier.fillMaxHeight().width(1.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(1.dp)
+                                .weight(1f)
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(Color.Transparent, SilverLine.copy(alpha = 0.5f), Color.Transparent)
+                                    )
+                                )
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.Start,
+                    ) {
+                        Text(
+                            text = "推门入梦",
+                            color = Silver,
+                            fontSize = 18.sp,
+                            fontFamily = FontFamily.Serif,
+                            fontWeight = FontWeight.Medium,
+                            letterSpacing = 6.sp,
+                            maxLines = 1,
+                        )
+                        Spacer(modifier = Modifier.height(7.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier
+                                    .width(22.dp)
+                                    .height(1.dp)
+                                    .background(SilverLine.copy(alpha = 0.55f))
+                            )
+                            Spacer(modifier = Modifier.width(7.dp))
+                            Text(
+                                text = "进入对话",
+                                color = SilverDim.copy(alpha = 0.85f),
+                                fontSize = 8.5.sp,
+                                letterSpacing = 2.4.sp,
+                                maxLines = 1,
+                            )
+                        }
+                    }
+                    // 右栏：一枚小小的入场指示，靠边站着
+                    Column(
+                        modifier = Modifier.fillMaxHeight(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text = "✦",
+                            color = SilverLine.copy(alpha = 0.6f),
+                            fontSize = 10.sp,
+                        )
+                    }
                 }
             }
         }
@@ -623,7 +838,7 @@ private fun HomeDialPanel(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .offset(y = (-22).dp)
+                .offset(y = (-18).dp)
                 .padding(horizontal = 18.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,

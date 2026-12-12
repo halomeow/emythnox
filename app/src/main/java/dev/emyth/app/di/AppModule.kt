@@ -76,6 +76,16 @@ val appModule = module {
         LocalTools(get(), get(), get(), get(), get())
     }
 
+    // 本地音乐库：index.json 存在 filesDir/music，播放器全 App 共用一个
+    single { dev.emyth.app.data.music.MusicStore(get()) }
+    single { dev.emyth.app.data.music.MusicPlayer(get(), get()) }
+    single {
+        dev.emyth.app.data.music.MusicRepository(
+            store = get(),
+            player = get(),
+        )
+    }
+
     // 微信 Bot (iLink 协议) HTTP 客户端
     single { dev.emyth.app.data.weixin.WeixinBotClient(get()) }
 

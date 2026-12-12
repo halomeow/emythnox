@@ -409,6 +409,25 @@ private fun AssistantLocalToolContent(
                 }
             )
             item(
+                headlineContent = { Text("本地音乐") },
+                supportingContent = {
+                    Text("让 AI 操作首页的「私语唱片」：查歌单、放歌、暂停、切歌、新建歌单、调整顺序")
+                },
+                trailingContent = {
+                    Switch(
+                        checked = assistant.localTools.contains(LocalToolOption.LocalMusic),
+                        onCheckedChange = {
+                            val newLocalTools = if (it) {
+                                assistant.localTools + LocalToolOption.LocalMusic
+                            } else {
+                                assistant.localTools - LocalToolOption.LocalMusic
+                            }
+                            onUpdate(assistant.copy(localTools = newLocalTools))
+                        }
+                    )
+                }
+            )
+            item(
                 headlineContent = { Text("生图") },
                 supportingContent = {
                     Column {

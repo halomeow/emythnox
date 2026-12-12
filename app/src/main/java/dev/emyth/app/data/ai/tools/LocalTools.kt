@@ -220,6 +220,14 @@ sealed class LocalToolOption {
     @Serializable
     @SerialName("local_files")
     data object LocalFiles : LocalToolOption()
+
+    /**
+     * 本地音乐. 开启后注册 local_music 工具, AI 可操作 Emyth 自带的
+     * 本地播放器（私语唱片）：查歌单、放歌、暂停、切歌、建歌单、调顺序。
+     */
+    @Serializable
+    @SerialName("local_music")
+    data object LocalMusic : LocalToolOption()
 }
  
 class LocalTools(
@@ -1931,6 +1939,14 @@ class LocalTools(
             tools.add(dev.emyth.app.data.ai.tools.local.listLocalFilesTool(context))
             tools.add(dev.emyth.app.data.ai.tools.local.readLocalFileTool(context))
             tools.add(dev.emyth.app.data.ai.tools.local.writeLocalFileTool(context))
+        }
+        if (options.contains(LocalToolOption.LocalMusic)) {
+            tools.add(
+                createLocalMusicTool(
+                    repo = getKoin().get(),
+                    player = getKoin().get(),
+                )
+            )
         }
         return tools
     }

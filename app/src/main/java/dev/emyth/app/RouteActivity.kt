@@ -453,7 +453,14 @@ class RouteActivity : ComponentActivity() {
                             rememberViewModelStoreNavEntryDecorator(),
                         ),
                         modifier = Modifier.fillMaxSize(),
-                        onBack = { backStack.removeLastOrNull() },
+                        onBack = {
+                            // 首页是落脚点：只剩首页时返回键交给系统退到桌面，不要把栈弹空
+                            if (backStack.size > 1) backStack.removeLastOrNull()
+                            else if (backStack.lastOrNull() != Screen.Home) {
+                                backStack.clear()
+                                backStack.add(Screen.Home)
+                            }
+                        },
                         transitionSpec = {
                             if (backStack.size == 1) fadeIn() togetherWith fadeOut()
                             else {
@@ -503,6 +510,10 @@ class RouteActivity : ComponentActivity() {
 
                             entry<Screen.Favorite> {
                                 FavoritePage()
+                            }
+
+                            entry<Screen.Music> {
+                                dev.emyth.app.ui.pages.music.MusicPage()
                             }
 
                             entry<Screen.Assistant> {
@@ -964,6 +975,10 @@ sealed interface Screen : NavKey {
     /** 首页「命运风铃」：整个 App 的落脚点 */
     @Serializable
     data object Home : Screen
+
+    /** 本地音乐播放器「私语唱片」 */
+    @Serializable
+    data object Music : Screen
 
     @Serializable
     data class Chat(

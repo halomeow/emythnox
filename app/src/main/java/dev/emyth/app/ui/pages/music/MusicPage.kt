@@ -1,0 +1,837 @@
+/*
+ * Emyth
+ * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
+ * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
+ */
+
+package dev.emyth.app.ui.pages.music
+
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.R
+import dev.emyth.app.data.music.MusicPlayer
+import dev.emyth.app.data.music.MusicRepository
+import dev.emyth.app.data.music.PlayMode
+import dev.emyth.app.data.music.Playlist
+import dev.emyth.app.data.music.Song
+import dev.emyth.app.ui.components.nav.BackButton
+import dev.emyth.app.ui.context.LocalSettings
+import dev.emyth.app.ui.theme.CustomColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.Delete02
+import me.rerere.hugeicons.stroke.MusicNote01
+import me.rerere.hugeicons.stroke.Pause
+import me.rerere.hugeicons.stroke.Play
+import me.rerere.hugeicons.stroke.SkipBack
+import me.rerere.hugeicons.stroke.SkipForward
+import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
+import kotlin.math.abs
+
+private val Silver = Color(0xFFEDE7F0)
+private val SilverDim = Color(0xFFA69EAC)
+private val SilverLine = Color(0xFFD8D0DE)
+private val Ink = Color(0xFF100E11)
+private val InkSoft = Color(0xFF1B1719)
+
+/**
+ * 「私语唱片」——本地音乐播放器。
+ *
+ * 版式沿用首页：底色压在哥特底图那一层，中间是旋转的唱片封面，
+ * 底部一条极细银线当进度条，滑块是一颗白珍珠。
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MusicPage() {
+    val context = LocalContext.current
+    val settings = LocalSettings.current
+    val player: MusicPlayer = koinInject()
+    val repo: MusicRepository = koinInject()
+    val haptic = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+
+    val state by player.state.collectAsStateWithLifecycle()
+    var playlists by remember { mutableStateOf<List<Playlist>>(emptyList()) }
+    var songs by remember { mutableStateOf<List<Song>>(emptyList()) }
+    var permissionGranted by remember { mutableStateOf(repo.hasAudioPermission(context)) }
+    var renaming by remember { mutableStateOf<Song?>(null) }
+    var renameText by remember { mutableStateOf("") }
+    var pendingDelete by remember { mutableStateOf<Song?>(null) }
+
+    // 进页面把库读出来
+    suspend fun reload() {
+        withContext(Dispatchers.IO) {
+            playlists = repo.playlists()
+            songs = repo.songs(state.playlistId)
+        }
+    }
+
+    LaunchedEffect(Unit) { reload() }
+    LaunchedEffect(state.playlistId) { reload() }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> permissionGranted = granted }
+
+    val audioPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val name = withContext(Dispatchers.IO) {
+                    runCatching {
+                        context.contentResolver.query(uri, null, null, null, null)?.use { c ->
+                            if (c.moveToFirst()) {
+                                val idx = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME)
+                                if (idx >= 0) c.getString(idx) else null
+                            } else null
+                        }
+                    }.getOrNull() ?: uri.lastPathSegment
+                }
+                val target = state.playlistId
+                val song = withContext(Dispatchers.IO) { repo.importSong(uri.toString(), name, target) }
+                if (song != null) reload()
+            }
+        }
+    }
+
+    Scaffold(
+        containerColor = Color.Transparent,
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "私语唱片",
+                        color = Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 16.sp,
+                    )
+                },
+                navigationIcon = { BackButton() },
+                actions = {
+                    IconButton(onClick = {
+                        val perm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
+                            Manifest.permission.READ_MEDIA_AUDIO
+                        else Manifest.permission.READ_EXTERNAL_STORAGE
+                        if (!repo.hasAudioPermission(context)) permissionLauncher.launch(perm)
+                        audioPicker.launch(arrayOf("audio/*"))
+                    }) {
+                        Icon(
+                            imageVector = HugeIcons.MusicNote01,
+                            contentDescription = "导入音乐",
+                            tint = Silver,
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+            )
+        }
+    ) { padding ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            MusicBackdrop(settings)
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .statusBarsPadding()
+                    .navigationBarsPadding(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Spacer(modifier = Modifier.height(6.dp))
+
+                SpinningDisc(
+                    isPlaying = state.isPlaying,
+                    modifier = Modifier.size(196.dp),
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                Text(
+                    text = state.currentSong?.title ?: "还没有选歌",
+                    color = Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 15.sp,
+                    letterSpacing = 1.5.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = if (songs.isEmpty()) "从右上角导入第一首歌" else {
+                        val idx = songs.indexOfFirst { it.id == state.currentSong?.id }
+                        if (idx >= 0) "第 ${idx + 1} 首 / 共 ${songs.size} 首" else "共 ${songs.size} 首"
+                    },
+                    color = SilverDim.copy(alpha = 0.75f),
+                    fontSize = 9.sp,
+                    letterSpacing = 1.6.sp,
+                )
+
+                Spacer(modifier = Modifier.height(18.dp))
+
+                // 银线进度条 + 珍珠滑块
+                PearlSeekBar(
+                    progress = state.progress,
+                    onSeek = { player.seekTo((it * state.durationMs).toInt()) },
+                    modifier = Modifier.padding(horizontal = 34.dp),
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 34.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(formatTime(state.positionMs), color = SilverDim, fontSize = 9.sp)
+                    Text(formatTime(state.durationMs), color = SilverDim, fontSize = 9.sp)
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                TransportRow(
+                    isPlaying = state.isPlaying,
+                    mode = state.mode,
+                    onPrev = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        player.previous()
+                    },
+                    onToggle = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        if (state.currentSong != null) player.toggle()
+                    },
+                    onNext = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        player.next()
+                    },
+                    onMode = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        player.cycleMode()
+                    },
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                PlaylistStrip(
+                    playlists = playlists,
+                    currentId = state.playlistId,
+                    onSelect = {
+                        player.setPlaylist(it)
+                        scope.launch { reload() }
+                    },
+                    onCreate = {
+                        val p = repo.createPlaylist("新歌单 ${playlists.size + 1}")
+                        playlists = repo.playlists()
+                        player.setPlaylist(p.id)
+                    },
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // 歌曲列表：长按/拖动排序，点一下即播
+                if (songs.isEmpty()) {
+                    Box(
+                        modifier = Modifier.weight(1f).fillMaxWidth(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = if (!permissionGranted) "需要音频读取权限才能导入" else "这个歌单还是空的",
+                                color = SilverDim.copy(alpha = 0.7f),
+                                fontSize = 11.sp,
+                                letterSpacing = 1.5.sp,
+                            )
+                        }
+                    }
+                } else {
+                    SongList(
+                        songs = songs,
+                        currentId = state.currentSong?.id,
+                        isPlaying = state.isPlaying,
+                        onPlay = { player.playSong(it) },
+                        onRename = {
+                            renaming = it
+                            renameText = it.title
+                        },
+                        onDelete = { pendingDelete = it },
+                        onMove = { from, to ->
+                            repo.moveSong(state.playlistId, from, to)
+                            scope.launch { reload() }
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+    }
+
+    renaming?.let { song ->
+        AlertDialog(
+            onDismissRequest = { renaming = null },
+            title = { Text("重命名") },
+            text = {
+                OutlinedTextField(
+                    value = renameText,
+                    onValueChange = { renameText = it },
+                    singleLine = true,
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (renameText.isNotBlank()) {
+                        repo.renameSong(song.id, renameText.trim())
+                        scope.launch { reload() }
+                    }
+                    renaming = null
+                }) { Text("确定") }
+            },
+            dismissButton = {
+                TextButton(onClick = { renaming = null }) { Text("取消") }
+            },
+        )
+    }
+
+    pendingDelete?.let { song ->
+        AlertDialog(
+            onDismissRequest = { pendingDelete = null },
+            title = { Text("删除歌曲") },
+            text = { Text("「${song.title}」会从歌单和磁盘上一起删掉。") },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (state.currentSong?.id == song.id) player.pause()
+                    repo.deleteSong(song.id)
+                    scope.launch { reload() }
+                    pendingDelete = null
+                }) { Text("删除", color = Color(0xFFB86A6A)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
+            },
+        )
+    }
+}
+
+/* --------------------------------------------------------------------------- */
+
+/** 底色：沿用首页的哥特底图，透明度再压一档，让唱片跳出来 */
+@Composable
+private fun MusicBackdrop(settings: dev.emyth.app.data.datastore.Settings) {
+    val wallpaper = settings.getCurrentAssistant().background
+    Box(modifier = Modifier.fillMaxSize().background(Ink)) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF15100F), Color(0xFF1F1917), Color(0xFF080709))
+                    )
+                )
+        )
+        if (!wallpaper.isNullOrBlank()) {
+            coil3.compose.AsyncImage(
+                model = wallpaper,
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().alpha(0.45f),
+            )
+        } else {
+            Image(
+                painter = painterResource(R.drawable.home_bg_stone),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().alpha(0.10f),
+            )
+            Image(
+                painter = painterResource(R.drawable.home_bg_damask),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().alpha(0.13f),
+            )
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Black.copy(alpha = 0.72f),
+                        0.45f to Color.Black.copy(alpha = 0.30f),
+                        1f to Color.Black.copy(alpha = 0.86f),
+                    )
+                )
+        )
+    }
+}
+
+/**
+ * 唱片封面：播放时匀速转，暂停时停住但不归零。
+ *
+ * 用无限动画 + graphicsLayer 的绝对角度推进，暂停时保持当前角度不动，
+ * 这样再按播放不会突然跳回 0 度。
+ */
+@Composable
+private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "disc")
+    val angle by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(14000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "disc-angle",
+    )
+
+    // 冻结角度：暂停时把最后一次的角度存下来
+    var frozen by remember { mutableStateOf(0f) }
+    LaunchedEffect(isPlaying) {
+        if (!isPlaying) frozen = angle
+    }
+    val rotation = if (isPlaying) angle else frozen
+
+    Box(
+        modifier = modifier
+            .graphicsLayer { rotationZ = rotation }
+            .clip(RoundedCornerShape(percent = 50))
+            .background(
+                Brush.radialGradient(
+                    listOf(Color(0xFF232024), Color(0xFF0B0A0C))
+                )
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        // 黑胶纹路
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val c = center
+            val max = size.minDimension / 2f
+            var r = max * 0.38f
+            while (r < max) {
+                drawCircle(
+                    color = Silver.copy(alpha = 0.045f),
+                    radius = r,
+                    center = c,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.7.dp.toPx())
+                )
+                r += max * 0.045f
+            }
+        }
+        // 唱片中央的封面素材
+        Image(
+            painter = painterResource(R.drawable.home_disc_cover),
+            contentDescription = null,
+            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            modifier = Modifier.fillMaxSize(0.72f).alpha(0.92f),
+        )
+        // 中心轴孔
+        Box(
+            modifier = Modifier
+                .size(14.dp)
+                .clip(RoundedCornerShape(percent = 50))
+                .background(Ink),
+        )
+    }
+}
+
+/** 银线进度条，滑块是白珍珠 */
+@Composable
+private fun PearlSeekBar(
+    progress: Float,
+    onSeek: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var widthPx by remember { mutableStateOf(1f) }
+    var dragging by remember { mutableStateOf(false) }
+    var dragProgress by remember { mutableStateOf(0f) }
+    val shown = if (dragging) dragProgress else progress
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(28.dp)
+            .pointerInput(Unit) {
+                widthPx = size.width.toFloat().coerceAtLeast(1f)
+                detectHorizontalDragGestures(
+                    onDragStart = { offset ->
+                        dragging = true
+                        dragProgress = (offset.x / widthPx).coerceIn(0f, 1f)
+                    },
+                    onDragEnd = {
+                        dragging = false
+                        onSeek(dragProgress)
+                    },
+                    onDragCancel = { dragging = false },
+                ) { change, _ ->
+                    dragProgress = (change.position.x / widthPx).coerceIn(0f, 1f)
+                }
+            }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+            ) { },
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val y = size.height / 2f
+            val x = size.width * shown
+            // 未播放的极细银线
+            drawLine(
+                color = SilverLine.copy(alpha = 0.22f),
+                start = Offset(0f, y),
+                end = Offset(size.width, y),
+                strokeWidth = 0.9.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+            // 已播放的一段更亮
+            drawLine(
+                brush = Brush.horizontalGradient(
+                    listOf(SilverLine.copy(alpha = 0.55f), Silver.copy(alpha = 0.95f)),
+                    startX = 0f,
+                    endX = size.width.coerceAtLeast(1f),
+                ),
+                start = Offset(0f, y),
+                end = Offset(x, y),
+                strokeWidth = 0.9.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+            // 珍珠滑块
+            val r = if (dragging) 5.4.dp.toPx() else 4.2.dp.toPx()
+            drawCircle(color = Silver.copy(alpha = 0.12f), radius = r * 2.1f, center = Offset(x, y))
+            drawCircle(
+                brush = Brush.radialGradient(
+                    listOf(Color.White, Color(0xFFE5DFE9), Color(0xFFB9B2BF)),
+                    center = Offset(x - r * 0.3f, y - r * 0.3f),
+                    radius = r * 1.6f,
+                ),
+                radius = r,
+                center = Offset(x, y),
+            )
+        }
+    }
+}
+
+@Composable
+private fun TransportRow(
+    isPlaying: Boolean,
+    mode: PlayMode,
+    onPrev: () -> Unit,
+    onToggle: () -> Unit,
+    onNext: () -> Unit,
+    onMode: () -> Unit,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.88f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "play-press",
+    )
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(22.dp),
+    ) {
+        IconButton(onClick = onMode) {
+            Text(
+                text = when (mode) {
+                    PlayMode.Sequence -> "↻"
+                    PlayMode.Single -> "①"
+                    PlayMode.Shuffle -> "⤨"
+                },
+                color = SilverDim,
+                fontSize = 14.sp,
+            )
+        }
+        IconButton(onClick = onPrev) {
+            Icon(HugeIcons.SkipBack, "上一首", tint = SilverDim)
+        }
+        // 主按钮：按下缩放
+        Box(
+            modifier = Modifier
+                .size(58.dp)
+                .graphicsLayer { scaleX = scale; scaleY = scale }
+                .clip(RoundedCornerShape(percent = 50))
+                .background(
+                    Brush.radialGradient(
+                        listOf(Color(0xFF2A252A), Color(0xFF151216))
+                    )
+                )
+                .clickable(interactionSource = interaction, indication = null, onClick = onToggle),
+            contentAlignment = Alignment.Center,
+        ) {
+            // 外圈一道银边
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                drawCircle(
+                    color = SilverLine.copy(alpha = 0.45f),
+                    radius = size.minDimension / 2f - 0.6.dp.toPx(),
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.8.dp.toPx()),
+                )
+            }
+            Icon(
+                imageVector = if (isPlaying) HugeIcons.Pause else HugeIcons.Play,
+                contentDescription = if (isPlaying) "暂停" else "播放",
+                tint = Silver,
+                modifier = Modifier.size(26.dp),
+            )
+        }
+        IconButton(onClick = onNext) {
+            Icon(HugeIcons.SkipForward, "下一首", tint = SilverDim)
+        }
+        // 占位，跟左边的模式键对称
+        Box(modifier = Modifier.size(48.dp))
+    }
+}
+
+@Composable
+private fun PlaylistStrip(
+    playlists: List<Playlist>,
+    currentId: String,
+    onSelect: (String) -> Unit,
+    onCreate: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        androidx.compose.foundation.lazy.LazyRow(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp),
+        ) {
+            itemsIndexed(playlists) { _, playlist ->
+                val selected = playlist.id == currentId
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(if (selected) Silver.copy(alpha = 0.14f) else Color.Transparent)
+                        .clickable { onSelect(playlist.id) }
+                        .padding(horizontal = 10.dp, vertical = 5.dp),
+                ) {
+                    Text(
+                        text = playlist.name,
+                        color = if (selected) Silver else SilverDim.copy(alpha = 0.7f),
+                        fontSize = 10.sp,
+                        letterSpacing = 1.2.sp,
+                        maxLines = 1,
+                    )
+                }
+            }
+        }
+        Text(
+            text = "＋",
+            color = SilverDim,
+            fontSize = 15.sp,
+            modifier = Modifier
+                .clip(RoundedCornerShape(percent = 50))
+                .clickable { onCreate() }
+                .padding(horizontal = 8.dp, vertical = 2.dp),
+        )
+    }
+}
+
+/**
+ * 歌曲列表。
+ *
+ * 排序用长按后上下拖：不引入第三方库，靠 lazy 列表内的逐项拖拽位移判断，
+ * 松手时把 from/to 交给仓库重排 order。
+ */
+@Composable
+private fun SongList(
+    songs: List<Song>,
+    currentId: String?,
+    isPlaying: Boolean,
+    onPlay: (Song) -> Unit,
+    onRename: (Song) -> Unit,
+    onDelete: (Song) -> Unit,
+    onMove: (Int, Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val listState = rememberLazyListState()
+    var draggingIndex by remember { mutableStateOf(-1) }
+    var dragOffset by remember { mutableStateOf(0f) }
+
+    LazyColumn(
+        state = listState,
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(
+            start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp
+        ),
+    ) {
+        itemsIndexed(songs, key = { _, song -> song.id }) { index, song ->
+            val active = song.id == currentId
+            val dragging = index == draggingIndex
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .graphicsLayer {
+                        translationY = if (dragging) dragOffset else 0f
+                        alpha = if (dragging) 0.85f else 1f
+                    }
+                    .pointerInput(songs.size) {
+                        androidx.compose.foundation.gestures.detectVerticalDragGestures(
+                            onDragStart = {
+                                draggingIndex = index
+                                dragOffset = 0f
+                            },
+                            onDragEnd = {
+                                val rowH = 48.dp.toPx()
+                                val shift = (dragOffset / rowH).toInt()
+                                val target = (index + shift).coerceIn(0, songs.size - 1)
+                                if (target != index) onMove(index, target)
+                                draggingIndex = -1
+                                dragOffset = 0f
+                            },
+                            onDragCancel = {
+                                draggingIndex = -1
+                                dragOffset = 0f
+                            },
+                        ) { _, delta ->
+                            dragOffset += delta
+                        }
+                    }
+                    .clickable { onPlay(song) },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // 正在播的一首：左侧一颗亮珍珠
+                Box(
+                    modifier = Modifier.width(14.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (active) {
+                        Box(
+                            modifier = Modifier
+                                .size(if (isPlaying) 5.dp else 4.dp)
+                                .clip(RoundedCornerShape(percent = 50))
+                                .background(Silver.copy(alpha = if (isPlaying) 0.95f else 0.55f)),
+                        )
+                    }
+                }
+                Text(
+                    text = song.title,
+                    color = if (active) Silver else SilverDim.copy(alpha = 0.86f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 12.5.sp,
+                    letterSpacing = 0.8.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = "改",
+                    color = SilverDim.copy(alpha = 0.55f),
+                    fontSize = 10.sp,
+                    modifier = Modifier
+                        .clickable { onRename(song) }
+                        .padding(horizontal = 7.dp, vertical = 6.dp),
+                )
+                Icon(
+                    imageVector = HugeIcons.Delete02,
+                    contentDescription = "删除",
+                    tint = SilverDim.copy(alpha = 0.55f),
+                    modifier = Modifier
+                        .size(15.dp)
+                        .clickable { onDelete(song) },
+                )
+            }
+            // 分隔：一条极淡的银线
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, SilverLine.copy(alpha = 0.13f), Color.Transparent)
+                        )
+                    )
+            )
+        }
+    }
+}
+
+private fun formatTime(ms: Int): String {
+    if (ms <= 0) return "0:00"
+    val total = ms / 1000
+    val m = total / 60
+    val s = total % 60
+    return "%d:%02d".format(m, s)
+}
