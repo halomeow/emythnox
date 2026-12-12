@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -555,13 +557,7 @@ private fun MessagePartsBlock(
                                         ) {
                                             bubbleSegments.fastForEachIndexed { segIndex, segment ->
                                                 key(segIndex) {
-                                                    BubbleSurface(
-                                                        cornerRadius = displaySettings.bubbleCornerRadius.dp,
-                                                        color = tokens.chatUserBubble?.let { Color(it) }
-                                                            ?: displaySettings.userBubbleColor?.let { it.toComposeColor() }
-                                                            ?: MaterialTheme.colorScheme.secondaryContainer,
-                                                        bubbleAlpha = bubbleAlpha,
-                                                        cornerStyle = displaySettings.bubbleCornerStyle,
+                                                    FlowText(
                                                         isUser = true,
                                                         onClick = { onUserMessageClick?.invoke() },
                                                         onLongPress = { onQuote(segment) },
@@ -579,13 +575,7 @@ private fun MessagePartsBlock(
                                             }
                                         }
                                     } else {
-                                        BubbleSurface(
-                                            cornerRadius = displaySettings.bubbleCornerRadius.dp,
-                                            color = tokens.chatUserBubble?.let { Color(it) }
-                                                ?: displaySettings.userBubbleColor?.let { it.toComposeColor() }
-                                                ?: MaterialTheme.colorScheme.secondaryContainer,
-                                            bubbleAlpha = bubbleAlpha,
-                                            cornerStyle = displaySettings.bubbleCornerStyle,
+                                        FlowText(
                                             isUser = true,
                                             onClick = { onUserMessageClick?.invoke() },
                                         ) {
@@ -610,15 +600,10 @@ private fun MessagePartsBlock(
                                     ) {
                                         bubbleSegments.fastForEachIndexed { segIndex, segment ->
                                             key(segIndex) {
-                                                if (displaySettings.showAssistantBubble) {
-                                                    BubbleSurface(
-                                                        cornerRadius = displaySettings.bubbleCornerRadius.dp,
-                                                        color = tokens.chatAssistantBubble?.let { Color(it) }
-                                                            ?: displaySettings.assistantBubbleColor?.let { it.toComposeColor() }
-                                                            ?: MaterialTheme.colorScheme.surfaceContainerHigh,
-                                                        bubbleAlpha = bubbleAlpha,
+                                                if (true) {
+                                                    FlowText(
+                                                        isUser = false,
                                                         onLongPress = { onQuote(segment) },
-                                                    cornerStyle = displaySettings.bubbleCornerStyle,
                                                     ) {
                                                         MarkdownBlock(
                                                             content = segment.replaceRegexes(
@@ -645,15 +630,8 @@ private fun MessagePartsBlock(
                                         }
                                     }
                                 } else {
-                                    if (displaySettings.showAssistantBubble) {
-                                        BubbleSurface(
-                                            cornerRadius = displaySettings.bubbleCornerRadius.dp,
-                                            color = tokens.chatAssistantBubble?.let { Color(it) }
-                                                            ?: displaySettings.assistantBubbleColor?.let { it.toComposeColor() }
-                                                            ?: MaterialTheme.colorScheme.surfaceContainerHigh,
-                                            bubbleAlpha = bubbleAlpha,
-                                        cornerStyle = displaySettings.bubbleCornerStyle,
-                                        ) {
+                                    if (true) {
+                                        FlowText(isUser = false) {
                                             MarkdownBlock(
                                                 content = displayText.replaceRegexes(
                                                     assistant = assistant,
@@ -1191,6 +1169,96 @@ private fun BubbleSurface(
             color = color.copy(alpha = effectiveAlpha),
         ) {
             Column(modifier = Modifier.padding(8.dp)) { content() }
+        }
+    }
+}
+
+/**
+ * 去气泡的正文容器。
+ *
+ * 用户和助手都不再包 Surface：文字直接浮在背景上，靠左边一根 1dp 的银线做前缀。
+ * 银线不是一个纯色矩形，而是「上端渐隐 → 中段亮 → 下端渐隐」的竖渐变，
+ * 高度靠 IntrinsicSize.Min 跟着内容走，所以短消息线短、长消息线长。
+ *
+ * 用户的线贴右侧、内容右对齐，助手的线贴左侧——不靠气泡背景也能一眼分清谁在说话。
+ */
+@Composable
+private fun FlowText(
+    isUser: Boolean,
+    onClick: (() -> Unit)? = null,
+    onLongPress: (() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    val clickModifier = when {
+        onClick != null && onLongPress != null -> Modifier.combinedClickable(
+            onClick = onClick,
+            onLongClick = onLongPress,
+        )
+
+        onClick != null -> Modifier.clickable(onClick = onClick)
+        onLongPress != null -> Modifier.combinedClickable(
+            onClick = {},
+            onLongClick = onLongPress,
+        )
+
+        else -> Modifier
+    }
+    val lineDim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.20f)
+    val lineBright = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+
+    val marker: @Composable () -> Unit = {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .fillMaxHeight()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.Transparent,
+                            lineDim,
+                            lineBright,
+                            lineDim,
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
+    }
+
+    // 衬线体 + 略大一号：用户显式选了别的字体时不覆盖，尊重设置
+    val display = LocalDisplaySettings.current
+    val base = LocalTextStyle.current
+    val bodyStyle = when (display.chatFontFamily) {
+        ChatFontFamily.CUSTOM -> base
+        else -> base.copy(
+            fontFamily = FontFamily.Serif,
+            fontSize = base.fontSize * 1.04f,
+            lineHeight = base.lineHeight * 1.04f,
+        )
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min)
+            .then(clickModifier),
+        horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start,
+    ) {
+        if (!isUser) {
+            marker()
+            Spacer(modifier = Modifier.width(10.dp))
+            Box(modifier = Modifier.weight(1f)) {
+                ProvideTextStyle(bodyStyle) { content() }
+            }
+        } else {
+            Box(
+                modifier = Modifier.weight(1f),
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                ProvideTextStyle(bodyStyle) { content() }
+            }
+            Spacer(modifier = Modifier.width(10.dp))
+            marker()
         }
     }
 }

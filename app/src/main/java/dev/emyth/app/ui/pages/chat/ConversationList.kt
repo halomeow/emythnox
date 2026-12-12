@@ -18,6 +18,13 @@ import me.rerere.hugeicons.stroke.Zap
 import me.rerere.hugeicons.stroke.Refresh03
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -120,20 +127,16 @@ fun ColumnScope.ConversationList(
     ) {
         if (conversations.itemCount == 0) {
             item {
-                    Surface(
+                Text(
+                    text = stringResource(id = R.string.chat_page_no_conversations),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.sp,
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = drawerItemAlpha)
-                ) {
-                    Text(
-                        text = stringResource(id = R.string.chat_page_no_conversations),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(16.dp)
-                    )
-                }
+                        .padding(horizontal = 12.dp, vertical = 20.dp)
+                )
             }
         }
 
@@ -194,18 +197,23 @@ private fun DateHeaderItem(
     drawerItemAlpha: Float = 1f,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = drawerItemAlpha))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            style = MaterialTheme.typography.labelMedium,
+            fontFamily = FontFamily.Serif,
+            fontWeight = FontWeight.Normal,
+            letterSpacing = 3.sp,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+        )
+        SilverSeparator(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 5.dp)
         )
     }
 }
@@ -215,27 +223,52 @@ private fun PinnedHeader(
     drawerItemAlpha: Float = 1f,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = drawerItemAlpha))
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
-        Icon(
-            imageVector = HugeIcons.Pin,
-            contentDescription = null,
-            modifier = Modifier.size(16.dp),
-            tint = MaterialTheme.colorScheme.primary
-        )
-        Spacer(Modifier.size(8.dp))
-        Text(
-            text = stringResource(R.string.pinned_chats),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = HugeIcons.Pin,
+                contentDescription = null,
+                modifier = Modifier.size(11.dp),
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f)
+            )
+            Spacer(Modifier.size(7.dp))
+            Text(
+                text = stringResource(R.string.pinned_chats),
+                style = MaterialTheme.typography.labelMedium,
+                fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Normal,
+                letterSpacing = 3.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            )
+        }
+        SilverSeparator(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 5.dp)
         )
     }
+}
+
+/**
+ * 会话之间的分隔：一段极弱的银色素材，而不是画一根横线。
+ *
+ * 用素材库里的藤蔓，压到 0.10 的透明度，比 1dp 实线更像「有人在这儿放了一条链子」，
+ * 也不会在长列表里堆成一片噪点。
+ */
+@Composable
+private fun SilverSeparator(modifier: Modifier = Modifier) {
+    Image(
+        painter = painterResource(R.drawable.home_sep_vine),
+        contentDescription = null,
+        contentScale = ContentScale.FillWidth,
+        modifier = modifier
+            .height(6.dp)
+            .alpha(0.10f),
+    )
 }
 
 @Composable
@@ -254,17 +287,11 @@ private fun ConversationItem(
     onClick: (Conversation) -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
-    val backgroundColor = if (selected) {
-        MaterialTheme.colorScheme.surfaceColorAtElevation(8.dp).copy(alpha = drawerItemAlpha)
-    } else {
-        Color.Transparent
-    }
     var showDropdownMenu by remember {
         mutableStateOf(false)
     }
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(50f))
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
@@ -273,18 +300,30 @@ private fun ConversationItem(
                     showDropdownMenu = true
                 }
             )
-            .background(backgroundColor),
+            .padding(vertical = 7.dp, horizontal = 12.dp),
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // 选中态：左侧一根短银线，而不是整块底色
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .height(if (selected) 14.dp else 0.dp)
+                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
+            )
+            Spacer(Modifier.width(if (selected) 8.dp else 9.dp))
             Text(
                 text = conversation.title.ifBlank { stringResource(id = R.string.chat_page_new_message) },
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 1.6.sp,
+                fontSize = 13.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(
+                    alpha = if (selected) 0.92f else 0.62f
+                ),
             )
             Spacer(Modifier.weight(1f))
 
@@ -293,8 +332,8 @@ private fun ConversationItem(
                 Icon(
                     imageVector = HugeIcons.Pin,
                     contentDescription = "Pinned",
-                    modifier = Modifier.size(12.dp),
-                    tint = MaterialTheme.colorScheme.primary
+                    modifier = Modifier.size(10.dp),
+                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
                 )
             }
             AnimatedVisibility(loading) {

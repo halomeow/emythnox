@@ -28,6 +28,18 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -104,91 +116,158 @@ fun <T> ChainOfThought(
     CompositionLocalProvider(
         LocalCardColor provides cardColors.containerColor
     ) {
-    Card(
-            modifier = modifier,
-            colors = effectiveCardColors,
-            shape = RoundedCornerShape(16.dp),
+        // 不再用 Card：思考链跟正文一样直接浮在背景上，
+        // 折叠时左侧那条虚线会自己缓慢流动，展开时高度平滑过渡。
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .animateContentSize(
+                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                )
+                .padding(vertical = 2.dp),
         ) {
-            Column(
+            val visibleSteps = if (expanded || !canCollapse) {
+                steps
+            } else {
+                steps.takeLast(collapsedVisibleCount)
+            }
+
+            // 折叠态：一条会流动的虚线；展开态：换成静态的细实线
+            FlowDashedRule(
+                flowing = !expanded,
                 modifier = Modifier
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
-                    .animateContentSize(
-                        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
-                    ),
-            ) {
-                val visibleSteps = if (expanded || !canCollapse) {
-                    steps
-                } else {
-                    steps.takeLast(collapsedVisibleCount)
-                }
+                    .padding(start = 6.dp, end = 6.dp, bottom = 6.dp)
+                    .fillMaxWidth(),
+            )
 
-                // 显示展开/折叠按钮（统一在顶部）
-                if (canCollapse) {
-                    Row(
-                        modifier = Modifier
-                            .then(
-                                if (shouldFillCollapseControlWidth) {
-                                    Modifier.fillMaxWidth()
-                                } else {
-                                    Modifier
-                                }
-                            )
-                            .clip(MaterialTheme.shapes.small)
-                            .clickable { expanded = !expanded }
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        // 左侧：图标区域（24.dp，和步骤图标对齐）
-                        Box(
-                            modifier = Modifier.width(24.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-
-                        // 右侧：文字区域（8.dp 间距后开始，和步骤 label 对齐）
-                        Text(
-                            modifier = Modifier.padding(start = 8.dp),
-                            text = if (expanded) {
-                                stringResource(R.string.chain_of_thought_collapse)
+            // 显示展开/折叠按钮（统一在顶部）
+            if (canCollapse) {
+                Row(
+                    modifier = Modifier
+                        .then(
+                            if (shouldFillCollapseControlWidth) {
+                                Modifier.fillMaxWidth()
                             } else {
-                                stringResource(
-                                    R.string.chain_of_thought_show_more_steps,
-                                    steps.size - collapsedVisibleCount
-                                )
-                            },
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.primary,
+                                Modifier
+                            }
                         )
-                    }
-                }
-
-                val lineColor = MaterialTheme.colorScheme.outlineVariant
-                val scope = remember { ChainOfThoughtScopeImpl() }
-                Box(
-                    modifier = Modifier.drawBehind {
-                        val x = 12.dp.toPx()
-                        val offsetPx = 18.dp.toPx()
-                        drawLine(
-                            color = lineColor,
-                            start = Offset(x, offsetPx),
-                            end = Offset(x, size.height - offsetPx),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
+                        .clip(MaterialTheme.shapes.small)
+                        .clickable { expanded = !expanded }
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column {
-                        visibleSteps.fastForEach { step ->
-                            scope.content(step)
-                        }
+                    Box(
+                        modifier = Modifier.width(24.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
+                            contentDescription = null,
+                            modifier = Modifier.size(13.dp),
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                        )
+                    }
+
+                    Text(
+                        modifier = Modifier.padding(start = 8.dp),
+                        text = if (expanded) {
+                            stringResource(R.string.chain_of_thought_collapse)
+                        } else {
+                            stringResource(
+                                R.string.chain_of_thought_show_more_steps,
+                                steps.size - collapsedVisibleCount
+                            )
+                        },
+                        style = MaterialTheme.typography.labelSmall,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 1.2.sp,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                    )
+                }
+            }
+
+            val lineColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+            val scope = remember { ChainOfThoughtScopeImpl() }
+            Box(
+                modifier = Modifier.drawBehind {
+                    val x = 12.dp.toPx()
+                    val offsetPx = 18.dp.toPx()
+                    drawLine(
+                        color = lineColor,
+                        start = Offset(x, offsetPx),
+                        end = Offset(x, size.height - offsetPx),
+                        strokeWidth = 1.dp.toPx()
+                    )
+                }
+            ) {
+                Column {
+                    visibleSteps.fastForEach { step ->
+                        scope.content(step)
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * 一条会缓慢流动的银色虚线。
+ *
+ * [flowing] 为 true 时用无限动画推 phase，虚线的亮段会沿着横轴往前跑；
+ * 为 false 时退化成一根静态细线，展开之后不再抢戏。
+ */
+@Composable
+private fun FlowDashedRule(flowing: Boolean, modifier: Modifier = Modifier) {
+    val color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.30f)
+    if (!flowing) {
+        Box(
+            modifier = modifier
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Color.Transparent,
+                            color.copy(alpha = 0.35f),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
+        return
+    }
+    val transition = rememberInfiniteTransition(label = "cot-dash")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2200, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "cot-dash-phase",
+    )
+    Canvas(modifier = modifier.height(2.dp)) {
+        val dash = 5.dp.toPx()
+        val gap = 4.dp.toPx()
+        val y = size.height / 2f
+        val span = dash + gap
+        val shift = phase * span
+        var x = -span + shift
+        while (x < size.width) {
+            val segmentStart = x.coerceAtLeast(0f)
+            val segmentEnd = (x + dash).coerceAtMost(size.width)
+            if (segmentEnd > segmentStart) {
+                // 靠近流动前沿的一段更亮，做出「跑过去」的感觉
+                val relative = ((x + dash / 2f) / size.width).coerceIn(0f, 1f)
+                val glow = 0.25f + 0.55f * (1f - kotlin.math.abs(relative - phase))
+                drawLine(
+                    color = color.copy(alpha = glow.coerceIn(0.18f, 0.85f)),
+                    start = Offset(segmentStart, y),
+                    end = Offset(segmentEnd, y),
+                    strokeWidth = 1.dp.toPx(),
+                    cap = StrokeCap.Round,
+                )
+            }
+            x += span
         }
     }
 }

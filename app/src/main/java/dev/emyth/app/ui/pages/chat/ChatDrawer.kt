@@ -42,6 +42,26 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -62,6 +82,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.collectAsLazyPagingItems
 import kotlinx.coroutines.flow.collectLatest
@@ -188,10 +210,12 @@ fun ChatDrawerContent(
 
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp),
-        drawerContainerColor = LocalThemeTokens.current.drawerContainer?.let { Color(it) }
-            ?: DrawerDefaults.containerColor,
+        drawerContainerColor = Color(0xFF08090C),
+        shape = RoundedCornerShape(topEnd = 2.dp, bottomEnd = 2.dp),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
+            // 幕布：两张半透明素材从中间向两侧拉开，底下压一层素黑
+            CurtainVeil()
             // 侧边栏背景图（最底层）
             val drawerBgPath = settings.displaySetting.drawerBackgroundPath
             if (drawerBgPath.isNotEmpty()) {
@@ -315,13 +339,14 @@ fun ChatDrawerContent(
                 onDelete = { folderToDelete = it },
             )
 
+            FastScrollColumn(listState = conversationListState) { listModifier ->
             ConversationList(
                 current = current,
                 conversations = conversations,
                 conversationJobs = conversationJobs.keys,
                 listState = conversationListState,
                 drawerItemAlpha = settings.displaySetting.drawerItemAlpha,
-                modifier = Modifier
+                modifier = listModifier
                     .fillMaxWidth()
                     .weight(1f),
                 onClick = {
@@ -355,6 +380,7 @@ fun ChatDrawerContent(
                     conversationToRename = it
                 }
             )
+            }
 
             // 助手选择器
             AssistantPicker(
@@ -818,6 +844,199 @@ fun ChatDrawerContent(
 }
 
 @Composable
+/**
+ * 告解室帷幕。
+ *
+ * 两张半透明素材各占一半，从中间向两侧缓缓拉开，模拟拉开帘子露出后面的文字。
+ * 只在进入抽屉时动一次，之后保持微小的呼吸位移，不去抢列表的注意力。
+ */
+@Composable
+private fun CurtainVeil() {
+    val transition = rememberInfiniteTransition(label = "curtain")
+    val breathe by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(6200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "curtain-breathe",
+    )
+    var opened by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { opened = true }
+    // 拉开进度：0 时两片合拢，1 时各退到两侧
+    val pull by animateFloatAsState(
+        targetValue = if (opened) 1f else 0f,
+        animationSpec = tween(900, easing = FastOutSlowInEasing),
+        label = "curtain-pull",
+    )
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        // 底：素黑 + 一点冷光，保证文字区域干净
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF0B0D12),
+                            Color(0xFF060709),
+                            Color(0xFF0A0B10),
+                        )
+                    )
+                )
+        )
+
+        // 两片帘：各自从中间往一侧推开，与呼吸叠加
+        Row(modifier = Modifier.fillMaxSize()) {
+            listOf(-1f, 1f).forEachIndexed { index, dir ->
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .graphicsLayer {
+                            translationX = dir * pull * size.width * 0.62f
+                            alpha = 0.22f * (1f - pull * 0.45f)
+                        },
+                ) {
+                    Image(
+                        painter = painterResource(
+                            if (index == 0) R.drawable.home_bg_damask else R.drawable.home_bg_collage
+                        ),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .graphicsLayer {
+                                scaleX = if (index == 0) 1f else -1f
+                                translationY = breathe * 10f
+                            },
+                    )
+                }
+            }
+        }
+
+        // 帘缝中垂下的两条细银线，拉开后仍在，暗示这是一道帘
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val edge = listOf(size.width * 0.30f, size.width * 0.70f)
+            edge.forEachIndexed { i, x ->
+                drawLine(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.Transparent,
+                            Color(0xFFCBD3E2).copy(alpha = 0.16f),
+                            Color(0xFFCBD3E2).copy(alpha = 0.06f),
+                            Color.Transparent,
+                        )
+                    ),
+                    start = Offset(x, 0f),
+                    end = Offset(x, size.height),
+                    strokeWidth = 1.dp.toPx(),
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 极速滚动条。
+ *
+ * 外层 Box 盖住列表，右侧边缘一条 1dp 的银灰虚线轨道，滑块是一枚小蝴蝶。
+ * 拖动滑块时用 scrollToItem 同步 LazyListState；不拖动时滑块跟着列表滚。
+ * 手指一离开就淡下去，不挡内容。
+ */
+@Composable
+private fun FastScrollColumn(
+    listState: LazyListState,
+    content: @Composable (Modifier) -> Unit,
+) {
+    val scope = rememberCoroutineScope()
+    Box(modifier = Modifier.fillMaxWidth().weight(1f)) {
+        content(Modifier.fillMaxSize())
+
+        val layoutInfo = listState.layoutInfo
+        val total = layoutInfo.totalItemsCount
+        if (total <= 1) return@Box
+
+        var dragging by remember { mutableStateOf(false) }
+        val thumbAlpha by animateFloatAsState(
+            targetValue = if (dragging) 0.95f else 0.35f,
+            animationSpec = tween(220),
+            label = "thumb-alpha",
+        )
+        // 当前位置：以「首个可见项 + 已滚比例」近似，够顺滑
+        val ratio = remember(listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset, total) {
+            val base = listState.firstVisibleItemIndex.toFloat()
+            val offset = listState.layoutInfo.visibleItemsInfo
+                .firstOrNull { it.index == listState.firstVisibleItemIndex }
+                ?.let { (listState.firstVisibleItemScrollOffset.toFloat() / it.size.coerceAtLeast(1)) }
+                ?: 0f
+            ((base + offset) / (total - 1).coerceAtLeast(1)).coerceIn(0f, 1f)
+        }
+
+        BoxWithConstraints(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .fillMaxHeight()
+                .width(26.dp),
+        ) {
+            val trackHeight = maxHeight
+            // 轨道：一段银灰虚线
+            Canvas(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .width(26.dp)
+            ) {
+                val x = size.width - 8.dp.toPx()
+                val dash = 3.dp.toPx()
+                val gap = 4.dp.toPx()
+                var y = 10.dp.toPx()
+                val bottom = size.height - 10.dp.toPx()
+                while (y < bottom) {
+                    drawLine(
+                        color = Color(0xFFCBD3E2).copy(alpha = 0.16f),
+                        start = Offset(x, y),
+                        end = Offset(x, (y + dash).coerceAtMost(bottom)),
+                        strokeWidth = 1.dp.toPx(),
+                        cap = StrokeCap.Round,
+                    )
+                    y += dash + gap
+                }
+            }
+
+            // 滑块：小蝴蝶，沿轨道上下走
+            Image(
+                painter = painterResource(R.drawable.home_moth),
+                contentDescription = "快速滚动",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .size(11.dp)
+                    .graphicsLayer {
+                        translationX = (-4).dp.toPx()
+                        translationY = trackHeight.toPx() * ratio - 6.dp.toPx()
+                        rotationZ = 8f
+                    }
+                    .alpha(thumbAlpha)
+                    .pointerInput(total) {
+                        detectVerticalDragGestures(
+                            onDragStart = { dragging = true },
+                            onDragEnd = { dragging = false },
+                            onDragCancel = { dragging = false },
+                        ) { change, _ ->
+                            val h = size.height.toFloat().coerceAtLeast(1f)
+                            // 用绝对位置换算，避免累积误差
+                            val target = (change.position.y / (trackHeight.toPx().coerceAtLeast(1f)))
+                                .coerceIn(0f, 1f)
+                            val index = (target * (total - 1)).toInt().coerceIn(0, total - 1)
+                            scope.launch { listState.scrollToItem(index) }
+                        }
+                    },
+            )
+        }
+    }
+}
+
 private fun DrawerActions(
     navController: Navigator,
     drawerItemAlpha: Float = 1f,
@@ -998,37 +1217,60 @@ private fun FolderChip(
     onLongClick: () -> Unit,
     icon: ImageVector? = null,
 ) {
-    Surface(
-        shape = CircleShape,
-        color = if (selected) {
-            LocalThemeTokens.current.drawerItemSelected?.let { Color(it) }
-                ?: MaterialTheme.colorScheme.secondaryContainer
-        } else {
-            LocalThemeTokens.current.drawerItem?.let { Color(it) }
-                ?: MaterialTheme.colorScheme.surfaceContainerLow
-        },
+    // 告解录的「格位」：不再是胶囊按钮，而是一段带下划线的衬线标签
+    Column(
         modifier = Modifier
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(2.dp))
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick,
             )
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             if (icon != null) {
-                Icon(icon, null, modifier = Modifier.size(14.dp))
+                Icon(
+                    icon,
+                    null,
+                    modifier = Modifier.size(11.dp),
+                    tint = MaterialTheme.colorScheme.onSurface.copy(
+                        alpha = if (selected) 0.80f else 0.40f
+                    ),
+                )
             }
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelLarge,
+                style = MaterialTheme.typography.labelMedium,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 1.6.sp,
+                color = MaterialTheme.colorScheme.onSurface.copy(
+                    alpha = if (selected) 0.90f else 0.48f
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
+        Spacer(modifier = Modifier.height(4.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Color.Transparent,
+                            MaterialTheme.colorScheme.onSurface.copy(
+                                alpha = if (selected) 0.55f else 0.10f
+                            ),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
     }
 }
 
