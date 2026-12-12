@@ -120,6 +120,7 @@ import dev.emyth.app.ui.pages.extensions.workspace.WorkspaceDetailPage
 import dev.emyth.app.ui.pages.extensions.workspace.WorkspacePage
 import dev.emyth.app.ui.pages.extensions.workspace.WorkspaceTerminalPage
 import dev.emyth.app.ui.pages.favorite.FavoritePage
+import dev.emyth.app.ui.pages.home.HomePage
 import dev.emyth.app.ui.pages.health.HealthPage
 import dev.emyth.app.ui.pages.history.HistoryPage
 import dev.emyth.app.ui.pages.imggen.ImageGenPage
@@ -361,16 +362,9 @@ class RouteActivity : ComponentActivity() {
         val eventBus = koinInject<AppEventBus>()
         val migrationState by DatabaseMigrationTracker.state.collectAsStateWithLifecycle()
 
-        val startScreen = Screen.Chat(
-            id = if (readBooleanPreference("create_new_conversation_on_start", true)) {
-                Uuid.random().toString()
-            } else {
-                readStringPreference(
-                    "lastConversationId",
-                    Uuid.random().toString()
-                ) ?: Uuid.random().toString()
-            }
-        )
+        // 启动即首页；以前会直接进对话，现在首页自己给入口，
+        // 所以 "lastConversationId" 只作为记忆留在设置里。
+        val startScreen: Screen = Screen.Home
 
         val backStack = rememberNavBackStack(startScreen)
         SideEffect { this@RouteActivity.navStack = backStack }
@@ -476,6 +470,13 @@ class RouteActivity : ComponentActivity() {
                                 slideOutHorizontally { it }
                         },
                         entryProvider = entryProvider {
+                            entry<Screen.Home>(
+                                metadata = NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() }
+                                        + NavDisplay.popTransitionSpec { fadeIn() togetherWith fadeOut() }
+                            ) {
+                                HomePage()
+                            }
+
                             entry<Screen.Chat>(
                                 metadata = NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() }
                                         + NavDisplay.popTransitionSpec { fadeIn() togetherWith fadeOut() }
@@ -960,6 +961,10 @@ entry<Screen.Extensions> {
 }
 
 sealed interface Screen : NavKey {
+    /** 首页「命运风铃」：整个 App 的落脚点 */
+    @Serializable
+    data object Home : Screen
+
     @Serializable
     data class Chat(
         val id: String,
