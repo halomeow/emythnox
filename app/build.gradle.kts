@@ -133,6 +133,18 @@ android {
             buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
             buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
         }
+        // 界面预览包：包名与桌面名都独立，可与正式安装的 Emyth 同时存在，数据互不干扰。
+        create("preview") {
+            initWith(getByName("release"))
+            matchingFallbacks.add("release")
+            signingConfig = signingConfigs.getByName("debug")
+            applicationIdSuffix = ".preview"
+            isDebuggable = true
+            isMinifyEnabled = false
+            isShrinkResources = false
+            buildConfigField("String", "GIT_COMMIT", "\"$gitCommit\"")
+            buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
