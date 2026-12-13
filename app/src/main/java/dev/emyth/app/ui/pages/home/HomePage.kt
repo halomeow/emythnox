@@ -247,7 +247,7 @@ private fun HomeGround(settings: Settings) {
                         Brush.verticalGradient(
                             listOf(
                                 Color(0xFF0B0C10),
-                                Color(0xFF12141A),
+                                Color(0xFF111214),
                                 Color(0xFF08080A),
                             )
                         )
@@ -267,8 +267,8 @@ private fun HomeGround(settings: Settings) {
                     .background(
                         Brush.radialGradient(
                             colors = listOf(
-                                Color(0xFF26303F).copy(alpha = 0.30f),
-                                Color(0xFF14171F).copy(alpha = 0.10f),
+                                Color(0xFF2C2E33).copy(alpha = 0.28f),
+                                Color(0xFF17181B).copy(alpha = 0.10f),
                                 Color.Transparent,
                             ),
                             center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
@@ -313,8 +313,8 @@ private fun MidLayers() {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFF3A4A63).copy(alpha = 0.20f),
-                        Color(0xFF1C2430).copy(alpha = 0.07f),
+                        Color(0xFF3C3E44).copy(alpha = 0.18f),
+                        Color(0xFF1E2024).copy(alpha = 0.07f),
                         Color.Transparent,
                     ),
                     center = Offset(size.width * 0.22f, size.height * 0.54f),
@@ -326,7 +326,7 @@ private fun MidLayers() {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFF4A5C7A).copy(alpha = 0.13f),
+                        Color(0xFF4C4F56).copy(alpha = 0.12f),
                         Color.Transparent,
                     ),
                     center = Offset(size.width * 0.86f, size.height * 0.34f),
@@ -799,8 +799,8 @@ private fun HomeDialPanel(
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                Color(0xFF262127).copy(alpha = 0.86f),
-                                Color(0xFF100D12).copy(alpha = 0.94f),
+                                Color(0xFF242528).copy(alpha = 0.86f),
+                                Color(0xFF0E0F11).copy(alpha = 0.94f),
                             )
                         )
                     )
