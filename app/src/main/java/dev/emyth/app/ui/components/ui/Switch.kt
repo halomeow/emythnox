@@ -17,11 +17,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.foundation.border
 import androidx.compose.runtime.Composable
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
@@ -41,6 +40,8 @@ enum class SwitchSize {
     Large
 }
 
+private val SwitchShape = androidx.compose.foundation.shape.RoundedCornerShape(2.dp)
+
 @Composable
 fun Switch(
     checked: Boolean,
@@ -48,10 +49,10 @@ fun Switch(
     modifier: Modifier = Modifier,
     size: SwitchSize = SwitchSize.Medium,
     enabled: Boolean = true,
-    trackColor: Color = MaterialTheme.colorScheme.primary,
-    trackColorUnchecked: Color = MaterialTheme.colorScheme.surfaceVariant,
-    thumbColor: Color = MaterialTheme.colorScheme.onPrimary,
-    thumbColorUnchecked: Color = MaterialTheme.colorScheme.outline
+    trackColor: Color = Rite.SilverBlueDeep,
+    trackColorUnchecked: Color = Color.Transparent,
+    thumbColor: Color = Rite.Silver,
+    thumbColorUnchecked: Color = Rite.SilverDim.copy(alpha = 0.45f)
 ) {
     val dimensions = when (size) {
         SwitchSize.Small -> SwitchDimensions(
@@ -87,13 +88,13 @@ fun Switch(
     )
 
     val currentTrackColor = when {
-        !enabled -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        !enabled -> Rite.Slate.copy(alpha = 0.6f)
         checked -> trackColor
         else -> trackColorUnchecked
     }
 
     val currentThumbColor = when {
-        !enabled -> MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+        !enabled -> Rite.SilverDim.copy(alpha = 0.28f)
         checked -> thumbColor
         else -> thumbColorUnchecked
     }
@@ -101,8 +102,13 @@ fun Switch(
     Box(
         modifier = modifier
             .size(width = dimensions.trackWidth, height = dimensions.trackHeight)
-            .clip(RoundedCornerShape(50))
+            .clip(SwitchShape)
             .background(currentTrackColor)
+            .border(
+                0.8.dp,
+                Rite.SilverLine.copy(alpha = if (checked) 0.45f else 0.18f),
+                SwitchShape,
+            )
             .clickable(
                 enabled = enabled,
                 indication = null,
@@ -117,11 +123,7 @@ fun Switch(
                 .padding(dimensions.thumbPadding)
                 .offset(x = thumbOffset)
                 .size(dimensions.thumbSize)
-                .shadow(
-                    elevation = if (enabled) 2.dp else 0.dp,
-                    shape = CircleShape
-                )
-                .clip(CircleShape)
+                .clip(SwitchShape)
                 .background(currentThumbColor)
         )
     }

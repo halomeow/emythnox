@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.components.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,9 +22,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import dev.emyth.app.ui.theme.extendColors
+
+private val TagShape = RoundedCornerShape(2.dp)
 
 enum class TagType {
     DEFAULT,
@@ -40,25 +45,30 @@ fun Tag(
     onClick: (() -> Unit)? = null,
     children: @Composable RowScope.() -> Unit
 ) {
+    // 圣仪：不再用饱和底色，改用极暗底 + 细银线，靠字色区分类型
+    val accent = when (type) {
+        TagType.SUCCESS -> Rite.SilverBlue
+        TagType.ERROR -> Rite.Error
+        TagType.WARNING -> Rite.SilverLine
+        TagType.INFO -> Rite.SilverBlue
+        else -> Rite.SilverDim
+    }
     val background = when (type) {
-        TagType.SUCCESS -> MaterialTheme.extendColors.green2
-        TagType.ERROR -> MaterialTheme.extendColors.red2
-        TagType.WARNING -> MaterialTheme.extendColors.orange2
-        TagType.INFO -> MaterialTheme.extendColors.blue2
-        else -> MaterialTheme.colorScheme.tertiaryContainer
+        TagType.ERROR -> Rite.Error.copy(alpha = 0.10f)
+        else -> accent.copy(alpha = 0.08f)
     }
-    val textColor = when (type) {
-        TagType.SUCCESS -> MaterialTheme.extendColors.gray8
-        TagType.ERROR -> MaterialTheme.extendColors.red8
-        TagType.WARNING -> MaterialTheme.extendColors.orange8
-        TagType.INFO -> MaterialTheme.extendColors.blue8
-        else -> MaterialTheme.colorScheme.onTertiaryContainer
-    }
-    ProvideTextStyle(MaterialTheme.typography.labelSmall.copy(color = textColor)) {
+    ProvideTextStyle(
+        MaterialTheme.typography.labelSmall.copy(
+            color = accent.copy(alpha = 0.92f),
+            fontFamily = FontFamily.Serif,
+            letterSpacing = 0.8.sp,
+        )
+    ) {
         Row(
             modifier = modifier
-                .clip(RoundedCornerShape(50))
+                .clip(TagShape)
                 .background(background)
+                .border(0.6.dp, accent.copy(alpha = 0.22f), TagShape)
                 .let {
                     if (onClick != null) {
                         it.clickable { onClick() }
@@ -66,7 +76,7 @@ fun Tag(
                         it
                     }
                 }
-                .padding(horizontal = 6.dp, vertical = 1.dp),
+                .padding(horizontal = 6.dp, vertical = 1.5.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             children()
