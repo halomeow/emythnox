@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -211,7 +212,7 @@ fun ChatDrawerContent(
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp),
         drawerContainerColor = Color(0xFF08090C),
-        shape = RoundedCornerShape(topEnd = 2.dp, bottomEnd = 2.dp),
+        drawerShape = RoundedCornerShape(topEnd = 2.dp, bottomEnd = 2.dp),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             // 幕布：两张半透明素材从中间向两侧拉开，底下压一层素黑
@@ -841,7 +842,6 @@ fun ChatDrawerContent(
     }
 }
 
-@Composable
 /**
  * 告解室帷幕。
  *
@@ -936,6 +936,7 @@ private fun CurtainVeil() {
     }
 }
 
+@Composable
 private fun DrawerActions(
     navController: Navigator,
     drawerItemAlpha: Float = 1f,
