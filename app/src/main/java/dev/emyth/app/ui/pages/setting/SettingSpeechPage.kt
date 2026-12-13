@@ -33,7 +33,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -90,6 +89,7 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
@@ -656,7 +656,7 @@ private fun TTSProviderItem(
             containerColor = if (isSelected) {
                 Rite.SilverBlueDeep
             } else {
-                CustomColors.listItemColors.containerColor
+                Color.Transparent
             }
         )
     ) {
@@ -805,7 +805,7 @@ private fun ASRProviderItem(
             containerColor = if (isSelected) {
                 Rite.SilverBlueDeep
             } else {
-                CustomColors.listItemColors.containerColor
+                Color.Transparent
             }
         )
     ) {

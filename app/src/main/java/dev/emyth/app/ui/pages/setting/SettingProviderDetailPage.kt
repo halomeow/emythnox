@@ -45,7 +45,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FloatingToolbarDefaults.ScreenOffset
 import androidx.compose.material3.FloatingToolbarDefaults.floatingToolbarVerticalNestedScroll
@@ -138,7 +137,6 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.uuid.Uuid
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CardDefaults
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
@@ -1339,8 +1337,7 @@ private fun ModelCard(
     ) {
         RiteCard(
             shape = RoundedCornerShape(1.dp),
-            colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
-        ) {
+                    ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1507,8 +1504,7 @@ private fun ProviderOverrideSettings(
             RiteCard(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(1.dp),
-                colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
-            ) {
+                            ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

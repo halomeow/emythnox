@@ -36,7 +36,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -95,6 +94,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
@@ -529,7 +529,7 @@ private fun ProviderItem(
         modifier = modifier,
         colors = CardDefaults.cardColors(
             containerColor = if (provider.enabled) {
-                CustomColors.listItemColors.containerColor
+                Color.Transparent
             } else Rite.ErrorWash,
         ),
         onClick = {

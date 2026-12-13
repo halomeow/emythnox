@@ -42,8 +42,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
@@ -300,10 +298,7 @@ private fun McpServerItem(
         modifier = modifier
     ) {
         RiteCard(
-            colors = CardDefaults.cardColors(
-                containerColor = CustomColors.listItemColors.containerColor
-            )
-        ) {
+                    ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -861,10 +856,7 @@ private fun McpToolCard(
 ) {
     var expanded by remember { mutableStateOf(false) }
     RiteCard(
-        colors = CardDefaults.cardColors(
-            containerColor = CustomColors.listItemColors.containerColor
-        )
-    ) {
+            ) {
         Column(
             modifier = Modifier
                 .animateContentSize()

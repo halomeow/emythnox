@@ -727,8 +727,8 @@ fun RiteDialogSurface(
  * 全站的 Card / OutlinedCard / ElevatedCard 都换成这个。语序与 Material 的 Card
  * 一致（参数名、顺序、ColumnScope），所以调用点只改函数名。
  *
- * 它不做「框」：底是半透明的暗衬纸，顶上压一道左实右虚的银线，纸纹极淡。
- * 四边不闭合，于是卡片与页面之间没有边界，只有层次。
+ * 它不做「框」：不铺底板、不描四边、不带角花，左缘只落一道竖银线。
+ * 卡片与页面之间没有边界，只有一道书脊把内容钉在纸上。
  * ------------------------------------------------------------------------- */
 
 @Composable
@@ -744,45 +744,36 @@ fun RiteCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val tint = colors.containerColor
+    // 调用点指定的底色只在"确实给了颜色的那几处"（错误提示、选中态）才铺，
+    // 其余一律不铺底：浮在纸上的是文字，不是一块灰砖。
+    val wash = tint.alpha > 0.01f
     Box(
         modifier
             .alpha(if (enabled) 1f else 0.45f)
-            .clip(shape)
+            .then(if (wash) Modifier.clip(shape).background(tint) else Modifier)
             .then(if (onClick != null && enabled) Modifier.clickableNoRipple(onClick) else Modifier)
     ) {
-        // 衬纸：暗面 + 极淡纸纹
+        // 只在有底色的那几个位置压一层极淡纸纹，让它读起来像染过色的纸而不是色块
+        if (wash) {
+            Image(
+                painter = painterResource(dev.emyth.app.R.drawable.rite_paper_grunge),
+                contentDescription = null,
+                contentScale = ContentScale.FillBounds,
+                modifier = Modifier.matchParentSize().alpha(0.045f),
+            )
+        }
+        // 左缘一道竖银线：代替四边框，卡片因此有一条"书脊"，
+        // 与账册行、侧栏入口、抽屉里的列表是同一套记号。
         Box(
             Modifier
-                .matchParentSize()
-                .background(if (tint.alpha > 0.01f) tint else Rite.Panel.copy(alpha = 0.62f))
-        )
-        Image(
-            painter = painterResource(dev.emyth.app.R.drawable.rite_paper_grunge),
-            contentDescription = null,
-            contentScale = ContentScale.FillBounds,
-            modifier = Modifier.matchParentSize().alpha(0.055f),
-        )
-        // 顶缘一道收笔银线，只走六成宽
-        Box(
-            Modifier
-                .fillMaxWidth(0.62f)
-                .height(0.8.dp)
+                .align(Alignment.CenterStart)
+                .fillMaxHeight()
+                .width(1.dp)
                 .background(
-                    Brush.horizontalGradient(
-                        listOf(Rite.SilverLine.copy(alpha = 0.26f), Color.Transparent)
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.22f), Color.Transparent)
                     )
                 )
-        )
-        // 右上角一枚角花：卡片因此有个"被装帧过"的角，而不是四边等价的矩形
-        Image(
-            painter = painterResource(R.drawable.rite_filigree),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .width(46.dp)
-                .height(16.dp)
-                .alpha(0.10f),
         )
         if (border != null) {
             Box(

@@ -26,7 +26,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -75,6 +74,7 @@ import kotlin.reflect.full.primaryConstructor
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
@@ -246,7 +246,7 @@ private fun AddProviderDialog(
                             containerColor = if (isSelected) {
                                 Rite.SilverBlueDeep
                             } else {
-                                Rite.Ink
+                                Color.Transparent
                             }
                         )
                     ) {
@@ -300,10 +300,7 @@ private fun SearchProviderCard(
 
     RiteCard(
         modifier = modifier,
-        colors = CardDefaults.cardColors(
-            containerColor = CustomColors.listItemColors.containerColor
-        )
-    ) {
+            ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -398,10 +395,7 @@ private fun CommonOptions(
         mutableStateOf(settings.searchCommonOptions)
     }
     RiteCard(
-        colors = CardDefaults.cardColors(
-            containerColor = CustomColors.listItemColors.containerColor
-        )
-    ) {
+            ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

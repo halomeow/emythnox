@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -615,7 +614,7 @@ private fun ModelItem(
     RiteCard(
         modifier = modifier,
         colors = CardDefaults.cardColors(
-            containerColor = if (select) Rite.SilverBlueDeep else MaterialTheme.colorScheme.surface,
+            containerColor = if (select) Rite.SilverBlueDeep else Color.Transparent,
             contentColor = if (select) Rite.Silver else MaterialTheme.colorScheme.onSurface,
         )
     ) {
