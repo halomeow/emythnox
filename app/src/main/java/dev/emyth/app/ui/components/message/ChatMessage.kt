@@ -142,6 +142,9 @@ import dev.emyth.app.ui.modifier.shimmer
 import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.ui.context.LocalDisplaySettings
 import dev.emyth.app.ui.theme.extendColors
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import dev.emyth.app.data.datastore.ChatFontFamily
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.layout.ContentScale
@@ -701,8 +704,8 @@ private fun MessagePartsBlock(
                             Box(
                                 modifier = Modifier
                                     .size(72.dp)
-                                    .clip(MaterialTheme.shapes.medium)
-                                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                                    .clip(RoundedCornerShape(2.dp))
+                                    .background(Rite.Slate)
                                     .shimmer(isLoading = true)
                             )
                         } else {
@@ -710,7 +713,7 @@ private fun MessagePartsBlock(
                                 model = part.url,
                                 contentDescription = null,
                                 modifier = Modifier
-                                    .clip(MaterialTheme.shapes.medium)
+                                    .clip(RoundedCornerShape(2.dp))
                                     .height(72.dp)
                             )
                         }
@@ -730,9 +733,13 @@ private fun MessagePartsBlock(
                                 val chooserIndent = Intent.createChooser(intent, null)
                                 context.startActivity(chooserIndent)
                             },
-                            modifier = Modifier,
-                            shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.tertiaryContainer
+                            modifier = Modifier.border(
+                                0.8.dp,
+                                Rite.SilverLine.copy(alpha = 0.22f),
+                                RoundedCornerShape(2.dp),
+                            ),
+                            shape = RoundedCornerShape(2.dp),
+                            color = Rite.Slate
                         ) {
                             ProvideTextStyle(MaterialTheme.typography.labelSmall) {
                                 Row(
@@ -1107,7 +1114,7 @@ private fun BubbleSurface(
                     enabled = true,
                     shape = shape,
                     containerColor = color,
-                    borderWidth = 0.28.dp,
+                    borderWidth = 0.6.dp,
                 )
         ) {
             Column(modifier = Modifier.padding(8.dp)) { content() }
@@ -1165,7 +1172,8 @@ private fun BubbleSurface(
         Surface(
             modifier = Modifier
                 .animateContentSize()
-                .then(bubbleClickModifier),
+                .then(bubbleClickModifier)
+                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.14f), shape),
             shape = shape,
             color = color.copy(alpha = effectiveAlpha),
         ) {
@@ -1461,9 +1469,12 @@ internal fun VoiceMessageBubble(
     }
  
     Surface(
-        shape = RoundedCornerShape(16.dp),
-        color = if (isUser) MaterialTheme.colorScheme.secondaryContainer
-        else MaterialTheme.colorScheme.tertiaryContainer,
+        shape = RoundedCornerShape(2.dp),
+        color = if (isUser) Rite.Panel else Rite.Slate,
+        border = BorderStroke(
+            0.8.dp,
+            if (isUser) Rite.SilverLine.copy(alpha = 0.26f) else Rite.SilverLine.copy(alpha = 0.15f),
+        ),
         onClick = {
             if (isPlaying) {
                 mediaPlayer?.let {
@@ -1497,8 +1508,7 @@ internal fun VoiceMessageBubble(
                 Icon(
                     imageVector = if (isPlaying) HugeIcons.PauseCircle else HugeIcons.PlayCircle,
                     contentDescription = if (isPlaying) "Pause" else "Play",
-                    tint = if (isUser) MaterialTheme.colorScheme.onPrimaryContainer
-                    else MaterialTheme.colorScheme.primary,
+                    tint = Rite.Silver,
                     modifier = Modifier.size(24.dp)
                 )
                 // Waveform bars
@@ -1506,8 +1516,8 @@ internal fun VoiceMessageBubble(
                     val rnd = java.util.Random(voiceMessage.url.hashCode().toLong())
                     List(24) { 0.2f + rnd.nextFloat() * 0.8f }
                 }
-                val waveformColor = if (isUser) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.5f)
-                else MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.5f)
+                val waveformColor = if (isUser) Rite.Silver.copy(alpha = 0.62f)
+                else Rite.SilverBlue.copy(alpha = 0.58f)
                 Canvas(modifier = Modifier.width(60.dp).height(24.dp)) {
                     val barCount = waveformBars.size
                     val barWidth = 2.5f
@@ -1527,8 +1537,7 @@ internal fun VoiceMessageBubble(
                 Text(
                     text = "${durationSec}″",
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (isUser) MaterialTheme.colorScheme.onPrimaryContainer
-                    else MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = if (isUser) Rite.Silver else Rite.SilverDim,
                 )
             }
             // Show transcript text below the voice bubble (like WeChat)
@@ -1536,8 +1545,7 @@ internal fun VoiceMessageBubble(
                 Text(
                     text = voiceMessage.transcript,
                     style = MaterialTheme.typography.bodySmall,
-                    color = if (isUser) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
-                    else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    color = Rite.SilverDim.copy(alpha = 0.72f),
                     modifier = Modifier.padding(top = 4.dp),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,

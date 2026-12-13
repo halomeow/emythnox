@@ -7,6 +7,9 @@
 package dev.emyth.app.ui.components.message
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -14,10 +17,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -232,6 +244,75 @@ fun ColumnScope.ChatMessageActionButtons(
 }
 
 @Composable
+private fun SheetHeading() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.width(1.dp).height(26.dp).background(Rite.SilverLine.copy(alpha = 0.7f)))
+        Spacer(Modifier.width(11.dp))
+        Column {
+            Text(
+                text = "消　息",
+                fontFamily = FontFamily.Serif,
+                fontSize = 15.sp,
+                letterSpacing = 4.sp,
+                color = Rite.Silver,
+            )
+            Text(
+                text = "MESSAGE · 择其一",
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+                letterSpacing = 2.sp,
+                color = Rite.SilverDim.copy(alpha = 0.62f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ActionRow(
+    icon: ImageVector,
+    label: String,
+    danger: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val accent = if (danger) Rite.Error else Rite.SilverBlue
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(2.dp))
+            .clickable { onClick() }
+            .padding(horizontal = 4.dp, vertical = 12.dp),
+    ) {
+        Box(
+            Modifier
+                .width(1.dp)
+                .height(20.dp)
+                .background(accent.copy(alpha = if (danger) 0.8f else 0.32f))
+        )
+        Spacer(Modifier.width(12.dp))
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = accent,
+            modifier = Modifier.size(15.dp),
+        )
+        Spacer(Modifier.width(14.dp))
+        Text(
+            text = label,
+            fontFamily = FontFamily.Serif,
+            fontSize = 13.5.sp,
+            letterSpacing = 0.6.sp,
+            color = if (danger) Rite.Error else Rite.Silver,
+        )
+    }
+}
+
+@Composable
 fun ChatMessageActionsSheet(
     message: UIMessage,
     model: Model?,
@@ -251,307 +332,163 @@ fun ChatMessageActionsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        containerColor = Rite.Float,
+        contentColor = Rite.Silver,
+        shape = RoundedCornerShape(2.dp),
+        dragHandle = {
+            Box(
+                modifier = Modifier
+                    .padding(top = 11.dp, bottom = 7.dp)
+                    .width(42.dp)
+                    .height(1.dp)
+                    .background(Rite.SilverLine.copy(alpha = 0.42f))
+            )
+        }
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            // Select and Copy
-            Card(
-                onClick = {
-                    onDismissRequest()
-                    onSelectAndCopy()
-                },
-                shape = MaterialTheme.shapes.medium
+            SheetHeading()
+
+            ActionRow(
+                icon = HugeIcons.TextSelection,
+                label = stringResource(R.string.select_and_copy),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = HugeIcons.TextSelection,
-                        contentDescription = null,
-                        modifier = Modifier.padding(4.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.select_and_copy),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
+                onDismissRequest()
+                onSelectAndCopy()
             }
 
-            // WebView Preview (only show if message has text content)
             val hasTextContent = message.parts.filterIsInstance<UIMessagePart.Text>()
                 .any { it.text.isNotBlank() }
 
             if (hasTextContent) {
-                Card(
-                    onClick = {
-                        onDismissRequest()
-                        onWebViewPreview()
-                    },
-                    shape = MaterialTheme.shapes.medium
+                ActionRow(
+                    icon = HugeIcons.WebDesign01,
+                    label = stringResource(R.string.render_with_webview),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Icon(
-                            imageVector = HugeIcons.WebDesign01,
-                            contentDescription = null,
-                            modifier = Modifier.padding(4.dp)
-                        )
-                        Text(
-                            text = stringResource(R.string.render_with_webview),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
+                    onDismissRequest()
+                    onWebViewPreview()
                 }
             }
 
-            // Edit
-            Card(
-                onClick = {
-                    onDismissRequest()
-                    onEdit()
-                },
-                shape = MaterialTheme.shapes.medium
+            ActionRow(
+                icon = HugeIcons.Edit01,
+                label = stringResource(R.string.edit),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = HugeIcons.Edit01,
-                        contentDescription = null,
-                        modifier = Modifier.padding(4.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.edit),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
+                onDismissRequest()
+                onEdit()
             }
 
-            // Share
-            Card(
-                onClick = {
-                    onDismissRequest()
-                    onShare()
-                },
-                shape = MaterialTheme.shapes.medium,
+            ActionRow(
+                icon = HugeIcons.Share04,
+                label = stringResource(R.string.share),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = HugeIcons.Share04,
-                        contentDescription = null,
-                        modifier = Modifier.padding(4.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.share),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
+                onDismissRequest()
+                onShare()
             }
 
-            // Create a Fork
-            Card(
-                onClick = {
-                    onDismissRequest()
-                    onFork()
-                },
-                shape = MaterialTheme.shapes.medium,
+            ActionRow(
+                icon = HugeIcons.GitFork,
+                label = stringResource(R.string.create_fork),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = HugeIcons.GitFork,
-                        contentDescription = null,
-                        modifier = Modifier.padding(4.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.create_fork),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
+                onDismissRequest()
+                onFork()
             }
 
             if (onToggleFavorite != null) {
-                Card(
-                    onClick = {
-                        onDismissRequest()
-                        onToggleFavorite()
-                    },
-                    shape = MaterialTheme.shapes.medium,
+                ActionRow(
+                    icon = HugeIcons.FavouriteCircle,
+                    label = stringResource(
+                        if (isFavorite) R.string.chat_message_remove_favorite
+                        else R.string.chat_message_add_favorite
+                    ),
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Icon(
-                            imageVector = HugeIcons.FavouriteCircle,
-                            contentDescription = null,
-                            modifier = Modifier.padding(4.dp)
-                        )
-                        Text(
-                            text = stringResource(
-                                if (isFavorite) R.string.chat_message_remove_favorite
-                                else R.string.chat_message_add_favorite
-                            ),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
-                }
-            }
-
-            // 删除思考链
-            if (onClearThinking != null && message.parts.any { it is UIMessagePart.Reasoning }) {
-                Card(
-                    onClick = {
-                        onDismissRequest()
-                        onClearThinking()
-                    },
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Icon(
-                            imageVector = HugeIcons.Zap,
-                            contentDescription = null,
-                            modifier = Modifier.padding(4.dp)
-                        )
-                        Text(
-                            text = "删除思考链",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
-                }
-            }
-
-            // 删除工具记录
-            if (onClearToolRecords != null && message.parts.any { it is UIMessagePart.Tool || it is UIMessagePart.ToolCall || it is UIMessagePart.ToolResult }) {
-                Card(
-                    onClick = {
-                        onDismissRequest()
-                        onClearToolRecords()
-                    },
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Icon(
-                            imageVector = HugeIcons.Refresh03,
-                            contentDescription = null,
-                            modifier = Modifier.padding(4.dp)
-                        )
-                        Text(
-                            text = "删除工具记录",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
-                }
-            }
-
-            // 撤回（仅自己的消息，且未撤回）
-            if (message.role == MessageRole.USER && !message.orbisRecalled) {
-                Card(
-                    onClick = {
-                        onDismissRequest()
-                        onRecall()
-                    },
-                    shape = MaterialTheme.shapes.medium,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Icon(
-                            imageVector = HugeIcons.Eraser,
-                            contentDescription = null,
-                            modifier = Modifier.padding(4.dp)
-                        )
-                        Text(
-                            text = "撤回",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                    }
-                }
-            }
-
-            // Delete
-            Card(
-                onClick = {
                     onDismissRequest()
-                    onDelete()
-                },
-                shape = MaterialTheme.shapes.medium,
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer
-                )
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier
-                        .padding(16.dp)
-                        .fillMaxWidth()
-                ) {
-                    Icon(
-                        imageVector = HugeIcons.Delete01,
-                        contentDescription = null,
-                        modifier = Modifier.padding(4.dp)
-                    )
-                    Text(
-                        text = stringResource(R.string.delete),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
+                    onToggleFavorite()
                 }
             }
 
-            // Message Info
-            ProvideTextStyle(MaterialTheme.typography.labelSmall) {
-                Text(message.createdAt.toJavaLocalDateTime().toLocalString())
-                if (model != null) {
-                    Text(model.displayName)
+            if (onClearThinking != null && message.parts.any { it is UIMessagePart.Reasoning }) {
+                ActionRow(
+                    icon = HugeIcons.Zap,
+                    label = "删除思考链",
+                ) {
+                    onDismissRequest()
+                    onClearThinking()
+                }
+            }
+
+            if (onClearToolRecords != null && message.parts.any { it is UIMessagePart.Tool || it is UIMessagePart.ToolCall || it is UIMessagePart.ToolResult }) {
+                ActionRow(
+                    icon = HugeIcons.Refresh03,
+                    label = "删除工具记录",
+                ) {
+                    onDismissRequest()
+                    onClearToolRecords()
+                }
+            }
+
+            if (message.role == MessageRole.USER && !message.orbisRecalled) {
+                ActionRow(
+                    icon = HugeIcons.Eraser,
+                    label = "撤回",
+                ) {
+                    onDismissRequest()
+                    onRecall()
+                }
+            }
+
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp)
+                    .height(0.8.dp)
+                    .background(Rite.Outline.copy(alpha = 0.9f))
+            )
+
+            ActionRow(
+                icon = HugeIcons.Delete01,
+                label = stringResource(R.string.delete),
+                danger = true,
+            ) {
+                onDismissRequest()
+                onDelete()
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .width(1.dp)
+                        .height(18.dp)
+                        .background(Rite.SilverDim.copy(alpha = 0.3f))
+                )
+                Spacer(Modifier.width(10.dp))
+                Column {
+                    Text(
+                        text = message.createdAt.toJavaLocalDateTime().toLocalString(),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 10.sp,
+                        letterSpacing = 1.4.sp,
+                        color = Rite.SilverDim.copy(alpha = 0.7f),
+                    )
+                    if (model != null) {
+                        Text(
+                            text = model.displayName,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 10.sp,
+                            letterSpacing = 0.8.sp,
+                            color = Rite.SilverDim.copy(alpha = 0.45f),
+                        )
+                    }
                 }
             }
         }
