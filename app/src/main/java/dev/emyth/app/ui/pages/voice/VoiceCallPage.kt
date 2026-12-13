@@ -106,11 +106,11 @@ private val Silver = Color(0xFFE8ECF4)
 private val SilverDim = Color(0xFF9AA3B4)
 private val SilverLine = Color(0xFFCBD3E2)
 
-// 状态主色（暖色默认值，主题包给了就用主题包的）
-private val ColorIdle = Color(0xFF9D9A55)
-private val ColorListening = Color(0xFFC6BD56)
-private val ColorProcessing = Color(0xFFFDAE4F)
-private val ColorSpeaking = Color(0xFFF58232)
+// 状态主色：全部收进银 / 银蓝，状态只靠明度与呼吸节奏区分，不靠色相
+private val ColorIdle = Color(0xFF7E8697)
+private val ColorListening = Color(0xFF8FA6C4)
+private val ColorProcessing = Color(0xFFA9B8CE)
+private val ColorSpeaking = Color(0xFFE8ECF4)
 
 /**
  * 状态 -> 主色
@@ -124,7 +124,7 @@ private fun statusAccentColor(status: VoiceCallStatus): Color {
         VoiceCallStatus.Listening -> tokens.voiceListening.orFallback(ColorListening)
         VoiceCallStatus.Processing -> tokens.voiceProcessing.orFallback(ColorProcessing)
         VoiceCallStatus.Speaking -> tokens.voiceSpeaking.orFallback(ColorSpeaking)
-        VoiceCallStatus.Error -> tokens.voiceError.orFallback(Color(0xFFE5484D))
+        VoiceCallStatus.Error -> tokens.voiceError.orFallback(Color(0xFFB4595F))
     }
 }
 
@@ -359,7 +359,7 @@ private fun PipCallContent(
         Spacer(modifier = Modifier.size(14.dp))
         RiteDisc(
             size = 46.dp,
-            accentColor = MaterialTheme.colorScheme.error,
+            accentColor = SilverLine,
             enabled = true,
             onClick = onHangUp,
         ) {
@@ -501,8 +501,9 @@ private fun FullCallContent(
             uiState.errorMessage?.let { error ->
                 Text(
                     text = error,
-                    color = MaterialTheme.colorScheme.error,
+                    color = Color(0xFFB4595F).copy(alpha = 0.9f),
                     fontSize = 11.sp,
+                    fontFamily = FontFamily.Serif,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
@@ -548,9 +549,10 @@ private fun FullCallContent(
                     modifier = Modifier.size(20.dp)
                 )
             }
+            // 挂断不再是红色实心：跟另两个盘一样是银线圆盘，只是外圈更亮一档
             RiteDisc(
                 size = 62.dp,
-                accentColor = MaterialTheme.colorScheme.error,
+                accentColor = Silver,
                 enabled = true,
                 onClick = onHangUp,
             ) {
@@ -688,6 +690,14 @@ private fun RiteDisc(
                 .alpha(if (enabled) 0.5f else 0.22f),
             contentScale = ContentScale.Crop,
         )
+        // 内层一道更细的银环，盘面因此不像一块纯黑
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawCircle(
+                color = SilverLine.copy(alpha = if (enabled) 0.16f else 0.08f),
+                radius = size.minDimension / 2f - 6.dp.toPx(),
+                style = Stroke(width = 0.6.dp.toPx()),
+            )
+        }
         content()
     }
 }
