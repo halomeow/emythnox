@@ -11,6 +11,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -75,16 +76,16 @@ object Rite {
 private fun riteBaseScheme() = darkColorScheme(
     primary = Rite.SilverBlue,
     onPrimary = Rite.Ink,
-    primaryContainer = Color(0xFF1E2532),
+    primaryContainer = Color(0xFF232326),
     onPrimaryContainer = Rite.Silver,
     inversePrimary = Rite.SilverDim,
     secondary = Rite.SilverDim,
     onSecondary = Rite.Ink,
-    secondaryContainer = Color(0xFF181C24),
+    secondaryContainer = Color(0xFF1D1D20),
     onSecondaryContainer = Rite.Silver,
     tertiary = Rite.SilverLine,
     onTertiary = Rite.Ink,
-    tertiaryContainer = Color(0xFF141821),
+    tertiaryContainer = Color(0xFF18181B),
     onTertiaryContainer = Rite.SilverDim,
     background = Rite.Void,
     onBackground = Rite.Silver,
@@ -97,10 +98,10 @@ private fun riteBaseScheme() = darkColorScheme(
     inverseOnSurface = Rite.Ink,
     error = Rite.Error,
     onError = Rite.Silver,
-    errorContainer = Color(0xFF2A1417),
-    onErrorContainer = Color(0xFFE6B8BB),
+    errorContainer = Color(0xFF26161A),
+    onErrorContainer = Color(0xFFD8C0C2),
     outline = Rite.Outline,
-    outlineVariant = Color(0xFF1C212B),
+    outlineVariant = Color(0xFF232326),
     scrim = Color(0xFF000000),
     surfaceBright = Rite.Float,
     surfaceDim = Rite.Ink,
@@ -153,6 +154,17 @@ val RiteTypography: Typography = Typography().let { base ->
 }
 
 /** 便捷：轻字重银字，用于说明、占位、次级标签 */
+/* ---------------------------------------------------------------------------
+ * 浮层形状与遮罩
+ *
+ * 所有弹窗/抽屉都从这两个常量取形：直角 1dp，四边不描边（描边交给内容层），
+ * 遮罩压到 0.78 的墨色，让底下的页面退成一幅被灯照着的画。
+ * ------------------------------------------------------------------------- */
+
+val RitePanelShape = RoundedCornerShape(1.dp)
+val RiteSheetShape = RoundedCornerShape(topStart = 1.dp, topEnd = 1.dp)
+val RiteScrim = Color(0xC7060607)
+
 val RiteCaptionStyle = androidx.compose.ui.text.TextStyle(
     fontFamily = FontFamily.Serif,
     fontWeight = FontWeight.Normal,

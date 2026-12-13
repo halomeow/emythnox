@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.music
+import dev.emyth.app.ui.theme.Rite
 
 import android.Manifest
 import android.os.Build
@@ -118,6 +119,7 @@ import me.rerere.hugeicons.stroke.Previous
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.math.abs
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private val Silver = Color(0xFFEDE7F0)
 private val SilverDim = Color(0xFFA69EAC)
@@ -225,11 +227,11 @@ fun MusicPage() {
             TopAppBar(
                 title = {
                     Text(
-                        text = "私语唱片",
-                        color = Silver,
+                        color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
                         letterSpacing = 3.sp,
-                        fontSize = 16.sp,
+                        fontSize = 18.sp,
+                        text = "私语唱片",
                     )
                 },
                 navigationIcon = { BowBack() },
@@ -442,6 +444,8 @@ fun MusicPage() {
             dismissButton = {
                 TextButton(onClick = { renaming = null }) { Text("取消") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -500,6 +504,8 @@ fun MusicPage() {
             dismissButton = {
                 TextButton(onClick = { renamingPlaylist = null }) { Text("取消") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -526,6 +532,8 @@ fun MusicPage() {
             dismissButton = {
                 TextButton(onClick = { pendingDeletePlaylist = null }) { Text("取消") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -545,6 +553,8 @@ fun MusicPage() {
             dismissButton = {
                 TextButton(onClick = { pendingDelete = null }) { Text("取消") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }
@@ -820,28 +830,14 @@ private fun TransportRow(
                 modifier = Modifier.size(20.dp),
             )
         }
-        // 主按钮：按下缩放
+        // 主按钮：只有一只蝶，没有底盘也没有圆框，按下缩放
         Box(
             modifier = Modifier
                 .size(58.dp)
                 .graphicsLayer { scaleX = scale; scaleY = scale }
-                .clip(RoundedCornerShape(percent = 50))
-                .background(
-                    Brush.radialGradient(
-                        listOf(Color(0xFF232830), Color(0xFF0E1014))
-                    )
-                )
                 .clickable(interactionSource = interaction, indication = null, onClick = onToggle),
             contentAlignment = Alignment.Center,
         ) {
-            // 外圈一道银边
-            Canvas(modifier = Modifier.fillMaxSize()) {
-                drawCircle(
-                    color = SilverLine.copy(alpha = 0.42f),
-                    radius = size.minDimension / 2f - 0.6.dp.toPx(),
-                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.8.dp.toPx()),
-                )
-            }
             PlayButterfly(isPlaying = isPlaying)
         }
         SideKey(onClick = onNext) {
@@ -902,7 +898,7 @@ private fun PlayButterfly(isPlaying: Boolean) {
     val flutter = if (isPlaying) breathe else 1f
 
     Box(
-        modifier = Modifier.size(34.dp),
+        modifier = Modifier.size(46.dp),
         contentAlignment = Alignment.Center,
     ) {
         // 收翅：暂停态

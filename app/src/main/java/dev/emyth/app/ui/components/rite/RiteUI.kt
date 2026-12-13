@@ -560,3 +560,81 @@ fun Colophon(latin: String, modifier: Modifier = Modifier) {
         )
     }
 }
+
+/**
+ * 抽屉拖柄：一根两端渐隐的银线，中央一枚 45° 菱形。
+ * 替掉 Material 的灰色胶囊条——那是所有"像后台"的第一眼证据。
+ */
+@Composable
+fun RiteSheetHandle() {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp, bottom = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                Modifier
+                    .width(44.dp)
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.30f), Color.Transparent)
+                        )
+                    )
+            )
+            Box(
+                Modifier
+                    .padding(horizontal = 7.dp)
+                    .size(3.dp)
+                    .background(Rite.SilverLine.copy(alpha = 0.50f))
+                    .rotate(45f)
+            )
+            Box(
+                Modifier
+                    .width(44.dp)
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.30f), Color.Transparent)
+                        )
+                    )
+            )
+        }
+    }
+}
+
+/**
+ * 弹窗纸面：暗底 + 上下各一道收笔银线 + 顶角一小枚蚀刻花。
+ * 内容由调用方给，这里只负责"这是一张纸"这件事。
+ */
+@Composable
+fun RiteDialogSurface(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(1.dp))
+            .background(Rite.Panel)
+    ) {
+        Image(
+            painter = painterResource(dev.emyth.app.R.drawable.rite_paper_grunge),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.matchParentSize().alpha(0.07f),
+        )
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
+            Image(
+                painter = painterResource(dev.emyth.app.R.drawable.rite_frame_oval_thin),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(20.dp).alpha(0.20f).align(Alignment.CenterHorizontally),
+            )
+            Spacer(Modifier.height(10.dp))
+            content()
+        }
+    }
+}
