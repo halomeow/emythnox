@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
@@ -693,7 +692,7 @@ private fun ToolCallPreviewSheet(
         onDismissRequest = onDismissRequest,
         containerColor = Rite.Float,
         contentColor = Rite.Silver,
-        shape = RoundedCornerShape(2.dp),
+        shape = RoundedCornerShape(1.dp),
         dragHandle = {
             Box(
                 modifier = Modifier
@@ -802,7 +801,7 @@ private fun SearchWebPreview(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(1.dp))
                         .background(Rite.Slate.copy(alpha = 0.8f))
                         .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.16f))
                 ) {
@@ -831,7 +830,7 @@ private fun SearchWebPreview(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(1.dp))
                         .background(Rite.Slate.copy(alpha = 0.70f))
                         .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.12f))
                         .clickable { context.openUrl(url) },
@@ -1130,6 +1129,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                         ) {
                                             q.options.forEach { option ->
                                                 FilterChip(
+                                                    shape = RoundedCornerShape(1.dp),
                                                     border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
                                                     colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
@@ -1160,6 +1160,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                             q.options.forEach { option ->
                                                 val selectedSet = multiAnswers[q.id] ?: emptySet()
                                                 FilterChip(
+                                                    shape = RoundedCornerShape(1.dp),
                                                     border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
                                                     colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
@@ -1194,6 +1195,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                         ) {
                                             q.options.forEach { option ->
                                                 FilterChip(
+                                                    shape = RoundedCornerShape(1.dp),
                                                     border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
                                                     colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
@@ -1316,7 +1318,7 @@ private fun TtsVoiceBar(
 
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(1.dp))
             .background(Rite.Panel.copy(alpha = 0.6f))
             .padding(horizontal = 3.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1325,7 +1327,7 @@ private fun TtsVoiceBar(
         Box(
             modifier = Modifier
                 .size(22.dp)
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(1.dp))
                 .background(MaterialTheme.colorScheme.primary)
                 .clickable {
                     when (playbackState.status) {
@@ -1631,7 +1633,7 @@ private fun WorkspaceShellSummary(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(1.dp))
                     .background(Rite.Slate)
                     .padding(horizontal = 8.dp, vertical = 6.dp)
                     .shimmer(isLoading = loading),

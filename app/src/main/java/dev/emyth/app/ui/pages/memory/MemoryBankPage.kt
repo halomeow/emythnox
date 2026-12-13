@@ -105,7 +105,7 @@ import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Sparkles
 
-private val MemoryShape = RoundedCornerShape(2.dp)
+private val MemoryShape = RoundedCornerShape(1.dp)
 
 /**
  * 记忆柜（星海档案）。

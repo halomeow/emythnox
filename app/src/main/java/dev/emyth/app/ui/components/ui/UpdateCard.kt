@@ -77,7 +77,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /**
  * 新版本提示：一枚银线纸条。

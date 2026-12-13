@@ -27,7 +27,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DrawerDefaults
 import androidx.compose.material3.DropdownMenu
@@ -1168,7 +1167,7 @@ private fun FolderChip(
     // 告解录的「格位」：不再是胶囊按钮，而是一段带下划线的衬线标签
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(2.dp))
+            .clip(RoundedCornerShape(1.dp))
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick,

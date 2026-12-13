@@ -44,7 +44,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -681,7 +680,7 @@ fun ChatInput(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
                                         .size(30.dp)
-                                        .clip(CircleShape)
+                                        .clip(RoundedCornerShape(1.dp))
                                         .combinedClickable(
                                             enabled = loading || !state.isEmpty(),
                                             onClick = {
@@ -791,7 +790,7 @@ fun ChatInput(
 }
 
 /** 输入区统一的形状：几乎直角，只留 2dp 的缓冲 */
-private val RiteShape = RoundedCornerShape(2.dp)
+private val RiteShape = RoundedCornerShape(1.dp)
 
 /** 四边一圈极细银线，上浓下淡，像一块压进石板的银箔 */
 private fun Modifier.riteHairline(): Modifier = drawBehind {

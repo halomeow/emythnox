@@ -395,7 +395,7 @@ internal fun TavilyOptions(
         ) {
             depthOptions.forEachIndexed { index, depth ->
                 SegmentedButton(
-                    shape = RoundedCornerShape(2.dp),
+                    shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                         activeContainerColor = Rite.SilverBlueDeep,
                         activeContentColor = Rite.Silver,
@@ -570,7 +570,7 @@ internal fun SearchLinkUpOptions(
         ) {
             depthOptions.forEachIndexed { index, depth ->
                 SegmentedButton(
-                    shape = RoundedCornerShape(2.dp),
+                    shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                         activeContainerColor = Rite.SilverBlueDeep,
                         activeContentColor = Rite.Silver,
@@ -855,7 +855,7 @@ internal fun RikkaHubOptions(
         ) {
             depthOptions.forEachIndexed { index, depth ->
                 SegmentedButton(
-                    shape = RoundedCornerShape(2.dp),
+                    shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                         activeContainerColor = Rite.SilverBlueDeep,
                         activeContentColor = Rite.Silver,

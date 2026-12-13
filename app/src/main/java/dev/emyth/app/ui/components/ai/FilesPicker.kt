@@ -81,6 +81,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 
 @Composable
 internal fun FilesPicker(
@@ -345,7 +346,7 @@ fun FilePickButton(onClick: () -> Unit = {}) {
 }
 
 /** 附件面板里统一的形状：接近直角，只留一点 softening */
-private val FilesShape = RoundedCornerShape(2.dp)
+private val FilesShape = RoundedCornerShape(1.dp)
 
 @Composable
 private fun BigIconTextButton(
@@ -379,16 +380,7 @@ private fun BigIconTextButton(
                         )
                     )
                 )
-                .border(
-                    width = 0.8.dp,
-                    brush = Brush.verticalGradient(
-                        listOf(
-                            Rite.SilverLine.copy(alpha = 0.40f),
-                            Rite.SilverLine.copy(alpha = 0.12f),
-                        )
-                    ),
-                    shape = FilesShape,
-                )
+                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.40f))
                 .padding(horizontal = 30.dp, vertical = 15.dp),
             contentAlignment = Alignment.Center,
         ) {

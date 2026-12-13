@@ -133,7 +133,7 @@ fun IslandChatContent(onClose: () -> Unit) {
                 modifier = Modifier.weight(1f),
                 placeholder = { Text("说点什么…") },
                 maxLines = 3,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(1.dp),
                 colors = TextFieldDefaults.colors(
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
@@ -165,7 +165,7 @@ private fun IslandMessageBubble(message: UIMessage) {
         contentAlignment = if (isUser) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(1.dp),
             color = if (isUser) {
                 Rite.SilverBlueDeep
             } else {

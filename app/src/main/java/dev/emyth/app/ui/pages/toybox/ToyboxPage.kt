@@ -96,7 +96,7 @@ private val TOY_FILE_EXTENSIONS = setOf(
 /** 玩具箱根目录：往这里丢东西，页面自己会看见 */
 private const val TOYBOX_ROOT = "/storage/emulated/0/rikanox"
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 private fun scanToyFiles(): List<File> {
     val root = File(TOYBOX_ROOT)

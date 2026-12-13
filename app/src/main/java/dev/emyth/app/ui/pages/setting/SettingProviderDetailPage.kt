@@ -1055,7 +1055,7 @@ private fun ModelTypeSelector(
     ) {
         ModelType.entries.forEachIndexed { index, type ->
             SegmentedButton(
-                shape = RoundedCornerShape(2.dp),
+                shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                     activeContainerColor = Rite.SilverBlueDeep,
                     activeContentColor = Rite.Silver,
@@ -1101,7 +1101,7 @@ private fun ModelModalitySelector(
             Modality.entries.forEachIndexed { index, modality ->
                 SegmentedButton(
                     checked = modality in inputModalities,
-                    shape = RoundedCornerShape(2.dp),
+                    shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                         activeContainerColor = Rite.SilverBlueDeep,
                         activeContentColor = Rite.Silver,
@@ -1140,7 +1140,7 @@ colors = SegmentedButtonDefaults.colors(
             Modality.entries.forEachIndexed { index, modality ->
                 SegmentedButton(
                     checked = modality in outputModalities,
-                    shape = RoundedCornerShape(2.dp),
+                    shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                         activeContainerColor = Rite.SilverBlueDeep,
                         activeContentColor = Rite.Silver,
@@ -1186,7 +1186,7 @@ fun ModalAbilitySelector(
         ModelAbility.entries.forEachIndexed { index, ability ->
             SegmentedButton(
                 checked = ability in abilities,
-                shape = RoundedCornerShape(2.dp),
+                shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                     activeContainerColor = Rite.SilverBlueDeep,
                     activeContentColor = Rite.Silver,
@@ -1353,7 +1353,7 @@ private fun ModelCard(
         modifier = modifier
     ) {
         RiteCard(
-            shape = RoundedCornerShape(2.dp),
+            shape = RoundedCornerShape(1.dp),
             colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
         ) {
             Row(
@@ -1365,7 +1365,7 @@ private fun ModelCard(
             ) {
                 Surface(
                     color = Rite.Slate,
-                    shape = RoundedCornerShape(2.dp),
+                    shape = RoundedCornerShape(1.dp),
                 ) {
                     AutoAIIcon(
                         name = model.modelId,
@@ -1520,7 +1520,7 @@ private fun ProviderOverrideSettings(
         if (providerOverride != null) {
             RiteCard(
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(2.dp),
+                shape = RoundedCornerShape(1.dp),
                 colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
             ) {
                 Column(

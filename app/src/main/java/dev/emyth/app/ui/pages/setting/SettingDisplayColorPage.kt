@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -184,7 +184,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.chatTextColor?.let { it.toComposeColor() } ?: Color.Gray,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showChatTextColorPicker = true }) { Text("自定义") }
@@ -203,7 +203,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.globalTextColor?.let { it.toComposeColor() } ?: Color.Gray,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showGlobalTextColorPicker = true }) { Text("自定义") }
@@ -223,7 +223,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.userBubbleColor?.let { it.toComposeColor() } ?: Rite.Panel,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showUserBubbleColorPicker = true }) { Text("自定义") }
@@ -243,7 +243,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.assistantBubbleColor?.let { it.toComposeColor() } ?: Rite.Panel,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showAssistantBubbleColorPicker = true }) { Text("自定义") }
@@ -263,7 +263,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.quoteColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.onSurfaceVariant,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showQuoteColorPicker = true }) { Text("自定义") }
@@ -282,7 +282,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.thinkingBubbleColor?.let { it.toComposeColor() } ?: Color.Gray,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showThinkingBubbleColorPicker = true }) { Text("自定义") }
@@ -302,7 +302,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.chatBackgroundColor?.let { it.toComposeColor() } ?: Color.Gray,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showChatBackgroundColorPicker = true }) { Text("自定义") }
@@ -321,7 +321,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.primaryColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.primary,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showPrimaryColorPicker = true }) { Text("自定义") }
@@ -341,7 +341,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                         .size(16.dp)
                                         .background(
                                             displaySetting.inputFieldColor?.let { it.toComposeColor() } ?: Rite.Void,
-                                            CircleShape
+                                            RoundedCornerShape(1.dp)
                                         )
                                 )
                                 TextButton(onClick = { showInputFieldColorPicker = true }) { Text("自定义") }

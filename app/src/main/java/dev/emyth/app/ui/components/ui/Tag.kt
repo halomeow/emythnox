@@ -30,7 +30,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 
-private val TagShape = RoundedCornerShape(2.dp)
+private val TagShape = RoundedCornerShape(1.dp)
 
 enum class TagType {
     DEFAULT,

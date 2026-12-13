@@ -376,7 +376,7 @@ private fun ColorsPage() {
 
 @Composable
 private fun ColorTokenItem(name: String, color: Color) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(1.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -390,7 +390,7 @@ private fun ColorTokenItem(name: String, color: Color) {
             modifier = Modifier
                 .height(40.dp)
                 .weight(1f)
-                .clip(RoundedCornerShape(4.dp))
+                .clip(RoundedCornerShape(1.dp))
                 .background(color)
                 .riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)
         )

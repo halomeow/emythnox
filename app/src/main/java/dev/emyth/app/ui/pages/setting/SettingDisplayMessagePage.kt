@@ -272,7 +272,7 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                     SegmentedButton(
                                         selected = displaySetting.chatFontFamily == family,
                                         onClick = { updateDisplaySetting(displaySetting.copy(chatFontFamily = family)) },
-                                        shape = RoundedCornerShape(2.dp),
+                                        shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                                             activeContainerColor = Rite.SilverBlueDeep,
                                             activeContentColor = Rite.Silver,

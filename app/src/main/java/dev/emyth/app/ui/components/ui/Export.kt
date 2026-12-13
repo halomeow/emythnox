@@ -37,7 +37,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /** 导出方式选择：两条银线账目，不做卡片阴影 */
 @Composable

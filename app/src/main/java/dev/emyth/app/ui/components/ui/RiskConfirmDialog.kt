@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /** 风险确认：与确认框同形，只有确认键用压暗的红 */
 @Composable

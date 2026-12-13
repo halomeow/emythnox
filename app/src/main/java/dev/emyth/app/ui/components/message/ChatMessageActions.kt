@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -77,7 +77,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
@@ -115,7 +114,7 @@ fun ColumnScope.ChatMessageActionButtons(
             imageVector = HugeIcons.Copy01,
             contentDescription = stringResource(R.string.copy),
             modifier = Modifier
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(1.dp))
                 .clickable { context.copyMessageToClipboard(message) }
                 .padding(8.dp)
                 .size(16.dp)
@@ -125,7 +124,7 @@ fun ColumnScope.ChatMessageActionButtons(
             imageVector = HugeIcons.Refresh03,
             contentDescription = stringResource(R.string.regenerate),
             modifier = Modifier
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(1.dp))
                 .clickable {
                     if (message.role == MessageRole.USER) {
                         showRegenerateConfirm = true
@@ -146,7 +145,7 @@ fun ColumnScope.ChatMessageActionButtons(
                 imageVector = if (isSpeaking) HugeIcons.StopCircle else HugeIcons.VolumeHigh,
                 contentDescription = stringResource(R.string.tts),
                 modifier = Modifier
-                    .clip(CircleShape)
+                    .clip(RoundedCornerShape(1.dp))
                     .clickable(
                         enabled = isAvailable,
                         interactionSource = remember { MutableInteractionSource() },
@@ -176,7 +175,7 @@ fun ColumnScope.ChatMessageActionButtons(
                     imageVector = HugeIcons.Translate,
                     contentDescription = stringResource(R.string.translate),
                     modifier = Modifier
-                        .clip(CircleShape)
+                        .clip(RoundedCornerShape(1.dp))
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = LocalIndication.current,
@@ -194,7 +193,7 @@ fun ColumnScope.ChatMessageActionButtons(
             imageVector = HugeIcons.MoreVertical,
             contentDescription = stringResource(R.string.more_options),
             modifier = Modifier
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(1.dp))
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = LocalIndication.current,
@@ -285,7 +284,7 @@ private fun ActionRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(2.dp))
+            .clip(RoundedCornerShape(1.dp))
             .clickable { onClick() }
             .padding(horizontal = 4.dp, vertical = 12.dp),
     ) {
@@ -335,7 +334,7 @@ fun ChatMessageActionsSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = Rite.Float,
         contentColor = Rite.Silver,
-        shape = RoundedCornerShape(2.dp),
+        shape = RoundedCornerShape(1.dp),
         dragHandle = {
             Box(
                 modifier = Modifier

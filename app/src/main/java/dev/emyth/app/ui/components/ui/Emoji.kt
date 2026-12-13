@@ -98,7 +98,7 @@ fun EmojiPicker(
                     .then(if (height == Int.MAX_VALUE) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(height.dp))
                     .background(
                         MaterialTheme.colorScheme.surface,
-                        RoundedCornerShape(12.dp)
+                        RoundedCornerShape(1.dp)
                     )
                     .padding(8.dp)
             ) {
@@ -148,7 +148,7 @@ fun EmojiPicker(
                                         lazyListState.animateScrollToItem(0)
                                     }
                                 }
-                                .clip(RoundedCornerShape(20.dp)),
+                                .clip(RoundedCornerShape(1.dp)),
                             colors = CardDefaults.cardColors(
                                 containerColor = if (isSelected) {
                                     MaterialTheme.colorScheme.primary
@@ -262,7 +262,7 @@ private fun EmojiItem(
                 onClick = onClick,
                 onLongClick = onLongClick
             )
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(1.dp))
             .background(
                 Rite.Slate.copy(
                     alpha = if (hasVariants) 0.5f else 0.3f
@@ -296,7 +296,7 @@ private fun EmojiModifierPicker(
             modifier = Modifier
                 .wrapContentSize()
                 .padding(16.dp),
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(1.dp),
             color = MaterialTheme.colorScheme.surface,
             shadowElevation = 8.dp,
             tonalElevation = 8.dp
@@ -318,7 +318,7 @@ private fun EmojiModifierPicker(
                             modifier = Modifier
                                 .size(48.dp)
                                 .clickable { onEmojiSelected(variant) }
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(1.dp))
                                 .background(Rite.Slate.copy(alpha = 0.3f)),
                             contentAlignment = Alignment.Center
                         ) {

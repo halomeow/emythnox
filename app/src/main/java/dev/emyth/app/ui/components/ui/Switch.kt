@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,6 +37,7 @@ import androidx.compose.foundation.border
 import androidx.compose.material3.SwitchColors
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 
 enum class SwitchSize {
     Small,
@@ -45,7 +45,7 @@ enum class SwitchSize {
     Large
 }
 
-private val SwitchShape = androidx.compose.foundation.shape.RoundedCornerShape(2.dp)
+private val SwitchShape = androidx.compose.foundation.shape.RoundedCornerShape(1.dp)
 
 @Composable
 fun Switch(
@@ -110,11 +110,7 @@ fun Switch(
             .size(width = dimensions.trackWidth, height = dimensions.trackHeight)
             .clip(SwitchShape)
             .background(currentTrackColor)
-            .border(
-                0.8.dp,
-                Rite.SilverLine.copy(alpha = if (checked) 0.45f else 0.18f),
-                SwitchShape,
-            )
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (checked) 0.45f else 0.18f))
             .clickable(
                 enabled = enabled,
                 indication = null,

@@ -55,7 +55,7 @@ class AppLockAccessibilityPromptActivity : ComponentActivity() {
                             fontWeight = FontWeight.Bold
                         )
                         Surface(
-                            shape = RoundedCornerShape(16.dp),
+                            shape = RoundedCornerShape(1.dp),
                             color = Rite.Panel,
                             modifier = Modifier.fillMaxWidth()
                         ) {

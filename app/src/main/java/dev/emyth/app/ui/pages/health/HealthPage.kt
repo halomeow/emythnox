@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -99,7 +98,7 @@ import dev.emyth.app.ui.theme.Rite
  * 脉息：手环里记下的心跳、步数、睡眠，摊成一册脉案。
  * 全直角银线，图表也只用银蓝到银白的层次，不出现饱和红蓝紫。
  */
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /** 图表里的三档银：重（高）、中（均）、轻（低） */
 private val RiteHigh = Color(0xFFDDE4F0)
@@ -672,11 +671,7 @@ private fun RangeKey(label: String, selected: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .clip(SlabShape)
             .background(if (selected) Rite.SilverBlueDeep.copy(alpha = 0.6f) else Color.Transparent)
-            .border(
-                0.8.dp,
-                if (selected) Rite.SilverLine.copy(alpha = 0.45f) else Rite.Outline,
-                SlabShape,
-            )
+            .riteEdgeLine(if (selected) Rite.SilverLine.copy(alpha = 0.45f) else Rite.Outline)
             .clickable(onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 4.dp),
 ) {

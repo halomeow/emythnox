@@ -46,12 +46,12 @@ val LocalMaterialMode = compositionLocalOf { DisplayMaterialMode.FLAT }
 private val AMOLED_DARK_BACKGROUND = Color(0xFF000000)
 
 /**
- * 圣仪形状：全套直角 2dp。
+ * 圣仪形状：全套直角 1dp。
  *
  * 弹窗、底部抽屉、卡片、扩展面板全从这里取形，压掉 Material 默认的大圆角，
  * 各处不再各自写 RoundedCornerShape。
  */
-private val RiteShape = RoundedCornerShape(2.dp)
+private val RiteShape = RoundedCornerShape(1.dp)
 
 private val RiteShapes = Shapes(
     extraSmall = RiteShape,

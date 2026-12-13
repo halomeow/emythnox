@@ -84,7 +84,7 @@ import dev.emyth.app.ui.theme.RiteScrim
  * 通讯簿：所有过境的请求与留言都落在这里，一行一笔账。
  * 直角石板 + 银线 + 等宽字，状态码用银蓝/暗红两色区分好坏。
  */
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

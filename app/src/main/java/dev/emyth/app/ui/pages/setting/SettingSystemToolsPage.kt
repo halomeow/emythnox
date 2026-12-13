@@ -20,7 +20,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -54,7 +54,6 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Camera01
 import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.Location01
-import me.rerere.hugeicons.stroke.Notification02
 import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.BatteryFull
 import me.rerere.hugeicons.stroke.MusicNote03
@@ -66,12 +65,10 @@ import me.rerere.hugeicons.stroke.Megaphone01
 import me.rerere.hugeicons.stroke.Sun02
 import me.rerere.hugeicons.stroke.Speaker01
 import me.rerere.hugeicons.stroke.SmartphoneWifi
-import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.Share05
 import me.rerere.hugeicons.stroke.Image02
 import me.rerere.hugeicons.stroke.FullScreen
 import me.rerere.hugeicons.stroke.Scan
-import me.rerere.hugeicons.stroke.Notification02
 import me.rerere.hugeicons.stroke.HardDrive
 import me.rerere.hugeicons.stroke.SlidersHorizontal
 import me.rerere.hugeicons.stroke.FingerPrint
@@ -729,7 +726,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         Box(
                             modifier = Modifier
                                 .size(28.dp)
-                                .clip(CircleShape)
+                                .clip(RoundedCornerShape(1.dp))
                                 .background(Color(islandColor))
                                 .clickable { showIslandColorPicker = true }
                         )
@@ -1726,7 +1723,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             Box(
                                 modifier = Modifier.size(16.dp).background(
                                     settings.lockChatSetting.lockBackgroundColor?.toComposeColor() ?: Color.Gray,
-                                    CircleShape
+                                    RoundedCornerShape(1.dp)
                                 )
                             )
                             TextButton(onClick = { showLockColorPicker = true }) { Text("自定义") }
@@ -1770,7 +1767,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             Box(
                                 modifier = Modifier.size(16.dp).background(
                                     settings.taskSetting.backgroundColor?.toComposeColor() ?: Color.Gray,
-                                    CircleShape
+                                    RoundedCornerShape(1.dp)
                                 )
                             )
                             TextButton(onClick = { showTaskBgColorPicker = true }) { Text("自定义") }
@@ -1790,7 +1787,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             Box(
                                 modifier = Modifier.size(16.dp).background(
                                     settings.taskSetting.buttonColor?.toComposeColor() ?: Color.Gray,
-                                    CircleShape
+                                    RoundedCornerShape(1.dp)
                                 )
                             )
                             TextButton(onClick = { showTaskBtnColorPicker = true }) { Text("自定义") }
@@ -1810,7 +1807,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             Box(
                                 modifier = Modifier.size(16.dp).background(
                                     settings.taskSetting.countdownColor?.toComposeColor() ?: Color.Gray,
-                                    CircleShape
+                                    RoundedCornerShape(1.dp)
                                 )
                             )
                             TextButton(onClick = { showTaskCdColorPicker = true }) { Text("自定义") }
@@ -1866,7 +1863,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             Box(
                                 modifier = Modifier.size(16.dp).background(
                                     settings.voiceCallSetting.backgroundColor?.toComposeColor() ?: Color(0xFF241A0B),
-                                    CircleShape
+                                    RoundedCornerShape(1.dp)
                                 )
                             )
                             TextButton(onClick = { showVoiceBgColorPicker = true }) { Text("自定义") }
@@ -1950,7 +1947,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             Box(
                                 modifier = Modifier.size(16.dp).background(
                                     settings.voiceCallSetting.subtitleColor?.toComposeColor() ?: Color.White,
-                                    CircleShape
+                                    RoundedCornerShape(1.dp)
                                 )
                             )
                             TextButton(onClick = { showSubtitleColorPicker = true }) { Text("自定义") }

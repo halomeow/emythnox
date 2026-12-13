@@ -577,6 +577,7 @@ private fun ColumnScope.ModelList(
         ) {
             items(providers) { provider ->
                 AssistChip(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         val position = providerPositions[provider.id] ?: 0
                         coroutineScope.launch {

@@ -97,6 +97,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun WorkspaceDetailPage(id: String) {
@@ -515,6 +516,7 @@ private fun AreaSelector(
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(
+            shape = RoundedCornerShape(1.dp),
             border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                 selectedContainerColor = Rite.SilverBlueDeep,
@@ -527,6 +529,7 @@ private fun AreaSelector(
             label = { Text(stringResource(R.string.workspace_detail_area_files)) },
         )
         FilterChip(
+            shape = RoundedCornerShape(1.dp),
             border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                 selectedContainerColor = Rite.SilverBlueDeep,

@@ -121,6 +121,7 @@ import me.rerere.hugeicons.stroke.RepeatOne01
 import me.rerere.hugeicons.stroke.Shuffle
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 
 private val Silver = Color(0xFFEDE7F0)
 private val SilverDim = Color(0xFFA69EAC)
@@ -1011,7 +1012,7 @@ private fun PlaylistStrip(
                 val selected = playlist.id == currentId
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(1.dp))
                         .background(if (selected) Silver.copy(alpha = 0.12f) else Color.Transparent)
                         .combinedClickable(
                             onClick = { onSelect(playlist.id) },
@@ -1197,19 +1198,13 @@ private fun ItemMenu(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(1.dp))
                 .background(
                     Brush.verticalGradient(
                         listOf(Color(0xFF15181F).copy(alpha = 0.98f), Color(0xFF08090C))
                     )
                 )
-                .border(
-                    width = 1.dp,
-                    brush = Brush.verticalGradient(
-                        listOf(SilverLine.copy(alpha = 0.42f), SilverLine.copy(alpha = 0.10f))
-                    ),
-                    shape = RoundedCornerShape(3.dp),
-                )
+                .riteEdgeLine(SilverLine.copy(alpha = 0.42f))
                 .padding(vertical = 16.dp, horizontal = 18.dp),
         ) {
             Column {
@@ -1234,7 +1229,7 @@ private fun ItemMenu(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(1.dp))
                             .clickable {
                                 onDismiss()
                                 run()

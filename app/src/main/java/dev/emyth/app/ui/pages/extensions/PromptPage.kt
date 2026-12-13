@@ -1264,6 +1264,7 @@ private fun RegexInjectionEditDialog(
                 ) {
                     entry.keywords.forEach { keyword ->
                         InputChip(
+                            shape = RoundedCornerShape(1.dp),
                             selected = false,
                             onClick = {},
                             label = { Text(keyword) },
@@ -1401,7 +1402,7 @@ private fun RegexInjectionEditDialog(
  * 圣仪小组件
  * =========================================================================== */
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /** 页首：一线垂银 + 中文大题 + 英文小字 */
 @Composable
@@ -1518,11 +1519,7 @@ private fun RiteKey(
             .background(
                 if (filled) Rite.Panel.copy(alpha = 0.94f) else Color.Transparent
             )
-            .border(
-                0.8.dp,
-                Rite.SilverLine.copy(alpha = if (filled) 0.34f else 0.22f),
-                SlabShape,
-            )
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (filled) 0.34f else 0.22f))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1598,11 +1595,7 @@ private fun RiteToggle(
             .background(
                 if (checked) Rite.SilverBlueDeep.copy(alpha = 0.70f) else Color.Transparent
             )
-            .border(
-                0.8.dp,
-                Rite.SilverLine.copy(alpha = if (checked) 0.55f else 0.18f),
-                SlabShape,
-            )
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (checked) 0.55f else 0.18f))
             .clickable { onCheckedChange(!checked) }
             .padding(2.dp),
     ) {

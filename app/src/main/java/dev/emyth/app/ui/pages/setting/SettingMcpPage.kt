@@ -42,7 +42,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -595,7 +594,7 @@ private fun McpCommonOptionsConfigure(
             ) {
                 transportTypes.forEachIndexed { index, type ->
                     SegmentedButton(
-                        shape = RoundedCornerShape(2.dp),
+                        shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                             activeContainerColor = Rite.SilverBlueDeep,
                             activeContentColor = Rite.Silver,

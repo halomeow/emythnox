@@ -17,7 +17,6 @@ import androidx.core.content.ContextCompat
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,6 +52,7 @@ import dev.emyth.app.ui.activity.VoiceWakeEnrollActivity
 import java.io.File
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /** 语音唤醒设置页（独立入口，不在系统工具里）。 */
 @Composable
@@ -203,7 +203,7 @@ fun VoiceWakeSettingPage() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("字幕颜色", fontSize = 14.sp)
-                    Box(Modifier.size(26.dp).background(subtitleColor.toComposeColor(), CircleShape))
+                    Box(Modifier.size(26.dp).background(subtitleColor.toComposeColor(), RoundedCornerShape(1.dp)))
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(
@@ -212,7 +212,7 @@ fun VoiceWakeSettingPage() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("名称颜色", fontSize = 14.sp)
-                    Box(Modifier.size(26.dp).background(nameColor.toComposeColor(), CircleShape))
+                    Box(Modifier.size(26.dp).background(nameColor.toComposeColor(), RoundedCornerShape(1.dp)))
                 }
             }
         }

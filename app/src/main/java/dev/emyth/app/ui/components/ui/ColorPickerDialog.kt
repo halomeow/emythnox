@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -127,11 +126,11 @@ fun ColorPickerDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
-                    Box(Modifier.size(48.dp).background(defaultColor, CircleShape))
+                    Box(Modifier.size(44.dp).background(defaultColor, RoundedCornerShape(1.dp)))
                     Text("原色", style = MaterialTheme.typography.labelMedium)
                     Spacer(Modifier.weight(1f))
                     Text("当前", style = MaterialTheme.typography.labelMedium)
-                    Box(Modifier.size(48.dp).background(cur, CircleShape))
+                    Box(Modifier.size(44.dp).background(cur, RoundedCornerShape(1.dp)))
                 }
                 SVPicker(hue = hue, sat = sat, v = v) { ns, nv ->
                     sat = ns; v = nv; hex = hsvToHex(hue, ns, nv, a)
@@ -182,7 +181,7 @@ fun ColorPickerDialog(
                         Box(
                             modifier = Modifier
                                 .size(28.dp)
-                                .clip(CircleShape)
+                                .clip(RoundedCornerShape(1.dp))
                                 .background(memColor)
                                 .clickable {
                                     try {
@@ -201,7 +200,7 @@ fun ColorPickerDialog(
                         Box(
                             modifier = Modifier
                                 .size(28.dp)
-                                .clip(CircleShape)
+                                .clip(RoundedCornerShape(1.dp))
                                 .background(Rite.Slate)
                                 .clickable {
                                     try {
@@ -242,7 +241,7 @@ fun ColorPickerDialog(
 @Composable
 private fun SVPicker(hue: Float, sat: Float, v: Float, onColorChanged: (Float, Float) -> Unit) {
     val currentOnColorChanged by rememberUpdatedState(onColorChanged)
-    Box(Modifier.fillMaxWidth().height(200.dp).background(Color.White, RoundedCornerShape(8.dp))) {
+    Box(Modifier.fillMaxWidth().height(200.dp).background(Color.White, RoundedCornerShape(1.dp))) {
         Canvas(
             Modifier
                 .fillMaxWidth()

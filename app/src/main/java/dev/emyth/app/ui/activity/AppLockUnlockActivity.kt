@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -143,7 +142,7 @@ private fun AppLockUnlockScreen(
                 Spacer(Modifier.height(20.dp))
                 if (!lockMessage.isNullOrBlank()) {
                     Surface(
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(1.dp),
                         color = Rite.Panel,
                         modifier = Modifier.padding(horizontal = 8.dp),
                     ) {
@@ -179,13 +178,13 @@ private fun AppIconWithBadge(appIcon: Drawable?, contentDescription: String) {
                 contentDescription = contentDescription,
                 modifier = Modifier
                     .size(72.dp)
-                    .clip(RoundedCornerShape(18.dp)),
+                    .clip(RoundedCornerShape(1.dp)),
             )
         } else {
             Box(
                 modifier = Modifier
                     .size(72.dp)
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(1.dp))
                     .background(Rite.Slate),
                 contentAlignment = Alignment.Center,
             ) { Text(text = "\uD83D\uDCF1", fontSize = 32.sp) }
@@ -196,7 +195,7 @@ private fun AppIconWithBadge(appIcon: Drawable?, contentDescription: String) {
                 .align(Alignment.BottomEnd)
                 .offset(x = 4.dp, y = 4.dp)
                 .size(28.dp)
-                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(1.dp))
                 .riteEdgeLine(MaterialTheme.colorScheme.background),
             contentAlignment = Alignment.Center,
         ) {
@@ -263,7 +262,7 @@ private fun PinUnlockContent(
         // 区块2: 留言气泡 (仅保留气泡本身, 去掉外层标签)
         if (!lockMessage.isNullOrBlank()) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(1.dp),
                 color = Rite.Panel,
                 modifier = Modifier.padding(horizontal = 8.dp),
             ) {

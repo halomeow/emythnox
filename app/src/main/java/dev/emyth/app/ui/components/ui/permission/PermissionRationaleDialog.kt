@@ -56,7 +56,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /**
  * 权限请求说明：一页银线契书。
@@ -213,11 +213,7 @@ private fun SilverKey(
         modifier = modifier
             .clip(SlabShape)
             .background(if (emphasized) Rite.SilverBlueDeep.copy(alpha = 0.5f) else Color.Transparent)
-            .border(
-                0.8.dp,
-                Rite.SilverLine.copy(alpha = if (emphasized) 0.55f else 0.22f),
-                SlabShape,
-            )
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (emphasized) 0.55f else 0.22f))
             .clickable(onClick = onClick)
             .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center,

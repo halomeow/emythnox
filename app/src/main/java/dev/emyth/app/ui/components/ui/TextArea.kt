@@ -330,4 +330,4 @@ private fun FullScreenTextEditor(
     }
 }
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)

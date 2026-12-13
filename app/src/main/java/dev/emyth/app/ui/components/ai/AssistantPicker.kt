@@ -173,6 +173,7 @@ private fun AssistantPickerSheet(
                 ) {
                     items(settings.assistantTags, key = { tag -> tag.id }) { tag ->
                         FilterChip(
+                            shape = RoundedCornerShape(1.dp),
                             border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
                             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Rite.SilverBlueDeep,

@@ -302,7 +302,7 @@ private fun TerminalExtraKey(
         modifier = Modifier
             .background(
                 color = if (selected) Color(0xFF3A6FF7) else Color(0xFF2A2A2A),
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(1.dp),
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 8.dp),

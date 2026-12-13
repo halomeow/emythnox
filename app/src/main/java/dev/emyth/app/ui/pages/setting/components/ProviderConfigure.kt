@@ -62,7 +62,7 @@ fun ProviderConfigure(
             ) {
                 ProviderSetting.Types.forEachIndexed { index, type ->
                     SegmentedButton(
-                        shape = RoundedCornerShape(2.dp),
+                        shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                             activeContainerColor = Rite.SilverBlueDeep,
                             activeContentColor = Rite.Silver,
@@ -432,7 +432,7 @@ private fun ColumnScope.ProviderConfigureClaude(
         ) {
             ClaudePromptCacheTtl.entries.forEachIndexed { index, ttl ->
                 SegmentedButton(
-                    shape = RoundedCornerShape(2.dp),
+                    shape = RoundedCornerShape(1.dp),
 colors = SegmentedButtonDefaults.colors(
                         activeContainerColor = Rite.SilverBlueDeep,
                         activeContentColor = Rite.Silver,

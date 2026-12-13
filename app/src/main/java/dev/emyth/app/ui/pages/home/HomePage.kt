@@ -795,7 +795,7 @@ private fun HomeDialPanel(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(horizontal = 26.dp, vertical = 20.dp)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(1.dp))
                     .background(
                         Brush.verticalGradient(
                             listOf(

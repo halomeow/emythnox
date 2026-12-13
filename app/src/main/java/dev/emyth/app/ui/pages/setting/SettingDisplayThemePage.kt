@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -162,7 +161,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                     ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(1.dp))
                             .clickable { navController.navigate(Screen.SettingTheme) },
                         headlineContent = { Text("自定义主题管理") },
                         supportingContent = { Text("HCT 色彩算法自定义主题") },
@@ -172,7 +171,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(1.dp))
                                 .background(MaterialTheme.colorScheme.surfaceBright)
                         ) {
                             PresetThemeButtonGroup(
@@ -220,7 +219,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(1.dp))
                                 .background(MaterialTheme.colorScheme.surfaceBright)
                                 .padding(12.dp)
                         ) {
@@ -304,7 +303,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                     ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(4.dp))
+                            .clip(RoundedCornerShape(1.dp))
                             .clickable {
                                 updateDisplaySetting(
                                     displaySetting.copy(
@@ -333,7 +332,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                     ListItem(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(4.dp)),
+                            .clip(RoundedCornerShape(1.dp)),
                         headlineContent = { Text("界面实时渲染") },
                         supportingContent = { Text("为玻璃界面启用实时背景渲染") },
                         trailingContent = {
@@ -351,7 +350,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                         ListItem(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(4.dp)),
+                                .clip(RoundedCornerShape(1.dp)),
                             headlineContent = { Text("聊天气泡实时模糊") },
                             supportingContent = { Text("为聊天气泡实时渲染背景模糊") },
                             trailingContent = {
@@ -368,7 +367,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                         ListItem(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(4.dp)),
+                                .clip(RoundedCornerShape(1.dp)),
                             headlineContent = { Text("模糊强度") },
                             supportingContent = {
                                 Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -406,7 +405,7 @@ private fun ThemePackList(
     ListItem(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(4.dp))
+            .clip(RoundedCornerShape(1.dp))
             .clickable { onSelect(null) },
         headlineContent = { Text("不使用主题包") },
         supportingContent = { Text("只使用预设主题 / 自定义主题") },
@@ -426,13 +425,13 @@ private fun ThemePackList(
         ListItem(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(4.dp))
+                .clip(RoundedCornerShape(1.dp))
                 .clickable { onSelect(pack.id) },
             leadingContent = {
                 Box(
                     modifier = Modifier
                         .size(24.dp)
-                        .clip(CircleShape)
+                        .clip(RoundedCornerShape(1.dp))
                         .background(pack.primary?.let { Color(it) } ?: MaterialTheme.colorScheme.primary)
                 )
             },

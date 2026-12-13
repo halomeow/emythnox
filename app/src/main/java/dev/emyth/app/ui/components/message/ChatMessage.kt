@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Icon
@@ -678,7 +677,7 @@ private fun MessagePartsBlock(
                                 context.startActivity(chooserIndent)
                             },
                             modifier = Modifier,
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(1.dp),
                         ) {
                             Box(modifier = Modifier.size(72.dp), contentAlignment = Alignment.Center) {
                                 Icon(HugeIcons.Video01, null)
@@ -704,7 +703,7 @@ private fun MessagePartsBlock(
                             Box(
                                 modifier = Modifier
                                     .size(72.dp)
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(1.dp))
                                     .background(Rite.Slate)
                                     .shimmer(isLoading = true)
                             )
@@ -713,7 +712,7 @@ private fun MessagePartsBlock(
                                 model = part.url,
                                 contentDescription = null,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(1.dp))
                                     .height(72.dp)
                             )
                         }
@@ -733,12 +732,8 @@ private fun MessagePartsBlock(
                                 val chooserIndent = Intent.createChooser(intent, null)
                                 context.startActivity(chooserIndent)
                             },
-                            modifier = Modifier.border(
-                                0.8.dp,
-                                Rite.SilverLine.copy(alpha = 0.22f),
-                                RoundedCornerShape(2.dp),
-                            ),
-                            shape = RoundedCornerShape(2.dp),
+                            modifier = Modifier.riteEdgeLine(Rite.SilverLine.copy(alpha = 0.22f)),
+                            shape = RoundedCornerShape(1.dp),
                             color = Rite.Slate
                         ) {
                             ProvideTextStyle(MaterialTheme.typography.labelSmall) {
@@ -1341,7 +1336,7 @@ internal fun AudioPlayerBubble(url: String) {
  
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(1.dp))
             .background(Rite.Panel)
             .padding(start = 4.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1350,7 +1345,7 @@ internal fun AudioPlayerBubble(url: String) {
         Box(
             modifier = Modifier
                 .size(36.dp)
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(1.dp))
                 .background(MaterialTheme.colorScheme.primary)
                 .clickable {
                     if (isPlaying) {
@@ -1469,7 +1464,7 @@ internal fun VoiceMessageBubble(
     }
  
     Surface(
-        shape = RoundedCornerShape(2.dp),
+        shape = RoundedCornerShape(1.dp),
         color = if (isUser) Rite.Panel else Rite.Slate,
         border = BorderStroke(
             0.8.dp,

@@ -463,7 +463,7 @@ private fun HighlightCodeActions(
                     lineHeight = 11.sp,
                     color = iconTint,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(1.dp))
                         .onClick { onExportExcel() }
                         .padding(horizontal = 6.dp, vertical = 4.dp)
                 )
@@ -474,7 +474,7 @@ private fun HighlightCodeActions(
                 contentDescription = stringResource(id = R.string.chat_page_save),
                 tint = iconTint,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(1.dp))
                     .onClick {
                         val fileName = if (language.contains(".") || language.contains("/")) {
                             // 语言标签是文件名或路径（如 MainActivity.kt, src/main.py）
@@ -531,7 +531,7 @@ private fun HighlightCodeActions(
                 contentDescription = stringResource(id = R.string.code_block_copy),
                 tint = iconTint,
                 modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(1.dp))
                     .onClick {
                         scope.launch {
                             clipboardManager.setClipEntry(ClipEntry(ClipData.newPlainText("code", code)))
@@ -548,7 +548,7 @@ private fun HighlightCodeActions(
                     contentDescription = if (previewMode) "Code" else stringResource(id = R.string.code_block_preview),
                     tint = iconTint,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(1.dp))
                         .onClick {
                             onTogglePreviewMode()
                         }
@@ -563,7 +563,7 @@ private fun HighlightCodeActions(
                     contentDescription = stringResource(id = R.string.code_block_preview),
                     tint = iconTint,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(1.dp))
                         .onClick {
                             val content = buildCodePreviewHtml(code = code, language = resolvedLanguage)
                             navController.navigate(Screen.WebView(content = content.base64Encode()))
@@ -594,7 +594,7 @@ private fun CodeBlockPreview(
 
     WebView(
         state = state,
-        modifier = modifier.clip(RoundedCornerShape(4.dp)),
+        modifier = modifier.clip(RoundedCornerShape(1.dp)),
     )
 }
 

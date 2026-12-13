@@ -141,7 +141,7 @@ import dev.emyth.app.ui.theme.Rite
  *
  * 通篇直角石板、0.8dp 银线、衬线字，不出现任何 Material 圆角与实心主色块。
  */
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -654,11 +654,7 @@ private fun SessionRow(
             .fillMaxWidth()
             .clip(SlabShape)
             .background(if (selected) Rite.SilverBlueDeep.copy(alpha = 0.42f) else Color.Transparent)
-            .border(
-                0.8.dp,
-                if (selected) Rite.SilverLine.copy(alpha = 0.28f) else Color.Transparent,
-                SlabShape,
-            )
+            .riteEdgeLine(if (selected) Rite.SilverLine.copy(alpha = 0.28f) else Color.Transparent)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(start = 0.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -774,11 +770,7 @@ private fun MessageSlab(
                 .background(
                     if (isUser) Rite.SilverBlueDeep.copy(alpha = 0.34f) else Rite.Slate.copy(alpha = 0.78f)
                 )
-                .border(
-                    0.8.dp,
-                    if (isUser) Rite.SilverBlue.copy(alpha = 0.30f) else Rite.SilverLine.copy(alpha = 0.16f),
-                    SlabShape,
-                )
+                .riteEdgeLine(if (isUser) Rite.SilverBlue.copy(alpha = 0.30f) else Rite.SilverLine.copy(alpha = 0.16f))
                 .padding(horizontal = 13.dp, vertical = 10.dp),
         ) {
             Text(
@@ -1132,11 +1124,7 @@ private fun SendKey(canSend: Boolean, sending: Boolean, onSend: () -> Unit) {
             .size(42.dp)
             .clip(SlabShape)
             .background(Rite.SilverBlueDeep.copy(alpha = 0.32f))
-            .border(
-                0.8.dp,
-                Rite.SilverLine.copy(alpha = if (canSend) 0.22f + glow * 0.42f else 0.12f),
-                SlabShape,
-            )
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (canSend) 0.22f + glow * 0.42f else 0.12f))
             .combinedClickable(enabled = canSend, onClick = onSend),
         contentAlignment = Alignment.Center,
     ) {
@@ -1383,11 +1371,7 @@ private fun RiteSquareKey(
         modifier = Modifier
             .size(34.dp)
             .clip(SlabShape)
-            .border(
-                0.8.dp,
-                Rite.SilverLine.copy(alpha = if (enabled) 0.26f else 0.10f),
-                SlabShape,
-            )
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (enabled) 0.26f else 0.10f))
             .combinedClickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -1441,11 +1425,7 @@ private fun RiteCheck(checked: Boolean, onClick: () -> Unit) {
             .size(15.dp)
             .clip(SlabShape)
             .background(if (checked) Rite.SilverBlueDeep else Color.Transparent)
-            .border(
-                0.8.dp,
-                if (checked) Rite.SilverLine else Rite.Outline,
-                SlabShape,
-            )
+            .riteEdgeLine(if (checked) Rite.SilverLine else Rite.Outline)
             .combinedClickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

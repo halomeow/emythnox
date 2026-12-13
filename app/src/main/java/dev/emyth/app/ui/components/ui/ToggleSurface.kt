@@ -22,7 +22,7 @@ import dev.emyth.app.ui.theme.Rite
 fun ToggleSurface(
     checked: Boolean,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(2.dp),
+    shape: Shape = RoundedCornerShape(1.dp),
     onClick: () -> Unit = {},
     content: @Composable () -> Unit
 ) {

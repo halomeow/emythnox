@@ -118,7 +118,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /**
  * 伴生：住在 App 里的那些本体。
@@ -557,11 +557,7 @@ private fun CompanionTags(
                             if (selected) Rite.SilverBlueDeep.copy(alpha = 0.55f)
                             else Color.Transparent
                         )
-                        .border(
-                            0.8.dp,
-                            Rite.SilverLine.copy(alpha = if (selected) 0.50f else 0.16f),
-                            SlabShape,
-                        )
+                        .riteEdgeLine(Rite.SilverLine.copy(alpha = if (selected) 0.50f else 0.16f))
                         .clickable {
                                 onUpdateSelectedTagIds(
                                 if (selected) selectedTagIds - tag.id else selectedTagIds + tag.id

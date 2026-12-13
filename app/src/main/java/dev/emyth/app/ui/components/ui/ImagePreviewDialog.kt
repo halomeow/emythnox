@@ -95,7 +95,7 @@ fun ImagePreviewDialog(
                     .padding(bottom = 34.dp)
                     .graphicsLayer { alpha = breathe }
                     .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.5f))
-                    .background(Rite.Ink.copy(alpha = 0.72f), RoundedCornerShape(2.dp))
+                    .background(Rite.Ink.copy(alpha = 0.72f), RoundedCornerShape(1.dp))
                     .padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)

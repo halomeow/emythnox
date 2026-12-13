@@ -75,7 +75,7 @@ fun ShareSheet(
             },
             containerColor = Rite.Float,
             contentColor = Rite.Silver,
-            shape = RoundedCornerShape(2.dp),
+            shape = RoundedCornerShape(1.dp),
             dragHandle = {
                 Box(
                     modifier = Modifier
@@ -161,7 +161,7 @@ fun ShareSheet(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(1.dp))
                         .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.35f))
                         .background(Rite.Ink)
                         .padding(10.dp)
@@ -175,7 +175,7 @@ fun ShareSheet(
                 QRCode(
                     value = state.currentProvider?.encodeForShare() ?: "",
                     modifier = Modifier
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(1.dp))
                         .fillMaxWidth()
                         .aspectRatio(1f)
                 )

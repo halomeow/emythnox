@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.InputChip
@@ -90,7 +89,7 @@ fun TagsInput(
             shape = RoundedCornerShape(1.dp),
             tonalElevation = 2.dp,
             modifier = Modifier
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(1.dp))
                 .clickable { showAddDialog = true }) {
             Icon(
                 imageVector = HugeIcons.Add01,
@@ -136,6 +135,7 @@ fun TagsInput(
                     ) {
                         unselectedTags.forEach { tag ->
                             InputChip(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = {
                                     onValueChange(value + tag.id, tags)
                                     showAddDialog = false

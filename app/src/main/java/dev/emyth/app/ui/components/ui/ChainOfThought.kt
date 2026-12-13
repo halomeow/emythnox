@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
@@ -161,7 +160,7 @@ fun <T> ChainOfThought(
                                     Modifier
                                 }
                             )
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(1.dp))
                             .clickable { expanded = !expanded }
                             .padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -472,11 +471,11 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                     .then(
                         if (onClick != null) {
                             Modifier
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(1.dp))
                                 .clickable { onClick() }
                         } else if (hasContent) {
                             Modifier
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(1.dp))
                                 .clickable { onExpandedChange(!expanded) }
                         } else {
                             Modifier

@@ -36,7 +36,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -318,7 +317,7 @@ private fun ImageGenScreen(
                             modifier = Modifier
                                 .weight(1f)
                                 .aspectRatio(1f)
-                                .clip(RoundedCornerShape(8.dp))
+                                .clip(RoundedCornerShape(1.dp))
                                 .clickable { showPreview = true },
                             contentScale = ContentScale.Crop
                         )
@@ -631,7 +630,7 @@ private fun ReferenceImagesRow(
         images.forEach { image ->
             Surface(
                 modifier = Modifier.size(56.dp),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(1.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
                 color = Rite.Panel,
             ) {
@@ -906,6 +905,7 @@ private fun SettingsBottomSheet(
                 ) {
                     ImageAspectRatio.entries.forEach { ratio ->
                         FilterChip(
+                            shape = RoundedCornerShape(1.dp),
                             border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
                             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Rite.SilverBlueDeep,

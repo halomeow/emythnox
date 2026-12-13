@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 
 @Composable
 fun ListSelectableItem(
@@ -46,13 +47,9 @@ fun ListSelectableItem(
                     .size(16.dp)
                     .background(
                         if (checked) Rite.SilverBlueDeep else Color.Transparent,
-                        RoundedCornerShape(2.dp)
+                        RoundedCornerShape(1.dp)
                     )
-                    .border(
-                        0.8.dp,
-                        if (checked) Rite.SilverLine else Rite.Outline,
-                        RoundedCornerShape(2.dp)
-                    )
+                    .riteEdgeLine(if (checked) Rite.SilverLine.copy(alpha = 0.85f) else Rite.Outline)
                     .clickable { onSelectChange(key) },
                 contentAlignment = Alignment.Center
             ) {

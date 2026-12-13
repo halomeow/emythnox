@@ -79,7 +79,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /**
  * 我的文件：App 内部收下的上传件（不是 rikanox 那些实物）。
@@ -296,11 +296,7 @@ private fun FilesHeader(
                             if (selected) Rite.SilverBlueDeep.copy(alpha = 0.55f)
                             else Color.Transparent
                         )
-                        .border(
-                            0.8.dp,
-                            Rite.SilverLine.copy(alpha = if (selected) 0.50f else 0.16f),
-                            SlabShape,
-                        )
+                        .riteEdgeLine(Rite.SilverLine.copy(alpha = if (selected) 0.50f else 0.16f))
                         .clickable { onFolderSelected(folder) }
                         .padding(horizontal = 11.dp, vertical = 5.dp),
                 ) {

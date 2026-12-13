@@ -120,4 +120,4 @@ fun <T> Select(
     }
 }
 
-private val SlabShape = androidx.compose.foundation.shape.RoundedCornerShape(2.dp)
+private val SlabShape = androidx.compose.foundation.shape.RoundedCornerShape(1.dp)

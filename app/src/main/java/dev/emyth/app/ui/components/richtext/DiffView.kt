@@ -75,7 +75,7 @@ fun DiffView(
 
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(1.dp))
             .background(Rite.Ink)
             .horizontalScroll(rememberScrollState())
             .width(IntrinsicSize.Max)

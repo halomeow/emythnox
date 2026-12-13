@@ -88,7 +88,7 @@ import dev.emyth.app.ui.theme.Rite
  * 数簿：把一年里聊过的日子点成一页星图，下面几行是账目。
  * 全直角银线石板，衬线字，热力格从暗银到银白。
  */
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -437,11 +437,7 @@ private fun HeatmapCell(alpha: Float, sizeDp: Int) {
             .size(sizeDp.dp)
             .clip(SlabShape)
             .background(color)
-            .border(
-                0.5.dp,
-                Rite.SilverLine.copy(alpha = if (alpha > 0f) 0.10f else 0.05f),
-                SlabShape,
-            )
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (alpha > 0f) 0.10f else 0.05f), 0.5.dp)
     )
 }
 

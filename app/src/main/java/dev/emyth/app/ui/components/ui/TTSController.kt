@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -101,7 +100,7 @@ private fun TelegramVoiceBar(
     val buffering = playbackState.status == PlaybackStatus.Buffering
 
     Surface(
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(1.dp),
         color = Rite.Panel,
         tonalElevation = 2.dp,
         shadowElevation = 4.dp,
@@ -117,7 +116,7 @@ private fun TelegramVoiceBar(
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(CircleShape)
+                    .clip(RoundedCornerShape(1.dp))
                     .background(MaterialTheme.colorScheme.primary)
                     .clickable {
                         when (playbackState.status) {

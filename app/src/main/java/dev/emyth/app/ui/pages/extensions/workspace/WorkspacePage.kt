@@ -109,7 +109,7 @@ import me.rerere.hugeicons.stroke.Zap
  * 下面一列是要长期留着的工房（workspace：独立文件区 + 独立 shell）。
  * 全部直角银线石板，不出现任何 Material 大圆角与实心主色按钮。
  */
-private val SlabShape = RoundedCornerShape(2.dp)
+private val SlabShape = RoundedCornerShape(1.dp)
 
 /** 一件匠作：名字、英文小字、图标、去哪 */
 private data class Atelier(
