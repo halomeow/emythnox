@@ -82,6 +82,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontFamily
@@ -941,75 +942,82 @@ private fun DrawerActions(
     navController: Navigator,
     drawerItemAlpha: Float = 1f,
 ) {
-    Column {
-        // 搜索入口
-        Surface(
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        // 搜索入口：一条银线 + 细字，不再是白圆角卡片
+        RiteEntryRow(
+            label = stringResource(R.string.chat_page_search_chats),
+            alpha = drawerItemAlpha,
             onClick = { navController.navigate(Screen.MessageSearch) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            shape = MaterialTheme.shapes.medium,
-            color = LocalThemeTokens.current.drawerItem?.let { Color(it).copy(alpha = drawerItemAlpha) }
-                ?: MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = drawerItemAlpha),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Icon(
-                    imageVector = HugeIcons.Search01,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = LocalThemeTokens.current.drawerText?.let { Color(it) }
-                        ?: MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = stringResource(R.string.chat_page_search_chats),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = LocalThemeTokens.current.drawerText?.let { Color(it) }
-                        ?: MaterialTheme.colorScheme.onSurface,
-                )
-            }
+        ) { tint, modifier ->
+            Icon(
+                imageVector = HugeIcons.Search01,
+                contentDescription = null,
+                modifier = modifier.size(15.dp),
+                tint = tint,
+            )
         }
-
-        // 历史记录入口
-        Surface(
+        RiteEntryRow(
+            label = stringResource(R.string.chat_page_history),
+            alpha = drawerItemAlpha,
             onClick = { navController.navigate(Screen.History) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            shape = MaterialTheme.shapes.medium,
-            color = LocalThemeTokens.current.drawerItem?.let { Color(it).copy(alpha = drawerItemAlpha) }
-                ?: MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = drawerItemAlpha),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Icon(
-                    imageVector = HugeIcons.TransactionHistory,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                    tint = LocalThemeTokens.current.drawerText?.let { Color(it) }
-                        ?: MaterialTheme.colorScheme.onSurface,
-                )
-                Text(
-                    text = stringResource(R.string.chat_page_history),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = LocalThemeTokens.current.drawerText?.let { Color(it) }
-                        ?: MaterialTheme.colorScheme.onSurface,
-                )
-            }
+        ) { tint, modifier ->
+            Icon(
+                imageVector = HugeIcons.TransactionHistory,
+                contentDescription = null,
+                modifier = modifier.size(15.dp),
+                tint = tint,
+            )
         }
     }
 }
 
+/**
+ * 侧栏里的一行入口：左边一条竖向银渐变，右边衬线标签。
+ * 没有底色、没有圆角，和列表项、分隔线同一套视觉。
+ */
+@Composable
+private fun RiteEntryRow(
+    label: String,
+    alpha: Float,
+    onClick: () -> Unit,
+    icon: @Composable (Color, Modifier) -> Unit,
+) {
+    val lineColor = Rite.SilverLine.copy(alpha = 0.40f * alpha)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .riteClickableRow(onClick)
+            .padding(vertical = 9.dp, horizontal = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(15.dp)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, lineColor, Color.Transparent)))
+        )
+        icon(silverAlpha(0.92f * alpha), Modifier)
+        Text(
+            text = label,
+            fontFamily = FontFamily.Serif,
+            fontSize = 13.sp,
+            letterSpacing = 2.sp,
+            color = silverAlpha(0.92f * alpha),
+        )
+    }
+}
+
+/** 点击 + 水波纹都不带，只保留轻触反馈 */
+private fun Modifier.riteClickableRow(onClick: () -> Unit): Modifier =
+    this.then(androidx.compose.foundation.clickable(onClick = onClick))
+
+private fun silverAlpha(a: Float): Color = Rite.Silver.copy(alpha = a.coerceIn(0f, 1f))
 @Composable
 private fun DrawerAction(
     modifier: Modifier = Modifier,

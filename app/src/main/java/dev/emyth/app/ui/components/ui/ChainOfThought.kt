@@ -67,6 +67,13 @@ import me.rerere.hugeicons.stroke.ArrowUp01
 import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.Sparkles
 import dev.emyth.app.R
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
+import dev.emyth.app.ui.theme.Rite
 
 private val LocalCardColor = staticCompositionLocalOf { Color.White }
 
@@ -83,6 +90,7 @@ private val LocalCardColor = staticCompositionLocalOf { Color.White }
  * @param steps 需要渲染的步骤数据列表
  * @param collapsedVisibleCount 折叠时保留可见的尾部步骤数
  * @param collapsedAdaptiveWidth 是否在折叠态下使用内容自适应宽度
+ * @param thinking 是否仍在思考；为 true 时折叠头的小飞蛾会持续轻扇
  * @param content 每个步骤的具体 UI，由 [ChainOfThoughtScope] 提供步骤构建能力
  */
 @Composable
@@ -94,6 +102,7 @@ fun <T> ChainOfThought(
     steps: List<T>,
     collapsedVisibleCount: Int = 2,
     collapsedAdaptiveWidth: Boolean = false,
+    thinking: Boolean = false,
     content: @Composable ChainOfThoughtScope.(T) -> Unit
 ) {
     val settings = LocalSettings.current
@@ -160,11 +169,10 @@ fun <T> ChainOfThought(
                         modifier = Modifier.width(24.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
-                            contentDescription = null,
-                            modifier = Modifier.size(13.dp),
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                        ButterflyMark(
+                            thinking = thinking,
+                            expanded = expanded,
+                            modifier = Modifier.size(15.dp),
                         )
                     }
 
@@ -180,13 +188,13 @@ fun <T> ChainOfThought(
                         },
                         style = MaterialTheme.typography.labelSmall,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 1.2.sp,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                        letterSpacing = 1.6.sp,
+                        color = Rite.SilverDim.copy(alpha = 0.8f),
                     )
                 }
             }
 
-            val lineColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
+            val lineColor = Rite.SilverLine.copy(alpha = 0.32f)
             val scope = remember { ChainOfThoughtScopeImpl() }
             Box(
                 modifier = Modifier.drawBehind {
@@ -211,6 +219,55 @@ fun <T> ChainOfThought(
 }
 
 /**
+ * 折叠头上的小飞蛾。
+ *
+ * [thinking] 为 true 时翅膀持续轻扇、身体左右微摆，用来指示「正在思考」；
+ * 为 false 时收拢到固定静止角度，展开态朝上、折叠态朝下，停在那里不动。
+ */
+@Composable
+private fun ButterflyMark(
+    thinking: Boolean,
+    expanded: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val transition = rememberInfiniteTransition(label = "cot-moth")
+    val flutter by transition.animateFloat(
+        initialValue = 0.5f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1080, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "cot-moth-flutter",
+    )
+    val sway by transition.animateFloat(
+        initialValue = -8f,
+        targetValue = 8f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1900, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "cot-moth-sway",
+    )
+    val targetScale = if (thinking) flutter else if (expanded) 1f else 0.9f
+    val targetAngle = if (thinking) sway else if (expanded) -16f else 10f
+    val scaleX by animateFloatAsState(targetScale, tween(260), label = "cot-moth-scale")
+    val angle by animateFloatAsState(targetAngle, tween(420), label = "cot-moth-angle")
+
+    Image(
+        painter = painterResource(R.drawable.home_moth),
+        contentDescription = null,
+        colorFilter = ColorFilter.tint(
+            Rite.Silver.copy(alpha = if (thinking) 0.94f else 0.62f)
+        ),
+        modifier = modifier.graphicsLayer {
+            this.scaleX = scaleX
+            rotationZ = angle
+        },
+    )
+}
+
+/**
  * 一条会缓慢流动的银色虚线。
  *
  * [flowing] 为 true 时用无限动画推 phase，虚线的亮段会沿着横轴往前跑；
@@ -218,7 +275,7 @@ fun <T> ChainOfThought(
  */
 @Composable
 private fun FlowDashedRule(flowing: Boolean, modifier: Modifier = Modifier) {
-    val color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.30f)
+    val color = Rite.SilverLine.copy(alpha = 0.6f)
     if (!flowing) {
         Box(
             modifier = modifier

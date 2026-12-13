@@ -64,6 +64,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
@@ -133,7 +134,7 @@ fun ColumnScope.ConversationList(
                     style = MaterialTheme.typography.bodyMedium,
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                    color = Rite.SilverDim.copy(alpha = 0.55f),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 20.dp)
@@ -209,7 +210,7 @@ private fun DateHeaderItem(
             fontFamily = FontFamily.Serif,
             fontWeight = FontWeight.Normal,
             letterSpacing = 3.sp,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            color = Rite.SilverDim.copy(alpha = 0.62f)
         )
         SilverSeparator(
             modifier = Modifier
@@ -234,7 +235,7 @@ private fun PinnedHeader(
                 imageVector = HugeIcons.Pin,
                 contentDescription = null,
                 modifier = Modifier.size(11.dp),
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f)
+                tint = Rite.SilverDim.copy(alpha = 0.62f)
             )
             Spacer(Modifier.size(7.dp))
             Text(
@@ -243,7 +244,7 @@ private fun PinnedHeader(
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Normal,
                 letterSpacing = 3.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                color = Rite.SilverDim.copy(alpha = 0.62f)
             )
         }
         SilverSeparator(
@@ -312,7 +313,7 @@ private fun ConversationItem(
                 modifier = Modifier
                     .width(1.dp)
                     .height(if (selected) 14.dp else 0.dp)
-                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f))
+                    .background(Rite.SilverLine.copy(alpha = 0.85f))
             )
             Spacer(Modifier.width(if (selected) 8.dp else 9.dp))
             Text(
@@ -322,9 +323,9 @@ private fun ConversationItem(
                 fontFamily = FontFamily.Serif,
                 letterSpacing = 1.6.sp,
                 fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(
-                    alpha = if (selected) 0.92f else 0.62f
-                ),
+                // 银质感：选中是亮银，未选是压暗的银灰，不再读出 Material 的灰
+                color = if (selected) Rite.Silver else Rite.SilverDim.copy(alpha = 0.86f),
+                fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
             )
             Spacer(Modifier.weight(1f))
 
@@ -334,14 +335,14 @@ private fun ConversationItem(
                     imageVector = HugeIcons.Pin,
                     contentDescription = "Pinned",
                     modifier = Modifier.size(10.dp),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
+                    tint = Rite.SilverDim.copy(alpha = 0.55f)
                 )
             }
             AnimatedVisibility(loading) {
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(MaterialTheme.extendColors.green6)
+                        .background(Rite.SilverBlue)
                         .size(4.dp)
                         .semantics {
                             contentDescription = "Loading"

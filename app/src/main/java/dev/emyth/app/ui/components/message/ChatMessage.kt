@@ -486,6 +486,7 @@ private fun MessagePartsBlock(
                         modifier = Modifier.animateContentSize(),
                         steps = block.steps,
                         collapsedAdaptiveWidth = isReasoningOnlyBlock,
+                        thinking = loading,
                     ) { step ->
                         when (step) {
                             is ThinkingStep.HumanThoughtStep -> {
@@ -1225,16 +1226,18 @@ private fun FlowText(
         )
     }
 
-    // 衬线体 + 略大一号：用户显式选了别的字体时不覆盖，尊重设置
+    // 衬线体 + 收半号：Material 的默认字号在这套银底上偏大偏现代，压到 0.94 倍；
+    // 用户显式选了别的字体时只收字号，不覆盖字体
     val display = LocalDisplaySettings.current
-    val base = LocalTextStyle.current
+    val body = LocalTextStyle.current
+    val base = body.copy(
+        fontSize = body.fontSize * 0.94f,
+        lineHeight = body.lineHeight * 0.97f,
+        letterSpacing = 0.3.sp,
+    )
     val bodyStyle = when (display.chatFontFamily) {
         ChatFontFamily.CUSTOM -> base
-        else -> base.copy(
-            fontFamily = FontFamily.Serif,
-            fontSize = base.fontSize * 1.04f,
-            lineHeight = base.lineHeight * 1.04f,
-        )
+        else -> base.copy(fontFamily = FontFamily.Serif)
     }
 
     Row(
