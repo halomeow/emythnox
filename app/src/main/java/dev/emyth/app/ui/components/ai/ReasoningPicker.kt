@@ -50,6 +50,10 @@ import dev.emyth.app.ui.components.ui.icons.ReasoningHigh
 import dev.emyth.app.ui.components.ui.icons.ReasoningLow
 import dev.emyth.app.ui.components.ui.icons.ReasoningMedium
 import kotlin.math.roundToInt
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 private val levels = ReasoningLevel.entries
 private val levelCount = levels.size
@@ -108,6 +112,10 @@ fun ReasoningPicker(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
+        dragHandle = { RiteSheetHandle() },
     ) {
         Column(
             modifier = Modifier

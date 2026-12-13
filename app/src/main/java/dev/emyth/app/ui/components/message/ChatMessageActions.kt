@@ -83,6 +83,7 @@ import dev.emyth.app.utils.copyMessageToClipboard
 import dev.emyth.app.utils.extractQuotedContentAsText
 import dev.emyth.app.utils.toLocalString
 import java.util.Locale
+import dev.emyth.app.ui.theme.RiteScrim
 
 @Composable
 fun ColumnScope.ChatMessageActionButtons(
@@ -343,7 +344,8 @@ fun ChatMessageActionsSheet(
                     .height(1.dp)
                     .background(Rite.SilverLine.copy(alpha = 0.42f))
             )
-        }
+        },
+        scrimColor = RiteScrim,
     ) {
         Column(
             modifier = Modifier

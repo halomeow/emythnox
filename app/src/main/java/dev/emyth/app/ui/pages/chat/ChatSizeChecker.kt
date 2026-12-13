@@ -19,6 +19,8 @@ import androidx.compose.ui.res.stringResource
 import me.rerere.ai.core.MessageRole
 import dev.emyth.app.R
 import dev.emyth.app.data.model.Conversation
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 // 消息节点数量警告阈值
 const val MESSAGE_NODE_WARNING_THRESHOLD = 768
@@ -86,6 +88,8 @@ fun ConversationSizeWarningDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.confirm))
             }
-        }
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }

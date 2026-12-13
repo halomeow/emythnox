@@ -148,6 +148,8 @@ import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.VoiceFavoriteItem
 import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteScrim
 
 private object ToolNames {
     const val MEMORY = "memory_tool"
@@ -763,6 +765,7 @@ private fun ToolCallPreviewSheet(
                 )
             }
         },
+        scrimColor = RiteScrim,
     )
 }
 
@@ -1427,7 +1430,9 @@ private fun ToolDenyReasonDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(android.R.string.cancel))
             }
-        }
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 

@@ -66,6 +66,9 @@ import dev.emyth.app.ui.theme.RikkahubTheme
 import dev.emyth.app.utils.CrashHandler
 import org.koin.android.ext.android.inject
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 class SafeModeActivity : ComponentActivity() {
     private val settingsStore by inject<SettingsStore>()
@@ -192,6 +195,10 @@ private fun AssistantPickerSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
+        dragHandle = { RiteSheetHandle() },
     ) {
         Column(
             modifier = Modifier

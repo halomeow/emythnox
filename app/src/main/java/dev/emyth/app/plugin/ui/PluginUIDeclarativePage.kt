@@ -98,6 +98,10 @@ import me.rerere.document.PdfParser
 import org.json.JSONObject
 import java.io.File
 import java.util.Base64
+import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
  
 private const val TAG = "PluginUIDeclarative"
  
@@ -474,7 +478,9 @@ fun PluginUIDeclarativePage(
             },
             dismissButton = {
                 TextButton(onClick = { confirmAction = null }) { Text("取消") }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }
@@ -888,7 +894,11 @@ private fun DialogFormSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
  
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState,
+    shape = RiteSheetShape,
+    containerColor = Rite.Panel,
+    scrimColor = RiteScrim,
+    dragHandle = { RiteSheetHandle() }, ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

@@ -56,6 +56,9 @@ import dev.emyth.app.data.repository.WorkspaceRepository
 import me.rerere.workspace.WorkspaceStorageArea
 import org.koin.compose.koinInject
 import java.io.File
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 private const val DEFAULT_VISIBLE_COUNT = 3
 private val WORKSPACE_FILE_TOOL_NAMES = setOf("workspace_write_file", "workspace_edit_file")
@@ -168,6 +171,10 @@ internal fun EditedFilesList(
         ModalBottomSheet(
             onDismissRequest = { selectedPath = null },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Column(
                 modifier = Modifier

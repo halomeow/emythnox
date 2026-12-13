@@ -122,6 +122,10 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import java.io.File
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun ImageGenPage(
@@ -207,7 +211,9 @@ private fun CancelDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.imggen_page_cancel))
             }
-        }
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 
@@ -501,7 +507,11 @@ private fun ReferenceSlotSheet(
     var slotName by remember { mutableStateOf("") }
     val toaster = LocalToaster.current
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss,
+    shape = RiteSheetShape,
+    containerColor = Rite.Panel,
+    scrimColor = RiteScrim,
+    dragHandle = { RiteSheetHandle() }, ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -827,7 +837,10 @@ private fun SettingsBottomSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        dragHandle = { BottomSheetDefaults.DragHandle() }
+        dragHandle = { BottomSheetDefaults.DragHandle() },
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
     ) {
         Column(
             modifier = Modifier

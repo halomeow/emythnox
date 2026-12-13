@@ -52,6 +52,8 @@ import dev.emyth.app.workflow.repository.WorkflowRepository.Loaded
 import org.koin.androidx.compose.koinViewModel
 import java.time.Duration
 import java.time.Instant
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
@@ -74,6 +76,8 @@ fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
             confirmButton = {
                 TextButton(onClick = { showHowItWorks = false }) { Text("知道了") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 

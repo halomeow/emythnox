@@ -104,6 +104,7 @@ import dev.emyth.app.utils.openUrl
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SettingPage(vm: SettingVM = koinViewModel()) {
@@ -135,6 +136,8 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     Text(stringResource(R.string.setting_page_sponsor_alert_dismiss))
                 }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 

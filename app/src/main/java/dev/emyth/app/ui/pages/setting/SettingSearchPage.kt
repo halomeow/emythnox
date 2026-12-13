@@ -76,6 +76,7 @@ import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.reflect.full.primaryConstructor
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
@@ -284,7 +285,8 @@ private fun AddProviderDialog(
             TextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
-        }
+        },
+        shape = RitePanelShape,
     )
 }
 

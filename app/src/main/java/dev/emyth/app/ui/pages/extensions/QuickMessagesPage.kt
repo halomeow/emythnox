@@ -58,6 +58,8 @@ import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun QuickMessagesPage(vm: QuickMessagesVM = koinViewModel()) {
@@ -309,5 +311,7 @@ private fun EditQuickMessageDialog(
                 Text(stringResource(R.string.cancel))
             }
         },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }

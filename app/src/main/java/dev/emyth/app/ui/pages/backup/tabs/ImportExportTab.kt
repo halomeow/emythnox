@@ -48,6 +48,8 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun ImportExportTab(
@@ -358,6 +360,8 @@ fun ImportExportTab(
                     Text(stringResource(R.string.confirm))
                 }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 

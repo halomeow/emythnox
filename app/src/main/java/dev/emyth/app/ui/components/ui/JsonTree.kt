@@ -47,6 +47,10 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowRight01
 import dev.emyth.app.ui.theme.JetbrainsMono
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun JsonTree(
@@ -69,7 +73,11 @@ fun JsonTree(
     selectedString?.let { content ->
         ModalBottomSheet(
             onDismissRequest = { selectedString = null },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Text(
                 text = content,

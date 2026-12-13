@@ -199,11 +199,21 @@ object CustomColors {
         }
 
     val cardColors: CardColors
-        @Composable get() = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer)
+        @Composable get() = CardDefaults.cardColors(
+            containerColor = Color.Transparent,
+            contentColor = colorScheme.onSurface,
+        )
 
     val cardColorsOnSurfaceContainer: CardColors
-        @Composable get() = CardDefaults.cardColors(containerColor = colorScheme.surfaceBright)
+        @Composable get() = CardDefaults.cardColors(
+            containerColor = Color.Transparent,
+            contentColor = colorScheme.onSurface,
+        )
 
     val listItemColors: ListItemColors
-        @Composable get() = ListItemDefaults.colors(containerColor = colorScheme.surfaceBright)
+        @Composable get() = ListItemDefaults.colors(
+            containerColor = Color.Transparent,
+            headlineColor = colorScheme.onSurface,
+            supportingColor = colorScheme.onSurfaceVariant,
+        )
 }

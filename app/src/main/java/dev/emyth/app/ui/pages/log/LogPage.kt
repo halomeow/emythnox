@@ -69,6 +69,7 @@ import me.rerere.common.android.LogEntry
 import me.rerere.common.android.Logging
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Delete01
+import dev.emyth.app.ui.theme.RiteScrim
 
 /**
  * 通讯簿：所有过境的请求与留言都落在这里，一行一笔账。
@@ -262,6 +263,7 @@ private fun UnifiedLogList(logs: List<LogEntry>, modifier: Modifier = Modifier) 
                     )
                 }
             },
+            scrimColor = RiteScrim,
         ) {
             RequestLogDetail(log)
         }

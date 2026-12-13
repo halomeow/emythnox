@@ -66,6 +66,8 @@ import dev.emyth.app.ui.theme.PresetThemes
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private val themeJson = Json {
     ignoreUnknownKeys = true
@@ -231,7 +233,9 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     editingTheme = null
                 }) { Text("保存") }
             },
-            dismissButton = { TextButton(onClick = { editingTheme = null }) { Text("取消") } }
+            dismissButton = { TextButton(onClick = { editingTheme = null }) { Text("取消") } },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -289,7 +293,9 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     }
                 }) { Text("导入") }
             },
-            dismissButton = { TextButton(onClick = { showImportDialog = false }) { Text("取消") } }
+            dismissButton = { TextButton(onClick = { showImportDialog = false }) { Text("取消") } },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }

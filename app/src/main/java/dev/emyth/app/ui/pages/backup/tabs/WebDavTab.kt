@@ -72,6 +72,10 @@ import dev.emyth.app.utils.onLoading
 import dev.emyth.app.utils.onSuccess
 import dev.emyth.app.utils.toLocalDateTime
 import java.time.Instant
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun WebDavTab(
@@ -317,6 +321,10 @@ fun WebDavTab(
             sheetState = rememberModalBottomSheetState(
                 skipPartiallyExpanded = true
             ),
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Column(
                 modifier = Modifier

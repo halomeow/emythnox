@@ -65,6 +65,7 @@ import org.koin.androidx.compose.koinViewModel
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SearchPage(vm: SearchVM = koinViewModel()) {
@@ -96,7 +97,9 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
                 TextButton(onClick = { showRebuildDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 

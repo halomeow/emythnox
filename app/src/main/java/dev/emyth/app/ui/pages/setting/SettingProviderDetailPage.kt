@@ -143,6 +143,10 @@ import org.koin.compose.koinInject
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
@@ -376,7 +380,9 @@ private fun SettingProviderConfigPage(
                 ) {
                     Text(stringResource(R.string.delete))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }
@@ -792,7 +798,10 @@ private fun AddModelButton(
                     ) {
                         Icon(HugeIcons.ArrowDown01, null)
                     }
-                }
+                },
+                shape = RiteSheetShape,
+                containerColor = Rite.Panel,
+                scrimColor = RiteScrim,
             ) {
                 Column(
                     modifier = Modifier
@@ -861,6 +870,10 @@ private fun ModelPicker(
         ModalBottomSheet(
             onDismissRequest = { showModal = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             var filterText by remember { mutableStateOf("") }
             val filterKeywords = filterText.split(" ").filter { it.isNotBlank() }
@@ -1224,6 +1237,9 @@ private fun ModelCard(
                 sheetState = sheetState,
                 sheetGesturesEnabled = false,
                 dragHandle = null,
+                shape = RiteSheetShape,
+                containerColor = Rite.Panel,
+                scrimColor = RiteScrim,
             ) {
                 Column(
                     modifier = Modifier
@@ -1566,7 +1582,11 @@ private fun ProviderOverrideSettings(
                     showProviderConfig = false
                     editingProvider = null
                 },
-                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+                sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                shape = RiteSheetShape,
+                containerColor = Rite.Panel,
+                scrimColor = RiteScrim,
+                dragHandle = { RiteSheetHandle() },
             ) {
                 var internalProvider by remember(editingProvider) { mutableStateOf(editingProvider!!) }
 

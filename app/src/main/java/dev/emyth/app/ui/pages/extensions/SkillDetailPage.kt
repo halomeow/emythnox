@@ -64,6 +64,8 @@ import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SkillDetailPage(skillName: String) {
@@ -324,6 +326,8 @@ private fun EditFileDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 
@@ -380,5 +384,7 @@ private fun AddFileDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }

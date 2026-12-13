@@ -51,6 +51,7 @@ import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,7 +79,9 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 TextButton(onClick = { showClearConfirm = false }) {
                     Text("取消")
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 

@@ -60,6 +60,7 @@ import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.LocalDarkMode
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private const val TAG = "MiniAppPage"
 
@@ -280,7 +281,9 @@ fun MiniAppPage(
                         Text(data.buttons.getOrNull(1)?.text ?: "取消")
                     }
                 }
-            } else null
+            } else null,
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -317,7 +320,9 @@ fun MiniAppPage(
                 TextButton(onClick = { alertMessage = null }) {
                     Text("确定")
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 

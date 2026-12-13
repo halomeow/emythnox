@@ -120,6 +120,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private const val CHAT_BACKGROUND_MAX_DIM = 1440
 
@@ -839,7 +840,9 @@ private fun TopBar(
                 ) {
                     Text(stringResource(R.string.chat_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }

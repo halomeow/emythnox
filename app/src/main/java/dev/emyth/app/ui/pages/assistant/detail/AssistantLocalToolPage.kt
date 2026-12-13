@@ -81,6 +81,9 @@ import java.io.File
 import org.koin.androidx.compose.koinViewModel
 import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.core.parameter.parametersOf
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun AssistantLocalToolPage(id: String) {
@@ -519,7 +522,11 @@ private fun ReferenceSlotSheet(
         }
     }
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
+    ModalBottomSheet(onDismissRequest = onDismiss,
+    shape = RiteSheetShape,
+    containerColor = Rite.Panel,
+    scrimColor = RiteScrim,
+    dragHandle = { RiteSheetHandle() }, ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(12.dp),

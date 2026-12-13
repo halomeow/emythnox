@@ -47,6 +47,9 @@ import dev.emyth.app.ui.components.webview.WebView
 import dev.emyth.app.ui.components.webview.rememberWebViewState
 import dev.emyth.app.ui.theme.JetbrainsMono
 import dev.emyth.app.utils.base64Decode
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -154,7 +157,11 @@ fun WebViewPage(url: String, content: String) {
     if (showConsoleSheet) {
         ModalBottomSheet(
             onDismissRequest = { showConsoleSheet = false },
-            sheetState = sheetState
+            sheetState = sheetState,
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Column(
                 modifier = Modifier

@@ -60,6 +60,9 @@ import dev.emyth.app.ui.components.ui.Tag
 import dev.emyth.app.ui.components.ui.TagType
 import dev.emyth.app.ui.components.ui.ToggleSurface
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun McpPickerButton(
@@ -121,7 +124,11 @@ fun McpPickerButton(
     if (showMcpPicker) {
         ModalBottomSheet(
             onDismissRequest = { showMcpPicker = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Column(
                 modifier = Modifier.Companion
@@ -231,7 +238,11 @@ private fun McpPickerSheet(
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
+        dragHandle = { RiteSheetHandle() },
     ) {
         Column(
             modifier = Modifier

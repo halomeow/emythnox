@@ -40,6 +40,9 @@ import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Copy01
 import dev.emyth.app.R
 import dev.emyth.app.utils.copyMessageToClipboard
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun ChatMessageCopySheet(
@@ -52,6 +55,9 @@ fun ChatMessageCopySheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         sheetGesturesEnabled = false,
         dragHandle = null,
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
     ) {
         Column(
             modifier = Modifier

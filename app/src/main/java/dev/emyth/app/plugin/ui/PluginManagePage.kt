@@ -78,6 +78,7 @@ import dev.emyth.app.plugin.model.PluginFolder
 import dev.emyth.app.plugin.model.PluginInfo
 import dev.emyth.app.ui.components.ui.RiskConfirmDialog
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private const val TAG = "PluginManagePage"
 
@@ -212,7 +213,9 @@ fun PluginManagePage(
                 TextButton(onClick = { viewModel.cancelImportPreview() }) {
                     Text("取消")
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -324,7 +327,9 @@ fun PluginManagePage(
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteFolderConfirm = null }) { Text("取消") }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }
@@ -565,7 +570,9 @@ internal fun PluginCard(
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) { Text("取消") }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }
@@ -597,7 +604,9 @@ private fun CreateFolderDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text("取消") }
-        }
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 
@@ -634,7 +643,9 @@ private fun RenameFolderDialog(
                 }
                 TextButton(onClick = onDismiss) { Text("取消") }
             }
-        }
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 

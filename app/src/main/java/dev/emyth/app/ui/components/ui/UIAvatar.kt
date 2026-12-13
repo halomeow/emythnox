@@ -59,6 +59,7 @@ import dev.emyth.app.data.model.Avatar
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.rememberAvatarShape
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun TextAvatar(
@@ -261,7 +262,9 @@ fun UIAvatar(
                 ) {
                     Text(stringResource(id = R.string.avatar_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -302,7 +305,9 @@ fun UIAvatar(
                 ) {
                     Text(stringResource(id = R.string.avatar_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }

@@ -67,6 +67,7 @@ import dev.emyth.app.utils.navigateToChatPage
 import dev.emyth.app.utils.plus
 import dev.emyth.app.utils.toLocalDateTime
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun HistoryPage(vm: HistoryVM = koinViewModel()) {
@@ -174,7 +175,9 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
                 ) {
                     Text(stringResource(R.string.history_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }

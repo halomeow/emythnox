@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Job
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.ui.RabbitLoadingIndicator
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 fun CompressContextDialog(
@@ -196,6 +197,7 @@ fun CompressContextDialog(
                     Text(stringResource(R.string.cancel))
                 }
             }
-        }
+        },
+        containerColor = Rite.Panel,
     )
 }

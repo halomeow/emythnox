@@ -60,6 +60,9 @@ import dev.emyth.app.ui.components.ui.UIAvatar
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.rememberAssistantState
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun AssistantPicker(
@@ -145,6 +148,10 @@ private fun AssistantPickerSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
+        dragHandle = { RiteSheetHandle() },
     ) {
         Column(
             modifier = Modifier

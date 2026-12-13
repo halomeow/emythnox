@@ -54,6 +54,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private const val TAG = "ColorPickerDialog"
 private const val MEMORY_PREFS = "color_picker_memory"
@@ -221,7 +222,9 @@ fun ColorPickerDialog(
                 }) { Text("确认") }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } }
+        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 

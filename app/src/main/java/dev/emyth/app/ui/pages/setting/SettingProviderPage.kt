@@ -96,6 +96,7 @@ import sh.calvin.reorderable.rememberReorderableLazyStaggeredGridState
 import java.util.Locale
 import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
@@ -385,7 +386,8 @@ private fun ImportProviderButton(
                         style = MaterialTheme.typography.labelLarge
                     )
                 }
-            }
+            },
+            containerColor = Rite.Panel,
         )
     }
 }
@@ -519,6 +521,8 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
                     Text(stringResource(R.string.cancel))
                 }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }

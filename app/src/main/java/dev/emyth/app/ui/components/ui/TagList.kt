@@ -42,6 +42,8 @@ import me.rerere.hugeicons.stroke.Cancel01
 import dev.emyth.app.R
 import dev.emyth.app.data.model.Tag
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun TagsInput(
@@ -210,6 +212,8 @@ fun TagsInput(
                 }) {
                 Text(stringResource(R.string.cancel))
             }
-        })
+        },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel, )
     }
 }

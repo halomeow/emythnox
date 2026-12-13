@@ -62,6 +62,8 @@ import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
@@ -426,6 +428,8 @@ private fun ExternalMemoryEditDialog(
             TextButton(onClick = onDismiss) {
                 Text("取消")
             }
-        }
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }

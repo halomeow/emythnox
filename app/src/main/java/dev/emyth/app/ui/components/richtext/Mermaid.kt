@@ -52,6 +52,9 @@ import dev.emyth.app.ui.theme.LocalDarkMode
 import dev.emyth.app.utils.escapeHtml
 import dev.emyth.app.utils.exportImage
 import dev.emyth.app.utils.toCssHex
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 private val mermaidHeightCache = CacheBuilder.newBuilder()
     .maximumSize(100)
@@ -197,7 +200,10 @@ fun Mermaid(
             },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             sheetGesturesEnabled = false,
-            dragHandle = {}
+            dragHandle = {},
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
         ) {
             Column(
                 modifier = Modifier

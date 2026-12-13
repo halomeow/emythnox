@@ -72,6 +72,7 @@ import dev.emyth.app.ui.theme.CustomColors
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun AssistantMemoryPage(id: String) {
@@ -189,7 +190,9 @@ private fun AssistantMemoryContent(
                 ) {
                     Text(stringResource(R.string.assistant_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -464,7 +467,9 @@ private fun ExternalMemoryPickerDialog(
             TextButton(onClick = onDismiss) {
                 Text("取消")
             }
-        }
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 

@@ -51,6 +51,7 @@ import dev.emyth.app.workflow.model.WorkflowAction
 import dev.emyth.app.workflow.model.WorkflowRun
 import dev.emyth.app.workflow.repository.WorkflowRepository.Loaded
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun WorkflowDetailScreen(
@@ -111,6 +112,8 @@ fun WorkflowDetailScreen(
             dismissButton = {
                 TextButton(onClick = { showDeleteConfirm = false }) { Text("取消") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 

@@ -69,6 +69,7 @@ import kotlin.time.toJavaInstant
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Download01
+import dev.emyth.app.ui.theme.RiteScrim
 
 private val SlabShape = RoundedCornerShape(2.dp)
 
@@ -183,6 +184,7 @@ fun UpdateCard(vm: ChatVM) {
                         )
                     }
                 },
+                scrimColor = RiteScrim,
             ) {
                 Column(
                     modifier = Modifier

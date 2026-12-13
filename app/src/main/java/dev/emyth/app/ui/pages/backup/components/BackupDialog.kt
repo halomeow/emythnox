@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import dev.emyth.app.R
 import kotlin.system.exitProcess
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun BackupDialog() {
@@ -29,5 +31,7 @@ fun BackupDialog() {
                 Text(stringResource(R.string.backup_page_restart_app))
             }
         },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }

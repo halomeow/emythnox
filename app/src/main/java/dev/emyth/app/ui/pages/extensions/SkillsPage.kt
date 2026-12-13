@@ -67,6 +67,8 @@ import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SkillsPage() {
@@ -329,6 +331,8 @@ private fun AddSkillDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }
 
@@ -389,5 +393,7 @@ private fun ImportSkillDialog(
         dismissButton = {
             TextButton(onClick = onDismiss, enabled = !loading) { Text(stringResource(R.string.cancel)) }
         },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
     )
 }

@@ -52,6 +52,11 @@ import dev.emyth.app.ui.components.ai.ModelSelector
 import dev.emyth.app.ui.theme.extendColors
 import dev.emyth.app.utils.UiState
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun ProviderConnectionTester(
@@ -204,7 +209,9 @@ fun ProviderConnectionTester(
                 ) {
                     Text(stringResource(R.string.setting_provider_page_test))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }
@@ -274,6 +281,10 @@ private fun TestResultItem(
         ModalBottomSheet(
             onDismissRequest = { showErrorSheet = false },
             sheetState = sheetState,
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Column(
                 modifier = Modifier

@@ -59,6 +59,9 @@ import me.rerere.hugeicons.stroke.LanguageCircle
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.richtext.MarkdownBlock
 import java.util.Locale
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun LanguageSelectionDialog(
@@ -101,6 +104,10 @@ fun LanguageSelectionDialog(
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
+        dragHandle = { RiteSheetHandle() },
     ) {
         Column(
             modifier = Modifier

@@ -140,6 +140,10 @@ import dev.emyth.app.utils.toDp
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun ChatDrawerContent(
@@ -528,7 +532,9 @@ fun ChatDrawerContent(
                 ) {
                     Text(stringResource(R.string.chat_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -550,7 +556,11 @@ fun ChatDrawerContent(
                 showMoveToFolderSheet = false
                 conversationToMoveFolder = null
             },
-            sheetState = folderSheetState
+            sheetState = folderSheetState,
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Column(
                 modifier = Modifier
@@ -661,7 +671,9 @@ fun ChatDrawerContent(
                 TextButton(onClick = { showCreateFolderDialog = false }) {
                     Text(stringResource(R.string.chat_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -692,7 +704,9 @@ fun ChatDrawerContent(
                 TextButton(onClick = { folderToRename = null }) {
                     Text(stringResource(R.string.chat_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -723,7 +737,9 @@ fun ChatDrawerContent(
                 TextButton(onClick = { conversationToRename = null }) {
                     Text(stringResource(R.string.chat_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -749,7 +765,9 @@ fun ChatDrawerContent(
                 TextButton(onClick = { folderToDelete = null }) {
                     Text(stringResource(R.string.chat_page_cancel))
                 }
-            }
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -760,7 +778,11 @@ fun ChatDrawerContent(
                 showMoveToAssistantSheet = false
                 conversationToMove = null
             },
-            sheetState = bottomSheetState
+            sheetState = bottomSheetState,
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
         ) {
             Column(
                 modifier = Modifier

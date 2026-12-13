@@ -28,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import dev.emyth.app.data.themeshare.ThemeShareCodec
 import dev.emyth.app.data.themeshare.ThemeShareRepository
 import kotlinx.coroutines.launch
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 /** 主题分享：导出分享码 + 导入分享码。 */
 @Composable
@@ -83,6 +85,8 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
             dismissButton = {
                 TextButton(onClick = { showExport = false }) { Text("关闭") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 
@@ -112,6 +116,8 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
             dismissButton = {
                 TextButton(onClick = { showImport = false }) { Text("取消") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }

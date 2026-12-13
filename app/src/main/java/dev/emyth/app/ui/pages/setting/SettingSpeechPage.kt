@@ -91,6 +91,8 @@ import me.rerere.tts.provider.TTSProviderSetting
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
@@ -188,7 +190,10 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
             sheetState = bottomSheetState,
             dragHandle = {
                 BottomSheetDefaults.DragHandle()
-            }
+            },
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
         ) {
             Column(
                 modifier = Modifier
@@ -251,7 +256,10 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
             sheetState = bottomSheetState,
             dragHandle = {
                 BottomSheetDefaults.DragHandle()
-            }
+            },
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
         ) {
             Column(
                 modifier = Modifier
@@ -485,7 +493,10 @@ private fun AddTTSProviderButton(onAdd: (TTSProviderSetting) -> Unit) {
             sheetState = bottomSheetState,
             dragHandle = {
                 BottomSheetDefaults.DragHandle()
-            }
+            },
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
         ) {
             Column(
                 modifier = Modifier
@@ -603,7 +614,10 @@ private fun AddASRProviderButton(onAdd: (ASRProviderSetting) -> Unit) {
             sheetState = bottomSheetState,
             dragHandle = {
                 BottomSheetDefaults.DragHandle()
-            }
+            },
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
         ) {
             Column(
                 modifier = Modifier

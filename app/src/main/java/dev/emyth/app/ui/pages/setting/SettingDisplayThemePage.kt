@@ -63,6 +63,8 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.Tick01
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
@@ -461,6 +463,8 @@ private fun ThemePackList(
             dismissButton = {
                 TextButton(onClick = { pendingDelete = null }) { Text("取消") }
             },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
         )
     }
 }

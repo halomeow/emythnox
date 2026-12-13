@@ -50,6 +50,7 @@ import me.rerere.hugeicons.stroke.Share03
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.utils.JsonInstant
 import kotlin.io.encoding.Base64
+import dev.emyth.app.ui.theme.RiteScrim
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -87,7 +88,8 @@ fun ShareSheet(
                     )
                 }
             },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            scrimColor = RiteScrim,
         ) {
             Column(
                 modifier = Modifier

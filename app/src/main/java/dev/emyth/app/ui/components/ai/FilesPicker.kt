@@ -78,6 +78,9 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.LocalProviders
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.hooks.ChatInputState
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
 
 @Composable
 internal fun FilesPicker(
@@ -233,6 +236,10 @@ private fun InjectionQuickConfigSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
+        shape = RiteSheetShape,
+        containerColor = Rite.Panel,
+        scrimColor = RiteScrim,
+        dragHandle = { RiteSheetHandle() },
     ) {
         Column(
             modifier = Modifier
