@@ -39,7 +39,6 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -49,6 +48,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -155,8 +155,16 @@ fun WorkspaceDetailPage(id: String) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text(state.workspace?.name ?: stringResource(R.string.workspace_page_title)) },
+            TopAppBar(
+                title = {
+                    Text(
+                        text = state.workspace?.name ?: stringResource(R.string.workspace_page_title),
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 14.sp,
+                        letterSpacing = 2.5.sp,
+                    )
+                },
                 navigationIcon = { BackButton() },
                 actions = {
                     IconButton(onClick = { vm.refreshFiles() }) {
@@ -170,7 +178,6 @@ fun WorkspaceDetailPage(id: String) {
                         }
                     }
                 },
-                scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
@@ -197,7 +204,7 @@ fun WorkspaceDetailPage(id: String) {
                 }
             }
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor,
     ) { innerPadding ->
         HorizontalPager(

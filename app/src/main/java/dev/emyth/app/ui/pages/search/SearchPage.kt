@@ -34,7 +34,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -82,7 +84,15 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
     if (showRebuildDialog) {
         AlertDialog(
             onDismissRequest = { showRebuildDialog = false },
-            title = { Text(stringResource(R.string.search_page_rebuild_index)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.search_page_rebuild_index),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text(stringResource(R.string.search_page_rebuild_index_desc)) },
             confirmButton = {
                 TextButton(
@@ -106,9 +116,17 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
+            TopAppBar(
                 navigationIcon = { BackButton() },
-                title = { Text(stringResource(R.string.search_page_title)) },
+                title = {
+                    Text(
+                        text = stringResource(R.string.search_page_title),
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 14.sp,
+                        letterSpacing = 2.5.sp,
+                    )
+                },
                 actions = {
                     IconButton(
                         onClick = { showRebuildDialog = true },
@@ -120,11 +138,10 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
                         )
                     }
                 },
-                scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor,
     ) { contentPadding ->
         Column(

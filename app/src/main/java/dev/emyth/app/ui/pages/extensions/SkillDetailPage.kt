@@ -24,13 +24,14 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -84,10 +85,15 @@ fun SkillDetailPage(skillName: String) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text(skillName) },
+            TopAppBar(
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    skillName
+                ) },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
@@ -96,7 +102,7 @@ fun SkillDetailPage(skillName: String) {
                 Icon(Lucide.Plus, contentDescription = null)
             }
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor,
     ) { innerPadding ->
         Column(
@@ -309,7 +315,13 @@ private fun EditFileDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(skillFile.relativePath, fontFamily = FontFamily.Monospace) },
+        title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    skillFile.relativePath, fontFamily = FontFamily.Monospace
+                ) },
         text = {
             OutlinedTextField(
                 value = content,
@@ -344,7 +356,15 @@ private fun AddFileDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.skill_detail_page_new_file)) },
+        title = {
+            Text(
+                text = stringResource(R.string.skill_detail_page_new_file),
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 2.5.sp,
+            )
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(

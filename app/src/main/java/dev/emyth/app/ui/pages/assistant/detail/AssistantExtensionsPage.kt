@@ -13,11 +13,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,14 +57,21 @@ fun AssistantExtensionsPage(id: String) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text(stringResource(R.string.assistant_extensions_page_title)) },
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.assistant_extensions_page_title),
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 14.sp,
+                        letterSpacing = 2.5.sp,
+                    )
+                },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor,
     ) { innerPadding ->
         Column(

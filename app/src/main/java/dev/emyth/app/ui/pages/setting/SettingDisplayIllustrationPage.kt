@@ -24,13 +24,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -123,14 +125,19 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text("插图素材") },
+            TopAppBar(
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "插图素材"
+                ) },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 colors = CustomColors.topBarColors
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor
     ) { contentPadding ->
         LazyColumn(
@@ -142,7 +149,13 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text("输入框背景") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "输入框背景"
+                ) },
                 ) {
                     item(
                         headlineContent = { Text("自定义输入框背景图") },
@@ -174,7 +187,13 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text("侧边栏背景") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "侧边栏背景"
+                ) },
                 ) {
                     item(
                         headlineContent = { Text("自定义侧边栏背景图") },
@@ -206,7 +225,13 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text("气泡背景") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "气泡背景"
+                ) },
                 ) {
                     item(
                         headlineContent = { Text("气泡圆角(0=直角)") },
@@ -253,7 +278,13 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text("主题分享") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "主题分享"
+                ) },
                 ) {
                     item {
                         ThemeShareSection(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
@@ -265,7 +296,13 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text("头像挂件") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "头像挂件"
+                ) },
                 ) {
                     // ===== 头像大小 =====
                     item(

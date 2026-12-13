@@ -343,7 +343,15 @@ fun ImportExportTab(
     deepSeekImportResult?.let { result ->
         AlertDialog(
             onDismissRequest = { deepSeekImportResult = null },
-            title = { Text(stringResource(R.string.backup_page_import_deepseek_complete)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.backup_page_import_deepseek_complete),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 Text(
                     stringResource(

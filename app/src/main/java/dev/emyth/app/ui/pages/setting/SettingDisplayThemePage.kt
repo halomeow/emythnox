@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,6 +32,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Alignment
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -102,14 +104,19 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text("主题外观") },
+            TopAppBar(
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "主题外观"
+                ) },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 colors = CustomColors.topBarColors
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor
     ) { contentPadding ->
         LazyColumn(
@@ -459,7 +466,13 @@ private fun ThemePackList(
     pendingDelete?.let { pack ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("删除主题包") },
+            title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "删除主题包"
+                ) },
             text = { Text("确定删除「${pack.name.ifBlank { pack.shortId() }}」吗？") },
             confirmButton = {
                 TextButton(onClick = {

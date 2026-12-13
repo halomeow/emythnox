@@ -1096,11 +1096,11 @@ private fun BubbleSurface(
     }
     val shape = when (cornerStyle) {
         BubbleCornerStyle.ASYMMETRIC -> if (isUser) {
-            RoundedCornerShape(cornerRadius, 4.dp, cornerRadius, cornerRadius)
+            RoundedCornerShape(1.dp, 1.dp, 3.dp, 1.dp)
         } else {
-            RoundedCornerShape(4.dp, cornerRadius, cornerRadius, cornerRadius)
+            RoundedCornerShape(3.dp, 1.dp, 1.dp, 1.dp)
         }
-        BubbleCornerStyle.SYMMETRIC -> RoundedCornerShape(cornerRadius)
+        BubbleCornerStyle.SYMMETRIC -> RoundedCornerShape(1.dp)
     }
     if (materialMode == DisplayMaterialMode.TRANSLUCENT) {
         // 磨砂玻璃 = kyant backdrop 液态玻璃

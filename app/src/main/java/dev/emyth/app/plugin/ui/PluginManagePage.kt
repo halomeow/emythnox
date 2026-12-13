@@ -48,6 +48,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -170,7 +172,15 @@ fun PluginManagePage(
         val manifest = pending.manifest
         AlertDialog(
             onDismissRequest = { viewModel.cancelImportPreview() },
-            title = { Text("确认安装插件") },
+            title = {
+                Text(
+                    text = "确认安装插件",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("插件名称: ${manifest.name}")
@@ -223,7 +233,15 @@ fun PluginManagePage(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("插件管理") },
+                title = {
+                    Text(
+                        text = "插件管理",
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 14.sp,
+                        letterSpacing = 2.5.sp,
+                    )
+                },
                 actions = {
                     if (hasStoragePermission.value) {
                         IconButton(onClick = { viewModel.refreshPlugins() }) {
@@ -308,7 +326,15 @@ fun PluginManagePage(
         val count = plugins.count { it.folderId == folder.id }
         AlertDialog(
             onDismissRequest = { showDeleteFolderConfirm = null },
-            title = { Text("删除文件夹") },
+            title = {
+                Text(
+                    text = "删除文件夹",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 Text(
                     if (count > 0) {
@@ -563,7 +589,15 @@ internal fun PluginCard(
     if (showDeleteConfirm) {
         AlertDialog(
             onDismissRequest = { showDeleteConfirm = false },
-            title = { Text("确认删除") },
+            title = {
+                Text(
+                    text = "确认删除",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text("确定要删除插件 \"${plugin.manifest.name}\" 吗？此操作不可撤销。") },
             confirmButton = {
                 TextButton(onClick = { onDelete(); showDeleteConfirm = false }) {
@@ -587,7 +621,15 @@ private fun CreateFolderDialog(
     var folderName by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("新建文件夹") },
+        title = {
+            Text(
+                text = "新建文件夹",
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 2.5.sp,
+            )
+        },
         text = {
             OutlinedTextField(
                 value = folderName,
@@ -623,7 +665,15 @@ private fun RenameFolderDialog(
     var folderName by remember(folder.id) { mutableStateOf(folder.name) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("编辑文件夹") },
+        title = {
+            Text(
+                text = "编辑文件夹",
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 2.5.sp,
+            )
+        },
         text = {
             OutlinedTextField(
                 value = folderName,

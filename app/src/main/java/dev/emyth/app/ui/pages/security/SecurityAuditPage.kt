@@ -23,11 +23,13 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,7 +66,13 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
     if (showClearConfirm) {
         AlertDialog(
             onDismissRequest = { showClearConfirm = false },
-            title = { Text("清空日志") },
+            title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "清空日志"
+                ) },
             text = { Text("确定要删除所有安全审计日志吗？此操作不可恢复。") },
             confirmButton = {
                 TextButton(
@@ -88,10 +96,15 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text("安全审计日志") },
+            TopAppBar(
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "安全审计日志"
+                ) },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 actions = {
                     IconButton(onClick = { showClearConfirm = true }) {
                         Icon(HugeIcons.Delete01, contentDescription = "清空日志")
@@ -100,7 +113,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 colors = CustomColors.topBarColors
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor
     ) { innerPadding ->
         if (logs.isEmpty()) {

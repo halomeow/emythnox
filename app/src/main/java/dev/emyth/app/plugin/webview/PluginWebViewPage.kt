@@ -39,6 +39,9 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -435,7 +438,15 @@ fun PluginWebViewPage(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(pluginInfo?.manifest?.name ?: "\u63D2\u4EF6\u7BA1\u7406") },
+                title = {
+                    Text(
+                        text = pluginInfo?.manifest?.name ?: "\u63D2\u4EF6\u7BA1\u7406",
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 14.sp,
+                        letterSpacing = 2.5.sp,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "\u8FD4\u56DE")

@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -37,6 +36,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -295,14 +297,19 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text("系统工具") },
+            TopAppBar(
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "系统工具"
+                ) },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 colors = CustomColors.topBarColors
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor
     ) { contentPadding ->
         LazyColumn(
@@ -315,7 +322,15 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 安全提示
             item {
                 CardGroup(
-                    title = { Text(stringResource(R.string.system_tools_security_warning_title)) },
+                    title = {
+                        Text(
+                            text = stringResource(R.string.system_tools_security_warning_title),
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     item(
@@ -346,7 +361,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 后台保活
             item {
             CardGroup(
-                title = { Text("后台保活") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "后台保活"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -410,7 +431,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 位置服务
             item {
             CardGroup(
-                title = { Text("位置服务") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "位置服务"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -464,7 +491,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 通知服务
             item {
             CardGroup(
-                title = { Text("通知服务") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "通知服务"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -509,7 +542,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // App使用统计
             item {
             CardGroup(
-                title = { Text("应用使用统计") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "应用使用统计"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -546,7 +585,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 探索周边
             item {
             CardGroup(
-                title = { Text("探索周边") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "探索周边"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -589,7 +634,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // Supabase 数据同步
             item {
             CardGroup(
-                title = { Text("Supabase 数据同步") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "Supabase 数据同步"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -766,7 +817,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 相机/拍照服务
             item {
             CardGroup(
-                title = { Text("相机/拍照服务") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "相机/拍照服务"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -800,7 +857,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // Gadgetbridge 健康数据
             item {
             CardGroup(
-                title = { Text("Gadgetbridge 健康数据") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "Gadgetbridge 健康数据"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -874,7 +937,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 设置闹钟
             item {
             CardGroup(
-                title = { Text("设置闹钟") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "设置闹钟"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -901,7 +970,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 设定定时器
             item {
             CardGroup(
-                title = { Text("设定定时器") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "设定定时器"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -929,7 +1004,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 电量信息
             item {
             CardGroup(
-                title = { Text("电量信息") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "电量信息"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -957,7 +1038,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 音乐控制
             item {
             CardGroup(
-                title = { Text("音乐控制") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "音乐控制"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -1012,7 +1099,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             // 短信读取
             item {
             CardGroup(
-                title = { Text("短信读取") },
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "短信读取"
+                ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -1053,7 +1146,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 光圈（AI 操控手机时亮一圈光）
             item {
-            CardGroup(title = { Text("操控光圈") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "操控光圈"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("操控时亮光圈") },
                     supportingContent = { Text("AI 操控手机（点击/滑动/读屏）时，屏幕边缘亮一圈光表示正在操控") },
@@ -1079,7 +1178,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 看屏（MediaProjection 录屏 + 视觉模型，看见做了无障碍屏蔽的界面）
             item {
-            CardGroup(title = { Text("看屏") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "看屏"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("启用看屏工具") },
                     supportingContent = { Text("用录屏 + 视觉模型「看见」任何做了无障碍屏蔽的界面（微信、游戏等）。首次使用需授权录屏，Android 14+ 会有录屏指示器") },
@@ -1097,7 +1202,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 手电筒
             item {
-            CardGroup(title = { Text("手电筒") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "手电筒"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Flashlight, contentDescription = null) },
                     headlineContent = { Text("启用手电筒工具") },
@@ -1116,7 +1227,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // Toast提示
             item {
-            CardGroup(title = { Text("Toast提示") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "Toast提示"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Megaphone01, contentDescription = null) },
                     headlineContent = { Text("启用Toast工具") },
@@ -1135,7 +1252,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 震动
             item {
-            CardGroup(title = { Text("震动") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "震动"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用震动工具") },
@@ -1154,7 +1277,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 屏幕亮度
             item {
-            CardGroup(title = { Text("屏幕亮度") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "屏幕亮度"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Sun02, contentDescription = null) },
                     headlineContent = { Text("启用亮度工具") },
@@ -1193,7 +1322,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 音量控制
             item {
-            CardGroup(title = { Text("音量控制") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "音量控制"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Speaker01, contentDescription = null) },
                     headlineContent = { Text("启用音量工具") },
@@ -1231,7 +1366,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // WiFi信息
             item {
-            CardGroup(title = { Text("WiFi信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "WiFi信息"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartphoneWifi, contentDescription = null) },
                     headlineContent = { Text("启用WiFi信息工具") },
@@ -1262,7 +1403,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 电话信息
             item {
-            CardGroup(title = { Text("电话信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "电话信息"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用电话信息工具") },
@@ -1293,7 +1440,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 分享
             item {
-            CardGroup(title = { Text("分享") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "分享"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Share05, contentDescription = null) },
                     headlineContent = { Text("启用分享工具") },
@@ -1312,7 +1465,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 设置壁纸
             item {
-            CardGroup(title = { Text("设置壁纸") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "设置壁纸"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Image02, contentDescription = null) },
                     headlineContent = { Text("启用壁纸工具") },
@@ -1331,7 +1490,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 唤醒屏幕
             item {
-            CardGroup(title = { Text("唤醒屏幕") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "唤醒屏幕"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.FullScreen, contentDescription = null) },
                     headlineContent = { Text("启用唤醒屏幕工具") },
@@ -1350,7 +1515,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 媒体扫描
             item {
-            CardGroup(title = { Text("媒体扫描") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "媒体扫描"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Scan, contentDescription = null) },
                     headlineContent = { Text("启用媒体扫描工具") },
@@ -1369,7 +1540,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 发送通知
             item {
-            CardGroup(title = { Text("发送通知") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "发送通知"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Notification02, contentDescription = null) },
                     headlineContent = { Text("启用发送通知工具") },
@@ -1400,7 +1577,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 存储信息
             item {
-            CardGroup(title = { Text("存储信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "存储信息"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.HardDrive, contentDescription = null) },
                     headlineContent = { Text("启用存储信息工具") },
@@ -1419,7 +1602,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 应用切换
             item {
-            CardGroup(title = { Text("应用切换") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "应用切换"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用应用切换工具") },
@@ -1438,7 +1627,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // App 锁定
             item {
-            CardGroup(title = { Text("App 锁定") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "App 锁定"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用 App 锁定工具") },
@@ -1470,7 +1665,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 指纹验证
             item {
-            CardGroup(title = { Text("指纹验证") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "指纹验证"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.FingerPrint, contentDescription = null) },
                     headlineContent = { Text("启用指纹验证工具") },
@@ -1495,7 +1696,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 锁对话
             item {
-            CardGroup(title = { Text("锁对话") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "锁对话"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Lock, contentDescription = null) },
                     headlineContent = { Text("启用锁对话工具") },
@@ -1533,7 +1740,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 任务弹窗
             item {
-            CardGroup(title = { Text("任务弹窗") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "任务弹窗"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.CheckList, contentDescription = null) },
                     headlineContent = { Text("启用任务弹窗工具") },
@@ -1611,7 +1824,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 自主唤醒
             item {
-            CardGroup(title = { Text("自主唤醒") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "自主唤醒"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.AlarmClock, contentDescription = null) },
                     headlineContent = { Text("启用自主唤醒工具") },
@@ -1629,7 +1848,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 通话背景
             item {
-            CardGroup(title = { Text("通话背景") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+            CardGroup(title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "通话背景"
+                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("背景颜色") },
                     supportingContent = { Text("语音通话界面的背景色") },

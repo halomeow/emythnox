@@ -201,7 +201,15 @@ private fun CancelDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.imggen_page_cancel_generation_title)) },
+        title = {
+            Text(
+                text = stringResource(R.string.imggen_page_cancel_generation_title),
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 2.5.sp,
+            )
+        },
         text = { Text(stringResource(R.string.imggen_page_cancel_generation_message)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {

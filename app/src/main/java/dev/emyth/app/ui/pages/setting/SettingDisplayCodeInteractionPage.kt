@@ -13,11 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,14 +55,19 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text("代码与交互") },
+            TopAppBar(
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "代码与交互"
+                ) },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 colors = CustomColors.topBarColors
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor
     ) { contentPadding ->
         LazyColumn(
@@ -72,7 +79,15 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text(stringResource(R.string.setting_page_code_display_settings)) },
+                    title = {
+                        Text(
+                            text = stringResource(R.string.setting_page_code_display_settings),
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                 ) {
                     item(
                         headlineContent = { Text(stringResource(R.string.setting_display_page_code_block_auto_wrap_title)) },
@@ -120,7 +135,15 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text(stringResource(R.string.setting_page_interaction_notification_settings)) },
+                    title = {
+                        Text(
+                            text = stringResource(R.string.setting_page_interaction_notification_settings),
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                 ) {
                     item(
                         headlineContent = { Text(stringResource(R.string.setting_display_page_send_on_enter_title)) },

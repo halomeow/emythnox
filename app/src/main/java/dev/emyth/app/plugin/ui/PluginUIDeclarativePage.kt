@@ -52,6 +52,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -126,7 +128,15 @@ fun PluginUIDeclarativePage(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("Error") },
+                    title = {
+                        Text(
+                            text = "Error",
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                     navigationIcon = {
                         IconButton(onClick = onNavigateBack) {
                             Icon(HugeIcons.ArrowLeft01, contentDescription = "Back")
@@ -384,7 +394,15 @@ fun PluginUIDeclarativePage(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(uiDeclaration.title.ifEmpty { "管理" }) },
+                title = {
+                    Text(
+                        text = uiDeclaration.title.ifEmpty { "管理" },
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 14.sp,
+                        letterSpacing = 2.5.sp,
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
@@ -469,7 +487,15 @@ fun PluginUIDeclarativePage(
     confirmAction?.let { (action, fv) ->
         AlertDialog(
             onDismissRequest = { confirmAction = null },
-            title = { Text(action.confirmDialog?.title ?: "确认") },
+            title = {
+                Text(
+                    text = action.confirmDialog?.title ?: "确认",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text(action.confirmDialog?.message ?: "确定要执行此操作吗？") },
             confirmButton = {
                 TextButton(onClick = {

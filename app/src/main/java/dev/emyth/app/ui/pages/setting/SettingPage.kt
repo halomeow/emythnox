@@ -35,6 +35,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -122,7 +123,15 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 vm.updateSettings(settings.copy(sponsorAlertDismissedAt = settings.launchCount))
             },
             icon = { Icon(HugeIcons.WavingHand01, null) },
-            title = { Text(stringResource(R.string.setting_page_sponsor_alert_title)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.setting_page_sponsor_alert_title),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text(stringResource(R.string.setting_page_sponsor_alert_desc)) },
             confirmButton = {
                 Button(onClick = {
@@ -194,7 +203,15 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 }
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text(stringResource(R.string.setting_page_general_settings)) },
+                    title = {
+                        Text(
+                            text = stringResource(R.string.setting_page_general_settings),
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                 ) {
                     item(
                         leadingContent = { Icon(HugeIcons.Sun01, null) },
@@ -265,7 +282,15 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             item("modelServices") {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text(stringResource(R.string.setting_page_model_and_services)) },
+                    title = {
+                        Text(
+                            text = stringResource(R.string.setting_page_model_and_services),
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                 ) {
                     item(
                         onClick = { navController.navigate(Screen.SettingModels) },
@@ -354,7 +379,15 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 }
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text(stringResource(R.string.setting_page_data_settings)) },
+                    title = {
+                        Text(
+                            text = stringResource(R.string.setting_page_data_settings),
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                 ) {
                     item(
                         onClick = { navController.navigate(Screen.Backup) },
@@ -390,7 +423,15 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 val noShareApp = stringResource(R.string.setting_page_no_share_app)
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
-                    title = { Text(stringResource(R.string.setting_page_about)) },
+                    title = {
+                        Text(
+                            text = stringResource(R.string.setting_page_about),
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
                 ) {
                     item(
                         onClick = { navController.navigate(Screen.SettingAbout) },

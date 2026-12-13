@@ -157,7 +157,15 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
     if (showDeleteAllDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteAllDialog = false },
-            title = { Text(stringResource(R.string.history_page_delete_all_conversations)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.history_page_delete_all_conversations),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text(stringResource(R.string.history_page_delete_all_confirmation)) },
             confirmButton = {
                 TextButton(

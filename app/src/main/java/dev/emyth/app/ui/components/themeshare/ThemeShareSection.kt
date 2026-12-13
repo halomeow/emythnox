@@ -65,7 +65,15 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
     if (showExport) {
         AlertDialog(
             onDismissRequest = { showExport = false },
-            title = { Text("主题分享码") },
+            title = {
+                Text(
+                    text = "主题分享码",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 Column {
                     Text("复制下面的分享码发给别人：")
@@ -94,7 +102,15 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
     if (showImport) {
         AlertDialog(
             onDismissRequest = { showImport = false },
-            title = { Text("导入主题") },
+            title = {
+                Text(
+                    text = "导入主题",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 OutlinedTextField(
                     value = importCode,

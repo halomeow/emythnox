@@ -14,13 +14,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -87,14 +89,19 @@ fun SettingQqBotPage(vm: SettingVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text("QQ Bot [FIX1]") },
+            TopAppBar(
+                title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "QQ Bot [FIX1]"
+                ) },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
                 colors = CustomColors.topBarColors
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor
     ) { contentPadding ->
         LazyColumn(
@@ -105,7 +112,13 @@ fun SettingQqBotPage(vm: SettingVM = koinViewModel()) {
             // 说明
             item {
                 CardGroup(
-                    title = { Text("说明") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "说明"
+                ) },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     item(
@@ -127,7 +140,13 @@ fun SettingQqBotPage(vm: SettingVM = koinViewModel()) {
             // 凭证
             item {
                 CardGroup(
-                    title = { Text("机器人凭证") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "机器人凭证"
+                ) },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     item(
@@ -171,7 +190,13 @@ fun SettingQqBotPage(vm: SettingVM = koinViewModel()) {
             // 开关
             item {
                 CardGroup(
-                    title = { Text("运行") },
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    "运行"
+                ) },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     item(

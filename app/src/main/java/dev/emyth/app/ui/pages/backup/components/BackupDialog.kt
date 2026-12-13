@@ -20,7 +20,15 @@ import dev.emyth.app.ui.theme.RitePanelShape
 fun BackupDialog() {
     AlertDialog(
         onDismissRequest = {},
-        title = { Text(stringResource(R.string.backup_page_restart_app)) },
+        title = {
+            Text(
+                text = stringResource(R.string.backup_page_restart_app),
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 2.5.sp,
+            )
+        },
         text = { Text(stringResource(R.string.backup_page_restart_desc)) },
         confirmButton = {
             Button(

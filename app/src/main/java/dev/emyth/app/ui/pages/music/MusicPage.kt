@@ -425,7 +425,15 @@ fun MusicPage() {
     renaming?.let { song ->
         AlertDialog(
             onDismissRequest = { renaming = null },
-            title = { Text("重命名") },
+            title = {
+                Text(
+                    text = "重命名",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 OutlinedTextField(
                     value = renameText,
@@ -486,7 +494,15 @@ fun MusicPage() {
     renamingPlaylist?.let { playlist ->
         AlertDialog(
             onDismissRequest = { renamingPlaylist = null },
-            title = { Text("重命名歌单") },
+            title = {
+                Text(
+                    text = "重命名歌单",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 OutlinedTextField(
                     value = renamePlaylistText,
@@ -515,7 +531,15 @@ fun MusicPage() {
     pendingDeletePlaylist?.let { playlist ->
         AlertDialog(
             onDismissRequest = { pendingDeletePlaylist = null },
-            title = { Text("删除歌单") },
+            title = {
+                Text(
+                    text = "删除歌单",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text("「${playlist.name}」和里面的歌曲文件会一起删掉。") },
             confirmButton = {
                 TextButton(onClick = {
@@ -543,7 +567,15 @@ fun MusicPage() {
     pendingDelete?.let { song ->
         AlertDialog(
             onDismissRequest = { pendingDelete = null },
-            title = { Text("删除歌曲") },
+            title = {
+                Text(
+                    text = "删除歌曲",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text("「${song.title}」会从歌单和磁盘上一起删掉。") },
             confirmButton = {
                 TextButton(onClick = {

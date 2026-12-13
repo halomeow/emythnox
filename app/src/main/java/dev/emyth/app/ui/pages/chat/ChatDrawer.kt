@@ -651,7 +651,15 @@ fun ChatDrawerContent(
         var name by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showCreateFolderDialog = false },
-            title = { Text(stringResource(R.string.chat_page_create_folder)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.chat_page_create_folder),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 OutlinedTextField(
                     value = name,
@@ -686,7 +694,15 @@ fun ChatDrawerContent(
         var name by remember(folder.id) { mutableStateOf(folder.name) }
         AlertDialog(
             onDismissRequest = { folderToRename = null },
-            title = { Text(stringResource(R.string.chat_page_rename_folder)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.chat_page_rename_folder),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 OutlinedTextField(
                     value = name,
@@ -720,7 +736,15 @@ fun ChatDrawerContent(
         var title by remember(conversation.id) { mutableStateOf(conversation.title) }
         AlertDialog(
             onDismissRequest = { conversationToRename = null },
-            title = { Text(stringResource(R.string.chat_page_rename)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.chat_page_rename),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = {
                 OutlinedTextField(
                     value = title,
@@ -753,7 +777,15 @@ fun ChatDrawerContent(
     folderToDelete?.let { folder ->
         AlertDialog(
             onDismissRequest = { folderToDelete = null },
-            title = { Text(stringResource(R.string.chat_page_delete_folder)) },
+            title = {
+                Text(
+                    text = stringResource(R.string.chat_page_delete_folder),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                )
+            },
             text = { Text(stringResource(R.string.chat_page_delete_folder_confirm, folder.name)) },
             confirmButton = {
                 TextButton(

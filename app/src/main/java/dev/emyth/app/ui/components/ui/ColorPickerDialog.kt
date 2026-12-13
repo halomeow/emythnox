@@ -114,7 +114,15 @@ fun ColorPickerDialog(
     @OptIn(ExperimentalLayoutApi::class)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("颜色选择") },
+        title = {
+            Text(
+                text = "颜色选择",
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 2.5.sp,
+            )
+        },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
