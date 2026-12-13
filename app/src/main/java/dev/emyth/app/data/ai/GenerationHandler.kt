@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.data.ai
- 
+
 import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
@@ -64,7 +64,7 @@ import dev.emyth.app.data.repository.MemoryRepository
 import dev.emyth.app.utils.applyPlaceholders
 import java.util.Locale
 import kotlin.time.Clock
- 
+
 private const val TAG = "GenerationHandler"
  
 // 流式生成时往 UI 推送消息更新的最小间隔。

@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.pages.setting
 
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import dev.emyth.app.ui.theme.Rite
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -26,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -36,9 +35,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,6 +54,7 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Camera01
 import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.Location01
+import me.rerere.hugeicons.stroke.Notification02
 import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.BatteryFull
 import me.rerere.hugeicons.stroke.MusicNote03
@@ -69,10 +66,12 @@ import me.rerere.hugeicons.stroke.Megaphone01
 import me.rerere.hugeicons.stroke.Sun02
 import me.rerere.hugeicons.stroke.Speaker01
 import me.rerere.hugeicons.stroke.SmartphoneWifi
+import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.Share05
 import me.rerere.hugeicons.stroke.Image02
 import me.rerere.hugeicons.stroke.FullScreen
 import me.rerere.hugeicons.stroke.Scan
+import me.rerere.hugeicons.stroke.Notification02
 import me.rerere.hugeicons.stroke.HardDrive
 import me.rerere.hugeicons.stroke.SlidersHorizontal
 import me.rerere.hugeicons.stroke.FingerPrint
@@ -110,6 +109,10 @@ import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import dev.emyth.app.Screen
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable

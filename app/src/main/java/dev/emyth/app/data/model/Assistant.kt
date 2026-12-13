@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.data.model
- 
+
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import me.rerere.ai.core.MessageRole
@@ -15,7 +15,7 @@ import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.core.ReasoningLevel
 import dev.emyth.app.data.ai.tools.LocalToolOption
 import kotlin.uuid.Uuid
- 
+
 @Serializable
 data class Assistant(
     val id: Uuid = Uuid.random(),

@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.data.ai.tools
- 
+
 import me.rerere.ai.provider.ImageGenerationParams
 import me.rerere.ai.provider.ImageEditParams
 import android.net.Uri
@@ -68,7 +68,7 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.TextStyle
 import java.util.Locale
- 
+
 @Serializable
 sealed class LocalToolOption {
     @Serializable

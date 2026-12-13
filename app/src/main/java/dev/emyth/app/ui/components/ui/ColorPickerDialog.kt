@@ -6,9 +6,6 @@
 
 package dev.emyth.app.ui.components.ui
 
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
-import dev.emyth.app.ui.theme.Rite
 import android.content.Context
 import android.util.Log
 import androidx.compose.foundation.Canvas
@@ -55,8 +52,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
-import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private const val TAG = "ColorPickerDialog"
 private const val MEMORY_PREFS = "color_picker_memory"

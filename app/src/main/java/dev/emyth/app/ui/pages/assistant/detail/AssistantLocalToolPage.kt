@@ -5,11 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.assistant.detail
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.graphics.Color
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -22,10 +18,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -81,10 +77,15 @@ import java.io.File
 import org.koin.androidx.compose.koinViewModel
 import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.core.parameter.parametersOf
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
-import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun AssistantLocalToolPage(id: String) {

@@ -5,10 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.backup
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
+
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,11 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,6 +39,10 @@ import dev.emyth.app.ui.pages.backup.tabs.S3Tab
 import dev.emyth.app.ui.pages.backup.tabs.WebDavTab
 import dev.emyth.app.ui.theme.CustomColors
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 fun BackupPage(vm: BackupVM = koinViewModel()) {

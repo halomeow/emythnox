@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.ui
 
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -28,6 +27,7 @@ import dev.emyth.app.ui.hooks.rememberAvatarShape
 import dev.emyth.app.ui.theme.LocalDarkMode
 import dev.emyth.app.utils.computeAIIconByName
 import dev.emyth.app.utils.toCssHex
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 private fun AIIcon(

@@ -16,11 +16,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,20 +33,20 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.font.FontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.R
-import dev.emyth.app.data.service.ProactiveMessageService
-import dev.emyth.app.data.service.ProactiveMessageWorker
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.components.ui.RiskConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
-import dev.emyth.app.ui.theme.RiteCtl
-import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.data.service.ProactiveMessageService
+import dev.emyth.app.data.service.ProactiveMessageWorker
 import org.koin.compose.koinInject
-
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

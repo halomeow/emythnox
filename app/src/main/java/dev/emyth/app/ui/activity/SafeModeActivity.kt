@@ -6,9 +6,6 @@
 
 package dev.emyth.app.ui.activity
 
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.material3.Card
-import dev.emyth.app.ui.theme.Rite
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -32,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -64,10 +62,12 @@ import dev.emyth.app.ui.theme.RikkahubTheme
 import dev.emyth.app.utils.CrashHandler
 import org.koin.android.ext.android.inject
 import kotlin.uuid.Uuid
+import androidx.compose.foundation.BorderStroke
+import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
-import dev.emyth.app.ui.components.rite.RiteCard
 
 class SafeModeActivity : ComponentActivity() {
     private val settingsStore by inject<SettingsStore>()
@@ -235,7 +235,7 @@ private fun AssistantPickerSheet(
                             },
                             label = { Text(tag.name) },
                             selected = tag.id in selectedTagIds,
-                            shape = RoundedCornerShape(50),
+                            shape = RoundedCornerShape(1.dp),
                         )
                     }
                 }

@@ -37,8 +37,8 @@ import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.ui.components.ui.FormItem
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.Rite
-import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun BackgroundPicker(

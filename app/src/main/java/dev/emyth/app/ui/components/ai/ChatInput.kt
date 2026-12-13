@@ -18,7 +18,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.content.MediaType
@@ -42,7 +41,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -85,7 +83,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
@@ -114,12 +111,6 @@ import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.data.datastore.getCurrentChatModel
 import dev.emyth.app.data.datastore.getQuickMessagesOfAssistant
 import dev.emyth.app.ui.theme.LocalThemeTokens
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.foundation.border
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.foundation.Canvas
-import androidx.compose.runtime.CompositionLocalProvider
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.model.Assistant
 import dev.emyth.app.data.model.Conversation
@@ -144,6 +135,15 @@ import org.koin.compose.koinInject
 import java.io.File
 import kotlin.time.Duration.Companion.seconds
 import kotlin.uuid.Uuid
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 
 enum class ExpandState {
     Collapsed, Files,
@@ -827,7 +827,7 @@ private fun ActionIconButton(
     Surface(
         onClick = onClick,
         modifier = Modifier.size(30.dp),
-        shape = CircleShape,
+        shape = RoundedCornerShape(1.dp),
         tonalElevation = 0.dp,
         color = Color.Transparent,
     ) {

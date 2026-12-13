@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.pages.security
 
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,13 +21,11 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -53,8 +49,12 @@ import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

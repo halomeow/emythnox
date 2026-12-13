@@ -52,9 +52,9 @@ import dev.emyth.app.ui.components.ui.icons.ReasoningMedium
 import kotlin.math.roundToInt
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
-import dev.emyth.app.ui.theme.RiteCtl
 
 private val levels = ReasoningLevel.entries
 private val levelCount = levels.size

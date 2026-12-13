@@ -5,10 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.share.handler
-import androidx.compose.material3.Card
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -42,7 +40,10 @@ import dev.emyth.app.utils.navigateToChatPage
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 fun ShareHandlerPage(text: String, image: String?) {

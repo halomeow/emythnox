@@ -6,8 +6,6 @@
 
 package dev.emyth.app.workflow.ui
 
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,14 +18,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.ui.unit.sp
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -52,6 +49,9 @@ import dev.emyth.app.workflow.model.WorkflowAction
 import dev.emyth.app.workflow.model.WorkflowRun
 import dev.emyth.app.workflow.repository.WorkflowRepository.Loaded
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable

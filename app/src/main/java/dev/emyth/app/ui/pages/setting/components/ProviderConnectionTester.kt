@@ -52,9 +52,9 @@ import dev.emyth.app.ui.components.ai.ModelSelector
 import dev.emyth.app.ui.theme.extendColors
 import dev.emyth.app.utils.UiState
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
-import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 

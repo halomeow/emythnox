@@ -15,32 +15,31 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.compose.ui.text.font.FontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import dev.emyth.app.ui.components.nav.BackButton
-import dev.emyth.app.ui.components.ui.CardGroup
-import dev.emyth.app.ui.theme.CustomColors
-import dev.emyth.app.ui.theme.RiteCtl
-import dev.emyth.app.ui.theme.Rite
-import dev.emyth.app.utils.plus
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Alert01
 import me.rerere.hugeicons.stroke.Shield02
+import dev.emyth.app.ui.components.nav.BackButton
+import dev.emyth.app.ui.components.ui.CardGroup
+import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
-
-
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

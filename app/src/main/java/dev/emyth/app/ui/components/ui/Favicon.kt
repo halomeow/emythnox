@@ -32,7 +32,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 fun Favicon(
     url: String,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(25),
+    shape: Shape = RoundedCornerShape(1.dp),
 ) {
     val faviconUrl = remember(url) {
         url.toHttpUrlOrNull()?.host?.let { host ->
@@ -71,7 +71,7 @@ fun FaviconRow(
                         .shadow(1.dp, CircleShape)
                         .zIndex(index.toFloat())
                         .size(size),
-                    shape = CircleShape,
+                    shape = RoundedCornerShape(1.dp),
                 )
             }
         }

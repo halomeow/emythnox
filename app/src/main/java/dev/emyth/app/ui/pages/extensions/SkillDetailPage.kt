@@ -5,8 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.extensions
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.ui.graphics.Color
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,14 +23,13 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.ui.unit.sp
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,9 +63,12 @@ import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
-import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SkillDetailPage(skillName: String) {

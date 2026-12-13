@@ -5,11 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.setting
-import androidx.compose.material3.Card
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
-import dev.emyth.app.ui.theme.Rite
+
 import android.net.Uri
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Camera01
@@ -41,9 +37,11 @@ import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridS
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -52,7 +50,6 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -95,9 +92,14 @@ import sh.calvin.reorderable.rememberReorderableLazyStaggeredGridState
 import java.util.Locale
 import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
-import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
@@ -201,7 +203,7 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                     }
                 },
                 singleLine = true,
-                shape = CircleShape,
+                shape = RoundedCornerShape(1.dp),
                 colors = RiteCtl.outlined(),
             )
 

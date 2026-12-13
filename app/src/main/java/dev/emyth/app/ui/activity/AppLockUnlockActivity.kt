@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.activity
 
-import dev.emyth.app.ui.theme.Rite
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
@@ -55,6 +54,7 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Lock
 import dev.emyth.app.data.service.AppLockGuard
 import dev.emyth.app.data.service.AppLockStore
+import dev.emyth.app.ui.theme.Rite
 
 class AppLockUnlockActivity : ComponentActivity() {
 
@@ -293,7 +293,7 @@ private fun PinUnlockContent(
                         .background(
                             color = if (index < pin.length) MaterialTheme.colorScheme.primary
                                 else Rite.Slate,
-                            shape = CircleShape
+                            shape = RoundedCornerShape(1.dp)
                         )
                     )
                 }

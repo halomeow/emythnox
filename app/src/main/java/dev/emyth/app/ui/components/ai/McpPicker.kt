@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.components.ai
 
-import androidx.compose.material3.Card
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -59,11 +58,12 @@ import dev.emyth.app.ui.components.ui.Tag
 import dev.emyth.app.ui.components.ui.TagType
 import dev.emyth.app.ui.components.ui.ToggleSurface
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
-import dev.emyth.app.ui.theme.RiteCtl
-import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun McpPickerButton(

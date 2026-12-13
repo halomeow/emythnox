@@ -5,11 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.miniapp
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.ui.graphics.Color
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
+
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -59,6 +55,11 @@ import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.LocalDarkMode
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 
 private const val TAG = "MiniAppPage"

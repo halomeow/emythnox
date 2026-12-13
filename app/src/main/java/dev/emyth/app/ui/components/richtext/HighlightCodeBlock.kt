@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.richtext
 
-import dev.emyth.app.ui.theme.Rite
 import android.content.ClipData
 import android.net.Uri
 import androidx.activity.compose.ManagedActivityResultLauncher
@@ -96,6 +95,7 @@ import dev.emyth.app.ui.theme.themeCodePalette
 import dev.emyth.app.utils.base64Encode
 import dev.emyth.app.utils.toDp
 import kotlin.time.Clock
+import dev.emyth.app.ui.theme.Rite
 
 private const val COLLAPSE_LINES = 10
 private val PREVIEWABLE_LANGUAGES = setOf("html", "svg")

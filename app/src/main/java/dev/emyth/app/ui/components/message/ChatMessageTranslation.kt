@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.components.message
 
-import androidx.compose.material3.Card
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
@@ -30,6 +28,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -58,10 +57,11 @@ import me.rerere.hugeicons.stroke.LanguageCircle
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.richtext.MarkdownBlock
 import java.util.Locale
+import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
-import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun LanguageSelectionDialog(

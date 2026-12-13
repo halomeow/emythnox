@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.activity
 
-import dev.emyth.app.ui.theme.Rite
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -28,6 +27,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 
 class AppLockAccessibilityPromptActivity : ComponentActivity() {
 

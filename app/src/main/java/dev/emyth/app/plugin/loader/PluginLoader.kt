@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.plugin.loader
- 
+
 import android.content.Context
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
@@ -26,7 +26,7 @@ import okhttp3.OkHttpClient
 import java.util.concurrent.Executors
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlin.uuid.Uuid
- 
+
 /**
  * 插件加载器
  * 负责加载和管理插件生命周期

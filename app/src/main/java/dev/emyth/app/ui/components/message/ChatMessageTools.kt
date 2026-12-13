@@ -6,13 +6,11 @@
 
 package dev.emyth.app.ui.components.message
 
-import androidx.compose.foundation.BorderStroke
 import android.util.Log
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,8 +62,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -135,7 +131,6 @@ import dev.emyth.app.ui.components.ui.Favicon
 import dev.emyth.app.ui.components.ui.FaviconRow
 import dev.emyth.app.ui.components.ui.FormItem
 import dev.emyth.app.ui.context.LocalTTSState
-import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.hooks.CustomTtsState
 import dev.emyth.app.ui.modifier.shimmer
 import me.rerere.tts.model.PlaybackStatus
@@ -147,10 +142,15 @@ import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.VoiceFavoriteItem
 import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.compose.koinInject
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
-import dev.emyth.app.ui.theme.RiteCtl
-import dev.emyth.app.ui.components.rite.RiteCard
 
 private object ToolNames {
     const val MEMORY = "memory_tool"

@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.plugin.manager
- 
+
 import android.content.Context
 import android.net.Uri
 import kotlinx.coroutines.CompletableDeferred
@@ -27,7 +27,7 @@ import dev.emyth.app.plugin.model.PluginManifest
 import dev.emyth.app.plugin.repository.PluginRepository
 import dev.emyth.app.plugin.scanner.PluginScanner
 import java.io.File
- 
+
 /**
  * 插件管理器
  * 统一管理插件的生命周期

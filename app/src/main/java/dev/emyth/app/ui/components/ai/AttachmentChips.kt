@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.ai
 
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -49,6 +48,7 @@ import me.rerere.hugeicons.stroke.Video01
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.ui.hooks.ChatInputState
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 internal fun MediaFileInputRow(

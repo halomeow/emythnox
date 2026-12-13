@@ -35,6 +35,8 @@ import java.util.UUID
 import kotlin.time.Instant as KotlinInstant
 import kotlin.uuid.Uuid
 
+kotlin.uuid.Uuid
+
 /**
  * Chatbox exports its data as a single JSON object that is close to its local storage layout.
  *

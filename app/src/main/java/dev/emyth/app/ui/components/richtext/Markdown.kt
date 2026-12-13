@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.richtext
 
-import dev.emyth.app.ui.theme.Rite
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -94,6 +93,7 @@ import org.intellij.markdown.flavours.gfm.GFMElementTypes
 import org.intellij.markdown.flavours.gfm.GFMFlavourDescriptor
 import org.intellij.markdown.flavours.gfm.GFMTokenTypes
 import org.intellij.markdown.parser.MarkdownParser
+import dev.emyth.app.ui.theme.Rite
 
 private val flavour by lazy {
     GFMFlavourDescriptor(

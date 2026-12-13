@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.music
-import dev.emyth.app.ui.theme.Rite
+
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -21,11 +21,12 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -38,10 +39,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -78,29 +79,32 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.R
-import androidx.compose.foundation.border
-import androidx.compose.ui.window.Dialog
+import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.data.music.MusicLibrary
-import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.data.music.MusicPlayer
 import dev.emyth.app.data.music.MusicRepository
 import dev.emyth.app.data.music.PlayMode
 import dev.emyth.app.data.music.Playlist
 import dev.emyth.app.data.music.Song
-import dev.emyth.app.data.datastore.getCurrentAssistant
+import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -108,18 +112,15 @@ import kotlinx.coroutines.withContext
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AlarmClock
 import me.rerere.hugeicons.stroke.MusicNote01
+import me.rerere.hugeicons.stroke.Next
 import me.rerere.hugeicons.stroke.Pause
 import me.rerere.hugeicons.stroke.Play
-import me.rerere.hugeicons.stroke.Next
+import me.rerere.hugeicons.stroke.Previous
 import me.rerere.hugeicons.stroke.Repeat
 import me.rerere.hugeicons.stroke.RepeatOne01
 import me.rerere.hugeicons.stroke.Shuffle
-import me.rerere.hugeicons.stroke.Previous
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-import kotlin.math.abs
-import dev.emyth.app.ui.theme.RitePanelShape
-import dev.emyth.app.ui.theme.RiteCtl
 
 private val Silver = Color(0xFFEDE7F0)
 private val SilverDim = Color(0xFFA69EAC)

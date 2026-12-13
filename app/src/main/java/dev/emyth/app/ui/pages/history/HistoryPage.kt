@@ -5,9 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.history;
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
-import dev.emyth.app.ui.theme.Rite
+
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Pin
 import me.rerere.hugeicons.stroke.PinOff
@@ -65,6 +63,9 @@ import dev.emyth.app.utils.navigateToChatPage
 import dev.emyth.app.utils.plus
 import dev.emyth.app.utils.toLocalDateTime
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
@@ -222,7 +223,7 @@ private fun SwipeableConversationItem(
                     .fillMaxSize()
                     .background(
                         Rite.ErrorWash,
-                        RoundedCornerShape(25)
+                        RoundedCornerShape(1.dp)
                     )
                     .padding(horizontal = 20.dp),
                 contentAlignment = Alignment.CenterEnd
@@ -255,7 +256,7 @@ private fun ConversationItem(
     Surface(
         onClick = onClick,
         tonalElevation = 2.dp,
-        shape = RoundedCornerShape(25),
+        shape = RoundedCornerShape(1.dp),
         modifier = modifier
     ) {
         ListItem(

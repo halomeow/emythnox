@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.components.ui
 
-import androidx.compose.material3.Card
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -31,6 +29,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -40,7 +39,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,7 +68,9 @@ import dev.emyth.app.data.event.AppEventBus
 import dev.emyth.app.utils.Emoji
 import dev.emyth.app.utils.EmojiData
 import org.koin.compose.koinInject
+import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 
 @Preview
@@ -124,7 +124,7 @@ fun EmojiPicker(
                             onSearch = { /* Handle search */ }
                         ),
                         singleLine = true,
-                        shape = RoundedCornerShape(50),
+                        shape = RoundedCornerShape(1.dp),
                         colors = RiteCtl.outlined(),
                     )
                 }

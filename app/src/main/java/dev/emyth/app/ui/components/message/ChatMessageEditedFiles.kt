@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.components.message
 
-import androidx.compose.material3.Card
-import dev.emyth.app.ui.theme.Rite
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -55,10 +54,11 @@ import dev.emyth.app.data.repository.WorkspaceRepository
 import me.rerere.workspace.WorkspaceStorageArea
 import org.koin.compose.koinInject
 import java.io.File
+import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
-import dev.emyth.app.ui.components.rite.RiteCard
 
 private const val DEFAULT_VISIBLE_COUNT = 3
 private val WORKSPACE_FILE_TOOL_NAMES = setOf("workspace_write_file", "workspace_edit_file")
@@ -127,7 +127,7 @@ internal fun EditedFilesList(
             val fileName = remember(path) { path.substringAfterLast('/') }
             Surface(
                 onClick = { selectedPath = path },
-                shape = RoundedCornerShape(50),
+                shape = RoundedCornerShape(1.dp),
                 color = Rite.Slate,
             ) {
                 Row(
@@ -153,7 +153,7 @@ internal fun EditedFilesList(
         if (hasMore && !expanded) {
             Surface(
                 onClick = { expanded = true },
-                shape = RoundedCornerShape(50),
+                shape = RoundedCornerShape(1.dp),
                 color = Rite.Panel,
             ) {
                 Text(

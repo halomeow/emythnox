@@ -5,8 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.chat
-import androidx.compose.ui.text.font.FontFamily
-import dev.emyth.app.ui.theme.Rite
+
 import android.net.Uri
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -77,9 +76,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.height
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.background
 import androidx.compose.ui.Alignment
 import dev.emyth.app.ui.components.ui.toComposeColor
@@ -121,8 +117,13 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
-import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontFamily
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 
 private const val CHAT_BACKGROUND_MAX_DIM = 1440
 

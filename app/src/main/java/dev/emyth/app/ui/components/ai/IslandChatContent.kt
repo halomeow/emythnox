@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.ai
 
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +51,7 @@ import org.koin.compose.koinInject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.collect
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.Rite
 
 /** 灵动岛点击后弹出的 Compose 聊天浮窗：直接跟当前助手的最近会话对话。 */
 @Composable

@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.ui.hooks
- 
+
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -32,7 +32,7 @@ import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.getSelectedASRProvider
 import okhttp3.OkHttpClient
 import org.koin.compose.koinInject
- 
+
 private const val ASR_TAG = "CustomAsrState"
  
 @Composable

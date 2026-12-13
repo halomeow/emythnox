@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.ui
 
-import dev.emyth.app.ui.theme.Rite
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -58,8 +57,9 @@ import dev.emyth.app.data.model.Avatar
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.rememberAvatarShape
 import org.koin.compose.koinInject
-import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun TextAvatar(

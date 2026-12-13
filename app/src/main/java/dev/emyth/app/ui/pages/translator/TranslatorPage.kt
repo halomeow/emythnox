@@ -5,9 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.translator
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
+
 import android.content.ClipData
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Clipboard
@@ -69,6 +67,9 @@ import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.utils.getText
 import org.koin.androidx.compose.koinViewModel
 import java.util.Locale
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {

@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.ui.components.message
- 
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -59,7 +59,7 @@ import kotlin.time.Clock
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
- 
+
 enum class ReasoningCardState(val expanded: Boolean) {
     Collapsed(false),
     Preview(true),

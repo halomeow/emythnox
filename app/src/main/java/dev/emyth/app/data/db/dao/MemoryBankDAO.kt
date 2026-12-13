@@ -15,7 +15,6 @@ import androidx.room.Query
 import androidx.room.Update
 import dev.emyth.app.data.db.entity.MemoryBankEntity
 
-
 @Dao
 interface MemoryBankDAO {
     // ===== MemoryBank CRUD =====

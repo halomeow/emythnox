@@ -42,9 +42,10 @@ import me.rerere.hugeicons.stroke.Cancel01
 import dev.emyth.app.R
 import dev.emyth.app.data.model.Tag
 import kotlin.uuid.Uuid
+import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.theme.Rite
-import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 
 @Composable
 fun TagsInput(
@@ -86,7 +87,7 @@ fun TagsInput(
 
         // 添加按钮
         Surface(
-            shape = CircleShape,
+            shape = RoundedCornerShape(1.dp),
             tonalElevation = 2.dp,
             modifier = Modifier
                 .clip(CircleShape)

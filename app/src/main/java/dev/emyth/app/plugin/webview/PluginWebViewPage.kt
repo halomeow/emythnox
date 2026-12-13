@@ -39,9 +39,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -84,6 +81,9 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.koin.compose.koinInject
 import java.io.File
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 
 private const val TAG = "PluginWebViewPage"
 
@@ -714,7 +714,7 @@ fun PluginWebViewPage(
                                             WindowManager.LayoutParams.TYPE_PHONE,
                                         WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
                                                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-import android.graphics.PixelFormat.TRANSLUCENT
+                                        android.graphics.PixelFormat.TRANSLUCENT
                                     )
                                     params.gravity = Gravity.CENTER
                                     params.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE

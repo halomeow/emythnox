@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.richtext
 
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -91,6 +90,7 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import org.jsoup.nodes.Node
 import org.jsoup.nodes.TextNode
+import dev.emyth.app.ui.theme.Rite
 
 // ---- Preprocessing (mirrors Markdown.kt logic) ----
 

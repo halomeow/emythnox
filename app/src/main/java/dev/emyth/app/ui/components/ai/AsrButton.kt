@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.ai
 
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
@@ -54,6 +53,7 @@ import dev.emyth.app.R
 import me.rerere.asr.ASRStatus
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Voice
+import dev.emyth.app.ui.theme.Rite
 
 private enum class AsrDisplayState {
     Idle, Connecting, Active
@@ -102,7 +102,7 @@ internal fun AsrButton(
             .height(36.dp)
             .widthIn(min = 36.dp)
             .animateContentSize(animationSpec = MotionScheme.expressive().defaultSpatialSpec()),
-        shape = CircleShape,
+        shape = RoundedCornerShape(1.dp),
         tonalElevation = if (isIdle) 0.dp else 2.dp,
         color = containerColor,
     ) {

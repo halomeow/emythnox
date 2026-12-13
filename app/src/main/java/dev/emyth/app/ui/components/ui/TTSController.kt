@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.ui
 
-import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -49,6 +48,7 @@ import dev.emyth.app.ui.context.LocalTTSState
 import dev.emyth.app.ui.hooks.CustomTtsState
 import me.rerere.tts.model.PlaybackState
 import me.rerere.tts.model.PlaybackStatus
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 fun TTSController() {

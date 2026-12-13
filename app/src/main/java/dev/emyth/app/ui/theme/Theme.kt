@@ -9,11 +9,9 @@ package dev.emyth.app.ui.theme
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.LocalOverscrollFactory
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Shapes
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -27,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import kotlinx.serialization.Serializable
 import dev.emyth.app.data.datastore.DisplayMaterialMode
@@ -35,6 +32,9 @@ import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.ui.hooks.rememberAmoledDarkMode
 import dev.emyth.app.ui.hooks.rememberColorMode
 import dev.emyth.app.ui.hooks.rememberUserSettingsState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Shapes
+import androidx.compose.ui.unit.dp
 
 private val ExtendLightColors = lightExtendColors()
 private val ExtendDarkColors = darkExtendColors()

@@ -5,10 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.imggen
-import androidx.compose.material3.Card
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
-import dev.emyth.app.ui.theme.Rite
+
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -44,6 +41,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.FilterChip
@@ -120,12 +118,15 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import java.io.File
 import kotlin.uuid.Uuid
-import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
-import dev.emyth.app.ui.components.rite.RiteCard
-import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ImageGenPage(
@@ -480,7 +481,7 @@ private fun InputBar(
                 },
                 enabled = isGenerating || canSend,
                 modifier = Modifier.size(40.dp),
-                shape = CircleShape,
+                shape = RoundedCornerShape(1.dp),
                 color = when {
                     isGenerating -> Rite.ErrorWash
                     !canSend -> Rite.Panel
@@ -648,7 +649,7 @@ private fun ReferenceImagesRow(
                             .align(Alignment.TopEnd)
                             .padding(3.dp)
                             .size(20.dp),
-                        shape = CircleShape,
+                        shape = RoundedCornerShape(1.dp),
                         color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f),
                     ) {
                         Box(contentAlignment = Alignment.Center) {

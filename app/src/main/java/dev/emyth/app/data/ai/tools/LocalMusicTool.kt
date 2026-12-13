@@ -6,6 +6,9 @@
 
 package dev.emyth.app.data.ai.tools
 
+import dev.emyth.app.data.music.MusicPlayer
+import dev.emyth.app.data.music.MusicRepository
+import dev.emyth.app.data.music.PlayMode
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -17,9 +20,6 @@ import kotlinx.serialization.json.putJsonObject
 import me.rerere.ai.core.InputSchema
 import me.rerere.ai.core.Tool
 import me.rerere.ai.ui.UIMessagePart
-import dev.emyth.app.data.music.MusicRepository
-import dev.emyth.app.data.music.MusicPlayer
-import dev.emyth.app.data.music.PlayMode
 
 /**
  * 本地音乐库工具。

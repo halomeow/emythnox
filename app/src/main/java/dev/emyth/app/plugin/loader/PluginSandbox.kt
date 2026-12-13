@@ -5,7 +5,7 @@
  */
 
 package dev.emyth.app.plugin.loader
- 
+
 import android.content.Context
 import android.util.Log
 import com.whl.quickjs.android.QuickJSLoader
@@ -29,7 +29,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.io.File
 import java.util.concurrent.TimeUnit
- 
+
 /**
  * 插件沙箱
  * 使用QuickJS在隔离环境中执行插件代码

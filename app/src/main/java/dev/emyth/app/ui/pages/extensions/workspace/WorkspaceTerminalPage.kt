@@ -5,8 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.extensions.workspace
-import dev.emyth.app.ui.theme.Rite
-import androidx.compose.ui.text.font.FontFamily
+
 import android.graphics.Typeface
 import android.view.MotionEvent
 import androidx.compose.foundation.background
@@ -58,6 +57,8 @@ import dev.emyth.app.R
 import dev.emyth.app.ui.components.nav.BackButton
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import androidx.compose.ui.text.font.FontFamily
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 fun WorkspaceTerminalPage(id: String) {
