@@ -111,6 +111,13 @@ import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.data.datastore.getCurrentChatModel
 import dev.emyth.app.data.datastore.getQuickMessagesOfAssistant
 import dev.emyth.app.ui.theme.LocalThemeTokens
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.border
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.model.Assistant
 import dev.emyth.app.data.model.Conversation
@@ -503,7 +510,8 @@ fun ChatInput(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.largeIncreased)
+                    .clip(RiteShape)
+                    .riteHairline(RiteShape)
                     .then(
                         if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
                             state = hazeState,
@@ -511,14 +519,14 @@ fun ChatInput(
                         )
                         else Modifier
                     ),
-                shape = MaterialTheme.shapes.largeIncreased,
+                shape = RiteShape,
                 tonalElevation = 0.dp,
                 // When background image is set, make surface transparent so image is visible
                 color = if (inputBgBitmap != null) Color.Transparent
                     else if (settings.displaySetting.enableBlurEffect) Color.Transparent
                     else tokens.inputContainer?.let { Color(it) }
                         ?: settings.displaySetting.inputFieldColor?.let { it.toComposeColor() }
-                        ?: hazeTintColor,
+                        ?: Rite.Slate.copy(alpha = 0.94f),
             ) {
                 // Use Box so background image can match parent size
                 Box {
@@ -529,7 +537,7 @@ fun ChatInput(
                             contentDescription = null,
                             modifier = Modifier
                                 .matchParentSize()
-                                .clip(MaterialTheme.shapes.largeIncreased),
+                                .clip(RiteShape),
                             contentScale = ContentScale.Crop,
                             alpha = 1f,
                         )
@@ -647,13 +655,13 @@ fun ChatInput(
                                         androidx.compose.material3.CircularProgressIndicator(
                                             modifier = Modifier.size(18.dp),
                                             strokeWidth = 2.dp,
-                                            color = MaterialTheme.colorScheme.error,
+                                            color = Rite.SilverBlue,
                                         )
                                     } else {
                                         Icon(
                                             imageVector = HugeIcons.Voice,
                                             contentDescription = "Voice",
-                                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            tint = Rite.SilverDim,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     }
@@ -681,21 +689,26 @@ fun ChatInput(
                                             }
                                         )
                                 ) {
-                                    val containerColor = when {
-                                        loading -> MaterialTheme.colorScheme.errorContainer
-                                        state.isEmpty() -> MaterialTheme.colorScheme.surfaceContainerHigh
-                                        else -> MaterialTheme.colorScheme.primary
-                                    }
                                     val contentColor = when {
-                                        loading -> MaterialTheme.colorScheme.onErrorContainer
-                                        state.isEmpty() -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-                                        else -> MaterialTheme.colorScheme.onPrimary
+                                        loading -> Rite.Silver
+                                        state.isEmpty() -> Rite.SilverDim.copy(alpha = 0.4f)
+                                        else -> Rite.Silver
                                     }
-                                    Surface(
-                                        modifier = Modifier.fillMaxSize(),
-                                        shape = CircleShape,
-                                        color = containerColor,
-                                        content = {})
+                                    val ringColor = when {
+                                        loading -> Rite.Error.copy(alpha = 0.9f)
+                                        state.isEmpty() -> Rite.Outline
+                                        else -> Rite.SilverLine.copy(alpha = 0.75f)
+                                    }
+                                    // 圆环 + 银箭头：跟输入框的银线是同一套语汇
+                                    Canvas(modifier = Modifier.fillMaxSize()) {
+                                        drawCircle(
+                                            color = ringColor,
+                                            radius = size.minDimension / 2f - 0.7.dp.toPx(),
+                                            style = androidx.compose.ui.graphics.drawscope.Stroke(
+                                                width = 0.9.dp.toPx()
+                                            ),
+                                        )
+                                    }
                                     if (loading) {
                                         KeepScreenOn()
                                         Icon(
@@ -732,9 +745,10 @@ fun ChatInput(
                 }
                 if (expand == ExpandState.Files) {
                     Surface(
-                        modifier = Modifier
+                    modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(20.dp))
+                            .clip(RiteShape)
+                            .riteHairline(RiteShape)
                             .then(
                                 if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
                                     state = hazeState,
@@ -742,9 +756,10 @@ fun ChatInput(
                                 )
                                 else Modifier
                             ),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RiteShape,
                         tonalElevation = 0.dp,
-                        color = if (settings.displaySetting.enableBlurEffect) Color.Transparent else hazeTintColor,
+                        color = if (settings.displaySetting.enableBlurEffect) Color.Transparent
+                            else Rite.Panel.copy(alpha = 0.96f),
                     ) {
                         FilesPicker(
                             conversation = conversation,
@@ -771,6 +786,37 @@ fun ChatInput(
     }
 }
 
+/** 输入区统一的形状：几乎直角，只留 2dp 的缓冲 */
+private val RiteShape = RoundedCornerShape(2.dp)
+
+/** 四边一圈极细银线，上浓下淡，像一块压进石板的银箔 */
+private fun Modifier.riteHairline(shape: androidx.compose.ui.graphics.Shape): Modifier =
+    this.border(
+        width = 0.8.dp,
+        brush = Brush.verticalGradient(
+            listOf(
+                Rite.SilverLine.copy(alpha = 0.42f),
+                Rite.SilverLine.copy(alpha = 0.14f),
+            )
+        ),
+        shape = shape,
+    )
+
+/** 左端一道竖向银线：编辑中、引用条共用的记号 */
+@Composable
+private fun RiteAccentBar(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier
+            .width(1.dp)
+            .height(18.dp)
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.8f), Color.Transparent)
+                )
+            )
+    )
+}
+
 @Composable
 private fun ActionIconButton(
     onClick: () -> Unit,
@@ -786,7 +832,11 @@ private fun ActionIconButton(
         Box(
             modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
         ) {
-            content()
+            CompositionLocalProvider(
+                LocalContentColor provides Rite.SilverDim
+            ) {
+                content()
+            }
         }
     }
 }
@@ -810,16 +860,26 @@ private fun TextInputRow(
     ) {
         if (state.isEditing()) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                shape = RiteShape,
+                color = Color.Transparent,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .riteHairline(RiteShape),
             ) {
+                Box {
+                    RiteAccentBar(Modifier.align(Alignment.CenterStart))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 14.dp, vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(text = stringResource(R.string.editing))
+                    Text(
+                        text = stringResource(R.string.editing),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Rite.SilverDim,
+                        letterSpacing = 1.2.sp,
+                    )
                     Spacer(Modifier.weight(1f))
                     Icon(
                         imageVector = HugeIcons.Cancel01,
@@ -827,15 +887,21 @@ private fun TextInputRow(
                         modifier = Modifier.clickable { state.clearInput() }
                     )
                 }
+                }
             }
         }
 
         if (state.quoteText != null) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = RiteShape,
                 color = LocalThemeTokens.current.inputContainer?.let { Color(it).copy(alpha = 0.6f) }
-                    ?: MaterialTheme.colorScheme.surfaceContainerHigh,
+                    ?: Rite.Slate.copy(alpha = 0.8f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .riteHairline(RiteShape),
             ) {
+                Box {
+                    RiteAccentBar(Modifier.align(Alignment.CenterStart))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -858,6 +924,7 @@ private fun TextInputRow(
                         contentDescription = "取消引用",
                         modifier = Modifier.clickable { state.clearQuote() }
                     )
+                }
                 }
             }
         }
@@ -912,7 +979,7 @@ private fun TextInputRow(
                 .onFocusChanged {
                     isFocused = it.isFocused
                 },
-            shape = MaterialTheme.shapes.largeIncreased,
+            shape = RiteShape,
             placeholder = {
                 Text(stringResource(R.string.chat_input_placeholder, LocalCurrentAssistant.current.name))
             },
@@ -929,9 +996,12 @@ private fun TextInputRow(
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 focusedContainerColor = (LocalThemeTokens.current.inputContainer?.let { Color(it) }
-                    ?: MaterialTheme.colorScheme.surfaceContainerHigh).copy(alpha = 0.6f),
+                    ?: Rite.Slate).copy(alpha = 0.35f),
                 unfocusedContainerColor = (LocalThemeTokens.current.inputContainer?.let { Color(it) }
-                    ?: MaterialTheme.colorScheme.surfaceContainerHigh).copy(alpha = 0.6f),
+                    ?: Rite.Slate).copy(alpha = 0.35f),
+                focusedTextColor = Rite.Silver,
+                unfocusedTextColor = Rite.Silver,
+                cursorColor = Rite.SilverBlue,
             ),
             trailingIcon = {
                 if (isFocused) {
@@ -1028,7 +1098,8 @@ private fun FullScreenEditor(
             Surface(
                 modifier = Modifier
                     .widthIn(max = 800.dp),
-                shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+                shape = RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp),
+                color = Rite.Ink,
             ) {
                 Column(
                     modifier = Modifier
@@ -1050,7 +1121,7 @@ private fun FullScreenEditor(
                         modifier = Modifier
                             .padding(bottom = 2.dp)
                             .fillMaxSize(),
-                        shape = RoundedCornerShape(32.dp),
+                        shape = RiteShape,
                         placeholder = {
                             Text(stringResource(R.string.chat_input_placeholder, LocalCurrentAssistant.current.name))
                         },
