@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.ui.components.rite.clickableNoRipple
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AiMagic
 import me.rerere.hugeicons.stroke.Mic01
@@ -633,16 +634,46 @@ private fun SettingSearchBar(navController: Navigator) {
             val results = entries.filter { e ->
                 e.title.contains(query, ignoreCase = true) || e.kws.any { it.contains(query, ignoreCase = true) }
             }
-            Spacer(Modifier.height(8.dp))
-            CardGroup {
+            Spacer(Modifier.height(10.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
                 if (results.isEmpty()) {
-                    item(headlineContent = { Text("没找到「$query」相关的设置") })
+                    Text(
+                        text = "没找到「$query」相关的设置",
+                        color = Rite.SilverDim.copy(alpha = 0.5f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 12.sp,
+                        letterSpacing = 1.sp,
+                        modifier = Modifier.padding(vertical = 8.dp),
+                    )
                 } else {
                     results.forEach { e ->
-                        item(
-                            onClick = { query = ""; e.go() },
-                            headlineContent = { Text(e.title) },
-                        )
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickableNoRipple { query = ""; e.go() }
+                                .padding(vertical = 7.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .width(10.dp)
+                                    .height(0.8.dp)
+                                    .background(Rite.SilverLine.copy(alpha = 0.42f))
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                text = e.title,
+                                color = Rite.Silver.copy(alpha = 0.86f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 13.sp,
+                                letterSpacing = 1.1.sp,
+                            )
+                        }
                     }
                 }
             }

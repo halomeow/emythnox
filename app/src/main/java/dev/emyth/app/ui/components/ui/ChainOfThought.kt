@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.theme.LocalThemeTokens
@@ -506,8 +507,8 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                         } else {
                             Box(
                                 modifier = Modifier
-                                    .size(8.dp)
-                                    .clip(CircleShape)
+                                    .size(6.dp)
+                                    .rotate(45f)
                                     .background(Rite.SilverBlue.copy(alpha = 0.75f))
                             )
                         }
