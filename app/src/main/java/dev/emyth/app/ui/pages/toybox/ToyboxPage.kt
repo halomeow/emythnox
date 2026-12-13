@@ -9,23 +9,37 @@ package dev.emyth.app.ui.pages.toybox
 import android.content.Context
 import android.content.Intent
 import android.webkit.MimeTypeMap
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,25 +49,34 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import dev.emyth.app.R
 import dev.emyth.app.Screen
-import dev.emyth.app.utils.plus
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.context.LocalNavController
-import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.theme.Rite
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AppStore
 import me.rerere.hugeicons.stroke.Brain01
-import me.rerere.hugeicons.stroke.Folder01
+import me.rerere.hugeicons.stroke.File02
 import me.rerere.hugeicons.stroke.Puzzle
 import me.rerere.hugeicons.stroke.Tools
-import java.io.File
 
 private val TOY_FILE_EXTENSIONS = setOf(
     "apk", "zip", "json", "txt", "md",
@@ -61,8 +84,13 @@ private val TOY_FILE_EXTENSIONS = setOf(
     "mp3", "mp4", "html"
 )
 
+/** 玩具箱根目录：往这里丢东西，页面自己会看见 */
+private const val TOYBOX_ROOT = "/storage/emulated/0/rikanox"
+
+private val SlabShape = RoundedCornerShape(2.dp)
+
 private fun scanToyFiles(): List<File> {
-    val root = File("/storage/emulated/0/rikanox")
+    val root = File(TOYBOX_ROOT)
     if (!root.exists()) return emptyList()
     val collected = mutableListOf<File>()
     root.listFiles()?.forEach { entry ->
@@ -110,12 +138,31 @@ private fun openFile(context: Context, file: File) {
     }
 }
 
+/** 一件玩具：名字、英文小字、图标、去哪 */
+private data class Toy(
+    val title: String,
+    val subtitle: String,
+    val caption: String,
+    val icon: ImageVector,
+    val screen: Screen,
+)
+
+private val toys = listOf(
+    Toy("工作间", "一张施工单一个对话，成品直接落进玩具箱", "STUDIO", HugeIcons.Tools, Screen.Workshop),
+    Toy("网页小应用", "自己往里添的小筑书架", "MINI APPS", HugeIcons.AppStore, Screen.MiniAppManager),
+    Toy("插件中心", "家里装了什么插件，能玩的直接开", "PLUGINS", HugeIcons.Puzzle, Screen.SettingPlugins),
+    Toy("记忆库", "助手记住的东西，能翻能改能删", "MEMORY", HugeIcons.Brain01, Screen.MemoryBank),
+)
+
+/**
+ * 玩具箱：上面是四件开着就能玩的玩具，下面是 rikanox 目录里的实物。
+ * 全部直角银线石板，一格一行，像账册里的一页清单。
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ToyboxPage() {
     val context = LocalContext.current
     val navController = LocalNavController.current
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var files by remember { mutableStateOf<List<File>>(emptyList()) }
     var scanned by remember { mutableStateOf(false) }
 
@@ -125,148 +172,396 @@ fun ToyboxPage() {
     }
 
     Scaffold(
+        containerColor = Rite.Void,
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text("玩具箱") },
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "玩具箱",
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 5.sp,
+                        fontSize = 17.sp,
+                    )
+                },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        containerColor = CustomColors.topBarColors.containerColor,
     ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = innerPadding + PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
         ) {
-            item {
-                ToyEntry(
-                    title = "工作间",
-                    subtitle = "一张施工单一个对话，做好的文件直接导入玩具箱",
-                    onClick = { navController.navigate(Screen.Workshop) },
-                ) {
-                    Icon(HugeIcons.Tools, null, modifier = Modifier.size(24.dp))
+            ToyBackdrop()
+
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                item("header") { ToyHeader() }
+
+                item("play-title") { SectionRule("玩　具", "TOYS") }
+
+                items(toys, key = { it.caption }) { toy ->
+                    ToySlab(toy = toy, onClick = { navController.navigate(toy.screen) })
                 }
-            }
-            item {
-                ToyEntry(
-                    title = "网页小应用",
-                    subtitle = "Telegram 风格的小应用书架，自己往里添",
-                    onClick = { navController.navigate(Screen.MiniAppManager) },
-                ) {
-                    Icon(HugeIcons.AppStore, null, modifier = Modifier.size(24.dp))
-                }
-            }
-            item {
-                ToyEntry(
-                    title = "插件中心",
-                    subtitle = "看看家里装了什么插件，能玩的直接开",
-                    onClick = { navController.navigate(Screen.SettingPlugins) },
-                ) {
-                    Icon(HugeIcons.Puzzle, null, modifier = Modifier.size(24.dp))
-                }
-            }
-            item {
-                ToyEntry(
-                    title = "记忆库",
-                    subtitle = "助手记住的东西都在这儿，能翻能改能删",
-                    onClick = { navController.navigate(Screen.MemoryBank) },
-                ) {
-                    Icon(HugeIcons.Brain01, null, modifier = Modifier.size(24.dp))
-                }
-            }
-            item {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text("我的文件", style = MaterialTheme.typography.titleMedium)
-                    Text(
-                        "rikanox 文件夹",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            if (scanned && files.isEmpty()) {
-                item {
-                    Text(
-                        "文件夹是空的。往 /storage/emulated/0/rikanox/ 里丢 apk、zip、图片，这里就能看见。",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            items(files, key = { it.absolutePath }) { file ->
-                ElevatedCard(
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Icon(
-                            HugeIcons.Folder01,
-                            null,
-                            modifier = Modifier.size(20.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
+
+                item("files-title") {
+                    Box(modifier = Modifier.padding(top = 12.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            SectionRule("我　的　文　件", "RIKANOX", modifier = Modifier.weight(1f))
+                            Spacer(Modifier.width(8.dp))
                             Text(
-                                file.name,
-                                style = MaterialTheme.typography.bodyMedium,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                "${file.extension.uppercase()} · ${file.length() / 1024} KB",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                text = "${files.size}",
+                                color = Rite.SilverDim.copy(alpha = 0.5f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 11.sp,
+                                letterSpacing = 1.2.sp,
                             )
                         }
                     }
                 }
+
+                if (scanned && files.isEmpty()) {
+                    item("empty") {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 32.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .width(1.dp)
+                                    .height(26.dp)
+                                    .background(
+                                        Brush.verticalGradient(
+                                            listOf(
+                                                Color.Transparent,
+                                                Rite.SilverLine.copy(alpha = 0.32f),
+                                            )
+                                        )
+                                    )
+                            )
+                            Spacer(Modifier.height(10.dp))
+                            Text(
+                                text = "这里是空的",
+                                color = Rite.SilverDim.copy(alpha = 0.7f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 12.5.sp,
+                                letterSpacing = 2.sp,
+                            )
+                            Spacer(Modifier.height(5.dp))
+                            Text(
+                                text = "往 $TOYBOX_ROOT 里丢 apk、zip、图片，\n这里就会自己长出来。",
+                                color = Rite.SilverDim.copy(alpha = 0.34f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 10.sp,
+                                letterSpacing = 0.5.sp,
+                            )
+                        }
+                    }
+                }
+
+                items(files, key = { it.absolutePath }) { file ->
+                    FileSlab(
+                        file = file,
+                        onOpen = {
+                            if (file.extension.lowercase() == "apk") {
+                                installApk(context, file)
+                            } else {
+                                openFile(context, file)
+                            }
+                        },
+                    )
+                }
+
+                item("tail") { Spacer(Modifier.height(24.dp)) }
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/* --------------------------------------------------------------------------- */
+
+/** 底：极暗渐变 + 左下角一团冷光 + 缓慢浮沉的一串珠子 */
 @Composable
-private fun ToyEntry(
-    title: String,
-    subtitle: String,
-    onClick: () -> Unit,
-    icon: @Composable () -> Unit,
-) {
-    ElevatedCard(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
+private fun ToyBackdrop() {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            icon()
-            Column(modifier = Modifier.weight(1f)) {
-                Text(title, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF0A0B0F),
+                            Rite.Ink,
+                            Color(0xFF07080A),
+                        )
+                    )
                 )
-            }
+        )
+
+        val transition = rememberInfiniteTransition(label = "toybox")
+        val breath by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(7800, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "toybox-breath",
+        )
+
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Rite.SilverBlueDeep.copy(alpha = 0.38f + breath * 0.10f),
+                        Color.Transparent,
+                    ),
+                    center = androidx.compose.ui.geometry.Offset(
+                        size.width * 0.16f,
+                        size.height * 0.82f,
+                    ),
+                    radius = size.height * 0.40f,
+                ),
+                radius = size.height * 0.40f,
+                center = androidx.compose.ui.geometry.Offset(
+                    size.width * 0.16f,
+                    size.height * 0.82f,
+                ),
+            )
+        }
+
+        Image(
+            painter = painterResource(R.drawable.home_bow),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(end = 14.dp, top = 44.dp)
+                .width(56.dp)
+                .alpha(0.13f)
+                .graphicsLayer {
+                    rotationZ = 8f - breath * 6f
+                    translationY = breath * 5f
+                },
+        )
+    }
+}
+
+/** 标题：一线垂银 + 玩具箱 + 小字 */
+@Composable
+private fun ToyHeader() {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(28.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.44f))
+                    )
+                )
+        )
+        Spacer(Modifier.height(9.dp))
+        Text(
+            text = "玩　具　箱",
+            color = Rite.Silver,
+            fontFamily = FontFamily.Serif,
+            fontSize = 17.sp,
+            letterSpacing = 5.sp,
+        )
+        Spacer(Modifier.height(5.dp))
+        Text(
+            text = "TOY BOX",
+            color = Rite.SilverDim.copy(alpha = 0.32f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 8.sp,
+            letterSpacing = 3.4.sp,
+        )
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
+/** 分区标：左端一小段银线 + 中文 + 英文小字 */
+@Composable
+private fun SectionRule(title: String, caption: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(14.dp)
+                .height(0.9.dp)
+                .background(Rite.SilverLine.copy(alpha = 0.45f))
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = title,
+            color = Rite.SilverDim.copy(alpha = 0.85f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 10.5.sp,
+            letterSpacing = 2.4.sp,
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = caption,
+            color = Rite.SilverDim.copy(alpha = 0.28f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 7.5.sp,
+            letterSpacing = 2.sp,
+        )
+    }
+}
+
+/** 一件玩具：一行，左竖银线 + 图标 + 名字说明 + 右端英文 */
+@Composable
+private fun ToySlab(
+    toy: Toy,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(SlabShape)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        Rite.Panel.copy(alpha = 0.88f),
+                        Rite.Slate.copy(alpha = 0.72f),
+                    )
+                )
+            )
+            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.14f), SlabShape)
+            .clickable(onClick = onClick)
+            .padding(top = 13.dp, bottom = 13.dp, end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(32.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.Transparent,
+                            Rite.SilverLine.copy(alpha = 0.5f),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
+        Spacer(Modifier.width(12.dp))
+        Icon(
+            imageVector = toy.icon,
+            contentDescription = toy.title,
+            tint = Rite.SilverBlue.copy(alpha = 0.82f),
+            modifier = Modifier.size(17.dp),
+        )
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 11.dp),
+        ) {
+            Text(
+                text = toy.title,
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 13.5.sp,
+                letterSpacing = 1.sp,
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = toy.subtitle,
+                color = Rite.SilverDim.copy(alpha = 0.42f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+                letterSpacing = 0.5.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = toy.caption,
+            color = Rite.SilverDim.copy(alpha = 0.24f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 7.5.sp,
+            letterSpacing = 2.sp,
+        )
+    }
+}
+
+/** 一个实物文件：名字 + 类型大小；apk 可直接装，其余直接开 */
+@Composable
+private fun FileSlab(
+    file: File,
+    onOpen: () -> Unit,
+) {
+    val isApk = file.extension.lowercase() == "apk"
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(SlabShape)
+            .background(Rite.Slate.copy(alpha = 0.62f))
+            .border(
+                0.8.dp,
+                Rite.SilverLine.copy(alpha = if (isApk) 0.22f else 0.10f),
+                SlabShape,
+            )
+            .clickable(onClick = onOpen)
+            .padding(horizontal = 12.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = if (isApk) HugeIcons.AppStore else HugeIcons.File02,
+            contentDescription = null,
+            tint = if (isApk) Rite.SilverBlue.copy(alpha = 0.85f) else Rite.SilverDim.copy(alpha = 0.6f),
+            modifier = Modifier.size(15.dp),
+        )
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 10.dp),
+        ) {
+            Text(
+                text = file.name,
+                color = Rite.Silver.copy(alpha = 0.92f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 12.5.sp,
+                letterSpacing = 0.4.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                text = "${file.extension.uppercase()} · ${file.length() / 1024} KB",
+                color = Rite.SilverDim.copy(alpha = 0.38f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.sp,
+                letterSpacing = 1.sp,
+            )
+        }
+        if (isApk) {
+            Text(
+                text = "安装",
+                color = Rite.SilverBlue.copy(alpha = 0.7f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+                letterSpacing = 1.6.sp,
+            )
         }
     }
 }
