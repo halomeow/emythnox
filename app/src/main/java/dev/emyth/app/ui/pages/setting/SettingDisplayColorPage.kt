@@ -134,7 +134,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     if (showInputFieldColorPicker) {
         ColorPickerDialog(
             initialColor = displaySetting.inputFieldColor,
-            defaultColor = Rite.Inkest,
+            defaultColor = Rite.Void,
             onConfirm = { updateDisplaySetting(displaySetting.copy(inputFieldColor = it)) },
             onDismiss = { showInputFieldColorPicker = false }
         )
@@ -327,7 +327,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                     modifier = Modifier
                                         .size(16.dp)
                                         .background(
-                                            displaySetting.inputFieldColor?.let { it.toComposeColor() } ?: Rite.Inkest,
+                                            displaySetting.inputFieldColor?.let { it.toComposeColor() } ?: Rite.Void,
                                             CircleShape
                                         )
                                 )

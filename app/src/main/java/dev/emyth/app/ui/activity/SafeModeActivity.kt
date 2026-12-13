@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.activity
 
+import androidx.compose.foundation.BorderStroke
+
 import dev.emyth.app.ui.theme.Rite
 
 import android.content.ClipData
@@ -211,6 +213,13 @@ private fun AssistantPickerSheet(
                 ) {
                     items(settings.assistantTags, key = { it.id }) { tag ->
                         FilterChip(
+                            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                            colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                selectedContainerColor = Rite.SilverBlueDeep,
+                                selectedLabelColor = Rite.Silver,
+                                containerColor = Rite.Slate,
+                                labelColor = Rite.SilverDim,
+                            ),
                             onClick = {
                                 selectedTagIds = if (tag.id in selectedTagIds) {
                                     selectedTagIds - tag.id

@@ -184,7 +184,7 @@ fun HighlightCodeBlock(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Rite.Panelest)
+                .background(Rite.Float)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             HighlightCodeActions(

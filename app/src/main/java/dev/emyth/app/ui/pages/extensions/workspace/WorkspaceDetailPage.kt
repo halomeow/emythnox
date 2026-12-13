@@ -6,6 +6,9 @@
 
 package dev.emyth.app.ui.pages.extensions.workspace
 
+import androidx.compose.foundation.BorderStroke
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -499,11 +502,25 @@ private fun AreaSelector(
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(
+            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+            colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                selectedContainerColor = Rite.SilverBlueDeep,
+                selectedLabelColor = Rite.Silver,
+                containerColor = Rite.Slate,
+                labelColor = Rite.SilverDim,
+            ),
             selected = area == WorkspaceStorageArea.FILES,
             onClick = { onSwitch(WorkspaceStorageArea.FILES) },
             label = { Text(stringResource(R.string.workspace_detail_area_files)) },
         )
         FilterChip(
+            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+            colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                selectedContainerColor = Rite.SilverBlueDeep,
+                selectedLabelColor = Rite.Silver,
+                containerColor = Rite.Slate,
+                labelColor = Rite.SilverDim,
+            ),
             selected = area == WorkspaceStorageArea.LINUX,
             onClick = { onSwitch(WorkspaceStorageArea.LINUX) },
             label = { Text(stringResource(R.string.workspace_detail_area_linux)) },

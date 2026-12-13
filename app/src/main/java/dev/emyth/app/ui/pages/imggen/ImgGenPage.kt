@@ -874,6 +874,13 @@ private fun SettingsBottomSheet(
                 ) {
                     ImageAspectRatio.entries.forEach { ratio ->
                         FilterChip(
+                            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                            colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                selectedContainerColor = Rite.SilverBlueDeep,
+                                selectedLabelColor = Rite.Silver,
+                                containerColor = Rite.Slate,
+                                labelColor = Rite.SilverDim,
+                            ),
                             selected = aspectRatio == ratio,
                             onClick = { vm.updateAspectRatio(ratio) },
                             label = {

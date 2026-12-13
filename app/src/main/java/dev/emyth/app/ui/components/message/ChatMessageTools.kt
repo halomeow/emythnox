@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.message
 
+import androidx.compose.foundation.BorderStroke
+
 import android.util.Log
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -1123,6 +1125,13 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                         ) {
                                             q.options.forEach { option ->
                                                 FilterChip(
+                                                    border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                                                    colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                                        selectedContainerColor = Rite.SilverBlueDeep,
+                                                        selectedLabelColor = Rite.Silver,
+                                                        containerColor = Rite.Slate,
+                                                        labelColor = Rite.SilverDim,
+                                                    ),
                                                     selected = answers[q.id] == option,
                                                     onClick = { answers[q.id] = option },
                                                     label = {
@@ -1146,6 +1155,13 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                             q.options.forEach { option ->
                                                 val selectedSet = multiAnswers[q.id] ?: emptySet()
                                                 FilterChip(
+                                                    border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                                                    colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                                        selectedContainerColor = Rite.SilverBlueDeep,
+                                                        selectedLabelColor = Rite.Silver,
+                                                        containerColor = Rite.Slate,
+                                                        labelColor = Rite.SilverDim,
+                                                    ),
                                                     selected = selectedSet.contains(option),
                                                     onClick = {
                                                         val current = selectedSet.toMutableSet()
@@ -1173,6 +1189,13 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                         ) {
                                             q.options.forEach { option ->
                                                 FilterChip(
+                                                    border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                                                    colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                                        selectedContainerColor = Rite.SilverBlueDeep,
+                                                        selectedLabelColor = Rite.Silver,
+                                                        containerColor = Rite.Slate,
+                                                        labelColor = Rite.SilverDim,
+                                                    ),
                                                     selected = answers[q.id] == option,
                                                     onClick = { answers[q.id] = option },
                                                     label = {
