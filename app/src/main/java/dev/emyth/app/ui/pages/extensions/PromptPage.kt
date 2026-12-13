@@ -409,7 +409,6 @@ private fun ModeInjectionCard(
     ) {
         RiteCard(
             shape = SlabShape,
-            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f)),
             colors = CardDefaults.cardColors(
                 containerColor = Rite.Slate.copy(alpha = 0.75f)
             )
@@ -883,7 +882,6 @@ private fun LorebookCard(
     ) {
         RiteCard(
             shape = SlabShape,
-            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f)),
             colors = CardDefaults.cardColors(
                 containerColor = Rite.Slate.copy(alpha = 0.75f)
             )
@@ -1118,7 +1116,6 @@ private fun RegexInjectionEntryCard(
     RiteCard(
         modifier = Modifier.fillMaxWidth(),
         shape = SlabShape,
-        border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.11f)),
         colors = CardDefaults.cardColors(containerColor = Rite.Slate.copy(alpha = 0.6f)),
     ) {
         Row(

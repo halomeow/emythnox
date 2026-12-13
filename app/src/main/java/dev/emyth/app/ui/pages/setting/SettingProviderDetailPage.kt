@@ -1355,7 +1355,6 @@ private fun ModelCard(
         RiteCard(
             shape = RoundedCornerShape(2.dp),
             colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
-            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f)),
         ) {
             Row(
                 modifier = Modifier
@@ -1523,7 +1522,6 @@ private fun ProviderOverrideSettings(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(2.dp),
                 colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
-                border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f)),
             ) {
                 Column(
                     modifier = Modifier
