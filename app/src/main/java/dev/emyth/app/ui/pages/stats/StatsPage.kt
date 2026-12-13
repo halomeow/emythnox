@@ -6,143 +6,302 @@
 
 package dev.emyth.app.ui.pages.stats
 
-import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ChartColumn
-import me.rerere.hugeicons.stroke.Cpu
-import me.rerere.hugeicons.stroke.Message01
-import me.rerere.hugeicons.stroke.Rocket01
-import me.rerere.hugeicons.stroke.Zap
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.nav.BackButton
-import dev.emyth.app.ui.theme.CustomColors
-import dev.emyth.app.utils.plus
-import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.components.ui.DotLoading
+import dev.emyth.app.ui.theme.Rite
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.ChartColumn
+import me.rerere.hugeicons.stroke.Cpu
+import me.rerere.hugeicons.stroke.Message01
+import me.rerere.hugeicons.stroke.Rocket01
+import me.rerere.hugeicons.stroke.Zap
+import org.koin.androidx.compose.koinViewModel
 
+/**
+ * 数簿：把一年里聊过的日子点成一页星图，下面几行是账目。
+ * 全直角银线石板，衬线字，热力格从暗银到银白。
+ */
+private val SlabShape = RoundedCornerShape(2.dp)
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StatsPage(vm: StatsVM = koinViewModel()) {
     val stats by vm.stats.collectAsStateWithLifecycle()
 
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        containerColor = Rite.Void,
         topBar = {
-            LargeFlexibleTopAppBar(
-                title = { Text(stringResource(R.string.stats_page_title)) },
+            TopAppBar(
+                title = {
+                    Text(
+                        text = stringResource(R.string.stats_page_title),
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 15.sp,
+                        letterSpacing = 2.5.sp,
+                    )
+                },
                 navigationIcon = { BackButton() },
-                scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
-        containerColor = CustomColors.topBarColors.containerColor,
     ) { padding ->
-        if (stats.isLoading) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
-            }
-        } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = padding + PaddingValues(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                item {
-                    HeatmapCard(
-                        conversationsPerDay = stats.conversationsPerDay,
-                        modifier = Modifier.padding(horizontal = 8.dp),
-                    )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+        ) {
+            StatsBackdrop()
+
+            if (stats.isLoading) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    DotLoading(size = 7.dp, color = Rite.SilverBlue)
                 }
-                item {
-                    StatsGrid(
-                        stats = stats,
-                        modifier = Modifier.padding(horizontal = 8.dp),
-                    )
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 28.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    item("header") { StatsHeader() }
+                    item("heatmap") { HeatmapSlab(stats.conversationsPerDay) }
+                    item("grid") { StatsGrid(stats) }
+                    item("tail") { Spacer(Modifier.height(6.dp)) }
                 }
             }
         }
     }
 }
 
+/* --------------------------------------------------------------------------- */
+
 @Composable
-private fun HeatmapCard(conversationsPerDay: Map<LocalDate, Int>, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        colors = CustomColors.cardColorsOnSurfaceContainer,
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(stringResource(R.string.stats_page_heatmap_title), style = MaterialTheme.typography.titleMedium)
-
-            ChatHeatmap(conversationsPerDay = conversationsPerDay)
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.stats_page_heatmap_less),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+private fun StatsBackdrop() {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color(0xFF0C0D11),
+                            Rite.Void,
+                            Color(0xFF07080A),
+                        )
+                    )
                 )
-                Spacer(Modifier.width(2.dp))
-                listOf(0f, 0.25f, 0.5f, 0.75f, 1f).forEach { alpha ->
-                    HeatmapCell(alpha = alpha, sizeDp = 10)
+        )
+        val transition = rememberInfiniteTransition(label = "stats")
+        val breath by transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(7000, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "stats-breath",
+        )
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val w = maxWidth
+            val h = maxHeight
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Rite.SilverBlueDeep.copy(alpha = 0.36f + breath * 0.10f),
+                            Color.Transparent,
+                        ),
+                        center = androidx.compose.ui.geometry.Offset(size.width * 0.5f, -size.height * 0.04f),
+                        radius = size.height * 0.5f,
+                    ),
+                    radius = size.height * 0.5f,
+                    center = androidx.compose.ui.geometry.Offset(size.width * 0.5f, -size.height * 0.04f),
+                )
+                val xs = listOf(0.08f, 0.92f)
+                xs.forEach { fx ->
+                    val x = size.width * fx
+                    drawLine(
+                        brush = Brush.verticalGradient(
+                            listOf(
+                                Color.Transparent,
+                                Rite.SilverLine.copy(alpha = 0.10f + breath * 0.04f),
+                                Color.Transparent,
+                            )
+                        ),
+                        start = androidx.compose.ui.geometry.Offset(x, 0f),
+                        end = androidx.compose.ui.geometry.Offset(x, size.height * 0.62f),
+                        strokeWidth = 0.7f,
+                    )
                 }
-                Spacer(Modifier.width(2.dp))
-                Text(
-                    text = stringResource(R.string.stats_page_heatmap_more),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
+            Image(
+                painter = painterResource(R.drawable.home_deco_moon),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .width(72.dp)
+                    .offset(x = w * 0.72f, y = h * 0.05f + (breath * 6).dp)
+                    .alpha(0.12f)
+                    .graphicsLayer { rotationZ = -6f + breath * 7f },
+            )
+        }
+    }
+}
+
+/** 页首：垂银 + 数簿二字 + 一句小注 */
+@Composable
+private fun StatsHeader() {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(34.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.5f))
+                    )
+                )
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = "数　簿",
+            color = Rite.Silver,
+            fontFamily = FontFamily.Serif,
+            fontSize = 20.sp,
+            letterSpacing = 8.sp,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = "一年里的日子 · CHRONICLE",
+            color = Rite.SilverDim.copy(alpha = 0.5f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 9.sp,
+            letterSpacing = 2.6.sp,
+        )
+        Spacer(Modifier.height(10.dp))
+    }
+}
+
+/** 热力图：一页星图，越密越亮 */
+@Composable
+private fun HeatmapSlab(conversationsPerDay: Map<LocalDate, Int>) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(SlabShape)
+            .background(Rite.Slate.copy(alpha = 0.74f))
+            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.14f), SlabShape)
+            .padding(horizontal = 14.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .width(12.dp)
+                    .height(0.9.dp)
+                    .background(Rite.SilverLine.copy(alpha = 0.45f))
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.stats_page_heatmap_title),
+                color = Rite.SilverDim.copy(alpha = 0.85f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 11.sp,
+                letterSpacing = 2.sp,
+            )
+        }
+
+        ChatHeatmap(conversationsPerDay = conversationsPerDay)
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.stats_page_heatmap_less),
+                color = Rite.SilverDim.copy(alpha = 0.4f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 8.sp,
+                letterSpacing = 0.8.sp,
+            )
+            Spacer(Modifier.width(3.dp))
+            listOf(0f, 0.25f, 0.5f, 0.75f, 1f).forEach { alpha ->
+                HeatmapCell(alpha = alpha, sizeDp = 9)
+            }
+            Spacer(Modifier.width(3.dp))
+            Text(
+                text = stringResource(R.string.stats_page_heatmap_more),
+                color = Rite.SilverDim.copy(alpha = 0.4f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 8.sp,
+                letterSpacing = 0.8.sp,
+            )
         }
     }
 }
@@ -161,10 +320,8 @@ private fun ChatHeatmap(conversationsPerDay: Map<LocalDate, Int>) {
     val q3 = activeCounts.getOrElse((activeCounts.size * 0.75).toInt()) { 3 }
     val cellSize = 11.dp
     val cellSpacing = 2.dp
-    // Month label row height
     val monthLabelHeight = 14.dp
 
-    // Day-of-week labels (only Mon/Wed/Fri to save space, Sun=0)
     val dowLabels = listOf(
         "",
         stringResource(R.string.stats_page_dow_mon),
@@ -175,11 +332,9 @@ private fun ChatHeatmap(conversationsPerDay: Map<LocalDate, Int>) {
         ""
     )
 
-    // Shared scroll state so month labels + grid scroll together
     val scrollState = rememberScrollState(initial = Int.MAX_VALUE)
 
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        // Fixed left column: spacer for month label row + DOW labels
         Column(
             modifier = Modifier.width(12.dp),
             verticalArrangement = Arrangement.spacedBy(cellSpacing),
@@ -193,21 +348,19 @@ private fun ChatHeatmap(conversationsPerDay: Map<LocalDate, Int>) {
                     if (label.isNotEmpty()) {
                         Text(
                             text = label,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontSize = MaterialTheme.typography.labelSmall.fontSize * 0.7,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = Rite.SilverDim.copy(alpha = 0.45f),
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 7.sp,
                         )
                     }
                 }
             }
         }
 
-        // Scrollable area: month labels + heatmap grid share one scroll state
         Column(
             modifier = Modifier.horizontalScroll(scrollState),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            // Month labels row
             Row(horizontalArrangement = Arrangement.spacedBy(cellSpacing)) {
                 for (weekIdx in 0 until numWeeks) {
                     val weekStart = startSunday.plusDays((weekIdx * 7).toLong())
@@ -228,9 +381,9 @@ private fun ChatHeatmap(conversationsPerDay: Map<LocalDate, Int>) {
                                     labelDate.month.getDisplayName(TextStyle.SHORT, Locale.getDefault())
                                 },
                                 modifier = Modifier.wrapContentWidth(unbounded = true),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontSize = MaterialTheme.typography.labelSmall.fontSize * 0.75,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = Rite.SilverDim.copy(alpha = 0.42f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 7.5.sp,
                                 softWrap = false,
                                 maxLines = 1,
                             )
@@ -239,7 +392,6 @@ private fun ChatHeatmap(conversationsPerDay: Map<LocalDate, Int>) {
                 }
             }
 
-            // Heatmap grid
             Row(horizontalArrangement = Arrangement.spacedBy(cellSpacing)) {
                 for (weekIdx in 0 until numWeeks) {
                     Column(verticalArrangement = Arrangement.spacedBy(cellSpacing)) {
@@ -264,38 +416,48 @@ private fun ChatHeatmap(conversationsPerDay: Map<LocalDate, Int>) {
     }
 }
 
+/** 一格：空为极暗石板，有字则银蓝到银白逐级亮 */
 @Composable
 private fun HeatmapCell(alpha: Float, sizeDp: Int) {
     val color = when {
-        alpha < 0f -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f) // future
-        alpha == 0f -> MaterialTheme.colorScheme.surfaceVariant
-        else -> MaterialTheme.colorScheme.primary.copy(alpha = alpha)
+        alpha < 0f -> Rite.Void.copy(alpha = 0.35f)
+        alpha == 0f -> Rite.Outline.copy(alpha = 0.55f)
+        else -> lerpColor(Rite.SilverBlueDeep, Rite.Silver, alpha)
     }
     Box(
         modifier = Modifier
             .size(sizeDp.dp)
-            .clip(MaterialTheme.shapes.extraSmall)
+            .clip(SlabShape)
             .background(color)
+            .border(
+                0.5.dp,
+                Rite.SilverLine.copy(alpha = if (alpha > 0f) 0.10f else 0.05f),
+                SlabShape,
+            )
     )
 }
 
+private fun lerpColor(from: Color, to: Color, t: Float): Color = Color(
+    red = from.red + (to.red - from.red) * t,
+    green = from.green + (to.green - from.green) * t,
+    blue = from.blue + (to.blue - from.blue) * t,
+    alpha = 1f,
+)
+
 @Composable
-private fun StatsGrid(stats: AppStats, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+private fun StatsGrid(stats: AppStats) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            StatCard(
+            StatSlab(
                 modifier = Modifier.weight(1f),
                 icon = HugeIcons.ChartColumn,
                 label = stringResource(R.string.stats_page_total_conversations),
                 value = formatCount(stats.totalConversations.toLong()),
             )
-            StatCard(
+            StatSlab(
                 modifier = Modifier.weight(1f),
                 icon = HugeIcons.Message01,
                 label = stringResource(R.string.stats_page_total_messages),
@@ -306,13 +468,13 @@ private fun StatsGrid(stats: AppStats, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            StatCard(
+            StatSlab(
                 modifier = Modifier.weight(1f),
                 icon = HugeIcons.Cpu,
                 label = stringResource(R.string.stats_page_input_tokens),
                 value = formatTokens(stats.totalPromptTokens),
             )
-            StatCard(
+            StatSlab(
                 modifier = Modifier.weight(1f),
                 icon = HugeIcons.Cpu,
                 label = stringResource(R.string.stats_page_output_tokens),
@@ -320,14 +482,14 @@ private fun StatsGrid(stats: AppStats, modifier: Modifier = Modifier) {
             )
         }
         if (stats.totalCachedTokens > 0) {
-            StatCard(
+            StatSlab(
                 modifier = Modifier.fillMaxWidth(),
                 icon = HugeIcons.Zap,
                 label = stringResource(R.string.stats_page_cached_tokens),
                 value = formatTokens(stats.totalCachedTokens),
             )
         }
-        StatCard(
+        StatSlab(
             modifier = Modifier.fillMaxWidth(),
             icon = HugeIcons.Rocket01,
             label = stringResource(R.string.stats_page_launch_count),
@@ -336,34 +498,58 @@ private fun StatsGrid(stats: AppStats, modifier: Modifier = Modifier) {
     }
 }
 
+/** 一条账目：左缘竖银线 + 数在上，注在下 */
 @Composable
-private fun StatCard(
+private fun StatSlab(
     modifier: Modifier = Modifier,
     icon: ImageVector,
     label: String,
     value: String,
 ) {
-    Card(modifier = modifier, colors = CustomColors.cardColorsOnSurfaceContainer) {
+    Row(
+        modifier = modifier
+            .clip(SlabShape)
+            .background(Rite.Slate.copy(alpha = 0.70f))
+            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
+            .padding(start = 0.dp, end = 14.dp, top = 13.dp, bottom = 13.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(34.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.48f), Color.Transparent)
+                    )
+                )
+        )
+        Spacer(Modifier.width(12.dp))
         Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(20.dp),
-            )
             Text(
                 text = value,
-                style = MaterialTheme.typography.headlineSmall,
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 19.sp,
+                letterSpacing = 0.8.sp,
             )
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Rite.SilverDim.copy(alpha = 0.5f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+                letterSpacing = 1.2.sp,
             )
         }
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = Rite.SilverBlue.copy(alpha = 0.7f),
+            modifier = Modifier.size(15.dp),
+        )
     }
 }
 
