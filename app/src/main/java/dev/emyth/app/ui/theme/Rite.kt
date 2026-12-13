@@ -1,0 +1,160 @@
+/*
+ * Emyth
+ * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
+ * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
+ */
+
+package dev.emyth.app.ui.theme
+
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+
+/**
+ * 圣仪色板：黑、灰、白、银、银蓝。
+ *
+ * 全 App 的底色、容器、描边、文字都从这一层出。任何页面要拿"银"就从这里拿，
+ * 不再各自硬编码，避免同一套配色在不同页面偏差。
+ */
+object Rite {
+    /** 最深底：全屏背景 */
+    val Void = Color(0xFF06070A)
+
+    /** 主底：页面底 */
+    val Ink = Color(0xFF0A0B0E)
+
+    /** 抬一档的表面：列表、输入容器 */
+    val Slate = Color(0xFF101319)
+
+    /** 再抬一档：卡片、面板 */
+    val Panel = Color(0xFF15181F)
+
+    /** 浮起：弹窗、对话框 */
+    val Float = Color(0xFF1A1E26)
+
+    /** 银白：主文字、强调图标 */
+    val Silver = Color(0xFFE8ECF4)
+
+    /** 暗银：次要文字 */
+    val SilverDim = Color(0xFF9AA3B4)
+
+    /** 银线：分割线、描边 */
+    val SilverLine = Color(0xFFCBD3E2)
+
+    /** 银蓝：主色、状态、微光 */
+    val SilverBlue = Color(0xFF8FA6C4)
+
+    /** 极暗的银蓝，用于径向光晕 */
+    val SilverBlueDeep = Color(0xFF26303F)
+
+    /** 描边灰：极细边界 */
+    val Outline = Color(0xFF2A303C)
+
+    /** 错误色：压掉饱和度，避免整屏偏红 */
+    val Error = Color(0xFFB4595F)
+}
+
+/**
+ * 全屏冷银配色。表面对齐 Rite 色板，主色留给用户/主题包覆盖。
+ */
+private fun riteBaseScheme() = darkColorScheme(
+    primary = Rite.SilverBlue,
+    onPrimary = Rite.Ink,
+    primaryContainer = Color(0xFF1E2532),
+    onPrimaryContainer = Rite.Silver,
+    inversePrimary = Rite.SilverDim,
+    secondary = Rite.SilverDim,
+    onSecondary = Rite.Ink,
+    secondaryContainer = Color(0xFF181C24),
+    onSecondaryContainer = Rite.Silver,
+    tertiary = Rite.SilverLine,
+    onTertiary = Rite.Ink,
+    tertiaryContainer = Color(0xFF141821),
+    onTertiaryContainer = Rite.SilverDim,
+    background = Rite.Void,
+    onBackground = Rite.Silver,
+    surface = Rite.Ink,
+    onSurface = Rite.Silver,
+    surfaceVariant = Rite.Slate,
+    onSurfaceVariant = Rite.SilverDim,
+    surfaceTint = Rite.SilverBlue,
+    inverseSurface = Rite.Silver,
+    inverseOnSurface = Rite.Ink,
+    error = Rite.Error,
+    onError = Rite.Silver,
+    errorContainer = Color(0xFF2A1417),
+    onErrorContainer = Color(0xFFE6B8BB),
+    outline = Rite.Outline,
+    outlineVariant = Color(0xFF1C212B),
+    scrim = Color(0xFF000000),
+    surfaceBright = Rite.Float,
+    surfaceDim = Rite.Ink,
+    surfaceContainerLowest = Rite.Void,
+    surfaceContainerLow = Rite.Ink,
+    surfaceContainer = Rite.Slate,
+    surfaceContainerHigh = Rite.Panel,
+    surfaceContainerHighest = Rite.Float,
+)
+
+/**
+ * 把任意配色方案压回圣仪底色：
+ * 背景/表面/描边/文字全部锁定成冷银，只保留调用方给的强调色（primary/secondary/tertiary）。
+ */
+fun withRiteBase(scheme: androidx.compose.material3.ColorScheme) =
+    riteBaseScheme().copy(
+        primary = scheme.primary,
+        onPrimary = riteBaseScheme().onPrimary,
+        secondary = scheme.secondary,
+        tertiary = scheme.tertiary,
+    )
+
+/** 圣仪本体配色（不叠加用户主色时用这个） */
+val RiteScheme = riteBaseScheme()
+
+/**
+ * 全局衬线字体：所有文字默认 FontFamily.Serif，字号整体收一档。
+ *
+ * 只改 Typography，不改任何页面的 Text 调用点——MaterialTheme.typography 是唯一来源，
+ * 于是全 App 的正文、标题、按钮、列表项同时换成衬线体。
+ */
+val RiteTypography: Typography = Typography().let { base ->
+    base.copy(
+        displayLarge = base.displayLarge.copy(fontFamily = FontFamily.Serif, fontSize = 46.sp, lineHeight = 54.sp),
+        displayMedium = base.displayMedium.copy(fontFamily = FontFamily.Serif, fontSize = 38.sp, lineHeight = 46.sp),
+        displaySmall = base.displaySmall.copy(fontFamily = FontFamily.Serif, fontSize = 32.sp, lineHeight = 40.sp),
+        headlineLarge = base.headlineLarge.copy(fontFamily = FontFamily.Serif, fontSize = 28.sp, lineHeight = 36.sp),
+        headlineMedium = base.headlineMedium.copy(fontFamily = FontFamily.Serif, fontSize = 24.sp, lineHeight = 32.sp),
+        headlineSmall = base.headlineSmall.copy(fontFamily = FontFamily.Serif, fontSize = 21.sp, lineHeight = 28.sp),
+        titleLarge = base.titleLarge.copy(fontFamily = FontFamily.Serif, fontSize = 19.sp, lineHeight = 26.sp),
+        titleMedium = base.titleMedium.copy(fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 22.sp),
+        titleSmall = base.titleSmall.copy(fontFamily = FontFamily.Serif, fontSize = 14.sp, lineHeight = 20.sp),
+        bodyLarge = base.bodyLarge.copy(fontFamily = FontFamily.Serif, fontSize = 15.sp, lineHeight = 23.sp),
+        bodyMedium = base.bodyMedium.copy(fontFamily = FontFamily.Serif, fontSize = 13.5.sp, lineHeight = 21.sp),
+        bodySmall = base.bodySmall.copy(fontFamily = FontFamily.Serif, fontSize = 12.sp, lineHeight = 18.sp),
+        labelLarge = base.labelLarge.copy(fontFamily = FontFamily.Serif, fontSize = 12.5.sp),
+        labelMedium = base.labelMedium.copy(fontFamily = FontFamily.Serif, fontSize = 11.5.sp),
+        labelSmall = base.labelSmall.copy(fontFamily = FontFamily.Serif, fontSize = 10.5.sp),
+    )
+}
+
+/** 便捷：轻字重银字，用于说明、占位、次级标签 */
+val RiteCaptionStyle = androidx.compose.ui.text.TextStyle(
+    fontFamily = FontFamily.Serif,
+    fontWeight = FontWeight.Normal,
+    fontSize = 11.sp,
+    letterSpacing = 2.sp,
+    color = Rite.SilverDim,
+)
+
+/** 便捷：银线渐变，用作竖向/横向分隔线 */
+@Composable
+@ReadOnlyComposable
+fun silverVerticalBrush(alpha: Float = 0.35f) = androidx.compose.ui.graphics.Brush.verticalGradient(
+    listOf(Color.Transparent, Rite.SilverLine.copy(alpha = alpha), Color.Transparent)
+)
