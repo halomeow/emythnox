@@ -38,6 +38,7 @@ import dev.emyth.app.data.model.Lorebook
 import dev.emyth.app.data.model.PromptInjection
 import dev.emyth.app.data.model.QuickMessage
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun ModeInjectionsContent(
@@ -208,7 +209,7 @@ private fun ManageButton(onClick: () -> Unit) {
             .padding(horizontal = 16.dp),
         horizontalArrangement = Arrangement.End,
     ) {
-        TextButton(onClick = onClick) {
+        TextButton(shape = RoundedCornerShape(1.dp), onClick = onClick) {
             Icon(Lucide.ExternalLink, contentDescription = null, modifier = Modifier.size(16.dp))
             Text(
                 text = stringResource(R.string.extension_content_manage),
@@ -238,7 +239,7 @@ fun ExtensionEmptyState(
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
         )
         if (buttonText != null && onAction != null) {
-            TextButton(onClick = onAction) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onAction) {
                 Icon(HugeIcons.Link01, contentDescription = null)
                 Text(buttonText)
             }

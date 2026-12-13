@@ -70,6 +70,7 @@ import java.util.Locale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
@@ -158,6 +159,7 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
                 )
 
                 FilledTonalButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch {
                             clipboard.getClipEntry()?.clipData?.getText()?.let {
@@ -199,6 +201,7 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
 
             AnimatedVisibility(translatedText.isNotBlank()) {
                 FilledTonalButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch {
                             clipboard.setClipEntry(
@@ -314,6 +317,7 @@ private fun BottomBar(
         },
         floatingActionButton = {
             FloatingActionButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     if (translating) {
                         onCancelTranslation()

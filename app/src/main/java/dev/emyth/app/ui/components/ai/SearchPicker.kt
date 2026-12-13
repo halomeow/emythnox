@@ -67,6 +67,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun SearchPickerButton(
@@ -230,6 +231,7 @@ private fun AppSearchSettings(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     onDismiss()
                     navBackStack.navigate(Screen.SettingSearch)

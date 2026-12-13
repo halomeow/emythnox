@@ -90,7 +90,6 @@ import me.rerere.workspace.WorkspaceShellStatus
 import me.rerere.workspace.WorkspaceStorageArea
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
@@ -168,11 +167,12 @@ fun WorkspaceDetailPage(id: String) {
                 },
                 navigationIcon = { BackButton() },
                 actions = {
-                    IconButton(onClick = { vm.refreshFiles() }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { vm.refreshFiles() }) {
                         Icon(HugeIcons.Refresh, contentDescription = null)
                     }
                     if (state.rootfsReady) {
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = { navController.navigate(Screen.WorkspaceTerminal(id)) }
                         ) {
                             Icon(HugeIcons.ComputerTerminal01, contentDescription = null)
@@ -200,7 +200,7 @@ fun WorkspaceDetailPage(id: String) {
         },
         floatingActionButton = {
             if (pagerState.currentPage == 1) {
-                FloatingActionButton(onClick = { importFileLauncher.launch(arrayOf("*/*")) }) {
+                FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { importFileLauncher.launch(arrayOf("*/*")) }) {
                     Icon(HugeIcons.FileImport, contentDescription = null)
                 }
             }
@@ -467,11 +467,11 @@ private fun RootfsCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                OutlinedButton(onClick = onCancel) {
+                OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = onCancel) {
                     Text(stringResource(R.string.cancel))
                 }
             } else if (status != WorkspaceShellStatus.READY) {
-                Button(onClick = onInstall) {
+                Button(shape = RoundedCornerShape(1.dp), onClick = onInstall) {
                     Text(stringResource(R.string.workspace_detail_install_rootfs))
                 }
             }
@@ -517,7 +517,7 @@ private fun AreaSelector(
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(
             shape = RoundedCornerShape(1.dp),
-            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+            border = null,
             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                 selectedContainerColor = Rite.SilverBlueDeep,
                 selectedLabelColor = Rite.Silver,
@@ -530,7 +530,7 @@ private fun AreaSelector(
         )
         FilterChip(
             shape = RoundedCornerShape(1.dp),
-            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+            border = null,
             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                 selectedContainerColor = Rite.SilverBlueDeep,
                 selectedLabelColor = Rite.Silver,
@@ -556,7 +556,7 @@ private fun PathBar(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (canGoUp) {
-            IconButton(onClick = onGoUp) {
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = onGoUp) {
                 Icon(HugeIcons.ArrowLeft01, contentDescription = null)
             }
         }
@@ -619,7 +619,7 @@ private fun FileRow(
             // 非目录文件显示"更多"下拉菜单（导出/分享）；目录不显示
             if (!entry.isDirectory) {
                 Box {
-                    IconButton(onClick = { menuExpanded = true }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
                         Icon(
                             imageVector = HugeIcons.MoreVertical,
                             contentDescription = null,
@@ -659,7 +659,7 @@ private fun FileRow(
                 }
             }
             if (showDelete) {
-                IconButton(onClick = onDelete) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
                     Icon(
                         imageVector = HugeIcons.Delete01,
                         contentDescription = null,

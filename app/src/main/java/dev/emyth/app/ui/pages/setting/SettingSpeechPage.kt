@@ -94,6 +94,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
@@ -220,6 +221,7 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             editingTTSProvider = null
                         },
@@ -229,6 +231,7 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
                     }
 
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             val newProviders = settings.ttsProviders.map {
                                 if (it.id == provider.id) currentProvider else it
@@ -286,6 +289,7 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             editingASRProvider = null
                         },
@@ -295,6 +299,7 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
                     }
 
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             val newProviders = settings.asrProviders.map {
                                 if (it.id == provider.id) currentProvider else it
@@ -348,6 +353,7 @@ private fun TTSProviderList(
                     dragHandle = {
                         val haptic = LocalHapticFeedback.current
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {},
                             modifier = Modifier
                                 .longPressDraggableHandle(
@@ -425,6 +431,7 @@ private fun ASRProviderList(
                     dragHandle = {
                         val haptic = LocalHapticFeedback.current
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {},
                             modifier = Modifier
                                 .longPressDraggableHandle(
@@ -476,6 +483,7 @@ private fun AddTTSProviderButton(onAdd: (TTSProviderSetting) -> Unit) {
     var currentProvider: TTSProviderSetting by remember { mutableStateOf(TTSProviderSetting.SystemTTS()) }
 
     IconButton(
+        shape = RoundedCornerShape(1.dp),
         onClick = {
             currentProvider = TTSProviderSetting.SystemTTS()
             showBottomSheet = true
@@ -523,6 +531,7 @@ private fun AddTTSProviderButton(onAdd: (TTSProviderSetting) -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showBottomSheet = false
                         },
@@ -532,6 +541,7 @@ private fun AddTTSProviderButton(onAdd: (TTSProviderSetting) -> Unit) {
                     }
 
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             onAdd(currentProvider)
                             showBottomSheet = false
@@ -554,6 +564,7 @@ private fun AddASRProviderButton(onAdd: (ASRProviderSetting) -> Unit) {
 
     Box {
         IconButton(
+            shape = RoundedCornerShape(1.dp),
             onClick = { showTypeMenu = true }
         ) {
             Icon(HugeIcons.Add01, stringResource(R.string.setting_asr_page_add_provider))
@@ -644,6 +655,7 @@ private fun AddASRProviderButton(onAdd: (ASRProviderSetting) -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showBottomSheet = false
                         },
@@ -653,6 +665,7 @@ private fun AddASRProviderButton(onAdd: (ASRProviderSetting) -> Unit) {
                     }
 
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             onAdd(currentProvider)
                             showBottomSheet = false
@@ -761,6 +774,7 @@ private fun TTSProviderItem(
                 if (isSelected && isAvailable) {
                     val testText = stringResource(R.string.setting_tts_page_test_text)
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             if (!isSpeaking) {
                                 tts.speak(testText)
@@ -778,6 +792,7 @@ private fun TTSProviderItem(
                 }
 
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { showDropdownMenu = true }
                 ) {
                     Icon(
@@ -898,6 +913,7 @@ private fun ASRProviderItem(
                 Spacer(modifier = Modifier.weight(1f))
 
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { showDropdownMenu = true }
                 ) {
                     Icon(

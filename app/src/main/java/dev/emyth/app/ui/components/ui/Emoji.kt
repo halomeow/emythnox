@@ -356,7 +356,7 @@ fun EmojiPickerPage(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
                     }
                 }

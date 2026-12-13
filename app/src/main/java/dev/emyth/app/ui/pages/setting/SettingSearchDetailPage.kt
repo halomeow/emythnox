@@ -116,6 +116,7 @@ fun SettingSearchDetailPage(
                 actions = {
                     if (settings.searchServices.size > 1) {
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 val newServices = settings.searchServices.toMutableList()
                                 newServices.removeAt(serviceIndex)
@@ -283,6 +284,7 @@ private fun SearchTestSection(
                 )
 
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         if (query.isNotBlank() && !testing) {
                             testing = true

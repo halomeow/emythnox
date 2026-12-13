@@ -418,7 +418,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 通知权限未授予") },
                         supportingContent = { Text("开启保活需要通知权限以显示常驻通知") },
                         trailingContent = {
-                            FilledTonalButton(onClick = { notificationPermissionState.requestPermissions() }) {
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { notificationPermissionState.requestPermissions() }) {
                                 Text("授权")
                             }
                         }
@@ -464,7 +464,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 位置权限未授予") },
                         supportingContent = { Text("点击授权按钮授予位置权限") },
                         trailingContent = {
-                            FilledTonalButton(onClick = { locationPermissionState.requestPermissions() }) { Text("授权") }
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { locationPermissionState.requestPermissions() }) { Text("授权") }
                         }
                     )
                 }
@@ -528,7 +528,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 Settings.Secure.getString(context.contentResolver, "enabled_notification_listeners")?.contains(cn.flattenToString()) == true
                             } catch (_: Exception) { false }
                             if (!enabled) {
-                                FilledTonalButton(onClick = {
+                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     try { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (_: Exception) {}
                                 }) { Text("去设置") }
                             }
@@ -571,7 +571,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         },
                         trailingContent = {
                             if (!SystemTools.hasAppUsagePermission(context)) {
-                                FilledTonalButton(onClick = {
+                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     try { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) } catch (_: Exception) {}
                                 }) { Text("去设置") }
                             }
@@ -846,7 +846,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 相机权限未授予") },
                         supportingContent = { Text("点击授权按钮授予相机权限") },
                         trailingContent = {
-                            FilledTonalButton(onClick = { cameraPermissionState.requestPermissions() }) { Text("授权") }
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { cameraPermissionState.requestPermissions() }) { Text("授权") }
                         }
                     )
                 }
@@ -902,7 +902,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             headlineContent = { Text("⚠ 存储权限未授予") },
                             supportingContent = { Text("需要存储权限才能读取 Gadgetbridge 导出的数据库文件") },
                             trailingContent = {
-                                FilledTonalButton(onClick = {
+                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                         try {
                                             val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
@@ -1081,7 +1081,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 )?.contains(cn.flattenToString()) == true
                             } catch (_: Exception) { false }
                             if (!enabled) {
-                                FilledTonalButton(onClick = {
+                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     try { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (_: Exception) {}
                                 }) { Text("去设置") }
                             }
@@ -1130,7 +1130,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 短信读取权限未授予") },
                         supportingContent = { Text("点击授权按钮授予短信读取权限") },
                         trailingContent = {
-                            FilledTonalButton(onClick = { smsPermissionState.requestPermissions() }) { Text("授权") }
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { smsPermissionState.requestPermissions() }) { Text("授权") }
                         }
                     )
                 }
@@ -1168,7 +1168,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     item(
                         headlineContent = { Text("光圈颜色") },
                         trailingContent = {
-                            TextButton(onClick = { showGlowColorPicker = true }) { Text("自定义") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showGlowColorPicker = true }) { Text("自定义") }
                         }
                     )
                 }
@@ -1304,7 +1304,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         },
                         trailingContent = {
                             if (!android.provider.Settings.System.canWrite(context)) {
-                                FilledTonalButton(onClick = {
+                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     try {
                                         val intent = Intent(android.provider.Settings.ACTION_MANAGE_WRITE_SETTINGS)
                                         intent.data = android.net.Uri.parse("package:${context.packageName}")
@@ -1353,7 +1353,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             val nm = context.getSystemService(android.app.NotificationManager::class.java)
                             val granted = try { nm?.isNotificationPolicyAccessGranted == true } catch (_: Exception) { false }
                             if (!granted) {
-                                FilledTonalButton(onClick = {
+                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     try { context.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) } catch (_: Exception) {}
                                 }) { Text("去设置") }
                             }
@@ -1393,7 +1393,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 位置权限未授予") },
                         supportingContent = { Text("读取WiFi信息需要位置权限") },
                         trailingContent = {
-                            FilledTonalButton(onClick = { locationPermissionState.requestPermissions() }) { Text("授权") }
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { locationPermissionState.requestPermissions() }) { Text("授权") }
                         }
                     )
                 }
@@ -1430,7 +1430,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 电话状态权限未授予") },
                         supportingContent = { Text("点击授权按钮授予电话状态读取权限") },
                         trailingContent = {
-                            FilledTonalButton(onClick = { phoneStatePermissionState.requestPermissions() }) { Text("授权") }
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { phoneStatePermissionState.requestPermissions() }) { Text("授权") }
                         }
                     )
                 }
@@ -1567,7 +1567,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 通知权限未授予") },
                         supportingContent = { Text("发送通知需要通知权限") },
                         trailingContent = {
-                            FilledTonalButton(onClick = { notificationPermissionState.requestPermissions() }) { Text("授权") }
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { notificationPermissionState.requestPermissions() }) { Text("授权") }
                         }
                     )
                 }
@@ -1653,7 +1653,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 无障碍服务未启用") },
                         supportingContent = { Text("App 锁定依赖无障碍服务检测前台应用切换，请在系统设置中开启Emyth的无障碍权限") },
                         trailingContent = {
-                            FilledTonalButton(onClick = {
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                 try { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (_: Exception) {}
                             }) { Text("去设置") }
                         }
@@ -1726,9 +1726,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(onClick = { showLockColorPicker = true }) { Text("自定义") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showLockColorPicker = true }) { Text("自定义") }
                             if (settings.lockChatSetting.lockBackgroundColor != null) {
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     vm.updateSettings(settings.copy(lockChatSetting = settings.lockChatSetting.copy(lockBackgroundColor = null)))
                                 }) { Text("重置") }
                             }
@@ -1770,9 +1770,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(onClick = { showTaskBgColorPicker = true }) { Text("自定义") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showTaskBgColorPicker = true }) { Text("自定义") }
                             if (settings.taskSetting.backgroundColor != null) {
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     vm.updateSettings(settings.copy(taskSetting = settings.taskSetting.copy(backgroundColor = null)))
                                 }) { Text("重置") }
                             }
@@ -1790,9 +1790,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(onClick = { showTaskBtnColorPicker = true }) { Text("自定义") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showTaskBtnColorPicker = true }) { Text("自定义") }
                             if (settings.taskSetting.buttonColor != null) {
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     vm.updateSettings(settings.copy(taskSetting = settings.taskSetting.copy(buttonColor = null)))
                                 }) { Text("重置") }
                             }
@@ -1810,9 +1810,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(onClick = { showTaskCdColorPicker = true }) { Text("自定义") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showTaskCdColorPicker = true }) { Text("自定义") }
                             if (settings.taskSetting.countdownColor != null) {
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     vm.updateSettings(settings.copy(taskSetting = settings.taskSetting.copy(countdownColor = null)))
                                 }) { Text("重置") }
                             }
@@ -1866,9 +1866,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(onClick = { showVoiceBgColorPicker = true }) { Text("自定义") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showVoiceBgColorPicker = true }) { Text("自定义") }
                             if (settings.voiceCallSetting.backgroundColor != null) {
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(backgroundColor = null)))
                                 }) { Text("重置") }
                             }
@@ -1880,9 +1880,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     supportingContent = { Text("上传一张图片作为通话背景") },
                     trailingContent = {
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            TextButton(onClick = { voiceBgImageLauncher.launch("image/*") }) { Text("选择图片") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { voiceBgImageLauncher.launch("image/*") }) { Text("选择图片") }
                             if (settings.voiceCallSetting.backgroundImage.isNotBlank()) {
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(backgroundImage = "")))
                                 }) { Text("清除") }
                             }
@@ -1917,13 +1917,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             },
                             trailingContent = {
                                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    TextButton(onClick = {
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                         pendingVoiceBgAssistantId = assistantItem.id.toString()
                                         assistantVoiceBgLauncher.launch("image/*")
                                     }) { Text("选择图片") }
                                     val myBg = settings.voiceCallSetting.assistantBackgrounds[assistantItem.id.toString()]
                                     if (myBg != null && myBg.isNotBlank()) {
-                                        TextButton(onClick = {
+                                        TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                             vm.updateSettings(
                                                 settings.copy(
                                                     voiceCallSetting = settings.voiceCallSetting.copy(
@@ -1950,9 +1950,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(onClick = { showSubtitleColorPicker = true }) { Text("自定义") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showSubtitleColorPicker = true }) { Text("自定义") }
                             if (settings.voiceCallSetting.subtitleColor != null) {
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(subtitleColor = null)))
                                 }) { Text("重置") }
                             }

@@ -82,6 +82,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 private const val TAG = "PluginManagePage"
 
@@ -216,12 +217,12 @@ fun PluginManagePage(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { viewModel.confirmImport() }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { viewModel.confirmImport() }) {
                     Text("确认安装")
                 }
             },
             dismissButton = {
-                TextButton(onClick = { viewModel.cancelImportPreview() }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { viewModel.cancelImportPreview() }) {
                     Text("取消")
                 }
             },
@@ -244,7 +245,7 @@ fun PluginManagePage(
                 },
                 actions = {
                     if (hasStoragePermission.value) {
-                        IconButton(onClick = { viewModel.refreshPlugins() }) {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = { viewModel.refreshPlugins() }) {
                             Icon(imageVector = HugeIcons.Reload, contentDescription = "刷新")
                         }
                     }
@@ -254,6 +255,7 @@ fun PluginManagePage(
         floatingActionButton = {
             if (hasStoragePermission.value) {
                 ExtendedFloatingActionButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { showCreateFolderDialog = true },
                     icon = { Icon(HugeIcons.PlusSign, null) },
                     text = { Text("新建文件夹") }
@@ -345,7 +347,7 @@ fun PluginManagePage(
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     viewModel.deleteFolder(folder.id)
                     showDeleteFolderConfirm = null
                 }) {
@@ -353,7 +355,7 @@ fun PluginManagePage(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteFolderConfirm = null }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteFolderConfirm = null }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -576,7 +578,7 @@ internal fun PluginCard(
                 modifier = Modifier.padding(horizontal = 8.dp),
                 colors = RiteCtl.switch(),
             )
-            IconButton(onClick = { showDeleteConfirm = true }) {
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = true }) {
                 Icon(
                     imageVector = HugeIcons.Delete02,
                     contentDescription = "删除",
@@ -600,12 +602,12 @@ internal fun PluginCard(
             },
             text = { Text("确定要删除插件 \"${plugin.manifest.name}\" 吗？此操作不可撤销。") },
             confirmButton = {
-                TextButton(onClick = { onDelete(); showDeleteConfirm = false }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { onDelete(); showDeleteConfirm = false }) {
                     Text("删除", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = false }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -643,12 +645,13 @@ private fun CreateFolderDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onConfirm(folderName) },
                 enabled = folderName.isNotBlank()
             ) { Text("创建") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("取消") }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text("取消") }
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
@@ -686,16 +689,17 @@ private fun RenameFolderDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onConfirm(folderName) },
                 enabled = folderName.isNotBlank() && folderName != folder.name
             ) { Text("保存") }
         },
         dismissButton = {
             Row {
-                TextButton(onClick = onDelete) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
                     Text("删除", color = MaterialTheme.colorScheme.error)
                 }
-                TextButton(onClick = onDismiss) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text("取消") }
             }
         },
         shape = RitePanelShape,
@@ -749,7 +753,7 @@ private fun StoragePermissionGate(onGrantClick: () -> Unit) {
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(24.dp))
-        Button(onClick = onGrantClick) {
+        Button(shape = RoundedCornerShape(1.dp), onClick = onGrantClick) {
             Text("授予权限")
         }
     }

@@ -143,6 +143,7 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                 actions = {
                     if(Locale.getDefault().language == "zh") {
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 val aihubmixIndex = filteredProviders.indexOfFirst {
                                     it.id.toString() == "1b1395ed-b702-4aeb-8bc1-b681c4456953"
@@ -196,7 +197,7 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                 },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { searchQuery = "" }) {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = { searchQuery = "" }) {
                             Icon(HugeIcons.Cancel01, contentDescription = "Clear")
                         }
                     }
@@ -231,6 +232,7 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                             dragHandle = {
                                 val haptic = LocalHapticFeedback.current
                                 IconButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = {},
                                     modifier = Modifier
                                         .longPressDraggableHandle(
@@ -280,6 +282,7 @@ private fun ImportProviderButton(
     }
 
     IconButton(
+        shape = RoundedCornerShape(1.dp),
         onClick = {
             showImportDialog = true
         }
@@ -477,6 +480,7 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
     }
 
     IconButton(
+        shape = RoundedCornerShape(1.dp),
         onClick = {
             dialogState.open(ProviderSetting.OpenAI())
         }
@@ -507,6 +511,7 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         dialogState.confirm()
                     }
@@ -516,6 +521,7 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
             },
             dismissButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         dialogState.dismiss()
                     }

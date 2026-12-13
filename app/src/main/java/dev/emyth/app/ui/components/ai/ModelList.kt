@@ -122,6 +122,7 @@ fun ModelSelector(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     popup = true
                 },
@@ -144,6 +145,7 @@ fun ModelSelector(
             }
             if (allowClear && model != null) {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         onSelect(Model())
                     }
@@ -157,6 +159,7 @@ fun ModelSelector(
         }
     } else {
         IconButton(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 popup = true
             },
@@ -430,6 +433,7 @@ private fun ColumnScope.ModelList(
                         },
                         tail = {
                             IconButton(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = {
                                     coroutineScope.launch {
                                         settingsStore.update { settings ->
@@ -507,6 +511,7 @@ private fun ColumnScope.ModelList(
                     },
                     tail = {
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 coroutineScope.launch {
                                     settingsStore.update { settings ->

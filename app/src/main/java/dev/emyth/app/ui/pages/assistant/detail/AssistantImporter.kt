@@ -50,6 +50,7 @@ import dev.emyth.app.utils.ImageUtils
 import dev.emyth.app.utils.jsonPrimitiveOrNull
 import dev.emyth.app.R
 import org.koin.compose.koinInject
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun AssistantImporter(
@@ -131,6 +132,7 @@ private fun SillyTavernImporter(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         OutlinedButton(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 pngPickerLauncher.launch(arrayOf("image/png"))
             },
@@ -141,6 +143,7 @@ private fun SillyTavernImporter(
         }
 
         OutlinedButton(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 jsonPickerLauncher.launch(arrayOf("application/json"))
             },

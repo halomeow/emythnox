@@ -69,6 +69,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * 微信 Bot 设置页.
@@ -179,6 +180,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                         },
                         trailingContent = {
                             FilledTonalButton(
+                                shape = RoundedCornerShape(1.dp),
                                 enabled = !isLoggingIn,
                                 onClick = {
                                     scope.launch {
@@ -265,7 +267,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                         item(
                             headlineContent = { Text("退出登录") },
                             trailingContent = {
-                                FilledTonalButton(onClick = {
+                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     WeixinBotService.stop(context)
                                     update(botSetting.copy(botToken = "", botId = ""))
                                     loginStatus = "已退出"
@@ -316,7 +318,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
-                            FilledTonalButton(onClick = {
+                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
                                 val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 try { context.startActivity(intent) } catch (_: Exception) {}

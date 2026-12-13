@@ -62,7 +62,6 @@ import dev.emyth.app.ui.theme.RikkahubTheme
 import dev.emyth.app.utils.CrashHandler
 import org.koin.android.ext.android.inject
 import kotlin.uuid.Uuid
-import androidx.compose.foundation.BorderStroke
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
@@ -112,6 +111,7 @@ class SafeModeActivity : ComponentActivity() {
                         )
 
                         Button(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = { showAssistantPicker = true },
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -128,6 +128,7 @@ class SafeModeActivity : ComponentActivity() {
                                     style = MaterialTheme.typography.titleSmall,
                                 )
                                 OutlinedButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = {
                                         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                         cm.setPrimaryClip(ClipData.newPlainText("crash", stackTrace))
@@ -219,8 +220,7 @@ private fun AssistantPickerSheet(
                 ) {
                     items(settings.assistantTags, key = { it.id }) { tag ->
                         FilterChip(
-                            shape = RoundedCornerShape(1.dp),
-                            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                            border = null,
                             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Rite.SilverBlueDeep,
                                 selectedLabelColor = Rite.Silver,

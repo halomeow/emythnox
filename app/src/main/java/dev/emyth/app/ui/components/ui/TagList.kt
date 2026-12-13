@@ -66,7 +66,7 @@ fun TagsInput(
     ) {
         // 显示已选择的tags
         selectedTags.fastForEach { tag ->
-            InputChip(onClick = {}, label = {
+            InputChip(shape = RoundedCornerShape(1.dp), onClick = {}, label = {
                 Text(tag.name)
             }, selected = false, trailingIcon = {
                 Icon(
@@ -184,6 +184,7 @@ fun TagsInput(
             }
         }, confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     if (tagName.isNotBlank()) {
                         val trimmedName = tagName.trim()
@@ -208,6 +209,7 @@ fun TagsInput(
             }
         }, dismissButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     showAddDialog = false
                     tagName = ""

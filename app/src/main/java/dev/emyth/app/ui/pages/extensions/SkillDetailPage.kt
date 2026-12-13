@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun SkillDetailPage(skillName: String) {
@@ -99,7 +100,7 @@ fun SkillDetailPage(skillName: String) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddDialog = true }) {
+            FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showAddDialog = true }) {
                 Icon(Lucide.Plus, contentDescription = null)
             }
         },
@@ -228,7 +229,7 @@ private fun FileItem(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit, modifier = Modifier.size(36.dp)) {
                 Icon(
                     imageVector = Lucide.FilePen,
                     contentDescription = stringResource(R.string.edit),
@@ -236,7 +237,7 @@ private fun FileItem(
                 )
             }
             if (skillFile.relativePath != "SKILL.md") {
-                IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete, modifier = Modifier.size(36.dp)) {
                     Icon(
                         imageVector = Lucide.Trash2,
                         contentDescription = stringResource(R.string.delete),
@@ -336,10 +337,10 @@ private fun EditFileDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(content) }) { Text(stringResource(R.string.skill_detail_page_save)) }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = { onConfirm(content) }) { Text(stringResource(R.string.skill_detail_page_save)) }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
@@ -400,6 +401,7 @@ private fun AddFileDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onConfirm(fileName.trim(), content) },
                 enabled = fileName.isNotBlank() && !fileNameError,
             ) {
@@ -407,7 +409,7 @@ private fun AddFileDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

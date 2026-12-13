@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
@@ -84,7 +85,7 @@ fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
                 )
             },
             confirmButton = {
-                TextButton(onClick = { showHowItWorks = false }) { Text("知道了") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showHowItWorks = false }) { Text("知道了") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -136,6 +137,7 @@ fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
                 }
                 item {
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { showHowItWorks = true },
                         modifier = Modifier.padding(8.dp),
                     ) { Text("工作流如何运作？") }

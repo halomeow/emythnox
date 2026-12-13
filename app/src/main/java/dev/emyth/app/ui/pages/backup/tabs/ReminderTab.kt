@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -32,6 +31,7 @@ import dev.emyth.app.ui.pages.backup.BackupVM
 import dev.emyth.app.utils.toLocalDateTime
 import java.time.Instant
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun ReminderTab(vm: BackupVM) {
@@ -74,10 +74,7 @@ fun ReminderTab(vm: BackupVM) {
                         ) {
                             intervals.forEachIndexed { index, days ->
                                 SegmentedButton(
-                                    shape = SegmentedButtonDefaults.itemShape(
-                                        index = index,
-                                        count = intervals.size,
-                                    ),
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = { updateConfig(config.copy(intervalDays = days)) },
                                     selected = config.intervalDays == days,
                                     colors = RiteCtl.segmented(),

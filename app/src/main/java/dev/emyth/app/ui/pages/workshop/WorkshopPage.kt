@@ -408,13 +408,13 @@ fun WorkshopPage() {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     pendingDelete?.let { vm.deleteSession(it.id) }
                     pendingDelete = null
                 }) { RiteDialogConfirm("撕掉", Rite.Error) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { RiteDialogDismiss("留着") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = null }) { RiteDialogDismiss("留着") }
             },
         )
     }
@@ -436,6 +436,7 @@ fun WorkshopPage() {
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         vm.renameSession(session.id, title)
                         renaming = null
@@ -444,7 +445,7 @@ fun WorkshopPage() {
                 ) { RiteDialogConfirm("记下", if (title.isNotBlank()) Rite.Silver else Rite.SilverDim) }
             },
             dismissButton = {
-                TextButton(onClick = { renaming = null }) { RiteDialogDismiss("算了") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { renaming = null }) { RiteDialogDismiss("算了") }
             },
         )
     }
@@ -1280,7 +1281,7 @@ private fun PromptPackDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onAddToInput, enabled = selected.isNotEmpty()) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onAddToInput, enabled = selected.isNotEmpty()) {
                 RiteDialogConfirm(
                     text = if (selected.isEmpty()) "加到输入框" else "加到输入框（${selected.size}）",
                     color = if (selected.isEmpty()) Rite.SilverDim.copy(alpha = 0.4f) else Rite.Silver,
@@ -1288,7 +1289,7 @@ private fun PromptPackDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { RiteDialogDismiss("收起") }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { RiteDialogDismiss("收起") }
         },
     )
 }
@@ -1323,6 +1324,7 @@ private fun NewPromptPackDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onSave(title, content) },
                 enabled = title.isNotBlank() && content.isNotBlank(),
             ) {
@@ -1334,7 +1336,7 @@ private fun NewPromptPackDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { RiteDialogDismiss("算了") }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { RiteDialogDismiss("算了") }
         },
     )
 }

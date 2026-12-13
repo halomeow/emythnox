@@ -69,6 +69,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
@@ -93,7 +94,7 @@ fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddDialog = true }) {
+            FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showAddDialog = true }) {
                 Icon(HugeIcons.Add01, contentDescription = null)
             }
         },
@@ -246,7 +247,7 @@ private fun ExternalMemoryItem(
             }
 
             Box {
-                IconButton(onClick = { expanded = true }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { expanded = true }) {
                     Icon(HugeIcons.MoreVertical, contentDescription = null)
                 }
                 DropdownMenu(
@@ -430,6 +431,7 @@ private fun ExternalMemoryEditDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     onConfirm(
                         ExternalMemory(
@@ -451,7 +453,7 @@ private fun ExternalMemoryEditDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text("取消")
             }
         },

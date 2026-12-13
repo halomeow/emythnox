@@ -137,7 +137,6 @@ import org.koin.compose.koinInject
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.uuid.Uuid
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
 import androidx.compose.ui.text.font.FontFamily
@@ -199,6 +198,7 @@ fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
                     val shareSheetState = rememberShareSheetState()
                     ShareSheet(shareSheetState)
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             shareSheetState.show(provider)
                         }
@@ -313,6 +313,7 @@ private fun SettingProviderConfigPage(
 
             if (!internalProvider.builtIn) {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showDeleteDialog = true
                     },
@@ -322,6 +323,7 @@ private fun SettingProviderConfigPage(
             }
 
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     internalProvider = internalProvider.resetBaseUrlToDefault()
                 },
@@ -334,6 +336,7 @@ private fun SettingProviderConfigPage(
             }
 
             Button(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     onEdit(internalProvider)
                 }
@@ -369,12 +372,13 @@ private fun SettingProviderConfigPage(
                 Text(stringResource(R.string.setting_provider_page_delete_dialog_text))
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showDeleteDialog = false
                         onDelete()
@@ -758,6 +762,7 @@ private fun AddModelButton(
         )
 
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 dialogState.open(Model())
             }
@@ -793,6 +798,7 @@ private fun AddModelButton(
                 sheetGesturesEnabled = false,
                 dragHandle = {
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             scope.launch {
                                 sheetState.hide()
@@ -838,6 +844,7 @@ private fun AddModelButton(
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     ) {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 dialogState.dismiss()
                             },
@@ -845,6 +852,7 @@ private fun AddModelButton(
                             Text(stringResource(R.string.cancel))
                         }
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 if (modelState.modelId.isNotBlank() && modelState.displayName.isNotBlank()) {
                                     dialogState.confirm()
@@ -917,6 +925,7 @@ private fun ModelPicker(
                     }
 
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             if (unselectedCount > 0) {
                                 onAllModelSelected(filteredModels)
@@ -987,6 +996,7 @@ private fun ModelPicker(
                                     }
                                 }
                                 IconButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = {
                                         if (selectedModels.any { model -> model.modelId == it.modelId }) {
                                             // 从selectedModels中计算出要删除的model，因为删除需要id匹配，而不是ModelId
@@ -1032,6 +1042,7 @@ private fun ModelPicker(
         }
     ) {
         IconButton(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 showModal = true
             }
@@ -1258,6 +1269,7 @@ private fun ModelCard(
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 scope.launch {
                                     sheetState.hide()
@@ -1293,6 +1305,7 @@ private fun ModelCard(
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     ) {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 dialogState.dismiss()
                             },
@@ -1300,6 +1313,7 @@ private fun ModelCard(
                             Text(stringResource(R.string.cancel))
                         }
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 if (editingModel.displayName.isNotBlank()) {
                                     dialogState.confirm()
@@ -1325,6 +1339,7 @@ private fun ModelCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch {
                             swipeToDismissBoxState.reset()
@@ -1334,6 +1349,7 @@ private fun ModelCard(
                     Icon(HugeIcons.Cancel01, null)
                 }
                 FilledIconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch {
                             onDelete()
@@ -1402,6 +1418,7 @@ private fun ModelCard(
 
                 // Edit button
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         dialogState.open(model.copy())
                     }
@@ -1543,6 +1560,7 @@ private fun ProviderOverrideSettings(
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 editingProvider = providerOverride
                                 showProviderConfig = true
@@ -1551,6 +1569,7 @@ private fun ProviderOverrideSettings(
                             Icon(HugeIcons.Tools, contentDescription = "Edit override")
                         }
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onUpdateProviderOverride(null)
                             }
@@ -1562,6 +1581,7 @@ private fun ProviderOverrideSettings(
             }
         } else {
             Button(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     editingProvider = parentProvider?.copyProvider(
                         id = Uuid.random(),
@@ -1623,6 +1643,7 @@ private fun ProviderOverrideSettings(
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     ) {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 showProviderConfig = false
                                 editingProvider = null
@@ -1631,6 +1652,7 @@ private fun ProviderOverrideSettings(
                             Text(stringResource(R.string.cancel))
                         }
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onUpdateProviderOverride(internalProvider)
                                 showProviderConfig = false

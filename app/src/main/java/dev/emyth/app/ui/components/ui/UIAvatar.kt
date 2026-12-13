@@ -60,6 +60,7 @@ import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun TextAvatar(
@@ -216,6 +217,7 @@ fun UIAvatar(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showPickOption = false
                             imagePickerLauncher.launch("image/*")
@@ -225,6 +227,7 @@ fun UIAvatar(
                         Text(text = stringResource(id = R.string.avatar_pick_image))
                     }
                     Button(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showPickOption = false
                             navController.navigate(Screen.EmojiPicker)
@@ -234,6 +237,7 @@ fun UIAvatar(
                         Text(text = stringResource(id = R.string.avatar_pick_emoji))
                     }
                     Button(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showPickOption = false
                             urlInput = ""
@@ -244,6 +248,7 @@ fun UIAvatar(
                         Text(text = stringResource(id = R.string.avatar_input_url))
                     }
                     Button(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showPickOption = false
                             onUpdate?.invoke(Avatar.Dummy)
@@ -256,6 +261,7 @@ fun UIAvatar(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showPickOption = false
                     }
@@ -288,6 +294,7 @@ fun UIAvatar(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         if (urlInput.isNotBlank()) {
                             onUpdate?.invoke(Avatar.Image(urlInput.trim()))
@@ -300,6 +307,7 @@ fun UIAvatar(
             },
             dismissButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showUrlInput = false
                     }
@@ -334,6 +342,7 @@ private fun PreviewUIAvatar() {
         )
 
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 loading = !loading
             }

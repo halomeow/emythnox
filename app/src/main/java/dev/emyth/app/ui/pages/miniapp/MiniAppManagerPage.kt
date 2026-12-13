@@ -64,6 +64,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
@@ -99,6 +100,7 @@ fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 SmallFloatingActionButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         zipPicker.launch(
                             arrayOf(
@@ -113,6 +115,7 @@ fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
                     Icon(HugeIcons.Puzzle, contentDescription = "导入本地小应用")
                 }
                 FloatingActionButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         navController.navigate(Screen.MiniAppEdit(id = null))
                     }
@@ -227,7 +230,7 @@ private fun MiniAppCard(
                 )
             }
             Box {
-                IconButton(onClick = { menuExpanded = true }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
                     Icon(
                         imageVector = HugeIcons.MoreVertical,
                         contentDescription = "更多操作",

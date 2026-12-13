@@ -84,6 +84,7 @@ import java.io.File
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 private const val TAG = "PluginWebViewPage"
 
@@ -448,7 +449,7 @@ fun PluginWebViewPage(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "\u8FD4\u56DE")
                     }
                 }

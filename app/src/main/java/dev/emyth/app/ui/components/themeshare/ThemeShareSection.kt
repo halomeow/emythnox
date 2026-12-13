@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /** 主题分享：导出分享码 + 导入分享码。 */
 @Composable
@@ -46,7 +47,7 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
     var importCode by remember { mutableStateOf("") }
 
     Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = {
+        OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = {
             scope.launch {
                 runCatching {
                     val data = ThemeShareRepository.export(context)
@@ -58,7 +59,7 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
             Icon(HugeIcons.Share01, contentDescription = null)
             Text("导出主题")
         }
-        OutlinedButton(onClick = { showImport = true }) {
+        OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = { showImport = true }) {
             Icon(HugeIcons.Download01, contentDescription = null)
             Text("导入主题")
         }
@@ -88,13 +89,13 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     clipboard.setText(AnnotatedString(shareCode))
                     showExport = false
                 }) { Text("复制") }
             },
             dismissButton = {
-                TextButton(onClick = { showExport = false }) { Text("关闭") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showExport = false }) { Text("关闭") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -123,7 +124,7 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     scope.launch {
                         runCatching {
                             val data = ThemeShareCodec.decode(importCode)
@@ -134,7 +135,7 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
                 }) { Text("导入") }
             },
             dismissButton = {
-                TextButton(onClick = { showImport = false }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showImport = false }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

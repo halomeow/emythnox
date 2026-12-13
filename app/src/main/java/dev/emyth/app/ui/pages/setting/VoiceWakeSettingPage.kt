@@ -139,6 +139,7 @@ fun VoiceWakeSettingPage() {
                     else androidx.compose.ui.graphics.Color.Gray
                 )
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         context.startActivity(Intent(context, VoiceWakeEnrollActivity::class.java))
                         // 返回后刷新状态
@@ -159,7 +160,7 @@ fun VoiceWakeSettingPage() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("回应音频", fontSize = 16.sp)
-                    TextButton(onClick = { importLauncher.launch(arrayOf("audio/*", "application/octet-stream", "*/*")) }) {
+                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { importLauncher.launch(arrayOf("audio/*", "application/octet-stream", "*/*")) }) {
                         Text("导入音频")
                     }
                 }
@@ -228,10 +229,10 @@ fun VoiceWakeSettingPage() {
                 ) {
                     Text("运行日志", fontSize = 16.sp)
                     Row {
-                        TextButton(onClick = { logs = VoiceWakeStore.getLogs(context) }) {
+                        TextButton(shape = RoundedCornerShape(1.dp), onClick = { logs = VoiceWakeStore.getLogs(context) }) {
                             Text("刷新")
                         }
-                        TextButton(onClick = {
+                        TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                             VoiceWakeStore.clearLogs(context)
                             logs = VoiceWakeStore.getLogs(context)
                         }) {

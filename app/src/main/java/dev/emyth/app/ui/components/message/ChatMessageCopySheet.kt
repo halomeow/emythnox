@@ -43,6 +43,7 @@ import dev.emyth.app.utils.copyMessageToClipboard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun ChatMessageCopySheet(
@@ -72,6 +73,7 @@ fun ChatMessageCopySheet(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         onDismissRequest()
                     }
@@ -85,6 +87,7 @@ fun ChatMessageCopySheet(
                 )
 
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         context.copyMessageToClipboard(message)
                         onDismissRequest()

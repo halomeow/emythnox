@@ -163,7 +163,7 @@ fun ColorPickerDialog(
                 ) {
                     Text("记忆色", style = MaterialTheme.typography.labelMedium)
                     if (memoryColors.isNotEmpty()) {
-                        TextButton(onClick = {
+                        TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                             memoryColors = emptyList()
                             saveMemoryColors(context, emptyList())
                         }) { Text("清除全部", style = MaterialTheme.typography.labelSmall) }
@@ -224,15 +224,15 @@ fun ColorPickerDialog(
         },
         confirmButton = {
             Row {
-                TextButton(onClick = { onConfirm(null); onDismiss() }) { Text("重置") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { onConfirm(null); onDismiss() }) { Text("重置") }
                 Spacer(Modifier.width(8.dp))
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     try { onConfirm(cur.toArgbLong()) } catch (e: Exception) { Log.e(TAG, "Error toArgbLong", e); onConfirm(null) }
                     onDismiss()
                 }) { Text("确认") }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("取消") } },
+        dismissButton = { TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text("取消") } },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
     )

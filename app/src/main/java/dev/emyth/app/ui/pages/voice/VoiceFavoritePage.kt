@@ -158,14 +158,14 @@ private fun VoiceFavoriteCard(
             )
         }
 
-        IconButton(onClick = onPlay) {
+        IconButton(shape = RoundedCornerShape(1.dp), onClick = onPlay) {
             Icon(
                 imageVector = HugeIcons.Play,
                 contentDescription = "播放",
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
-        IconButton(onClick = onDelete) {
+        IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
             Icon(
                 imageVector = HugeIcons.Delete01,
                 contentDescription = "删除",

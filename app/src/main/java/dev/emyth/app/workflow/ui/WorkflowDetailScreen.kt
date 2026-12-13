@@ -115,7 +115,7 @@ fun WorkflowDetailScreen(
                 ) },
             text = { Text("确定删除「${currentLoaded.entity.name}」及其全部运行历史？") },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     showDeleteConfirm = false
                     vm.delete(currentLoaded.entity.id) { nav.popBackStack() }
                 }) {
@@ -123,7 +123,7 @@ fun WorkflowDetailScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteConfirm = false }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = false }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -156,7 +156,7 @@ fun WorkflowDetailScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
-                    Button(onClick = {
+                    Button(shape = RoundedCornerShape(1.dp), onClick = {
                         scope.launch {
                             val outcome = vm.runNow(currentLoaded.entity.id)
                             history = vm.history(currentLoaded.entity.id)
@@ -164,7 +164,7 @@ fun WorkflowDetailScreen(
                             snackbarHostState.showSnackbar("运行结束：${outcome.status.name}")
                         }
                     }) { Text("立即运行") }
-                    TextButton(onClick = {
+                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                         nav.navigate(
                             Screen.Chat(
                                 id = kotlin.uuid.Uuid.random().toString(),
@@ -172,7 +172,7 @@ fun WorkflowDetailScreen(
                             )
                         )
                     }) { Text("编辑") }
-                    TextButton(onClick = { showDeleteConfirm = true }) {
+                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = true }) {
                         Text("删除", color = MaterialTheme.colorScheme.error)
                     }
                 }
@@ -280,7 +280,7 @@ private fun ActionRow(index: Int, action: WorkflowAction) {
                 modifier = Modifier.padding(start = 4.dp))
         }
         if (action.args.isNotEmpty()) {
-            TextButton(onClick = { expanded = !expanded },
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = { expanded = !expanded },
                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)) {
                 Text(if (expanded) "收起参数" else "展开参数",
                     style = MaterialTheme.typography.bodySmall)

@@ -8,7 +8,6 @@ package dev.emyth.app.ui.components.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -68,7 +67,7 @@ fun FaviconRow(
                 Favicon(
                     url = url,
                     modifier = Modifier
-                        .shadow(1.dp, CircleShape)
+                        .shadow(1.dp, RoundedCornerShape(1.dp))
                         .zIndex(index.toFloat())
                         .size(size),
                     shape = RoundedCornerShape(1.dp),

@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun BackupDialog() {
@@ -34,6 +35,7 @@ fun BackupDialog() {
         text = { Text(stringResource(R.string.backup_page_restart_desc)) },
         confirmButton = {
             Button(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     exitProcess(0)
                 }

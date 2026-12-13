@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,7 +89,7 @@ fun MiniAppEditPage(
                 navigationIcon = { BackButton() },
                 actions = {
                     if (isEditing) {
-                        IconButton(onClick = { showDeleteDialog = true }) {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteDialog = true }) {
                             Icon(
                                 imageVector = HugeIcons.Delete01,
                                 contentDescription = "删除",
@@ -164,6 +165,7 @@ fun MiniAppEditPage(
             )
 
             Button(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     val miniApp = MiniApp(
                         id = existing?.id ?: Uuid.random(),
@@ -188,6 +190,7 @@ fun MiniAppEditPage(
 
             if (!isEditing) {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { navController.popBackStack() },
                     modifier = Modifier.fillMaxWidth(),
                 ) {

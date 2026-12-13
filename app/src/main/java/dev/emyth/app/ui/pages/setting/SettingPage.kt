@@ -112,6 +112,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun SettingPage(vm: SettingVM = koinViewModel()) {
@@ -137,7 +138,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             },
             text = { Text(stringResource(R.string.setting_page_sponsor_alert_desc)) },
             confirmButton = {
-                Button(onClick = {
+                Button(shape = RoundedCornerShape(1.dp), onClick = {
                     vm.updateSettings(settings.copy(sponsorAlertDismissedAt = settings.launchCount))
                     navController.navigate(Screen.SettingDonate)
                 }) {
@@ -145,7 +146,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     vm.updateSettings(settings.copy(sponsorAlertDismissedAt = settings.launchCount))
                 }) {
                     Text(stringResource(R.string.setting_page_sponsor_alert_dismiss))
@@ -517,6 +518,7 @@ private fun ProviderConfigWarningCard(navController: Navigator) {
             )
 
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     navController.navigate(Screen.SettingProvider)
                 }

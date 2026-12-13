@@ -94,6 +94,7 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
                 },
                 actions = {
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             navController.navigate(Screen.MessageSearch)
                         }
@@ -104,6 +105,7 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
                         )
                     }
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showDeleteAllDialog = true
                         }
@@ -168,6 +170,7 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
             text = { Text(stringResource(R.string.history_page_delete_all_confirmation)) },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         vm.deleteAllConversations()
                         showDeleteAllDialog = false
@@ -178,6 +181,7 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
             },
             dismissButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { showDeleteAllDialog = false }
                 ) {
                     Text(stringResource(R.string.history_page_cancel))
@@ -287,6 +291,7 @@ private fun ConversationItem(
             },
             trailingContent = {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = onTogglePin
                 ) {
                     Icon(

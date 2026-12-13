@@ -62,6 +62,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun LanguageSelectionDialog(
@@ -225,6 +226,7 @@ fun CollapsibleTranslationText(
 
             // 折叠/展开按钮
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { isCollapsed = !isCollapsed },
                 modifier = Modifier.size(32.dp)
             ) {

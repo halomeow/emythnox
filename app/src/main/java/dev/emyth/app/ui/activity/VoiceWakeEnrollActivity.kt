@@ -38,6 +38,7 @@ import dev.emyth.app.data.wake.VoiceWakeStore
 import dev.emyth.app.data.wake.WakeWordDsp
 import java.io.File
 import kotlin.concurrent.thread
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * 录制唤醒词：录音约 2 秒，提取 MFCC 特征存成模板。
@@ -62,7 +63,7 @@ class VoiceWakeEnrollActivity : ComponentActivity() {
             ) {
                 Text(text = state, fontSize = 16.sp)
                 Spacer(Modifier.height(28.dp))
-                Button(onClick = { ensurePermissionAndRecord() }) {
+                Button(shape = RoundedCornerShape(1.dp), onClick = { ensurePermissionAndRecord() }) {
                     Text("录制唤醒词（约 2 秒）")
                 }
             }

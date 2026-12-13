@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.components.ai
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -159,8 +158,7 @@ private fun AttachmentChip(
         shape = RoundedCornerShape(1.dp),
         tonalElevation = 1.dp,
         shadowElevation = 0.dp,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+        color = MaterialTheme.colorScheme.surface
     ) {
         Row(
             modifier = Modifier

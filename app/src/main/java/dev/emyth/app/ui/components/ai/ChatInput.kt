@@ -1012,6 +1012,7 @@ private fun TextInputRow(
             trailingIcon = {
                 if (isFocused) {
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             isFullScreen = !isFullScreen
                         }) {
@@ -1040,6 +1041,7 @@ private fun QuickMessageButton(
 ) {
     var expanded by remember { mutableStateOf(false) }
     IconButton(
+        shape = RoundedCornerShape(1.dp),
         onClick = {
             expanded = !expanded
         }) {
@@ -1116,6 +1118,7 @@ private fun FullScreenEditor(
                 ) {
                     Row {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onDone()
                             }) {

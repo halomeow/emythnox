@@ -560,7 +560,7 @@ private fun WorkspaceSlab(
                 )
             }
             Box {
-                IconButton(onClick = { menuExpanded = true }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
                     Icon(
                         imageVector = HugeIcons.MoreVertical,
                         contentDescription = null,
@@ -714,6 +714,7 @@ private fun AddWorkspaceDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onConfirm(name) },
                 enabled = name.isNotBlank(),
             ) {
@@ -726,7 +727,7 @@ private fun AddWorkspaceDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text("算了", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
             }
         },

@@ -496,6 +496,7 @@ private fun ChatListNormal(
                         }
                     ) {
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 selecting = false
                                 selectedItems.clear()
@@ -510,6 +511,7 @@ private fun ChatListNormal(
                         }
                     ) {
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 if (selectedItems.isNotEmpty()) {
                                     selectedItems.clear()
@@ -527,6 +529,7 @@ private fun ChatListNormal(
                         }
                     ) {
                         FilledIconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 selecting = false
                                 val messages = conversation.messageNodes.filter { it.id in selectedItems }
@@ -802,7 +805,7 @@ private fun ChatListPreview(
             },
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { searchQuery = "" }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { searchQuery = "" }) {
                         Icon(
                             imageVector = HugeIcons.Cancel01,
                             contentDescription = "Clear",

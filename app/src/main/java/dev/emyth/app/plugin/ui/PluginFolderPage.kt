@@ -39,6 +39,7 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.PlusSign
 import org.koin.androidx.compose.koinViewModel
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * 文件夹内插件列表页
@@ -91,7 +92,7 @@ fun PluginFolderPage(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
                     }
                 }
@@ -99,6 +100,7 @@ fun PluginFolderPage(
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { filePickerLauncher.launch("application/zip") },
                 icon = { Icon(HugeIcons.PlusSign, null) },
                 text = { Text("导入插件") }

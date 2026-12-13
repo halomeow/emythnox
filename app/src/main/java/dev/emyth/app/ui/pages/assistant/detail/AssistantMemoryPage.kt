@@ -76,6 +76,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun AssistantMemoryPage(id: String) {
@@ -177,6 +178,7 @@ private fun AssistantMemoryContent(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         memoryDialogState.confirm()
                     }
@@ -186,6 +188,7 @@ private fun AssistantMemoryContent(
             },
             dismissButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         memoryDialogState.dismiss()
                     }
@@ -301,7 +304,7 @@ private fun AssistantMemoryContent(
                     )
                 },
                 trailingContent = {
-                    IconButton(onClick = { showExternalMemoryPicker = true }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { showExternalMemoryPicker = true }) {
                         Icon(HugeIcons.Brain01, contentDescription = null)
                     }
                 }
@@ -349,6 +352,7 @@ private fun AssistantMemoryContent(
             )
 
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     memoryDialogState.open(AssistantMemory(0, ""))
                 },
@@ -471,12 +475,12 @@ private fun ExternalMemoryPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(currentSelection) }) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = { onConfirm(currentSelection) }) {
                 Text("确定")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text("取消")
             }
         },
@@ -519,11 +523,13 @@ private fun MemoryItem(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onEditMemory(memory) }
             ) {
                 Icon(HugeIcons.PencilEdit01, null)
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onDeleteMemory(memory) }
             ) {
                 Icon(

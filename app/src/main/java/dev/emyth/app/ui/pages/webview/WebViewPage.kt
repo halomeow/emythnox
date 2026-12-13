@@ -50,6 +50,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,11 +100,12 @@ fun WebViewPage(url: String, content: String) {
                     BackButton()
                 },
                 actions = {
-                    IconButton(onClick = { state.reload() }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { state.reload() }) {
                         Icon(HugeIcons.Refresh01, contentDescription = "Refresh")
                     }
 
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { state.goForward() },
                         enabled = state.canGoForward
                     ) {
@@ -112,6 +114,7 @@ fun WebViewPage(url: String, content: String) {
 
                     val urlHandler = LocalUriHandler.current
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { showDropdown = true }
                     ) {
                         Icon(HugeIcons.MoreVertical, contentDescription = "More options")

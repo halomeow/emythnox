@@ -65,6 +65,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun QuickMessagesPage(vm: QuickMessagesVM = koinViewModel()) {
@@ -91,7 +92,7 @@ fun QuickMessagesPage(vm: QuickMessagesVM = koinViewModel()) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = { showAddDialog = true }) {
+            FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showAddDialog = true }) {
                 Icon(HugeIcons.Add01, contentDescription = null)
             }
         },
@@ -231,7 +232,7 @@ private fun QuickMessageCard(
                 )
             }
             Box {
-                IconButton(onClick = { menuExpanded = true }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
                     Icon(
                         imageVector = HugeIcons.MoreVertical,
                         contentDescription = stringResource(R.string.skills_page_more_actions),
@@ -320,6 +321,7 @@ private fun EditQuickMessageDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onConfirm(quickMessageTitle.trim(), quickMessageContent.trim()) },
                 enabled = quickMessageTitle.isNotBlank() && quickMessageContent.isNotBlank(),
             ) {
@@ -327,7 +329,7 @@ private fun EditQuickMessageDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
         },

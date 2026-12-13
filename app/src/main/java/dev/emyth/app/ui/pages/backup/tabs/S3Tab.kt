@@ -39,7 +39,6 @@ import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -78,6 +77,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun S3Tab(
@@ -172,7 +172,7 @@ fun S3Tab(
                                 } else {
                                     HugeIcons.View
                                 }
-                                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                IconButton(shape = RoundedCornerShape(1.dp), onClick = { passwordVisible = !passwordVisible }) {
                                     Icon(imageVector = image, contentDescription = null)
                                 }
                             },
@@ -239,10 +239,7 @@ fun S3Tab(
                         ) {
                             S3Config.BackupItem.entries.forEachIndexed { index, item ->
                                 SegmentedButton(
-                                    shape = SegmentedButtonDefaults.itemShape(
-                                        index = index,
-                                        count = S3Config.BackupItem.entries.size
-                                    ),
+                                    shape = RoundedCornerShape(1.dp),
                                     onCheckedChange = { checked ->
                                         val newItems = if (checked) {
                                             s3Config.items + item
@@ -276,6 +273,7 @@ fun S3Tab(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
         ) {
             OutlinedButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     scope.launch {
                         try {
@@ -300,6 +298,7 @@ fun S3Tab(
                 Text(stringResource(R.string.backup_page_test_connection))
             }
             OutlinedButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     vm.loadS3BackupFileItems()
                     showBackupFiles = true
@@ -309,6 +308,7 @@ fun S3Tab(
             }
 
             Button(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     scope.launch {
                         isBackingUp = true
@@ -530,6 +530,7 @@ private fun S3BackupItemCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onDelete(item)
                             },
@@ -538,6 +539,7 @@ private fun S3BackupItemCard(
                             Text(stringResource(R.string.backup_page_delete))
                         }
                         Button(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onRestore(item)
                             },

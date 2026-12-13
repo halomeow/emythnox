@@ -44,6 +44,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun AssistantExtensionsPage(id: String) {
@@ -133,6 +134,7 @@ fun AssistantExtensionsPage(id: String) {
                                     },
                                 )
                                 TextButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = { navController.navigate(Screen.QuickMessages) },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
@@ -162,6 +164,7 @@ fun AssistantExtensionsPage(id: String) {
                                     },
                                 )
                                 TextButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = { navController.navigate(Screen.Prompts) },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
@@ -191,6 +194,7 @@ fun AssistantExtensionsPage(id: String) {
                                     },
                                 )
                                 TextButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = { navController.navigate(Screen.Prompts) },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {
@@ -220,6 +224,7 @@ fun AssistantExtensionsPage(id: String) {
                                     },
                                 )
                                 TextButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = { navController.navigate(Screen.Skills) },
                                     modifier = Modifier.fillMaxWidth(),
                                 ) {

@@ -453,7 +453,7 @@ private fun ThemePackList(
                         )
                     }
                     if (!pack.isBuiltin) {
-                        IconButton(onClick = { pendingDelete = pack }) {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = pack }) {
                             Icon(imageVector = HugeIcons.Delete01, contentDescription = "删除主题包")
                         }
                     }
@@ -475,13 +475,13 @@ private fun ThemePackList(
                 ) },
             text = { Text("确定删除「${pack.name.ifBlank { pack.shortId() }}」吗？") },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     onDelete(pack)
                     pendingDelete = null
                 }) { Text("删除") }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = null }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

@@ -106,6 +106,7 @@ import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun AssistantPromptPage(id: String) {
@@ -256,6 +257,7 @@ private fun AssistantPromptContent(
                         Text(stringResource(R.string.assistant_page_message_template))
                         Spacer(Modifier.weight(1f))
                         IconButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onUpdate(assistant.copy(messageTemplate = "{{ message }}"))
                             },
@@ -429,6 +431,7 @@ private fun AssistantPromptContent(
                             )
                             Spacer(modifier = Modifier.weight(1f))
                             IconButton(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = {
                                     onUpdate(
                                         assistant.copy(
@@ -464,6 +467,7 @@ private fun AssistantPromptContent(
                     }
                 }
                 Button(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         val lastRole = assistant.presetMessages.lastOrNull()?.role ?: MessageRole.ASSISTANT
                         val nextRole = when (lastRole) {
@@ -516,6 +520,7 @@ private fun AssistantPromptContent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     OutlinedButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             val existingNames = assistant.regexes.map { it.name }.toSet()
                             val pack = BuiltinRegexPacks.AI_TASTE_CLEANSE.filter { it.name !in existingNames }
@@ -532,6 +537,7 @@ private fun AssistantPromptContent(
                         Text("AI味净化包", maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     Button(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             onUpdate(
                                 assistant.copy(
@@ -600,6 +606,7 @@ private fun AssistantRegexCard(
                     colors = RiteCtl.switch(),
                 )
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         expanded = !expanded
                     }
@@ -745,6 +752,7 @@ private fun AssistantRegexCard(
                 }
 
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         onUpdate(
                             assistant.copy(

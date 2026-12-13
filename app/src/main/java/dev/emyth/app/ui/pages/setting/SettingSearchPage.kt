@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
@@ -105,6 +106,7 @@ fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
                 },
                 actions = {
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { showAddDialog = true }
                     ) {
                         Icon(
@@ -273,6 +275,7 @@ private fun AddProviderDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     val instance = selectedType.primaryConstructor!!.callBy(mapOf())
                     onConfirm(instance)
@@ -282,7 +285,7 @@ private fun AddProviderDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
         },
@@ -329,7 +332,7 @@ private fun SearchProviderCard(
                 SearchAbilityTagLine(options = service)
             }
 
-            IconButton(onClick = { showMenu = true }) {
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = { showMenu = true }) {
                 Icon(
                     imageVector = HugeIcons.MoreVertical,
                     contentDescription = null

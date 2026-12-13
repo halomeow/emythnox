@@ -186,6 +186,7 @@ private fun TelegramVoiceBar(
 
             // Speed button
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     when (playbackState.speed) {
                         0.8f -> ttsState.setSpeed(1.0f)

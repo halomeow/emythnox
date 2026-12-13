@@ -270,6 +270,7 @@ private fun FullScreenTextEditor(
                 ) {
                     Row {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 state.setTextAndPlaceCursorAtEnd(editingText)
                                 onDismiss()

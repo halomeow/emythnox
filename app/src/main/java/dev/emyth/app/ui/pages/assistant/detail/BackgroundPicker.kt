@@ -39,6 +39,7 @@ import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun BackgroundPicker(
@@ -75,6 +76,7 @@ fun BackgroundPicker(
         }
     ) {
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 showPickOption = true
             },
@@ -102,6 +104,7 @@ fun BackgroundPicker(
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         onUpdate(null)
                     }
@@ -133,6 +136,7 @@ fun BackgroundPicker(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showPickOption = false
                             imagePickerLauncher.launch("image/*")
@@ -142,6 +146,7 @@ fun BackgroundPicker(
                         Text(stringResource(R.string.assistant_page_select_from_gallery))
                     }
                     Button(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showPickOption = false
                             urlInput = ""
@@ -153,6 +158,7 @@ fun BackgroundPicker(
                     }
                     if (background != null) {
                         Button(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 showPickOption = false
                                 onUpdate(null)
@@ -166,6 +172,7 @@ fun BackgroundPicker(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showPickOption = false
                     }
@@ -199,6 +206,7 @@ fun BackgroundPicker(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         if (urlInput.isNotBlank()) {
                             onUpdate(urlInput.trim())
@@ -211,6 +219,7 @@ fun BackgroundPicker(
             },
             dismissButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showUrlInput = false
                     }

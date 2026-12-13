@@ -140,6 +140,7 @@ fun IslandChatContent(onClose: () -> Unit) {
                 ),
             )
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     val id = conversationId
                     val text = input.trim()

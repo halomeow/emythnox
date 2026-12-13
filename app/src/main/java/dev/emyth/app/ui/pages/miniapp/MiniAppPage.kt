@@ -61,6 +61,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 private const val TAG = "MiniAppPage"
 
@@ -150,7 +151,7 @@ fun MiniAppPage(
                 },
                 navigationIcon = {
                     if (backButtonVisible) {
-                        IconButton(onClick = {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                             webView?.evaluateJavascript(
                                 "window.__bridgeFireEvent('backButtonClicked');",
                                 null
@@ -161,7 +162,7 @@ fun MiniAppPage(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { navController.popBackStack() }) {
                         Icon(HugeIcons.Cancel01, contentDescription = "关闭")
                     }
                 },
@@ -224,6 +225,7 @@ fun MiniAppPage(
 
             if (mainButtonVisible) {
                 Button(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         webView?.evaluateJavascript(
                             "window.__bridgeFireEvent('mainButtonClicked');",
@@ -254,6 +256,7 @@ fun MiniAppPage(
             text = { Text(data.message) },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         popupData = null
                         val buttonId = data.buttons.firstOrNull()?.id ?: ""
@@ -269,6 +272,7 @@ fun MiniAppPage(
             dismissButton = if (data.buttons.size > 1) {
                 {
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             popupData = null
                             val buttonId = data.buttons.getOrNull(1)?.id ?: ""
@@ -317,7 +321,7 @@ fun MiniAppPage(
             onDismissRequest = { alertMessage = null },
             text = { Text(message) },
             confirmButton = {
-                TextButton(onClick = { alertMessage = null }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { alertMessage = null }) {
                     Text("确定")
                 }
             },

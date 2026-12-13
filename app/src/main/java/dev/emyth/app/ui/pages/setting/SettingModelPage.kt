@@ -82,6 +82,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun SettingModelPage(vm: SettingVM = koinViewModel()) {
@@ -181,6 +182,7 @@ private fun DefaultTranslationModelSetting(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     showModal = true
                 },
@@ -243,6 +245,7 @@ private fun DefaultTranslationModelSetting(
                         colors = RiteCtl.outlined(),
                     )
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             vm.updateSettings(
                                 settings.copy(
@@ -300,6 +303,7 @@ private fun DefaultSuggestionModelSetting(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     showModal = true
                 },
@@ -349,6 +353,7 @@ private fun DefaultSuggestionModelSetting(
                         colors = RiteCtl.outlined(),
                     )
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             vm.updateSettings(
                                 settings.copy(
@@ -405,6 +410,7 @@ private fun DefaultTitleModelSetting(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     showModal = true
                 },
@@ -454,6 +460,7 @@ private fun DefaultTitleModelSetting(
                         colors = RiteCtl.outlined(),
                     )
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             vm.updateSettings(
                                 settings.copy(
@@ -551,6 +558,7 @@ private fun DefaultOcrModelSetting(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     showModal = true
                 },
@@ -600,6 +608,7 @@ private fun DefaultOcrModelSetting(
                         colors = RiteCtl.outlined(),
                     )
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             vm.updateSettings(
                                 settings.copy(
@@ -656,6 +665,7 @@ private fun DefaultCompressModelSetting(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     showModal = true
                 },
@@ -705,6 +715,7 @@ private fun DefaultCompressModelSetting(
                         colors = RiteCtl.outlined(),
                     )
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             vm.updateSettings(
                                 settings.copy(

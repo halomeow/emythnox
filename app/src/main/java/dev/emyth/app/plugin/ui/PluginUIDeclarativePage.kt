@@ -138,7 +138,7 @@ fun PluginUIDeclarativePage(
                         )
                     },
                     navigationIcon = {
-                        IconButton(onClick = onNavigateBack) {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                             Icon(HugeIcons.ArrowLeft01, contentDescription = "Back")
                         }
                     }
@@ -404,7 +404,7 @@ fun PluginUIDeclarativePage(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
                     }
                 }
@@ -498,13 +498,13 @@ fun PluginUIDeclarativePage(
             },
             text = { Text(action.confirmDialog?.message ?: "确定要执行此操作吗？") },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     confirmAction = null
                     scope.launch { executeAction(action, fv) }
                 }) { Text("确定") }
             },
             dismissButton = {
-                TextButton(onClick = { confirmAction = null }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { confirmAction = null }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -763,6 +763,7 @@ private fun CardGridItem(
             if (onDelete != null) {
                 val key = item[deleteKeyField]?.jsonPrimitive?.contentOrNull ?: ""
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { onDelete(key) },
                     modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(28.dp).clip(CircleShape).background(Rite.ErrorWash)
                 ) {
@@ -814,7 +815,7 @@ private fun RenderCardList(
                     }
                     if (deleteActionName != null) {
                         val key = item[deleteKeyField]?.jsonPrimitive?.contentOrNull ?: ""
-                        IconButton(onClick = {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                             onAction(
                                 PluginUIAction(
                                     type = deleteActionName,
@@ -851,13 +852,13 @@ private fun RenderButtonRow(
             val variant = obj["variant"]?.jsonPrimitive?.contentOrNull ?: "secondary"
             val isForm = obj["isForm"]?.jsonPrimitive?.booleanOrNull ?: false
             when (variant) {
-                "primary" -> Button(onClick = { if (isForm) onOpenForm(component) }, modifier = Modifier.weight(1f)) {
+                "primary" -> Button(shape = RoundedCornerShape(1.dp), onClick = { if (isForm) onOpenForm(component) }, modifier = Modifier.weight(1f)) {
                     if (icon != null) Text(icon); Spacer(Modifier.width(4.dp)); Text(label)
                 }
-                "text" -> TextButton(onClick = {}, modifier = Modifier.weight(1f)) {
+                "text" -> TextButton(shape = RoundedCornerShape(1.dp), onClick = {}, modifier = Modifier.weight(1f)) {
                     if (icon != null) Text(icon); Spacer(Modifier.width(4.dp)); Text(label)
                 }
-                else -> OutlinedButton(onClick = {}, modifier = Modifier.weight(1f)) {
+                else -> OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = {}, modifier = Modifier.weight(1f)) {
                     if (icon != null) Text(icon); Spacer(Modifier.width(4.dp)); Text(label)
                 }
             }
@@ -870,9 +871,9 @@ private fun RenderDialogFormTrigger(component: PluginUIComponent, onOpenForm: (P
     val triggerLabel = component.props.stringField("triggerLabel") ?: "添加"
     val triggerVariant = component.props.stringField("triggerVariant") ?: "primary"
     when (triggerVariant) {
-        "primary" -> Button(onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
-        "secondary" -> OutlinedButton(onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
-        else -> FilledTonalButton(onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
+        "primary" -> Button(shape = RoundedCornerShape(1.dp), onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
+        "secondary" -> OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
+        else -> FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
     }
 }
  
@@ -973,7 +974,7 @@ private fun DialogFormSheet(
                         )
                     }
                     "image" -> {
-                        OutlinedButton(onClick = { onPickImage(name) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                        OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = { onPickImage(name) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                             Text(if (formValues.containsKey(name)) "✓ 已选择图片" else "选择图片")
                         }
                     }
@@ -989,6 +990,7 @@ private fun DialogFormSheet(
                                 modifier = Modifier.padding(bottom = 4.dp)
                             )
                             OutlinedButton(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = { onPickFile(name) },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
@@ -1040,8 +1042,8 @@ private fun DialogFormSheet(
  
             Spacer(modifier = Modifier.height(16.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                OutlinedButton(onClick = onDismiss) { Text("取消") }
-                Button(onClick = { onSubmit(formValues) }) { Text(submitLabel) }
+                OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text("取消") }
+                Button(shape = RoundedCornerShape(1.dp), onClick = { onSubmit(formValues) }) { Text(submitLabel) }
             }
         }
     }

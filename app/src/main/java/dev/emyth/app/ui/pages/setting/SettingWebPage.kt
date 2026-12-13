@@ -187,6 +187,7 @@ fun SettingWebPage() {
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     if (serverState.isLoading) return@ExtendedFloatingActionButton
                     if (!serverState.isRunning) {
@@ -340,7 +341,7 @@ fun SettingWebPage() {
                                     PasswordVisualTransformation()
                                 },
                                 trailingIcon = {
-                                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { passwordVisible = !passwordVisible }) {
                                         Icon(
                                             imageVector = if (passwordVisible) HugeIcons.ViewOff else HugeIcons.View,
                                             contentDescription = null

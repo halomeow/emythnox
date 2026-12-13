@@ -142,7 +142,6 @@ import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.VoiceFavoriteItem
 import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.compose.koinInject
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -370,6 +369,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     FilledTonalIconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { showDenyDialog = true },
                         modifier = Modifier.size(28.dp),
                     ) {
@@ -380,6 +380,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                         )
                     }
                     FilledTonalIconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { onToolApproval(tool.toolCallId, true, "") },
                         modifier = Modifier.size(28.dp),
                     ) {
@@ -540,6 +541,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                 modifier = Modifier.weight(1f),
                             )
                             FilledTonalButton(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = { createZipLauncher.launch(zipName) },
                                 enabled = fileContents.isNotEmpty(),
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
@@ -981,6 +983,7 @@ private fun GenericToolPreview(
 
             if (isMemoryOperation && memoryId != null) {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch {
                             memoryRepo.deleteMemory(memoryId)
@@ -1130,7 +1133,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                             q.options.forEach { option ->
                                                 FilterChip(
                                                     shape = RoundedCornerShape(1.dp),
-                                                    border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                                                    border = null,
                                                     colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
                                                         selectedLabelColor = Rite.Silver,
@@ -1161,7 +1164,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                                 val selectedSet = multiAnswers[q.id] ?: emptySet()
                                                 FilterChip(
                                                     shape = RoundedCornerShape(1.dp),
-                                                    border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                                                    border = null,
                                                     colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
                                                         selectedLabelColor = Rite.Silver,
@@ -1196,7 +1199,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                             q.options.forEach { option ->
                                                 FilterChip(
                                                     shape = RoundedCornerShape(1.dp),
-                                                    border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                                                    border = null,
                                                     colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
                                                         selectedLabelColor = Rite.Silver,
@@ -1250,6 +1253,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                 // Submit button
                 if (isPending && onToolAnswer != null) {
                     FilledTonalButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             val answerPayload = buildJsonObject {
                                 put("answers", buildJsonObject {
@@ -1428,12 +1432,12 @@ private fun ToolDenyReasonDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(reason) }) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = { onConfirm(reason) }) {
                 Text(stringResource(R.string.chat_message_tool_deny))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text(stringResource(android.R.string.cancel))
             }
         },

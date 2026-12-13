@@ -124,6 +124,7 @@ import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 private const val CHAT_BACKGROUND_MAX_DIM = 1440
 
@@ -735,6 +736,7 @@ private fun TopBar(
         navigationIcon = {
             if (!bigScreen) {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch { drawerState.open() }
                     }
@@ -784,6 +786,7 @@ private fun TopBar(
         },
         actions = {
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     onVoiceCall()
                 }
@@ -792,6 +795,7 @@ private fun TopBar(
             }
 
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     onClickMenu()
                 }
@@ -800,6 +804,7 @@ private fun TopBar(
             }
 
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     onNewChat()
                 }
@@ -851,6 +856,7 @@ private fun TopBar(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         titleState.confirm()
                     }
@@ -860,6 +866,7 @@ private fun TopBar(
             },
             dismissButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         titleState.dismiss()
                     }
@@ -888,7 +895,7 @@ private fun LockChatBar(remaining: Long, message: String, backgroundColor: Long?
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        TextButton(onClick = onRequestUnlock) {
+        TextButton(shape = RoundedCornerShape(1.dp), onClick = onRequestUnlock) {
             Text("申请解除")
         }
     }

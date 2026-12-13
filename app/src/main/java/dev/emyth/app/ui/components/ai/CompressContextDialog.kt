@@ -18,7 +18,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,6 +37,7 @@ import dev.emyth.app.R
 import dev.emyth.app.ui.components.ui.RabbitLoadingIndicator
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun CompressContextDialog(
@@ -103,10 +103,7 @@ fun CompressContextDialog(
                             SegmentedButton(
                                 selected = selectedTokens == tokens,
                                 onClick = { selectedTokens = tokens },
-                                shape = SegmentedButtonDefaults.itemShape(
-                                    index = index,
-                                    count = tokenOptions.size
-                                ),
+                                shape = RoundedCornerShape(1.dp),
                                 colors = RiteCtl.segmented(),
                             ) {
                                 Text("$tokens")
@@ -126,10 +123,7 @@ fun CompressContextDialog(
                             SegmentedButton(
                                 selected = keepRecentMessages == count,
                                 onClick = { keepRecentMessages = count },
-                                shape = SegmentedButtonDefaults.itemShape(
-                                    index = index,
-                                    count = keepRecentOptions.size
-                                ),
+                                shape = RoundedCornerShape(1.dp),
                                 colors = RiteCtl.segmented(),
                             ) {
                                 Text("$count")
@@ -181,14 +175,14 @@ fun CompressContextDialog(
         },
         confirmButton = {
             if (isLoading) {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     currentJob?.cancel()
                     currentJob = null
                 }) {
                     Text(stringResource(R.string.cancel))
                 }
             } else {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     currentJob = onConfirm(additionalPrompt, selectedTokens, keepRecentMessages, saveToMemory)
                 }) {
                     Text(stringResource(R.string.confirm))
@@ -197,7 +191,7 @@ fun CompressContextDialog(
         },
         dismissButton = {
             if (!isLoading) {
-                TextButton(onClick = onDismiss) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                     Text(stringResource(R.string.cancel))
                 }
             }

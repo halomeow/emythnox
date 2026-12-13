@@ -323,7 +323,7 @@ private fun PinUnlockContent(
                             Box(modifier = Modifier.size(64.dp), contentAlignment = Alignment.Center) {
                                 when {
                                     key == "back" -> {
-                                        IconButton(onClick = {
+                                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                                             if (pin.isNotEmpty()) pin = pin.dropLast(1)
                                             errorMessage = null
                                         }) {
@@ -331,7 +331,7 @@ private fun PinUnlockContent(
                                         }
                                     }
                                     key.isNotEmpty() -> {
-                                        IconButton(onClick = {
+                                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                                             if (pin.length < pinLength) {
                                                 pin += key
                                                 errorMessage = null
@@ -347,7 +347,7 @@ private fun PinUnlockContent(
                     }
                 }
             }
-            IconButton(onClick = onCancel) { Text(text = "\u2715", fontSize = 20.sp) }
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = onCancel) { Text(text = "\u2715", fontSize = 20.sp) }
         }
     }
 }

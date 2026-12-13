@@ -68,6 +68,7 @@ class AppLockAccessibilityPromptActivity : ComponentActivity() {
                             )
                         }
                         Button(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
                                 finish()

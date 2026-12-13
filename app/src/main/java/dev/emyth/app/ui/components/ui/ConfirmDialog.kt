@@ -52,7 +52,7 @@ fun RikkaConfirmDialog(
         },
         text = text,
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
                 Text(
                     text = confirmText,
                     color = Rite.Silver,
@@ -62,7 +62,7 @@ fun RikkaConfirmDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text(
                     text = dismissText,
                     color = Rite.SilverDim,

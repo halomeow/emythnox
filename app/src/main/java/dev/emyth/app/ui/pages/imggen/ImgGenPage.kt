@@ -9,7 +9,6 @@ package dev.emyth.app.ui.pages.imggen
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -166,7 +165,7 @@ fun ImageGenPage(
                     BackButton()
                 },
                 actions = {
-                    IconButton(onClick = vm::startNewSession) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = vm::startNewSession) {
                         Icon(
                             imageVector = HugeIcons.Add01,
                             contentDescription = "New session"
@@ -211,12 +210,12 @@ private fun CancelDialog(
         },
         text = { Text(stringResource(R.string.imggen_page_cancel_generation_message)) },
         confirmButton = {
-            TextButton(onClick = onConfirm) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
                 Text(stringResource(R.string.imggen_page_confirm))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text(stringResource(R.string.imggen_page_cancel))
             }
         },
@@ -440,12 +439,14 @@ private fun InputBar(
             )
 
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = onShowSettings
             ) {
                 Icon(HugeIcons.Tools, null)
             }
 
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { imagePickerLauncher.launch("image/*") }
             ) {
                 Icon(
@@ -455,6 +456,7 @@ private fun InputBar(
             }
 
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { showSlotSheet = true }
             ) {
                 Icon(
@@ -592,6 +594,7 @@ private fun ReferenceSlotSheet(
                                 modifier = Modifier.weight(1f),
                             )
                             TextButton(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = {
                                     vm.loadReferenceFromSlot(slot.name)
                                     toaster.show(message = "已加载槽位 ${slot.name}", type = ToastType.Success)
@@ -601,6 +604,7 @@ private fun ReferenceSlotSheet(
                                 Text("加载")
                             }
                             IconButton(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = {
                                     vm.deleteSlot(slot.name)
                                     slots = vm.listReferenceSlots()
@@ -631,7 +635,6 @@ private fun ReferenceImagesRow(
             Surface(
                 modifier = Modifier.size(56.dp),
                 shape = RoundedCornerShape(1.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
                 color = Rite.Panel,
             ) {
                 Box {
@@ -759,6 +762,7 @@ private fun ImageGalleryScreen(
 
                                     Row {
                                         IconButton(
+                                            shape = RoundedCornerShape(1.dp),
                                             onClick = {
                                                 clipboardManager.setText(AnnotatedString(it.prompt))
                                                 toaster.show(
@@ -776,6 +780,7 @@ private fun ImageGalleryScreen(
                                         }
 
                                         IconButton(
+                                            shape = RoundedCornerShape(1.dp),
                                             onClick = {
                                                 scope.launch {
                                                     try {
@@ -805,6 +810,7 @@ private fun ImageGalleryScreen(
                                         }
 
                                         IconButton(
+                                            shape = RoundedCornerShape(1.dp),
                                             onClick = { vm.deleteImage(it) },
                                             modifier = Modifier.size(32.dp)
                                         ) {
@@ -906,7 +912,7 @@ private fun SettingsBottomSheet(
                     ImageAspectRatio.entries.forEach { ratio ->
                         FilterChip(
                             shape = RoundedCornerShape(1.dp),
-                            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                            border = null,
                             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Rite.SilverBlueDeep,
                                 selectedLabelColor = Rite.Silver,

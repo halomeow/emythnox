@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 private enum class LegalTab(
     val titleRes: Int,
@@ -195,12 +196,14 @@ private fun DisclaimerBottomBar(
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
         ) {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = onDecline,
                 modifier = Modifier.weight(1f),
             ) {
                 Text(stringResource(R.string.disclaimer_decline_button))
             }
             Button(
+                shape = RoundedCornerShape(1.dp),
                 onClick = onAccept,
                 modifier = Modifier.weight(1f),
                 enabled = accepted,

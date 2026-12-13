@@ -30,7 +30,7 @@ fun ToggleSurface(
         onClick = onClick,
         color = if (checked) Rite.SilverBlueDeep else Color.Transparent,
         contentColor = if (checked) Rite.Silver else Rite.SilverDim,
-        border = BorderStroke(0.7.dp, if (checked) Rite.SilverLine else Rite.Outline),
+        border = BorderStroke(0.7.dp, if (checked) Rite.SilverLine else Color.Transparent),
         modifier = modifier,
         shape = shape,
         tonalElevation = 0.dp,

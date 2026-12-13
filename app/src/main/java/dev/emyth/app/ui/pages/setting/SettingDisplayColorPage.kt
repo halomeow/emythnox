@@ -187,9 +187,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showChatTextColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showChatTextColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.chatTextColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(chatTextColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(chatTextColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -206,9 +206,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showGlobalTextColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showGlobalTextColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.globalTextColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(globalTextColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(globalTextColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -226,9 +226,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showUserBubbleColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showUserBubbleColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.userBubbleColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(userBubbleColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(userBubbleColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -246,9 +246,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showAssistantBubbleColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showAssistantBubbleColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.assistantBubbleColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(assistantBubbleColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(assistantBubbleColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -266,9 +266,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showQuoteColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showQuoteColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.quoteColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(quoteColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(quoteColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -285,9 +285,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showThinkingBubbleColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showThinkingBubbleColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.thinkingBubbleColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(thinkingBubbleColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(thinkingBubbleColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -305,9 +305,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showChatBackgroundColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showChatBackgroundColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.chatBackgroundColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(chatBackgroundColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(chatBackgroundColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -324,9 +324,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showPrimaryColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showPrimaryColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.primaryColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(primaryColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(primaryColor = null)) }) { Text("重置") }
                                 }
                             }
                         },
@@ -344,9 +344,9 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                             RoundedCornerShape(1.dp)
                                         )
                                 )
-                                TextButton(onClick = { showInputFieldColorPicker = true }) { Text("自定义") }
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showInputFieldColorPicker = true }) { Text("自定义") }
                                 if (displaySetting.inputFieldColor != null) {
-                                    TextButton(onClick = { updateDisplaySetting(displaySetting.copy(inputFieldColor = null)) }) { Text("重置") }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { updateDisplaySetting(displaySetting.copy(inputFieldColor = null)) }) { Text("重置") }
                                 }
                             }
                         },

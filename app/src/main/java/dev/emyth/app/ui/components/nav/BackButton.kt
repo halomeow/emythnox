@@ -17,6 +17,7 @@ import me.rerere.hugeicons.stroke.ArrowLeft01
 import dev.emyth.app.R
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.theme.CustomColors
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun BackButton(modifier: Modifier = Modifier) {
@@ -26,7 +27,7 @@ fun BackButton(modifier: Modifier = Modifier) {
             navController.popBackStack()
         },
         modifier = modifier,
-        shapes = IconButtonDefaults.shapes(),
+        shape = RoundedCornerShape(1.dp),
         colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = CustomColors.listItemColors.containerColor),
     ) {
         Icon(

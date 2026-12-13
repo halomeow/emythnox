@@ -86,6 +86,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun AssistantLocalToolPage(id: String) {
@@ -406,7 +407,7 @@ private fun AssistantLocalToolContent(
                             )
                         }
                         Spacer(Modifier.height(8.dp))
-                        Button(onClick = {
+                        Button(shape = RoundedCornerShape(1.dp), onClick = {
                             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
                                 openLocalFilesAccessSettings(context)
                             } else {
@@ -476,7 +477,7 @@ private fun AssistantLocalToolContent(
                             }
                         )
                         Spacer(Modifier.height(8.dp))
-                        Button(onClick = { showReferenceSheet = true }) {
+                        Button(shape = RoundedCornerShape(1.dp), onClick = { showReferenceSheet = true }) {
                             Text("管理参考图")
                         }
                     }
@@ -561,7 +562,7 @@ private fun ReferenceSlotSheet(
                     modifier = Modifier.weight(1f),
                     colors = RiteCtl.outlined(),
                 )
-                Button(onClick = { imagePickerLauncher.launch("image/*") }, enabled = slotName.isNotBlank()) {
+                Button(shape = RoundedCornerShape(1.dp), onClick = { imagePickerLauncher.launch("image/*") }, enabled = slotName.isNotBlank()) {
                     Text("选图")
                 }
             }
@@ -573,7 +574,7 @@ private fun ReferenceSlotSheet(
                     Surface(modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainer) {
                         Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("${slot.name}（${slot.images.size} 张）", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { ReferenceImageStore.deleteSlot(context, slot.name); slots = ReferenceImageStore.listSlots(context) }) {
+                            IconButton(shape = RoundedCornerShape(1.dp), onClick = { ReferenceImageStore.deleteSlot(context, slot.name); slots = ReferenceImageStore.listSlots(context) }) {
                                 Icon(HugeIcons.Delete01, "删除", tint = MaterialTheme.colorScheme.error)
                             }
                         }

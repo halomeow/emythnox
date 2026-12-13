@@ -80,7 +80,7 @@ fun <T> ExportDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text(
                     text = stringResource(R.string.export_cancel),
                     color = Rite.SilverDim,

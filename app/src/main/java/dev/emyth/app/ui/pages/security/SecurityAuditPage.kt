@@ -55,6 +55,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,6 +77,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
             text = { Text("确定要删除所有安全审计日志吗？此操作不可恢复。") },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         vm.clearAll()
                         showClearConfirm = false
@@ -85,7 +87,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showClearConfirm = false }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showClearConfirm = false }) {
                     Text("取消")
                 }
             },
@@ -106,7 +108,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 ) },
                 navigationIcon = { BackButton() },
                 actions = {
-                    IconButton(onClick = { showClearConfirm = true }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { showClearConfirm = true }) {
                         Icon(HugeIcons.Delete01, contentDescription = "清空日志")
                     }
                 },

@@ -164,7 +164,7 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
                 },
                 navigationIcon = { BackButton() },
                 actions = {
-                    IconButton(onClick = { createState.open(Assistant()) }) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = { createState.open(Assistant()) }) {
                         Icon(
                             imageVector = HugeIcons.Add01,
                             contentDescription = stringResource(R.string.assistant_page_add),
@@ -689,6 +689,7 @@ private fun CompanionSlab(
             }
         }
         IconButton(
+            shape = RoundedCornerShape(1.dp),
             onClick = onShowActions,
             modifier = Modifier.size(34.dp),
         ) {
@@ -837,7 +838,7 @@ private fun AssistantCreationSheet(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    TextButton(onClick = { state.dismiss() }) {
+                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { state.dismiss() }) {
                         Text(
                             text = stringResource(R.string.assistant_page_cancel),
                             color = Rite.SilverDim,
@@ -845,7 +846,7 @@ private fun AssistantCreationSheet(
                         )
                     }
                     Spacer(Modifier.width(4.dp))
-                    TextButton(onClick = { state.confirm() }) {
+                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { state.confirm() }) {
                         Text(
                             text = stringResource(R.string.assistant_page_save),
                             color = Rite.Silver,
@@ -982,6 +983,7 @@ private fun CompanionActionSheet(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showDeleteDialog = false
                         onDelete()
@@ -995,7 +997,7 @@ private fun CompanionActionSheet(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteDialog = false }) {
                     Text(
                         text = stringResource(R.string.cancel),
                         color = Rite.SilverDim,

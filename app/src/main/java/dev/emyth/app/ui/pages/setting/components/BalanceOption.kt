@@ -40,6 +40,7 @@ import dev.emyth.app.R
 import dev.emyth.app.data.datastore.DEFAULT_PROVIDERS
 import dev.emyth.app.ui.theme.JetbrainsMono
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 private val ApiPathRegex = Regex("""^/[^ \t\n\r]*$""")
 
@@ -65,6 +66,7 @@ fun SettingProviderBalanceOption(
                 modifier = Modifier.weight(1f),
             )
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     expand = !expand
                 }
@@ -108,6 +110,7 @@ fun SettingProviderBalanceOption(
                     colors = RiteCtl.outlined(),
                 )
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         val defaultProvider = DEFAULT_PROVIDERS.find { it.id == provider.id }
                         if (defaultProvider != null) {

@@ -32,6 +32,7 @@ import me.rerere.hugeicons.stroke.DatabaseRestore
 import dev.emyth.app.R
 import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.ui.components.rite.RiteCard
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun BackupReminderCard(
@@ -78,6 +79,7 @@ fun BackupReminderCard(
                 )
             }
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { dismissed = true },
                 modifier = Modifier.size(32.dp),
             ) {

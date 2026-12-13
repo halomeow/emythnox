@@ -199,6 +199,7 @@ private fun MainPage(vm: DebugVM) {
         }
         val toaster = LocalToaster.current
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 toaster.show("测试 ${counter++}")
                 toaster.show("测试 ${counter++}", type = ToastType.Info)
@@ -208,6 +209,7 @@ private fun MainPage(vm: DebugVM) {
             Text("toast")
         }
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 vm.updateSettings(
                     settings.copy(
@@ -220,6 +222,7 @@ private fun MainPage(vm: DebugVM) {
         }
 
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 error("测试崩溃 ${Random.nextInt(0..1000)}")
             }
@@ -228,6 +231,7 @@ private fun MainPage(vm: DebugVM) {
         }
 
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 vm.createOversizedConversation(30)
                 toaster.show("正在创建 30MB 超大对话...")
@@ -237,6 +241,7 @@ private fun MainPage(vm: DebugVM) {
         }
 
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 vm.createConversationWithMessages(1024)
                 toaster.show("正在创建 1024 条消息对话...")
@@ -264,7 +269,7 @@ private fun MainPage(vm: DebugVM) {
                 singleLine = true,
                 colors = RiteCtl.outlined(),
             )
-            Button(onClick = {
+            Button(shape = RoundedCornerShape(1.dp), onClick = {
                 launchCountInput.toIntOrNull()?.let {
                     vm.updateSettings(settings.copy(launchCount = it))
                 }
@@ -288,7 +293,7 @@ private fun MainPage(vm: DebugVM) {
                 singleLine = true,
                 colors = RiteCtl.outlined(),
             )
-            Button(onClick = {
+            Button(shape = RoundedCornerShape(1.dp), onClick = {
                 dismissedAtInput.toIntOrNull()?.let {
                     vm.updateSettings(settings.copy(sponsorAlertDismissedAt = it))
                 }

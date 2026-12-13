@@ -73,6 +73,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun SkillsPage() {
@@ -107,13 +108,13 @@ fun SkillsPage() {
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                SmallFloatingActionButton(onClick = { showImportDialog = true }) {
+                SmallFloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showImportDialog = true }) {
                     Icon(
                         HugeIcons.Download01,
                         contentDescription = stringResource(R.string.skills_page_import_from_github)
                     )
                 }
-                FloatingActionButton(onClick = { showAddDialog = true }) {
+                FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showAddDialog = true }) {
                     Icon(HugeIcons.Add01, contentDescription = null)
                 }
             }
@@ -260,7 +261,7 @@ private fun SkillCard(
                 }
             }
             Box {
-                IconButton(onClick = { menuExpanded = true }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
                     Icon(
                         imageVector = HugeIcons.MoreVertical,
                         contentDescription = stringResource(R.string.skills_page_more_actions),
@@ -342,6 +343,7 @@ private fun AddSkillDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { onConfirm(name, content) },
                 enabled = name.isNotBlank() && !nameError,
             ) {
@@ -349,7 +351,7 @@ private fun AddSkillDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
@@ -410,6 +412,7 @@ private fun ImportSkillDialog(
         },
         confirmButton = {
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     loading = true
                     onConfirm(url)
@@ -420,7 +423,7 @@ private fun ImportSkillDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !loading) { Text(stringResource(R.string.cancel)) }
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss, enabled = !loading) { Text(stringResource(R.string.cancel)) }
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

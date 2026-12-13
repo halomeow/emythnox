@@ -96,6 +96,7 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
             text = { Text(stringResource(R.string.search_page_rebuild_index_desc)) },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         showRebuildDialog = false
                         vm.rebuildIndex()
@@ -105,7 +106,7 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showRebuildDialog = false }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showRebuildDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -129,6 +130,7 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
                 },
                 actions = {
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { showRebuildDialog = true },
                         enabled = !vm.isRebuilding,
                     ) {

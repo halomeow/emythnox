@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * 插件详情页面
@@ -129,7 +130,7 @@ fun PluginDetailPage(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                         Icon(
                             imageVector = HugeIcons.ArrowLeft01,
                             contentDescription = "返回"
@@ -222,6 +223,7 @@ fun PluginDetailPage(
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 Button(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { viewModel.updatePluginConfig(pluginId, configValues) },
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -272,7 +274,7 @@ private fun FolderSelector(
                 )
             },
             trailingIcon = {
-                IconButton(onClick = { expanded = !expanded }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { expanded = !expanded }) {
                     Icon(
                         imageVector = HugeIcons.ArrowRight01,
                         contentDescription = null
@@ -359,6 +361,7 @@ private fun CustomPageEntry(
     onClick: () -> Unit
 ) {
     FilledTonalButton(
+        shape = RoundedCornerShape(1.dp),
         onClick = onClick,
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -596,6 +599,7 @@ private fun CopyableCodeBlock(
                 )
                 
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { onCopy(index, code) },
                     modifier = Modifier.padding(0.dp)
                 ) {

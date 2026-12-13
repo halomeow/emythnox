@@ -382,7 +382,7 @@ colors = SegmentedButtonDefaults.colors(
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 if (displaySetting.customFontPath.isNotBlank()) {
-                                    TextButton(onClick = {
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                         File(displaySetting.customFontPath).delete()
                                         updateDisplaySetting(
                                             displaySetting.copy(
@@ -392,7 +392,7 @@ colors = SegmentedButtonDefaults.colors(
                                         )
                                     }) { Text("清除") }
                                 }
-                                TextButton(onClick = {
+                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                     fontPickerLauncher.launch(arrayOf("*/*"))
                                 }) { Text("选择字体") }
                             }

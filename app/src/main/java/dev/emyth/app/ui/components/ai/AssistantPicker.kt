@@ -56,7 +56,6 @@ import dev.emyth.app.ui.components.ui.UIAvatar
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.rememberAssistantState
 import kotlin.uuid.Uuid
-import androidx.compose.foundation.BorderStroke
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
@@ -173,8 +172,7 @@ private fun AssistantPickerSheet(
                 ) {
                     items(settings.assistantTags, key = { tag -> tag.id }) { tag ->
                         FilterChip(
-                            shape = RoundedCornerShape(1.dp),
-                            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
+                            border = null,
                             colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Rite.SilverBlueDeep,
                                 selectedLabelColor = Rite.Silver,
@@ -255,6 +253,7 @@ private fun AssistantItem(
         },
         trailingContent = {
             IconButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     onEdit()
                 }

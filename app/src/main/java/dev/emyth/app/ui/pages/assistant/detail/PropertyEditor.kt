@@ -44,6 +44,7 @@ import dev.emyth.app.ui.theme.JetbrainsMono
 import dev.emyth.app.ui.theme.LocalDarkMode
 import dev.emyth.app.ui.theme.themeCodePalette
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 private val jsonLenient = Json {
     ignoreUnknownKeys = true
@@ -99,7 +100,7 @@ fun CustomHeaders(headers: List<CustomHeader>, onUpdate: (List<CustomHeader>) ->
                         }
                     },
                     trailingContent = {
-                        IconButton(onClick = {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                             val updatedHeaders = headers.toMutableList()
                             updatedHeaders.removeAt(index)
                             onUpdate(updatedHeaders)
@@ -116,6 +117,7 @@ fun CustomHeaders(headers: List<CustomHeader>, onUpdate: (List<CustomHeader>) ->
         }
 
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 val updatedHeaders = headers.toMutableList()
                 updatedHeaders.add(CustomHeader("", ""))
@@ -207,7 +209,7 @@ fun CustomBodies(customBodies: List<CustomBody>, onUpdate: (List<CustomBody>) ->
                         }
                     },
                     trailingContent = {
-                        IconButton(onClick = {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                             val updatedBodies = customBodies.toMutableList()
                             updatedBodies.removeAt(index)
                             onUpdate(updatedBodies)
@@ -224,6 +226,7 @@ fun CustomBodies(customBodies: List<CustomBody>, onUpdate: (List<CustomBody>) ->
         }
 
         Button(
+            shape = RoundedCornerShape(1.dp),
             onClick = {
                 val updatedBodies = customBodies.toMutableList()
                 updatedBodies.add(CustomBody("", JsonPrimitive("")))

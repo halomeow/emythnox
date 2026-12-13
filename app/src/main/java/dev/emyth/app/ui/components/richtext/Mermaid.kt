@@ -167,6 +167,7 @@ fun Mermaid(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         preview = true
                     },
@@ -177,6 +178,7 @@ fun Mermaid(
                     )
                 }
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         webViewState.webView?.evaluateJavascript(
                             "exportSvgToPng();",
@@ -216,6 +218,7 @@ fun Mermaid(
                     horizontalArrangement = Arrangement.End
                 ) {
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             preview = false
                         }

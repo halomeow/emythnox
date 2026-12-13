@@ -238,7 +238,7 @@ fun MusicPage() {
                 },
                 navigationIcon = { BowBack() },
                 actions = {
-                    IconButton(onClick = {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                         val perm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
                             Manifest.permission.READ_MEDIA_AUDIO
                         else Manifest.permission.READ_EXTERNAL_STORAGE
@@ -444,7 +444,7 @@ fun MusicPage() {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     if (renameText.isNotBlank()) {
                         repo.renameSong(song.id, renameText.trim())
                         scope.launch { reload() }
@@ -453,7 +453,7 @@ fun MusicPage() {
                 }) { Text("确定") }
             },
             dismissButton = {
-                TextButton(onClick = { renaming = null }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { renaming = null }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -513,7 +513,7 @@ fun MusicPage() {
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     if (renamePlaylistText.isNotBlank()) {
                         repo.renamePlaylist(playlist.id, renamePlaylistText.trim())
                         playlists = repo.playlists()
@@ -522,7 +522,7 @@ fun MusicPage() {
                 }) { Text("确定") }
             },
             dismissButton = {
-                TextButton(onClick = { renamingPlaylist = null }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { renamingPlaylist = null }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -543,7 +543,7 @@ fun MusicPage() {
             },
             text = { Text("「${playlist.name}」和里面的歌曲文件会一起删掉。") },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     val playing = state.currentSong?.playlistId == playlist.id
                     if (playing) player.pause()
                     val ok = repo.deletePlaylist(playlist.id)
@@ -558,7 +558,7 @@ fun MusicPage() {
                 }) { Text("删除", color = Color(0xFFB86A6A)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDeletePlaylist = null }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDeletePlaylist = null }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -579,7 +579,7 @@ fun MusicPage() {
             },
             text = { Text("「${song.title}」会从歌单和磁盘上一起删掉。") },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     if (state.currentSong?.id == song.id) player.pause()
                     repo.deleteSong(song.id)
                     scope.launch { reload() }
@@ -587,7 +587,7 @@ fun MusicPage() {
                 }) { Text("删除", color = Color(0xFFB86A6A)) }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("取消") }
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = null }) { Text("取消") }
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

@@ -32,6 +32,7 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Setting07
 import dev.emyth.app.R
 import dev.emyth.app.ui.theme.RiteCtl
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun ConversationSystemPromptButton(
@@ -48,6 +49,7 @@ fun ConversationSystemPromptButton(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         TextButton(
+            shape = RoundedCornerShape(1.dp),
             onClick = { expanded = !expanded },
         ) {
             Icon(
@@ -88,6 +90,7 @@ fun ConversationSystemPromptButton(
                 ) {
                     if (!customSystemPrompt.isNullOrBlank()) {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 editText = ""
                                 onSystemPromptChange(null)
@@ -97,6 +100,7 @@ fun ConversationSystemPromptButton(
                         }
                     }
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             onSystemPromptChange(editText.ifBlank { null })
                             expanded = false

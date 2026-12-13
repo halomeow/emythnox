@@ -114,7 +114,6 @@ import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -377,7 +376,7 @@ private fun ModeInjectionCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = { scope.launch { swipeState.reset() } }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { scope.launch { swipeState.reset() } }) {
                     Icon(
                         imageVector = HugeIcons.Cancel01,
                         contentDescription = null,
@@ -450,10 +449,10 @@ private fun ModeInjectionCard(
                         }
                     }
                 }
-                IconButton(onClick = { showExportDialog = true }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { showExportDialog = true }) {
                     Icon(HugeIcons.Share03, stringResource(R.string.export_title))
                 }
-                IconButton(onClick = onEdit) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit) {
                     Icon(HugeIcons.Tools, stringResource(R.string.prompt_page_edit))
                 }
             }
@@ -604,14 +603,14 @@ private fun ModeInjectionEditSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
             ) {
-                TextButton(onClick = onDismiss) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                     Text(
                         text = stringResource(R.string.prompt_page_cancel),
                         color = Rite.SilverDim,
                         fontFamily = FontFamily.Serif,
                     )
                 }
-                TextButton(onClick = onConfirm) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
                     Text(
                         text = stringResource(R.string.prompt_page_confirm),
                         color = Rite.Silver,
@@ -850,7 +849,7 @@ private fun LorebookCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = { scope.launch { swipeState.reset() } }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { scope.launch { swipeState.reset() } }) {
                     Icon(
                         imageVector = HugeIcons.Cancel01,
                         contentDescription = null,
@@ -936,10 +935,10 @@ private fun LorebookCard(
                         }
                     }
                 }
-                IconButton(onClick = { showExportDialog = true }) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = { showExportDialog = true }) {
                     Icon(HugeIcons.Share03, stringResource(R.string.export_title))
                 }
-                IconButton(onClick = onEdit) {
+                IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit) {
                     Icon(HugeIcons.Tools, stringResource(R.string.prompt_page_edit))
                 }
             }
@@ -1055,7 +1054,7 @@ private fun LorebookEditSheet(
                         fontSize = 10.sp,
                         letterSpacing = 1.4.sp,
                     )
-                    IconButton(onClick = {
+                    IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                         entryEditState.open(PromptInjection.RegexInjection())
                     }) {
                         Icon(HugeIcons.Add01, stringResource(R.string.prompt_page_add_entry))
@@ -1077,14 +1076,14 @@ private fun LorebookEditSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
             ) {
-                TextButton(onClick = onDismiss) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                     Text(
                         text = stringResource(R.string.prompt_page_cancel),
                         color = Rite.SilverDim,
                         fontFamily = FontFamily.Serif,
                     )
                 }
-                TextButton(onClick = onConfirm) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
                     Text(
                         text = stringResource(R.string.prompt_page_confirm),
                         color = Rite.Silver,
@@ -1158,10 +1157,10 @@ private fun RegexInjectionEntryCard(
                     }
                 }
             }
-            IconButton(onClick = onEdit) {
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit) {
                 Icon(HugeIcons.Tools, stringResource(R.string.prompt_page_edit))
             }
-            IconButton(onClick = onDelete) {
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
                 Icon(HugeIcons.Delete01, stringResource(R.string.prompt_page_delete))
             }
         }
@@ -1270,6 +1269,7 @@ private fun RegexInjectionEditDialog(
                             label = { Text(keyword) },
                             trailingIcon = {
                                 IconButton(
+                                    shape = RoundedCornerShape(1.dp),
                                     onClick = {
                                         onEdit(entry.copy(keywords = entry.keywords - keyword))
                                     },
@@ -1294,6 +1294,7 @@ private fun RegexInjectionEditDialog(
                         singleLine = true
                     )
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             if (newKeyword.isNotBlank()) {
                                 onEdit(entry.copy(keywords = entry.keywords + newKeyword.trim()))
@@ -1374,6 +1375,7 @@ private fun RegexInjectionEditDialog(
         confirmButton = {
             val canSave = entry.keywords.isNotEmpty() || entry.constantActive
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = onConfirm,
                 enabled = canSave
             ) {
@@ -1386,7 +1388,7 @@ private fun RegexInjectionEditDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                 Text(
                     text = stringResource(R.string.prompt_page_cancel),
                     color = Rite.SilverDim,

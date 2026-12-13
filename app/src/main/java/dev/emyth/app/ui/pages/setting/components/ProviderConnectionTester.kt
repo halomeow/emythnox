@@ -57,6 +57,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun ProviderConnectionTester(
@@ -66,7 +67,7 @@ fun ProviderConnectionTester(
     val providerManager = koinInject<ProviderManager>()
     val scope = rememberCoroutineScope()
 
-    IconButton(onClick = { showTestDialog = true }) {
+    IconButton(shape = RoundedCornerShape(1.dp), onClick = { showTestDialog = true }) {
         Icon(HugeIcons.Connect, null)
     }
 
@@ -122,12 +123,13 @@ fun ProviderConnectionTester(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showTestDialog = false }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showTestDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         if (model == null) return@TextButton
                         val provider = providerManager.getProviderByType(internalProvider)

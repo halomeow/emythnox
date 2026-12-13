@@ -592,6 +592,7 @@ private fun ColumnScope.ProviderConfigureGoogle(
 
         if (provider.useServiceAccount) {
             OutlinedButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = { serviceAccountJsonLauncher.launch(arrayOf("application/json", "*/*")) },
                 modifier = Modifier.fillMaxWidth()
             ) {

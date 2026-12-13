@@ -248,7 +248,7 @@ fun MemoryBankPage(
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     vm.forget(entry.id)
                     showDelete = null
                 }) {
@@ -256,7 +256,7 @@ fun MemoryBankPage(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDelete = null }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDelete = null }) {
                     Text("留着", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },
@@ -290,7 +290,7 @@ fun MemoryBankPage(
                 )
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     if (editText.isNotBlank()) vm.rewrite(entry.id, editText.trim())
                     editing = null
                 }) {
@@ -298,7 +298,7 @@ fun MemoryBankPage(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { editing = null }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { editing = null }) {
                     Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },
@@ -348,7 +348,7 @@ fun MemoryBankPage(
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     if (writeText.isNotBlank()) vm.remember(writeText.trim())
                     writing = false
                 }) {
@@ -356,7 +356,7 @@ fun MemoryBankPage(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { writing = false }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { writing = false }) {
                     Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },

@@ -138,6 +138,7 @@ fun SettingFilesPage(
             },
             confirmButton = {
                 TextButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch {
                             val ok = filesManager.delete(target.id, deleteFromDisk = true)
@@ -154,7 +155,7 @@ fun SettingFilesPage(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = null }) {
                     Text(
                         text = stringResource(R.string.setting_files_page_cancel_action),
                         color = Rite.SilverDim,

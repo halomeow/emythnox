@@ -163,6 +163,7 @@ fun SettingMcpPage(vm: SettingVM = koinViewModel()) {
                 },
                 actions = {
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             showImportDialog = true
                         }
@@ -170,6 +171,7 @@ fun SettingMcpPage(vm: SettingVM = koinViewModel()) {
                         Icon(HugeIcons.FileImport, null)
                     }
                     IconButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             creationState.open(McpServerConfig.StreamableHTTPServer())
                         }
@@ -272,6 +274,7 @@ private fun McpServerItem(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             ) {
                 FilledTonalIconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         scope.launch { dismissBoxState.reset() }
                     }
@@ -279,6 +282,7 @@ private fun McpServerItem(
                     Icon(HugeIcons.Cancel01, null)
                 }
                 FilledTonalIconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         onDelete()
                     }
@@ -365,6 +369,7 @@ private fun McpServerItem(
                             color = MaterialTheme.colorScheme.error,
                         )
                         Button(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = { mcpManager.startAuthorization(item, context) },
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
                         ) {
@@ -377,6 +382,7 @@ private fun McpServerItem(
                             style = MaterialTheme.typography.labelSmall,
                         )
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = { mcpManager.cancelAuthorization(item) },
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
                         ) {
@@ -386,6 +392,7 @@ private fun McpServerItem(
                 }
 
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         onEdit(item)
                     }
@@ -473,6 +480,7 @@ private fun McpServerConfigModal(state: EditState<McpServerConfig>) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
                 ) {
                     TextButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = {
                             if (config.commonOptions.name.isNotBlank()) {
                                 state.confirm()
@@ -754,7 +762,7 @@ colors = SegmentedButtonDefaults.colors(
                                 colors = RiteCtl.outlined(),
                             )
                         }
-                        IconButton(onClick = {
+                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                             val updatedHeaders = config.commonOptions.headers.toMutableList()
                             updatedHeaders.removeAt(index)
                             update(
@@ -778,6 +786,7 @@ colors = SegmentedButtonDefaults.colors(
                 }
 
                 Button(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         val updatedHeaders = config.commonOptions.headers.toMutableList()
                         updatedHeaders.add("" to "")
@@ -927,6 +936,7 @@ private fun McpToolCard(
                 }
                 // 展开/收起按钮
                 IconButton(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = { expanded = !expanded },
                     modifier = Modifier.size(32.dp)
                 ) {
@@ -1040,10 +1050,11 @@ private fun McpImportModal(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
             ) {
-                TextButton(onClick = onDismiss) {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
                     Text(stringResource(R.string.cancel))
                 }
                 Button(
+                    shape = RoundedCornerShape(1.dp),
                     onClick = {
                         try {
                             val configs = parseMcpServersFromJson(jsonText.trim())

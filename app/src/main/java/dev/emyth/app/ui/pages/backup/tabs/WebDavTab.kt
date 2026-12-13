@@ -39,7 +39,6 @@ import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -77,6 +76,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
 fun WebDavTab(
@@ -177,7 +177,7 @@ fun WebDavTab(
                                 } else {
                                     HugeIcons.View
                                 }
-                                IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                IconButton(shape = RoundedCornerShape(1.dp), onClick = { passwordVisible = !passwordVisible }) {
                                     Icon(imageVector = image, contentDescription = null)
                                 }
                             },
@@ -209,10 +209,7 @@ fun WebDavTab(
                     ) {
                         WebDavConfig.BackupItem.entries.forEachIndexed { index, item ->
                             SegmentedButton(
-                                shape = SegmentedButtonDefaults.itemShape(
-                                    index = index,
-                                    count = WebDavConfig.BackupItem.entries.size
-                                ),
+                                shape = RoundedCornerShape(1.dp),
                                 onCheckedChange = { checked ->
                                     val newItems = if (checked) {
                                         webDavConfig.items + item
@@ -246,6 +243,7 @@ fun WebDavTab(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
         ) {
             OutlinedButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     scope.launch {
                         try {
@@ -270,6 +268,7 @@ fun WebDavTab(
                 Text(stringResource(R.string.backup_page_test_connection))
             }
             OutlinedButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     vm.loadBackupFileItems()
                     showBackupFiles = true
@@ -278,6 +277,7 @@ fun WebDavTab(
                 Text(stringResource(R.string.backup_page_restore))
             }
             Button(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     scope.launch {
                         isBackingUp = true
@@ -499,6 +499,7 @@ private fun WebDavBackupItemCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         TextButton(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onDelete(item)
                             },
@@ -507,6 +508,7 @@ private fun WebDavBackupItemCard(
                             Text(stringResource(R.string.backup_page_delete))
                         }
                         Button(
+                            shape = RoundedCornerShape(1.dp),
                             onClick = {
                                 onRestore(item)
                             },

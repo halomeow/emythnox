@@ -63,7 +63,6 @@ import androidx.compose.ui.geometry.Size
 import android.graphics.RenderEffect as AndroidRenderEffect
 import android.graphics.Shader
 import android.os.Build
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawBehind
@@ -835,6 +834,7 @@ private fun MessagePartsBlock(
                 }
             }
             TextButton(
+                shape = RoundedCornerShape(1.dp),
                 onClick = {
                     expand = !expand
                 }
@@ -1466,10 +1466,6 @@ internal fun VoiceMessageBubble(
     Surface(
         shape = RoundedCornerShape(1.dp),
         color = if (isUser) Rite.Panel else Rite.Slate,
-        border = BorderStroke(
-            0.8.dp,
-            if (isUser) Rite.SilverLine.copy(alpha = 0.26f) else Rite.SilverLine.copy(alpha = 0.15f),
-        ),
         onClick = {
             if (isPlaying) {
                 mediaPlayer?.let {

@@ -219,6 +219,7 @@ fun ChatExportSheet(
                             horizontalArrangement = Arrangement.End
                         ) {
                             Button(
+                                shape = RoundedCornerShape(1.dp),
                                 onClick = {
                                     scope.launch {
                                         runCatching {

@@ -30,7 +30,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
@@ -117,12 +116,14 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     OutlinedButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { editingTheme = CustomTheme(name = "新主题") },
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                         modifier = Modifier.height(32.dp),
                     ) { Text("新建", style = MaterialTheme.typography.labelMedium) }
                     Spacer(Modifier.width(8.dp))
                     OutlinedButton(
+                        shape = RoundedCornerShape(1.dp),
                         onClick = { showImportDialog = true },
                         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                         modifier = Modifier.height(32.dp),
@@ -184,14 +185,14 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                                         }
                                         Spacer(Modifier.width(8.dp))
                                     }
-                                    TextButton(onClick = { editingTheme = custom }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("编辑", style = MaterialTheme.typography.labelMedium) }
-                                    TextButton(onClick = {
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { editingTheme = custom }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("编辑", style = MaterialTheme.typography.labelMedium) }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                                         val json = themeJson.encodeToString(custom)
                                         val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
                                         clipboard.setPrimaryClip(ClipData.newPlainText("theme", json))
                                         Toast.makeText(context, "已复制", Toast.LENGTH_SHORT).show()
                                     }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("导出", style = MaterialTheme.typography.labelMedium) }
-                                    TextButton(onClick = { vm.deleteCustomTheme(custom.id) }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("删除", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error) }
+                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { vm.deleteCustomTheme(custom.id) }, contentPadding = PaddingValues(horizontal = 8.dp)) { Text("删除", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error) }
                                 }
                             }
                         }
@@ -231,26 +232,26 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                         Text("二级色", Modifier.weight(1f))
                         Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.secondaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).riteEdgeLine(MaterialTheme.colorScheme.outline).clickable { showSecondaryPicker = true })
                         if (theme.secondaryColorArgb != null) {
-                            TextButton(onClick = { editingTheme = theme.copy(secondaryColorArgb = null) }) { Text("重置") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { editingTheme = theme.copy(secondaryColorArgb = null) }) { Text("重置") }
                         }
                     }
                     Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically,) {
                         Text("三级色", Modifier.weight(1f))
                         Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.tertiaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).riteEdgeLine(MaterialTheme.colorScheme.outline).clickable { showTertiaryPicker = true })
                         if (theme.tertiaryColorArgb != null) {
-                            TextButton(onClick = { editingTheme = theme.copy(tertiaryColorArgb = null) }) { Text("重置") }
+                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { editingTheme = theme.copy(tertiaryColorArgb = null) }) { Text("重置") }
                         }
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     val t = editingTheme!!
                     if (settings.customThemes.any { it.id == t.id }) vm.updateCustomTheme(t) else vm.addCustomTheme(t)
                     editingTheme = null
                 }) { Text("保存") }
             },
-            dismissButton = { TextButton(onClick = { editingTheme = null }) { Text("取消") } },
+            dismissButton = { TextButton(shape = RoundedCornerShape(1.dp), onClick = { editingTheme = null }) { Text("取消") } },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
         )
@@ -306,7 +307,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
                     try {
                         val imported = themeJson.decodeFromString<CustomTheme>(jsonText).copy(id = Uuid.random().toString())
                         vm.addCustomTheme(imported)
@@ -317,7 +318,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     }
                 }) { Text("导入") }
             },
-            dismissButton = { TextButton(onClick = { showImportDialog = false }) { Text("取消") } },
+            dismissButton = { TextButton(shape = RoundedCornerShape(1.dp), onClick = { showImportDialog = false }) { Text("取消") } },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
         )
