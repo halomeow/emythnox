@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -520,12 +521,16 @@ fun GhostKey(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     danger: Boolean = false,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 9.dp),
+    shape: Shape = RoundedCornerShape(1.dp),
 ) {
     GhostKeyContent(
         onClick = onClick,
         modifier = modifier,
         enabled = enabled,
         danger = danger,
+        contentPadding = contentPadding,
+        shape = shape,
     ) {
         KeyLabel(text)
     }
@@ -538,6 +543,8 @@ fun GhostKeyContent(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     danger: Boolean = false,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 9.dp),
+    shape: Shape = RoundedCornerShape(1.dp),
     content: @Composable RowScope.() -> Unit,
 ) {
     val line = when {
@@ -552,10 +559,10 @@ fun GhostKeyContent(
     }
     Row(
         modifier
-            .clip(RoundedCornerShape(1.dp))
+            .clip(shape)
             .riteEdgeLine(line)
             .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
-            .padding(horizontal = 14.dp, vertical = 9.dp),
+            .padding(contentPadding),
         horizontalArrangement = Arrangement.spacedBy(7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -573,12 +580,16 @@ fun SolidKey(
     modifier: Modifier = Modifier,
     danger: Boolean = false,
     enabled: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 9.dp),
+    shape: Shape = RoundedCornerShape(1.dp),
 ) {
     SolidKeyContent(
         onClick = onClick,
         modifier = modifier,
         danger = danger,
         enabled = enabled,
+        contentPadding = contentPadding,
+        shape = shape,
     ) {
         KeyLabel(text, onSilver = true)
     }
@@ -591,6 +602,8 @@ fun SolidKeyContent(
     modifier: Modifier = Modifier,
     danger: Boolean = false,
     enabled: Boolean = true,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 9.dp),
+    shape: Shape = RoundedCornerShape(1.dp),
     content: @Composable RowScope.() -> Unit,
 ) {
     val accent = when {
@@ -601,10 +614,10 @@ fun SolidKeyContent(
     val tint = if (enabled) Rite.Void else Rite.SilverDim.copy(alpha = 0.55f)
     Row(
         modifier
-            .clip(RoundedCornerShape(1.dp))
+            .clip(shape)
             .background(accent)
             .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 9.dp),
+            .padding(contentPadding),
         horizontalArrangement = Arrangement.spacedBy(7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -129,7 +129,7 @@ fun ProviderConnectionTester(
             },
             confirmButton = {
                 GhostKey(text = stringResource(R.string.setting_provider_page_test), onClick = {
-                    if (model == null) return@TextButton
+                    if (model == null) return@GhostKey
                     val provider = providerManager.getProviderByType(internalProvider)
                     resetStates()
                     scope.launch {

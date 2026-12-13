@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.components.message
 
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.alpha
 import android.content.Intent
 import android.media.MediaPlayer
 import androidx.compose.animation.AnimatedVisibility

@@ -39,6 +39,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.AlertDialog
@@ -82,6 +83,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.Alignment
@@ -483,6 +485,7 @@ private fun ChatPageContent(
         Scaffold(
             topBar = {
                 TopBar(
+                    navController = navController,
                     settings = setting,
                     conversation = conversation,
                     bigScreen = bigScreen,
@@ -725,6 +728,7 @@ private fun ChatPageContent(
 
 @Composable
 private fun TopBar(
+    navController: Navigator,
     settings: Settings,
     conversation: Conversation,
     drawerState: DrawerState,
