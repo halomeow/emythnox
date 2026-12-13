@@ -427,7 +427,7 @@ private fun RequestLogDetail(log: LogEntry.RequestLog) {
                         Text(
                             text = body,
                             color = Rite.SilverDim,
-                            fontFamily = JetBrainsMono,
+                            fontFamily = JetbrainsMono,
                             fontSize = 10.sp,
                             modifier = Modifier.padding(top = 6.dp)
                         )
@@ -503,7 +503,7 @@ private fun HeaderItem(key: String, value: String) {
         Text(
             text = value,
             color = Rite.SilverDim.copy(alpha = 0.7f),
-            fontFamily = JetBrainsMono,
+            fontFamily = JetbrainsMono,
             fontSize = 9.5.sp,
             lineHeight = 14.sp,
         )
@@ -544,21 +544,21 @@ private fun TextLogSlab(log: LogEntry.TextLog) {
                     Text(
                         text = log.tag,
                         color = Rite.SilverBlue.copy(alpha = 0.9f),
-                        fontFamily = JetBrainsMono,
+                        fontFamily = JetbrainsMono,
                         fontSize = 9.5.sp,
                         letterSpacing = 1.sp,
                     )
                     Text(
                         text = dateFormat.format(Date(log.timestamp)),
                         color = Rite.SilverDim.copy(alpha = 0.35f),
-                        fontFamily = JetBrainsMono,
+                        fontFamily = JetbrainsMono,
                         fontSize = 9.sp,
                     )
                 }
                 Text(
                     text = log.message,
                     color = Rite.SilverDim.copy(alpha = 0.75f),
-                    fontFamily = JetBrainsMono,
+                    fontFamily = JetbrainsMono,
                     fontSize = 10.sp,
                     lineHeight = 15.sp,
                 )

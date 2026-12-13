@@ -195,7 +195,7 @@ fun WorkshopPage() {
                         .padding(start = 18.dp, end = 10.dp, top = 22.dp, bottom = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Column(
+                    Box(
                         modifier = Modifier
                             .width(1.dp)
                             .height(30.dp)
@@ -768,7 +768,7 @@ private fun MessageSlab(
         ) {
             Text(
                 text = message.content,
-                color = if (isUser) Rite.Silver : Rite.SilverDim,
+                color = if (isUser) Rite.Silver else Rite.SilverDim,
                 fontFamily = FontFamily.Serif,
                 fontSize = 12.5.sp,
                 lineHeight = 20.sp,
