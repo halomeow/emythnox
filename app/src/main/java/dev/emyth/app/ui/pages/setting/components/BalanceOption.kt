@@ -86,7 +86,7 @@ fun SettingProviderBalanceOption(
             }
             Checkbox(
                 checked = balanceOption.enabled,
-                onCheckedChange = { onEdit(balanceOption.copy(enabled = it)) }
+                onCheckedChange = { onEdit(balanceOption.copy(enabled = it)) },
                 colors = RiteCtl.checkbox(),
             )
         }

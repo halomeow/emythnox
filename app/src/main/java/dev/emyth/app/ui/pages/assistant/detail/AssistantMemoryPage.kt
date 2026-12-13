@@ -442,7 +442,7 @@ private fun ExternalMemoryPickerDialog(
                                     } else {
                                         currentSelection - memory.id
                                     }
-                                }
+                                },
                                 colors = RiteCtl.checkbox(),
                             )
                             Column(modifier = Modifier.weight(1f)) {

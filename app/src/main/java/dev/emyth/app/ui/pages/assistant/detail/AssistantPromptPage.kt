@@ -702,7 +702,7 @@ private fun AssistantRegexCard(
                                                 }
                                             )
                                         )
-                                    }
+                                    },
                                     colors = RiteCtl.checkbox(),
                                 )
                                 Text(
@@ -732,7 +732,7 @@ private fun AssistantRegexCard(
                                     }
                                 )
                             )
-                        }
+                        },
                         colors = RiteCtl.checkbox(),
                     )
                     Text(
