@@ -122,7 +122,7 @@ class TriggerRegistry(
                         || it is dev.emyth.app.workflow.model.ConditionSpec.ForegroundAppIn
                 }
         }
-import dev.emyth.app.workflow.trigger.AppForegroundDispatcher
+        dev.emyth.app.workflow.trigger.AppForegroundDispatcher
             .setForegroundConsumerCount(foregroundConsumerCount)
     }
 

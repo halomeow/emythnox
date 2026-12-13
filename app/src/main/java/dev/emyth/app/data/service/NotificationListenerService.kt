@@ -113,7 +113,7 @@ class RikkaNotificationListenerService : NotificationListenerService() {
 
         // Dispatch to workflow notification triggers (no-op when no workflow uses them).
         runCatching {
-import dev.emyth.app.workflow.trigger.NotificationTriggerDispatcher
+            dev.emyth.app.workflow.trigger.NotificationTriggerDispatcher
                 .onPosted(notification.packageName, notification.title, notification.content)
         }
 

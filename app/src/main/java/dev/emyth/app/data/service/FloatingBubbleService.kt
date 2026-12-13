@@ -185,7 +185,7 @@ class FloatingBubbleService : Service() {
             startForeground(
                 FOREGROUND_NOTIF_ID,
                 notification,
-import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
             )
         } else {
             startForeground(FOREGROUND_NOTIF_ID, notification)

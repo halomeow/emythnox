@@ -126,7 +126,7 @@ class KeepAliveService : Service() {
                 startForeground(
                     NOTIFICATION_ID,
                     notification,
-import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
                 )
             } else {
                 startForeground(NOTIFICATION_ID, notification)
