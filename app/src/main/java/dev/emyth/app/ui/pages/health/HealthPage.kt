@@ -53,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Alert01
 import me.rerere.hugeicons.stroke.Pulse01
@@ -120,7 +121,7 @@ fun HealthPage(vm: HealthVM = koinViewModel()) {
     }
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -200,15 +201,7 @@ fun HealthPage(vm: HealthVM = koinViewModel()) {
 @Composable
 private fun HealthBackdrop() {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color(0xFF0B0C10), Rite.Void, Color(0xFF07080A))
-            )
-                )
-        )
+
         val transition = rememberInfiniteTransition(label = "health")
         val breath by transition.animateFloat(
             initialValue = 0f,
@@ -277,7 +270,7 @@ private fun NoticePane(
                 )
         )
         Spacer(Modifier.height(16.dp))
-            Icon(
+            RiteGlyph(
             imageVector = icon,
                 contentDescription = null,
             modifier = Modifier.size(24.dp),
@@ -465,7 +458,7 @@ private fun SlabTitle(title: String, caption: String? = null, icon: ImageVector?
         )
         Spacer(Modifier.width(8.dp))
         if (icon != null) {
-            Icon(
+            RiteGlyph(
                 imageVector = icon,
                 contentDescription = null,
                 modifier = Modifier.size(13.dp),
@@ -527,7 +520,7 @@ private fun PulseSlab(heartRate: Int?) {
                         style = Stroke(width = stroke * 1.6f),
                     )
                 }
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Pulse01,
                     contentDescription = null,
                     modifier = Modifier.size(22.dp),
@@ -601,7 +594,7 @@ private fun OverviewItem(icon: ImageVector, label: String, value: String) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
 ) {
-        Icon(
+        RiteGlyph(
             imageVector = icon,
             contentDescription = null,
             modifier = Modifier.size(14.dp),
@@ -670,7 +663,6 @@ private fun RangeKey(label: String, selected: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .clip(SlabShape)
             .background(if (selected) Rite.SilverBlueDeep.copy(alpha = 0.6f) else Color.Transparent)
-            .riteEdgeLine(if (selected) Rite.SilverLine.copy(alpha = 0.45f) else Rite.Outline)
             .clickable(onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 4.dp),
 ) {

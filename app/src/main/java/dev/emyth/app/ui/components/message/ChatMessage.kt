@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import androidx.compose.ui.draw.rotate
 import android.content.Intent
 import android.media.MediaPlayer
 import androidx.compose.animation.AnimatedVisibility
@@ -76,6 +77,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import kotlin.math.max
 import dev.emyth.app.ui.theme.LocalDarkMode
 import dev.emyth.app.ui.theme.LocalMaterialMode
@@ -498,7 +500,7 @@ private fun MessagePartsBlock(
                                 )
                                 ChainOfThoughtStep(
                                     icon = {
-                                        Icon(HugeIcons.Idea01, null, Modifier.size(16.dp))
+                                        RiteGlyph(HugeIcons.Idea01, null, Modifier.size(16.dp))
                                     },
                                     label = {
                                         Text("思考链", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.secondary)
@@ -680,7 +682,7 @@ private fun MessagePartsBlock(
                             shape = RoundedCornerShape(1.dp),
                         ) {
                             Box(modifier = Modifier.size(72.dp), contentAlignment = Alignment.Center) {
-                                Icon(HugeIcons.Video01, null)
+                                RiteGlyph(HugeIcons.Video01, null)
                             }
                         }
                     }
@@ -732,7 +734,7 @@ private fun MessagePartsBlock(
                                 val chooserIndent = Intent.createChooser(intent, null)
                                 context.startActivity(chooserIndent)
                             },
-                            modifier = Modifier.riteEdgeLine(Rite.SilverLine.copy(alpha = 0.22f)),
+                            modifier = Modifier,
                             shape = RoundedCornerShape(1.dp),
                             color = Rite.Slate
                         ) {
@@ -760,7 +762,7 @@ private fun MessagePartsBlock(
                                         }
  
                                         else -> {
-                                            Icon(
+                                            RiteGlyph(
                                                 imageVector = HugeIcons.File02,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(20.dp)
@@ -1203,26 +1205,49 @@ private fun FlowText(
 
         else -> Modifier
     }
-    val lineDim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.20f)
-    val lineBright = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    val lineDim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)
+    val lineBright = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.34f)
 
+    // 页边记号：一道两端渐隐的银线，线头/线尾各钉一枚印记。
+    // 助手侧是蛾（它替你在纸上说话），用户侧是蝴蝶结（这句话是你系上去的）。
+    // 印记只落在句读处，不参与排版，所以长句的线会自然拉长。
     val marker: @Composable () -> Unit = {
         Box(
             modifier = Modifier
-                .width(1.dp)
-                .fillMaxHeight()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color.Transparent,
-                            lineDim,
-                            lineBright,
-                            lineDim,
-                            Color.Transparent,
+                .width(13.dp)
+                .fillMaxHeight(),
+        ) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(horizontal = 6.dp)
+                    .fillMaxHeight()
+                    .width(1.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.Transparent,
+                                lineDim,
+                                lineBright,
+                                lineDim,
+                                Color.Transparent,
+                            )
                         )
                     )
-                )
-        )
+            )
+            Image(
+                painter = painterResource(
+                    if (isUser) dev.emyth.app.R.drawable.home_bow else dev.emyth.app.R.drawable.home_moth
+                ),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .align(if (isUser) Alignment.BottomEnd else Alignment.TopStart)
+                    .size(if (isUser) 11.dp else 13.dp)
+                    .alpha(if (isUser) 0.30f else 0.22f)
+                    .rotate(if (isUser) 8f else -6f),
+            )
+        }
     }
 
     // 衬线体 + 收半号：Material 的默认字号在这套银底上偏大偏现代，压到 0.94 倍；
@@ -1374,7 +1399,7 @@ internal fun AudioPlayerBubble(url: String) {
                 },
             contentAlignment = Alignment.Center
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = if (isPlaying) HugeIcons.PauseCircle else HugeIcons.PlayCircle,
                 contentDescription = if (isPlaying) "Pause" else "Play",
                 tint = MaterialTheme.colorScheme.onPrimary,
@@ -1492,7 +1517,7 @@ internal fun VoiceMessageBubble(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = if (isPlaying) HugeIcons.PauseCircle else HugeIcons.PlayCircle,
                     contentDescription = if (isPlaying) "Pause" else "Play",
                     tint = Rite.Silver,

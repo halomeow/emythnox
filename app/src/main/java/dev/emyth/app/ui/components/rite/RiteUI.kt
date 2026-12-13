@@ -245,11 +245,15 @@ fun SectionMark(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     Row(modifier.fillMaxWidth().padding(bottom = 11.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier
-                .width(13.dp)
-                .height(1.dp)
-                .background(Rite.SilverLine.copy(alpha = 0.45f))
+        // 记号是一小段银枝，不是一根直棍
+        Image(
+            painter = painterResource(R.drawable.rite_leaf_branch),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .width(26.dp)
+                .height(12.dp)
+                .alpha(0.30f),
         )
         Spacer(Modifier.width(9.dp))
         Column {
@@ -299,7 +303,15 @@ fun RiteHeader(
                     )
                 )
         )
-        Spacer(Modifier.height(9.dp))
+        Spacer(Modifier.height(3.dp))
+        // 垂银末端挂一枚小菱形：这是"吊牌"，不是页眉
+        Box(
+            Modifier
+                .size(3.dp)
+                .background(Rite.SilverLine.copy(alpha = 0.62f))
+                .rotate(45f)
+        )
+        Spacer(Modifier.height(7.dp))
         Text(
             text = title,
             color = Rite.Silver,
@@ -760,6 +772,17 @@ fun RiteCard(
                         listOf(Rite.SilverLine.copy(alpha = 0.26f), Color.Transparent)
                     )
                 )
+        )
+        // 右上角一枚角花：卡片因此有个"被装帧过"的角，而不是四边等价的矩形
+        Image(
+            painter = painterResource(R.drawable.rite_filigree),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .width(46.dp)
+                .height(16.dp)
+                .alpha(0.10f),
         )
         if (border != null) {
             Box(

@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.ui
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,7 +38,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -69,8 +74,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
@@ -276,58 +279,37 @@ private fun ButterflyMark(
  */
 @Composable
 private fun FlowDashedRule(flowing: Boolean, modifier: Modifier = Modifier) {
-    val color = Rite.SilverLine.copy(alpha = 0.6f)
-    if (!flowing) {
-        Box(
-            modifier = modifier
-                .height(1.dp)
-                .background(
-                    Brush.horizontalGradient(
-                        listOf(
-                            Color.Transparent,
-                            color.copy(alpha = 0.35f),
-                            Color.Transparent,
-                        )
-                    )
-                )
-        )
-        return
-    }
-    val transition = rememberInfiniteTransition(label = "cot-dash")
-    val phase by transition.animateFloat(
+    // 不再画虚线——机打的短划读起来像脚手架。
+    // 换成素材里那羽银线：折叠时它自己左右轻移、明暗呼吸，像丝线被拉着走；
+    // 展开后停在中间不动，整条暗下去。
+    val transition = rememberInfiniteTransition(label = "cot-thread")
+    val breathe by transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(2200, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
+            animation = tween(2100, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
         ),
-        label = "cot-dash-phase",
+        label = "cot-thread-breath",
     )
-    Canvas(modifier = modifier.height(2.dp)) {
-        val dash = 5.dp.toPx()
-        val gap = 4.dp.toPx()
-        val y = size.height / 2f
-        val span = dash + gap
-        val shift = phase * span
-        var x = -span + shift
-        while (x < size.width) {
-            val segmentStart = x.coerceAtLeast(0f)
-            val segmentEnd = (x + dash).coerceAtMost(size.width)
-            if (segmentEnd > segmentStart) {
-                // 靠近流动前沿的一段更亮，做出「跑过去」的感觉
-                val relative = ((x + dash / 2f) / size.width).coerceIn(0f, 1f)
-                val glow = 0.25f + 0.55f * (1f - kotlin.math.abs(relative - phase))
-                drawLine(
-                    color = color.copy(alpha = glow.coerceIn(0.18f, 0.85f)),
-                    start = Offset(segmentStart, y),
-                    end = Offset(segmentEnd, y),
-                    strokeWidth = 1.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-            }
-            x += span
-        }
-    }
+    val sway by transition.animateFloat(
+        initialValue = -6f,
+        targetValue = 6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(3400, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "cot-thread-sway",
+    )
+    Image(
+        painter = painterResource(R.drawable.rite_hairline),
+        contentDescription = null,
+        contentScale = ContentScale.FillBounds,
+        modifier = modifier
+            .height(5.dp)
+            .alpha(if (flowing) 0.16f + breathe * 0.20f else 0.12f)
+            .graphicsLayer { translationX = if (flowing) sway else 0f },
+    )
 }
 
 /**
@@ -535,14 +517,14 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
 
                 // 指示器：onClick 显示向右箭头，content 显示展开/折叠箭头
                 if (onClick != null) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.ArrowRight01,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                         tint = Rite.SilverDim.copy(alpha = 0.7f),
                     )
                 } else if (hasContent) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
@@ -622,7 +604,7 @@ private fun ChainOfThoughtPreview() {
                 ) { step ->
                     val iconComposable: (@Composable () -> Unit)? = step.icon?.let {
                         {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = it,
                                 contentDescription = null,
                                 modifier = Modifier.fillMaxSize(),

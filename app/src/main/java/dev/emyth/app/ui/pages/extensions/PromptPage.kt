@@ -7,6 +7,8 @@
 package dev.emyth.app.ui.pages.extensions
 
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
+import dev.emyth.app.ui.components.rite.RiteSeal
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Book01
 import me.rerere.hugeicons.stroke.ArrowDown01
@@ -166,7 +168,7 @@ fun PromptPage(vm: PromptVM = koinViewModel()) {
                 onSelect = { page -> scope.launch { pagerState.animateScrollToPage(page) } },
                 )
         },
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -313,7 +315,7 @@ private fun ModeInjectionTab(
                 onClick = { importLauncher.launch(arrayOf("*/*")) },
                 filled = false,
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.FileImport,
                     contentDescription = null,
                     tint = Rite.SilverDim.copy(alpha = 0.8f),
@@ -325,7 +327,7 @@ private fun ModeInjectionTab(
                 onClick = { editState.open(PromptInjection.ModeInjection()) },
                 filled = true,
         ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Add01,
                     contentDescription = null,
                     tint = Rite.Silver,
@@ -378,7 +380,7 @@ private fun ModeInjectionCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { scope.launch { swipeState.reset() } }) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Cancel01,
                         contentDescription = null,
                         tint = Rite.SilverDim.copy(alpha = 0.6f),
@@ -387,7 +389,6 @@ private fun ModeInjectionCard(
                 Box(
                     modifier = Modifier
                         .clip(SlabShape)
-                        .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.28f))
                         .clickable {
                     scope.launch {
                         onDelete()
@@ -396,7 +397,7 @@ private fun ModeInjectionCard(
                         }
                         .padding(8.dp),
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Delete01,
                         contentDescription = stringResource(R.string.prompt_page_delete),
                         tint = Rite.Error,
@@ -408,17 +409,12 @@ private fun ModeInjectionCard(
         enableDismissFromStartToEnd = false,
         modifier = modifier
     ) {
-        RiteCard(
-            shape = SlabShape,
-            colors = CardDefaults.cardColors(
-                containerColor = Rite.Slate.copy(alpha = 0.75f)
-            )
-        ) {
+        RiteLedgerRow {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    .padding(horizontal = 4.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(
@@ -450,12 +446,18 @@ private fun ModeInjectionCard(
                         }
                     }
                 }
-                IconButton(shape = RoundedCornerShape(1.dp), onClick = { showExportDialog = true }) {
-                    Icon(HugeIcons.Share03, stringResource(R.string.export_title))
-                }
-                IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit) {
-                    Icon(HugeIcons.Tools, stringResource(R.string.prompt_page_edit))
-                }
+                RiteSeal(
+                    imageVector = HugeIcons.Share03,
+                    onClick = { showExportDialog = true },
+                    size = 15.dp,
+                    tint = Rite.SilverDim.copy(alpha = 0.8f),
+                )
+                RiteSeal(
+                    imageVector = HugeIcons.Tools,
+                    onClick = onEdit,
+                    size = 15.dp,
+                    tint = Rite.SilverDim.copy(alpha = 0.8f),
+                )
             }
         }
     }
@@ -786,7 +788,7 @@ private fun LorebookTab(
                 onClick = { importer.importFromFile() },
                 filled = false,
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.FileImport,
                     contentDescription = null,
                     tint = Rite.SilverDim.copy(alpha = 0.8f),
@@ -798,7 +800,7 @@ private fun LorebookTab(
                 onClick = { editState.open(Lorebook()) },
                 filled = true,
         ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Add01,
                     contentDescription = null,
                     tint = Rite.Silver,
@@ -851,7 +853,7 @@ private fun LorebookCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { scope.launch { swipeState.reset() } }) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Cancel01,
                         contentDescription = null,
                         tint = Rite.SilverDim.copy(alpha = 0.6f),
@@ -860,7 +862,6 @@ private fun LorebookCard(
                 Box(
                     modifier = Modifier
                         .clip(SlabShape)
-                        .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.28f))
                         .clickable {
                     scope.launch {
                         onDelete()
@@ -869,7 +870,7 @@ private fun LorebookCard(
                         }
                         .padding(8.dp),
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Delete01,
                         contentDescription = stringResource(R.string.prompt_page_delete),
                         tint = Rite.Error,
@@ -881,17 +882,12 @@ private fun LorebookCard(
         enableDismissFromStartToEnd = false,
         modifier = modifier
     ) {
-        RiteCard(
-            shape = SlabShape,
-            colors = CardDefaults.cardColors(
-                containerColor = Rite.Slate.copy(alpha = 0.75f)
-            )
-        ) {
+        RiteLedgerRow {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    .padding(horizontal = 4.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(
@@ -936,12 +932,18 @@ private fun LorebookCard(
                         }
                     }
                 }
-                IconButton(shape = RoundedCornerShape(1.dp), onClick = { showExportDialog = true }) {
-                    Icon(HugeIcons.Share03, stringResource(R.string.export_title))
-                }
-                IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit) {
-                    Icon(HugeIcons.Tools, stringResource(R.string.prompt_page_edit))
-                }
+                RiteSeal(
+                    imageVector = HugeIcons.Share03,
+                    onClick = { showExportDialog = true },
+                    size = 15.dp,
+                    tint = Rite.SilverDim.copy(alpha = 0.8f),
+                )
+                RiteSeal(
+                    imageVector = HugeIcons.Tools,
+                    onClick = onEdit,
+                    size = 15.dp,
+                    tint = Rite.SilverDim.copy(alpha = 0.8f),
+                )
             }
         }
     }
@@ -1058,7 +1060,7 @@ private fun LorebookEditSheet(
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                         entryEditState.open(PromptInjection.RegexInjection())
                     }) {
-                        Icon(HugeIcons.Add01, stringResource(R.string.prompt_page_add_entry))
+                        RiteGlyph(HugeIcons.Add01, stringResource(R.string.prompt_page_add_entry))
                     }
                 }
 
@@ -1114,16 +1116,12 @@ private fun RegexInjectionEntryCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    RiteCard(
-        modifier = Modifier.fillMaxWidth(),
-        shape = SlabShape,
-        colors = CardDefaults.cardColors(containerColor = Rite.Slate.copy(alpha = 0.6f)),
-    ) {
+    RiteLedgerRow {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(horizontal = 4.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(
@@ -1158,12 +1156,18 @@ private fun RegexInjectionEntryCard(
                     }
                 }
             }
-            IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit) {
-                Icon(HugeIcons.Tools, stringResource(R.string.prompt_page_edit))
-            }
-            IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
-                Icon(HugeIcons.Delete01, stringResource(R.string.prompt_page_delete))
-            }
+            RiteSeal(
+                imageVector = HugeIcons.Tools,
+                onClick = onEdit,
+                size = 15.dp,
+                tint = Rite.SilverDim.copy(alpha = 0.8f),
+            )
+            RiteSeal(
+                imageVector = HugeIcons.Delete01,
+                onClick = onDelete,
+                size = 15.dp,
+                tint = Rite.Error.copy(alpha = 0.85f),
+            )
         }
     }
 }
@@ -1276,7 +1280,7 @@ private fun RegexInjectionEditDialog(
                                     },
                                     modifier = Modifier.size(16.dp)
                                 ) {
-                                    Icon(HugeIcons.Cancel01, null, modifier = Modifier.size(12.dp))
+                                    RiteGlyph(HugeIcons.Cancel01, null, modifier = Modifier.size(12.dp))
                                 }
                             }
                         )
@@ -1303,7 +1307,7 @@ private fun RegexInjectionEditDialog(
                             }
                         }
                     ) {
-                        Icon(HugeIcons.Add01, stringResource(R.string.prompt_page_add))
+                        RiteGlyph(HugeIcons.Add01, stringResource(R.string.prompt_page_add))
                     }
                 }
 
@@ -1505,6 +1509,32 @@ private fun RiteTabRail(
     }
 }
 
+/**
+ * 账册行：左缘一道竖银线，右边是内容，没有底色也没有四边。
+ *
+ * 咒文与世界书不该长成「一排卡片」——它们是记在同一页纸上的一行行条目，
+ * 纸纹和壁纸从行与行之间透上来，读起来才是一本账而不是一叠卡。
+ */
+@Composable
+private fun RiteLedgerRow(content: @Composable () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(34.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.42f), Color.Transparent)
+                    )
+                )
+        )
+        Box(Modifier.weight(1f).padding(start = 12.dp)) { content() }
+    }
+}
+
 /** 一枚银键：实心的用于主要动作，空心用于导入 */
 @Composable
 private fun RiteKey(
@@ -1518,7 +1548,6 @@ private fun RiteKey(
             .background(
                 if (filled) Rite.Panel.copy(alpha = 0.94f) else Color.Transparent
             )
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (filled) 0.34f else 0.22f))
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1594,7 +1623,6 @@ private fun RiteToggle(
             .background(
                 if (checked) Rite.SilverBlueDeep.copy(alpha = 0.70f) else Color.Transparent
             )
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (checked) 0.55f else 0.18f))
             .clickable { onCheckedChange(!checked) }
             .padding(2.dp),
     ) {

@@ -63,7 +63,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.ComputerTerminal01
 import me.rerere.hugeicons.stroke.File01
@@ -82,6 +81,7 @@ import dev.emyth.app.ui.components.ui.FormItem
 import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.LocalToaster
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import me.rerere.workspace.RootfsInstallStage
@@ -93,6 +93,8 @@ import org.koin.core.parameter.parametersOf
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteFabKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -169,14 +171,14 @@ fun WorkspaceDetailPage(id: String) {
                 navigationIcon = { BackButton() },
                 actions = {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { vm.refreshFiles() }) {
-                        Icon(HugeIcons.Refresh, contentDescription = null)
+                        RiteGlyph(HugeIcons.Refresh, contentDescription = null)
                     }
                     if (state.rootfsReady) {
                         IconButton(
                             shape = RoundedCornerShape(1.dp),
                             onClick = { navController.navigate(Screen.WorkspaceTerminal(id)) }
                         ) {
-                            Icon(HugeIcons.ComputerTerminal01, contentDescription = null)
+                            RiteGlyph(HugeIcons.ComputerTerminal01, contentDescription = null)
                         }
                     }
                 },
@@ -188,22 +190,24 @@ fun WorkspaceDetailPage(id: String) {
                 NavigationBarItem(
                     selected = pagerState.currentPage == 0,
                     label = { Text(stringResource(R.string.workspace_detail_tab_basic)) },
-                    icon = { Icon(HugeIcons.Settings03, contentDescription = null) },
+                    icon = { RiteGlyph(HugeIcons.Settings03, contentDescription = null) },
                     onClick = { scope.launch { pagerState.animateScrollToPage(0) } },
                 )
                 NavigationBarItem(
                     selected = pagerState.currentPage == 1,
                     label = { Text(stringResource(R.string.workspace_detail_tab_files)) },
-                    icon = { Icon(HugeIcons.File02, contentDescription = null) },
+                    icon = { RiteGlyph(HugeIcons.File02, contentDescription = null) },
                     onClick = { scope.launch { pagerState.animateScrollToPage(1) } },
                 )
             }
         },
         floatingActionButton = {
             if (pagerState.currentPage == 1) {
-                FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { importFileLauncher.launch(arrayOf("*/*")) }) {
-                    Icon(HugeIcons.FileImport, contentDescription = null)
-                }
+                RiteFabKey(
+                    imageVector = HugeIcons.FileImport,
+                    onClick = { importFileLauncher.launch(arrayOf("*/*")) },
+                    label = "收　入",
+                )
             }
         },
         modifier = Modifier,
@@ -553,9 +557,7 @@ private fun PathBar(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (canGoUp) {
-            IconButton(shape = RoundedCornerShape(1.dp), onClick = onGoUp) {
-                Icon(HugeIcons.ArrowLeft01, contentDescription = null)
-            }
+            BackButton(onClick = onGoUp)
         }
         Text(
             text = "/" + path,
@@ -586,7 +588,7 @@ private fun FileRow(
                 .padding(start = 16.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = if (entry.isDirectory) HugeIcons.Folder01 else HugeIcons.File01,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
@@ -617,7 +619,7 @@ private fun FileRow(
             if (!entry.isDirectory) {
                 Box {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.MoreVertical,
                             contentDescription = null,
                         )
@@ -629,7 +631,7 @@ private fun FileRow(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.workspace_detail_export)) },
                             leadingIcon = {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.FileDownload,
                                     contentDescription = null,
                                 )
@@ -642,7 +644,7 @@ private fun FileRow(
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.workspace_detail_share)) },
                             leadingIcon = {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.Share03,
                                     contentDescription = null,
                                 )
@@ -657,7 +659,7 @@ private fun FileRow(
             }
             if (showDelete) {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Delete01,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.error,

@@ -72,6 +72,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -297,7 +298,7 @@ private fun AssistantMemoryContent(
                 },
                 trailingContent = {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { showExternalMemoryPicker = true }) {
-                        Icon(HugeIcons.Brain01, contentDescription = null)
+                        RiteGlyph(HugeIcons.Brain01, contentDescription = null)
                     }
                 }
             )
@@ -318,7 +319,7 @@ private fun AssistantMemoryContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Icon(HugeIcons.Brain01, contentDescription = null)
+                RiteGlyph(HugeIcons.Brain01, contentDescription = null)
                 Column(modifier = Modifier.weight(1f)) {
                     Text("打开记忆库", style = MaterialTheme.typography.bodyMedium)
                     Text(
@@ -350,7 +351,7 @@ private fun AssistantMemoryContent(
                 },
                 modifier = Modifier.align(Alignment.CenterEnd)
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Add01,
                     contentDescription = null
                 )
@@ -515,13 +516,13 @@ private fun MemoryItem(
                 shape = RoundedCornerShape(1.dp),
                 onClick = { onEditMemory(memory) }
             ) {
-                Icon(HugeIcons.PencilEdit01, null)
+                RiteGlyph(HugeIcons.PencilEdit01, null)
             }
             IconButton(
                 shape = RoundedCornerShape(1.dp),
                 onClick = { onDeleteMemory(memory) }
             ) {
-                Icon(
+                RiteGlyph(
                     HugeIcons.Delete01,
                     stringResource(R.string.assistant_page_delete)
                 )

@@ -69,6 +69,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun HistoryPage(vm: HistoryVM = koinViewModel()) {
@@ -101,7 +102,7 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
                             navController.navigate(Screen.MessageSearch)
                         }
                     ) {
-                        Icon(
+                        RiteGlyph(
                             HugeIcons.GlobalSearch,
                             contentDescription = stringResource(R.string.history_page_search_messages)
                         )
@@ -112,7 +113,7 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
                             showDeleteAllDialog = true
                         }
                     ) {
-                        Icon(HugeIcons.Delete01, contentDescription = stringResource(R.string.history_page_delete_all))
+                        RiteGlyph(HugeIcons.Delete01, contentDescription = stringResource(R.string.history_page_delete_all))
                     }
                 },
                 colors = CustomColors.topBarColors,
@@ -225,7 +226,7 @@ private fun SwipeableConversationItem(
                     .padding(horizontal = 20.dp),
                 contentAlignment = Alignment.CenterEnd
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Delete01,
                     contentDescription = stringResource(R.string.history_page_delete),
                     tint = Rite.Error
@@ -263,7 +264,7 @@ private fun ConversationItem(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     if (conversation.isPinned) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Pin,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
@@ -287,7 +288,7 @@ private fun ConversationItem(
                     shape = RoundedCornerShape(1.dp),
                     onClick = onTogglePin
                 ) {
-                    Icon(
+                    RiteGlyph(
                         if (conversation.isPinned) HugeIcons.PinOff else HugeIcons.Pin,
                         contentDescription = if (conversation.isPinned) stringResource(R.string.history_page_unpin) else stringResource(
                             R.string.history_page_pin

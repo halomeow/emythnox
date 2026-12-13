@@ -58,6 +58,7 @@ import dev.emyth.app.R
 import dev.emyth.app.ui.components.richtext.MarkdownBlock
 import java.util.Locale
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
@@ -142,7 +143,7 @@ fun LanguageSelectionDialog(
                                 .padding(16.dp)
                                 .fillMaxWidth()
                         ) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.LanguageCircle,
                                 contentDescription = null,
                                 modifier = Modifier.size(24.dp)
@@ -169,7 +170,7 @@ fun LanguageSelectionDialog(
                                 .padding(16.dp)
                                 .fillMaxWidth()
                         ) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Cancel01,
                                 contentDescription = null,
                             )
@@ -210,7 +211,7 @@ fun CollapsibleTranslationText(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.LanguageCircle,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
@@ -230,7 +231,7 @@ fun CollapsibleTranslationText(
                 onClick = { isCollapsed = !isCollapsed },
                 modifier = Modifier.size(32.dp)
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = if (isCollapsed) HugeIcons.ArrowDown01 else HugeIcons.ArrowUp01,
                     contentDescription = if (isCollapsed) stringResource(R.string.expand_translation) else stringResource(
                         R.string.collapse_translation

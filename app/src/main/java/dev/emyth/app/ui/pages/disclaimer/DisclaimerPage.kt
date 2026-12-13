@@ -40,6 +40,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -99,8 +105,20 @@ fun DisclaimerPage(
                 colors = CustomColors.topBarColors,
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        containerColor = CustomColors.topBarColors.containerColor,
+        modifier = Modifier
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
+            // 这一页在 gate 里就被 return 了，站在全站衬纸之外，得自己铺同一张纸
+            .paint(
+                painter = painterResource(R.drawable.home_bg_stone),
+                contentScale = ContentScale.Crop,
+                alpha = 0.40f,
+            )
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color(0xE6050506), Color(0xB3050506), Color(0xF0050506))
+                )
+            ),
+        containerColor = Color.Transparent,
         bottomBar = {
             DisclaimerBottomBar(
                 accepted = accepted,
@@ -154,8 +172,11 @@ private fun LegalTextPage(contentRes: Int) {
         item {
             Text(
                 text = stringResource(contentRes),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontFamily = FontFamily.Serif,
+                    lineHeight = 24.sp,
+                ),
+                color = Rite.Silver.copy(alpha = 0.86f),
                 textAlign = TextAlign.Start,
             )
         }
@@ -175,7 +196,7 @@ private fun DisclaimerBottomBar(
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        HorizontalDivider()
+        HorizontalDivider(thickness = 0.8.dp, color = Rite.SilverLine.copy(alpha = 0.16f))
         Spacer(modifier = Modifier.height(12.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -191,6 +212,7 @@ private fun DisclaimerBottomBar(
             Text(
                 text = stringResource(R.string.disclaimer_accept_checkbox),
                 style = MaterialTheme.typography.bodyMedium,
+                color = Rite.SilverDim,
             )
         }
         Spacer(modifier = Modifier.height(12.dp))

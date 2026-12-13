@@ -60,7 +60,6 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Search01
 import dev.emyth.app.R
 import dev.emyth.app.data.event.AppEvent
@@ -70,8 +69,10 @@ import dev.emyth.app.utils.EmojiData
 import org.koin.compose.koinInject
 import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
 
 @Preview
@@ -110,7 +111,7 @@ fun EmojiPicker(
                         onValueChange = { searchQuery = it },
                         placeholder = { Text(stringResource(R.string.emoji_picker_search_placeholder)) },
                         leadingIcon = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Search01,
                                 contentDescription = "Search"
                             )
@@ -356,11 +357,7 @@ fun EmojiPickerPage(
                         letterSpacing = 2.5.sp,
                     )
                 },
-                navigationIcon = {
-                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onBack) {
-                        Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
-                    }
-                },
+                navigationIcon = { BackButton(onClick = onBack) },
                 colors = CustomColors.topBarColors,
             )
         }

@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.dokar.sonner.ToastType
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -151,7 +152,7 @@ fun TextArea(
                     modifier = Modifier.weight(1f)
                 ) {
                     if (enableFullscreen) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.FullScreen,
                             contentDescription = stringResource(R.string.text_area_fullscreen_edit),
                             modifier = Modifier
@@ -162,7 +163,7 @@ fun TextArea(
                         )
                     }
 
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.FileImport,
                         contentDescription = stringResource(R.string.text_area_import_from_file),
                         modifier = Modifier
@@ -180,7 +181,6 @@ fun TextArea(
                     .fillMaxWidth()
                     .clip(SlabShape)
                     .background(Rite.Slate.copy(alpha = 0.85f))
-                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.16f))
                     .padding(12.dp)
             ) {
             OutlinedTextField(

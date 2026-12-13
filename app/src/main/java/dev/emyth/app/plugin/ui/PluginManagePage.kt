@@ -79,6 +79,7 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -247,7 +248,7 @@ fun PluginManagePage(
                 actions = {
                     if (hasStoragePermission.value) {
                         IconButton(shape = RoundedCornerShape(1.dp), onClick = { viewModel.refreshPlugins() }) {
-                            Icon(imageVector = HugeIcons.Reload, contentDescription = "刷新")
+                            RiteGlyph(imageVector = HugeIcons.Reload, contentDescription = "刷新")
                         }
                     }
                 },
@@ -259,7 +260,7 @@ fun PluginManagePage(
                 ExtendedFloatingActionButton(
                     shape = RoundedCornerShape(1.dp),
                     onClick = { showCreateFolderDialog = true },
-                    icon = { Icon(HugeIcons.PlusSign, null) },
+                    icon = { RiteGlyph(HugeIcons.PlusSign, null) },
                     text = { Text("新建文件夹") }
                 )
             }
@@ -503,7 +504,7 @@ private fun FolderCard(
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Folder01,
                 contentDescription = null,
                 modifier = Modifier
@@ -576,7 +577,7 @@ internal fun PluginCard(
                 colors = RiteCtl.switch(),
             )
             IconButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = true }) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Delete02,
                     contentDescription = "删除",
                     tint = MaterialTheme.colorScheme.error

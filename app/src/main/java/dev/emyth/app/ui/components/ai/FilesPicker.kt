@@ -6,6 +6,17 @@
 
 package dev.emyth.app.ui.components.ai
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -71,13 +82,11 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.LocalProviders
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.hooks.ChatInputState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
@@ -150,59 +159,22 @@ internal fun FilesPicker(
         // Extensions (Quick Messages + Prompt Injections + Skills)
         val activeCount =
             assistant.quickMessageIds.size + assistant.modeInjectionIds.size + assistant.lorebookIds.size + assistant.enabledSkills.size
-        ListItem(
-            leadingContent = {
-                Icon(
-                    imageVector = HugeIcons.Package,
-                    contentDescription = stringResource(R.string.assistant_page_tab_extensions),
-                )
-            },
-            headlineContent = {
-                Text(stringResource(R.string.assistant_page_tab_extensions))
-            },
-            trailingContent = {
-                if (activeCount > 0) {
-                    Text(
-                        text = activeCount.toString(),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Rite.SilverBlue,
-                    )
-                }
-            },
-            modifier = Modifier
-                .clip(FilesShape)
-                .fillMaxWidth()
-                .clickable {
-                    onShowInjectionSheetChange(true)
-                },
+        FilesRow(
+            icon = HugeIcons.Package,
+            title = stringResource(R.string.assistant_page_tab_extensions),
+            trailing = if (activeCount > 0) activeCount.toString() else null,
+            onClick = { onShowInjectionSheetChange(true) },
         )
 
         // Compress History Button
-        ListItem(
-            leadingContent = {
-                Icon(
-                    imageVector = HugeIcons.Package01,
-                    contentDescription = stringResource(R.string.chat_page_compress_context),
-                )
-            },
-            headlineContent = {
-                Text(stringResource(R.string.chat_page_compress_context))
-            },
-            trailingContent = {
-                if (conversation.messageNodes.isNotEmpty()) {
-                    Text(
-                        text = stringResource(R.string.chat_page_message_count, conversation.messageNodes.size),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            },
-            modifier = Modifier
-                .clip(FilesShape)
-                .fillMaxWidth()
-                .clickable {
-                    onShowCompressDialogChange(true)
-                },
+        FilesRow(
+            icon = HugeIcons.Package01,
+            title = stringResource(R.string.chat_page_compress_context),
+            trailing = if (conversation.messageNodes.isNotEmpty()) {
+                stringResource(R.string.chat_page_message_count, conversation.messageNodes.size)
+            } else null,
+            faint = true,
+            onClick = { onShowCompressDialogChange(true) },
         )
     }
 
@@ -283,7 +255,7 @@ private fun InjectionQuickConfigSheet(
 @Composable
 private fun ImagePickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        Icon(HugeIcons.Image02, null)
+        RiteGlyph(HugeIcons.Image02, null)
     }, text = {
         Text(stringResource(R.string.photo))
     }) {
@@ -299,7 +271,7 @@ fun TakePicButton(onLaunchCamera: () -> Unit = {}) {
         permissionState = cameraPermission
     ) {
         BigIconTextButton(icon = {
-            Icon(HugeIcons.Camera01, null)
+            RiteGlyph(HugeIcons.Camera01, null)
         }, text = {
             Text(stringResource(R.string.take_picture))
         }) {
@@ -315,7 +287,7 @@ fun TakePicButton(onLaunchCamera: () -> Unit = {}) {
 @Composable
 fun VideoPickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        Icon(HugeIcons.Video01, null)
+        RiteGlyph(HugeIcons.Video01, null)
     }, text = {
         Text(stringResource(R.string.video))
     }) {
@@ -326,7 +298,7 @@ fun VideoPickButton(onClick: () -> Unit = {}) {
 @Composable
 fun AudioPickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        Icon(HugeIcons.MusicNote03, null)
+        RiteGlyph(HugeIcons.MusicNote03, null)
     }, text = {
         Text(stringResource(R.string.audio))
     }) {
@@ -337,7 +309,7 @@ fun AudioPickButton(onClick: () -> Unit = {}) {
 @Composable
 fun FilePickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        Icon(HugeIcons.Files02, null)
+        RiteGlyph(HugeIcons.Files02, null)
     }, text = {
         Text(stringResource(R.string.upload_file))
     }) {
@@ -348,6 +320,62 @@ fun FilePickButton(onClick: () -> Unit = {}) {
 /** 附件面板里统一的形状：接近直角，只留一点 softening */
 private val FilesShape = RoundedCornerShape(1.dp)
 
+/**
+ * 附件面板里的一行：左缘一道竖银线 + 银件 + 衬线标签 + 右端小字。
+ * 不是 ListItem——那玩意儿自带 Material 的 88dp 高与描边容器，读起来是一张卡。
+ */
+@Composable
+private fun FilesRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    trailing: String?,
+    onClick: () -> Unit,
+    faint: Boolean = false,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 2.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(17.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.42f), Color.Transparent)
+                    )
+                )
+        )
+        RiteGlyph(
+            imageVector = icon,
+            contentDescription = null,
+            size = 16.dp,
+            tint = Rite.SilverDim.copy(alpha = if (faint) 0.66f else 0.92f),
+        )
+        Text(
+            text = title,
+            fontFamily = FontFamily.Serif,
+            fontSize = 13.sp,
+            letterSpacing = 1.4.sp,
+            color = Rite.Silver.copy(alpha = if (faint) 0.72f else 0.94f),
+            modifier = Modifier.weight(1f),
+        )
+        if (trailing != null) {
+            Text(
+                text = trailing,
+                fontFamily = FontFamily.Serif,
+                fontSize = 10.sp,
+                letterSpacing = 0.8.sp,
+                color = Rite.SilverDim.copy(alpha = 0.55f),
+            )
+        }
+    }
+}
+
 @Composable
 private fun BigIconTextButton(
     modifier: Modifier = Modifier,
@@ -356,42 +384,41 @@ private fun BigIconTextButton(
     onClick: () -> Unit,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
+    // 附件面板里不再有「灰银大方块」。
+    // 每一格是：一枚压在丝带上的银记号 + 一行 10sp 衬线小字，
+    // 竖着排在同一列、共用一条基线，像一册夹着样本的卡片盒。
     Column(
         modifier = modifier
-            .clip(FilesShape)
             .clickable(
-                interactionSource = interactionSource, indication = LocalIndication.current, onClick = onClick
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                onClick = onClick,
             )
-            .semantics {
-                role = Role.Button
-            }
-            .wrapContentWidth(),
+            .semantics { role = Role.Button }
+            .wrapContentWidth()
+            .padding(vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        // 一块压暗的银箔：内圈斜向淡银渐变，四边一圈极细银线
-        Box(
-            modifier = Modifier
-                .clip(FilesShape)
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            Rite.Slate,
-                            Rite.Panel,
-                        )
-                    )
-                )
-                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.40f))
-                .padding(horizontal = 30.dp, vertical = 15.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            CompositionLocalProvider(LocalContentColor provides Rite.Silver.copy(alpha = 0.9f)) {
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Box(Modifier.size(34.dp), contentAlignment = Alignment.Center) {
+            Image(
+                painter = painterResource(R.drawable.rite_bow_small),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .size(32.dp)
+                    .alpha(0.16f)
+                    .rotate(-10f),
+            )
+            CompositionLocalProvider(LocalContentColor provides Rite.Silver.copy(alpha = 0.86f)) {
                 icon()
             }
         }
         ProvideTextStyle(
             MaterialTheme.typography.labelSmall.copy(
-                color = Rite.SilverDim.copy(alpha = 0.8f),
-                letterSpacing = 1.2.sp,
+                color = Rite.SilverDim.copy(alpha = 0.72f),
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 1.6.sp,
             )
         ) {
             text()
@@ -406,7 +433,7 @@ private fun BigIconTextButtonPreview() {
         modifier = Modifier.padding(16.dp)
     ) {
         BigIconTextButton(icon = {
-            Icon(HugeIcons.Image02, null)
+            RiteGlyph(HugeIcons.Image02, null)
         }, text = {
             Text(stringResource(R.string.photo))
         }) {}

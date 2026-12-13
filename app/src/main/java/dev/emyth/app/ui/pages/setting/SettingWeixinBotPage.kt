@@ -71,6 +71,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.SolidKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 /**
@@ -150,7 +151,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     item(
-                        leadingContent = { Icon(imageVector = HugeIcons.MessageMultiple01, contentDescription = null) },
+                        leadingContent = { RiteGlyph(imageVector = HugeIcons.MessageMultiple01, contentDescription = null) },
                         headlineContent = { Text("微信 Bot 是什么") },
                         supportingContent = { Text("把你的微信号变成 AI 入口: 别人(或你自己)给这个微信号发消息, 会由关联的助手回复. 相当于给助手多开一个微信通道, AI/记忆/工具都用那个助手的.") }
                     )

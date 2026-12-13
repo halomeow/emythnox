@@ -119,6 +119,7 @@ import kotlin.uuid.Uuid
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -168,7 +169,7 @@ fun ImageGenPage(
                 },
                 actions = {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = vm::startNewSession) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Add01,
                             contentDescription = "New session"
                         )
@@ -235,7 +236,7 @@ private fun BottomBar(
                 Text(stringResource(R.string.imggen_page_title))
             },
             icon = {
-                Icon(HugeIcons.Colors, null)
+                RiteGlyph(HugeIcons.Colors, null)
             },
             onClick = {
                 scope.launch {
@@ -250,7 +251,7 @@ private fun BottomBar(
                 Text(stringResource(R.string.imggen_page_gallery))
             },
             icon = {
-                Icon(HugeIcons.Image03, null)
+                RiteGlyph(HugeIcons.Image03, null)
             },
             onClick = {
                 scope.launch {
@@ -441,14 +442,14 @@ private fun InputBar(
                 shape = RoundedCornerShape(1.dp),
                 onClick = onShowSettings
             ) {
-                Icon(HugeIcons.Tools, null)
+                RiteGlyph(HugeIcons.Tools, null)
             }
 
             IconButton(
                 shape = RoundedCornerShape(1.dp),
                 onClick = { imagePickerLauncher.launch("image/*") }
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Add01,
                     contentDescription = "Add reference image"
                 )
@@ -458,7 +459,7 @@ private fun InputBar(
                 shape = RoundedCornerShape(1.dp),
                 onClick = { showSlotSheet = true }
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Folder01,
                     contentDescription = "Reference image slots"
                 )
@@ -492,7 +493,7 @@ private fun InputBar(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = if (isGenerating) HugeIcons.Cancel01 else HugeIcons.ArrowUp02,
                         contentDescription = stringResource(R.string.imggen_page_generate_image),
                         tint = when {
@@ -604,7 +605,7 @@ private fun ReferenceSlotSheet(
                                     slots = vm.listReferenceSlots()
                                 },
                             ) {
-                                Icon(HugeIcons.Delete01, "删除槽位", tint = MaterialTheme.colorScheme.error)
+                                RiteGlyph(HugeIcons.Delete01, "删除槽位", tint = MaterialTheme.colorScheme.error)
                             }
                         }
                     }
@@ -649,7 +650,7 @@ private fun ReferenceImagesRow(
                         color = MaterialTheme.colorScheme.scrim.copy(alpha = 0.55f),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Delete01,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.inverseOnSurface,
@@ -688,7 +689,7 @@ private fun ImageGalleryScreen(
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Image03,
                         contentDescription = null,
                         modifier = Modifier.size(64.dp),
@@ -766,7 +767,7 @@ private fun ImageGalleryScreen(
                                             },
                                             modifier = Modifier.size(32.dp)
                                         ) {
-                                            Icon(
+                                            RiteGlyph(
                                                 imageVector = HugeIcons.Copy01,
                                                 contentDescription = "Copy prompt",
                                                 modifier = Modifier.size(16.dp)
@@ -796,7 +797,7 @@ private fun ImageGalleryScreen(
                                             },
                                             modifier = Modifier.size(32.dp)
                                         ) {
-                                            Icon(
+                                            RiteGlyph(
                                                 imageVector = HugeIcons.FloppyDisk,
                                                 contentDescription = stringResource(R.string.imggen_page_save),
                                                 modifier = Modifier.size(16.dp)
@@ -808,7 +809,7 @@ private fun ImageGalleryScreen(
                                             onClick = { vm.deleteImage(it) },
                                             modifier = Modifier.size(32.dp)
                                         ) {
-                                            Icon(
+                                            RiteGlyph(
                                                 imageVector = HugeIcons.Delete01,
                                                 contentDescription = stringResource(R.string.imggen_page_delete),
                                                 modifier = Modifier.size(16.dp),

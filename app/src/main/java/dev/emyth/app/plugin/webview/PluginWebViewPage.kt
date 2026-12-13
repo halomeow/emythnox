@@ -6,6 +6,7 @@
 
 package dev.emyth.app.plugin.webview
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.BroadcastReceiver
@@ -65,7 +66,6 @@ import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.getCurrentChatModel
 import dev.emyth.app.data.datastore.findModelById
@@ -84,6 +84,7 @@ import java.io.File
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 
@@ -449,11 +450,7 @@ fun PluginWebViewPage(
                         letterSpacing = 2.5.sp,
                     )
                 },
-                navigationIcon = {
-                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
-                        Icon(HugeIcons.ArrowLeft01, contentDescription = "\u8FD4\u56DE")
-                    }
-                },
+                navigationIcon = { BackButton(onClick = onNavigateBack) },
                 colors = CustomColors.topBarColors,
             )
         }

@@ -35,6 +35,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AlertCircle
 import dev.emyth.app.R
@@ -90,7 +91,7 @@ internal fun PermissionRationaleDialog(
                 .padding(horizontal = 18.dp)
                 .clip(SlabShape)
                 .background(Rite.Float)
-                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.22f)),
+                ,
         ) {
             // 顶缘一线银
             Box(
@@ -124,7 +125,7 @@ internal fun PermissionRationaleDialog(
                         )
                 )
                 Spacer(modifier = Modifier.height(12.dp))
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.AlertCircle,
                     contentDescription = null,
                     modifier = Modifier
@@ -213,7 +214,6 @@ private fun SilverKey(
         modifier = modifier
             .clip(SlabShape)
             .background(if (emphasized) Rite.SilverBlueDeep.copy(alpha = 0.5f) else Color.Transparent)
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (emphasized) 0.55f else 0.22f))
             .clickable(onClick = onClick)
             .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center,
@@ -241,7 +241,7 @@ private fun PermissionItem(
         modifier = modifier
             .clip(SlabShape)
             .background(Rite.Panel.copy(alpha = 0.6f))
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.10f)),
+            ,
     ) {
         Box(
             modifier = Modifier

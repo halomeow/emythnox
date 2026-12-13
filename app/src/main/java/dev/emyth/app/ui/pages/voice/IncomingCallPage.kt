@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.voice
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import android.content.Context
 import android.os.Build
 import android.os.VibrationEffect
@@ -224,7 +225,7 @@ private fun IncomingCallButton(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.fillMaxSize()
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = icon,
                     contentDescription = contentDescription,
                     tint = iconTint,

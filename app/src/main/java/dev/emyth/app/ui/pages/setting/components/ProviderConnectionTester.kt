@@ -53,6 +53,7 @@ import dev.emyth.app.ui.theme.extendColors
 import dev.emyth.app.utils.UiState
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
@@ -69,7 +70,7 @@ fun ProviderConnectionTester(
     val scope = rememberCoroutineScope()
 
     IconButton(shape = RoundedCornerShape(1.dp), onClick = { showTestDialog = true }) {
-        Icon(HugeIcons.Connect, null)
+        RiteGlyph(HugeIcons.Connect, null)
     }
 
     if (showTestDialog) {

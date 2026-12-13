@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -62,12 +63,12 @@ internal fun HumanThoughtInput(state: ChatInputState) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Icon(HugeIcons.Idea01, null, Modifier.size(16.dp))
+            RiteGlyph(HugeIcons.Idea01, null, Modifier.size(16.dp))
             Text("思考链", style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier.weight(1f))
             Text(if (state.humanThoughtContent.text.isNotBlank()) "已填写" else "选填",
                 style = MaterialTheme.typography.labelSmall, color = ink.copy(alpha = ink.alpha * .7f))
-            Icon(if (state.humanThoughtExpanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
+            RiteGlyph(if (state.humanThoughtExpanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                 null, Modifier.size(16.dp))
         }
         if (state.humanThoughtExpanded) {

@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Folder01
 import me.rerere.hugeicons.stroke.Forward02
@@ -230,7 +231,7 @@ private fun PinnedHeader(
             .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(
+        RiteGlyph(
             imageVector = HugeIcons.Pin,
             contentDescription = null,
                 modifier = Modifier.size(11.dp),
@@ -328,7 +329,7 @@ private fun ConversationItem(
 
             // 置顶图标
             AnimatedVisibility(conversation.isPinned) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Pin,
                     contentDescription = "Pinned",
                     modifier = Modifier.size(10.dp),
@@ -361,7 +362,7 @@ private fun ConversationItem(
                         showDropdownMenu = false
                     },
                     leadingIcon = {
-                        Icon(
+                        RiteGlyph(
                             if (conversation.isPinned) HugeIcons.PinOff else HugeIcons.Pin,
                             null
                         )
@@ -377,7 +378,7 @@ private fun ConversationItem(
                         showDropdownMenu = false
                     },
                     leadingIcon = {
-                        Icon(HugeIcons.Refresh01, null)
+                        RiteGlyph(HugeIcons.Refresh01, null)
                     }
                 )
 
@@ -390,7 +391,7 @@ private fun ConversationItem(
                         showDropdownMenu = false
                     },
                     leadingIcon = {
-                        Icon(HugeIcons.Forward02, null)
+                        RiteGlyph(HugeIcons.Forward02, null)
                     }
                 )
 
@@ -403,7 +404,7 @@ private fun ConversationItem(
                         showDropdownMenu = false
                     },
                     leadingIcon = {
-                        Icon(HugeIcons.Folder01, null)
+                        RiteGlyph(HugeIcons.Folder01, null)
                     }
                 )
 
@@ -416,7 +417,7 @@ private fun ConversationItem(
                         showDropdownMenu = false
                     },
                     leadingIcon = {
-                        Icon(HugeIcons.PencilEdit01, null)
+                        RiteGlyph(HugeIcons.PencilEdit01, null)
                     }
                 )
 
@@ -429,7 +430,7 @@ private fun ConversationItem(
                         showDropdownMenu = false
                     },
                     leadingIcon = {
-                        Icon(HugeIcons.Delete01, null)
+                        RiteGlyph(HugeIcons.Delete01, null)
                     }
                 )
             }

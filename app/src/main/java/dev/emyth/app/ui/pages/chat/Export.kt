@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import androidx.compose.ui.graphics.Color
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
@@ -115,6 +116,7 @@ import java.time.LocalDateTime
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.DurationUnit
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -175,7 +177,7 @@ fun ChatExportSheet(
                             Text(stringResource(id = R.string.chat_page_export_markdown_desc))
                         },
                         leadingContent = {
-                            Icon(HugeIcons.File02, contentDescription = null)
+                            RiteGlyph(HugeIcons.File02, contentDescription = null)
                         }
                     )
                 }
@@ -194,7 +196,7 @@ fun ChatExportSheet(
                                 Text(stringResource(id = R.string.chat_page_export_image_desc))
                             },
                             leadingContent = {
-                                Icon(HugeIcons.Image02, contentDescription = null)
+                                RiteGlyph(HugeIcons.Image02, contentDescription = null)
                             }
                         )
 
@@ -620,7 +622,7 @@ private fun ExportedChatMessage(
                                                 RiteCard(
                                                     shape = MaterialTheme.shapes.medium,
                                                     colors = CardDefaults.cardColors(
-                                                        containerColor = Rite.Ink,
+                                                        containerColor = Color.Transparent,
                                                     )
                                                 ) {
                                                     MarkdownBlock(
@@ -763,7 +765,7 @@ private fun ChainOfThoughtScope.ExportedToolStep(
         expanded = true,
         onExpandedChange = {},
         icon = {
-            Icon(
+            RiteGlyph(
                 imageVector = when (tool.toolName) {
                     "memory_tool" -> when (memoryAction) {
                         "create", "edit" -> HugeIcons.Book04

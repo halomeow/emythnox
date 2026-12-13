@@ -69,6 +69,8 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteFabKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -106,17 +108,19 @@ fun SkillsPage() {
         floatingActionButton = {
             Column(
                 horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
-                SmallFloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showImportDialog = true }) {
-                    Icon(
-                        HugeIcons.Download01,
-                        contentDescription = stringResource(R.string.skills_page_import_from_github)
-                    )
-                }
-                FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showAddDialog = true }) {
-                    Icon(HugeIcons.Add01, contentDescription = null)
-                }
+                RiteFabKey(
+                    imageVector = HugeIcons.Download01,
+                    onClick = { showImportDialog = true },
+                    label = "收　取",
+                    small = true,
+                )
+                RiteFabKey(
+                    imageVector = HugeIcons.Add01,
+                    onClick = { showAddDialog = true },
+                    label = "新　册",
+                )
             }
         },
         modifier = Modifier,
@@ -136,7 +140,7 @@ fun SkillsPage() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Puzzle,
                             contentDescription = null,
                             modifier = Modifier.size(48.dp),
@@ -230,7 +234,7 @@ private fun SkillCard(
                 .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Puzzle,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
@@ -262,7 +266,7 @@ private fun SkillCard(
             }
             Box {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.MoreVertical,
                         contentDescription = stringResource(R.string.skills_page_more_actions),
                     )
@@ -274,7 +278,7 @@ private fun SkillCard(
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error) },
                         leadingIcon = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Delete01,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,

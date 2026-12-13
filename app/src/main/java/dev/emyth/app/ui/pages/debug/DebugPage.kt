@@ -359,7 +359,6 @@ private fun ColorTokenItem(name: String, color: Color) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)
             .clip(shape)
             .padding(8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -371,7 +370,6 @@ private fun ColorTokenItem(name: String, color: Color) {
                 .weight(1f)
                 .clip(RoundedCornerShape(1.dp))
                 .background(color)
-                .riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)
         )
         Column(modifier = Modifier.weight(2f)) {
             Text(name, style = MaterialTheme.typography.bodyMedium)

@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
@@ -119,7 +120,7 @@ internal fun AsrButton(
                         modifier = Modifier.size(36.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Voice,
                             contentDescription = stringResource(R.string.asr_button_content_description),
                             tint = contentColor

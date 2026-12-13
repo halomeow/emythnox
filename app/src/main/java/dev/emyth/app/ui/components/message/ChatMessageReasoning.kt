@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -203,7 +204,7 @@ fun ChainOfThoughtScope.ChatMessageReasoningStep(
         expanded = state.expandState == ReasoningCardState.Expanded,
         onExpandedChange = { state.onExpandedChange(it, loading) },
         icon = {
-            Icon(
+            RiteGlyph(
                 imageVector = MoonIcon,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),

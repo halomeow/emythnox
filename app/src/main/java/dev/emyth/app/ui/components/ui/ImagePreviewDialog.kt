@@ -29,6 +29,7 @@ import com.dokar.sonner.ToastType
 import com.jvziyaoyao.scale.image.pager.ImagePager
 import com.jvziyaoyao.scale.zoomable.pager.rememberZoomablePagerState
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Download01
@@ -94,7 +95,6 @@ fun ImagePreviewDialog(
                     .zIndex(1f)
                     .padding(bottom = 34.dp)
                     .graphicsLayer { alpha = breathe }
-                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.5f))
                     .background(Rite.Ink.copy(alpha = 0.72f), RoundedCornerShape(1.dp))
                     .padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -121,7 +121,7 @@ fun ImagePreviewDialog(
                         },
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(
+                    RiteGlyph(
                         HugeIcons.Download01,
                         null,
                         tint = Rite.Silver,

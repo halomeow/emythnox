@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.security
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -53,6 +54,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -104,7 +106,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 navigationIcon = { BackButton() },
                 actions = {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { showClearConfirm = true }) {
-                        Icon(HugeIcons.Delete01, contentDescription = "清空日志")
+                        RiteGlyph(HugeIcons.Delete01, contentDescription = "清空日志")
                     }
                 },
                 colors = CustomColors.topBarColors
@@ -157,7 +159,7 @@ private fun AuditLogCard(log: SecurityAuditEntity) {
     RiteCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = Rite.Ink
+            containerColor = Color.Transparent
         )
     ) {
         Column(modifier = Modifier.padding(12.dp)) {

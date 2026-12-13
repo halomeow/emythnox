@@ -49,6 +49,7 @@ import me.rerere.tts.model.PlaybackState
 import me.rerere.tts.model.PlaybackStatus
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun TTSController() {
@@ -134,7 +135,7 @@ private fun TelegramVoiceBar(
                         color = MaterialTheme.colorScheme.onPrimary
                     )
                 } else {
-                    Icon(
+                    RiteGlyph(
                         imageVector = if (playbackState.status == PlaybackStatus.Playing) HugeIcons.Pause else HugeIcons.Play,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,

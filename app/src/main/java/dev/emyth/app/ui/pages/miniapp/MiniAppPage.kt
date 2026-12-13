@@ -49,10 +49,10 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat.startActivity
 import kotlinx.serialization.json.Json
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Cancel01
 import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.LocalDarkMode
 import androidx.compose.ui.graphics.Color
@@ -62,6 +62,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.GhostKeyContent
 import dev.emyth.app.ui.components.rite.SolidKeyContent
 
@@ -153,19 +154,17 @@ fun MiniAppPage(
                 },
                 navigationIcon = {
                     if (backButtonVisible) {
-                        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
+                        BackButton(onClick = {
                             webView?.evaluateJavascript(
                                 "window.__bridgeFireEvent('backButtonClicked');",
                                 null
                             )
-                        }) {
-                            Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
-                        }
+                        })
                     }
                 },
                 actions = {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { navController.popBackStack() }) {
-                        Icon(HugeIcons.Cancel01, contentDescription = "关闭")
+                        RiteGlyph(HugeIcons.Cancel01, contentDescription = "关闭")
                     }
                 },
                 colors = CustomColors.topBarColors,

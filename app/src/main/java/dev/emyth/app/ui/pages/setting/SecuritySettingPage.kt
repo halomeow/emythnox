@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -73,7 +74,7 @@ fun SecuritySettingPage(vm: SettingVM = koinViewModel()) {
         ) {
             CardGroup {
                 item(
-                    leadingContent = { Icon(HugeIcons.Alert01, null) },
+                    leadingContent = { RiteGlyph(HugeIcons.Alert01, null) },
                     headlineContent = { Text("强制确认工具调用") },
                     supportingContent = {
                         Text(
@@ -93,7 +94,7 @@ fun SecuritySettingPage(vm: SettingVM = koinViewModel()) {
                     }
                 )
                 item(
-                    leadingContent = { Icon(HugeIcons.Alert01, null) },
+                    leadingContent = { RiteGlyph(HugeIcons.Alert01, null) },
                     headlineContent = { Text("自动批准所有工具调用") },
                     supportingContent = {
                         Text(
@@ -113,7 +114,7 @@ fun SecuritySettingPage(vm: SettingVM = koinViewModel()) {
                     }
                 )
                 item(
-                    leadingContent = { Icon(HugeIcons.Alert01, null) },
+                    leadingContent = { RiteGlyph(HugeIcons.Alert01, null) },
                     headlineContent = { Text("后台工作流拦截敏感工具") },
                     supportingContent = {
                         Text(

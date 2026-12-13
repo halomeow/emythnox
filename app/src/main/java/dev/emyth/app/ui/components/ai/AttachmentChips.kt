@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -182,7 +183,7 @@ private fun AttachmentChip(
                     .clickable(onClick = onRemove),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Cancel01,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -206,7 +207,7 @@ private fun AttachmentLeadingIcon(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = icon,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant

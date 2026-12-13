@@ -69,6 +69,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun SearchPage(vm: SearchVM = koinViewModel()) {
@@ -127,7 +128,7 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
                         onClick = { showRebuildDialog = true },
                         enabled = !vm.isRebuilding,
                     ) {
-                        Icon(
+                        RiteGlyph(
                             HugeIcons.Refresh01,
                             contentDescription = stringResource(R.string.search_page_rebuild_button)
                         )

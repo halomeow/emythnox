@@ -30,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowUp01
@@ -63,7 +64,6 @@ fun <T> Select(
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                 .clip(SlabShape)
                 .background(Rite.Slate.copy(alpha = 0.80f))
-                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.22f))
         ) {
             Row(
                 modifier = Modifier
@@ -83,7 +83,7 @@ fun <T> Select(
                     modifier = Modifier.weight(1f)
                 )
                 trailing()
-                Icon(
+                RiteGlyph(
                     imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                     contentDescription = "expand",
                     tint = Rite.SilverDim.copy(alpha = 0.7f),

@@ -48,8 +48,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Database02
 import me.rerere.hugeicons.stroke.DatabaseSync
 import me.rerere.hugeicons.stroke.Delete02
@@ -137,7 +137,7 @@ fun MemoryBankPage(
     var writeText by remember { mutableStateOf("") }
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -441,7 +441,6 @@ private fun ArchiveHeader(total: Int, today: Int, onWrite: () -> Unit) {
             Box(
                 modifier = Modifier
                     .clip(MemoryShape)
-                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.28f))
                     .clickable(onClick = onWrite)
                     .padding(horizontal = 14.dp, vertical = 7.dp),
             ) {
@@ -521,7 +520,7 @@ private fun ArchiveSearchBar(value: String, onValueChange: (String) -> Unit) {
                 .padding(horizontal = 2.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Search01,
                 contentDescription = null,
                 tint = Rite.SilverDim.copy(alpha = 0.65f),
@@ -556,7 +555,7 @@ private fun ArchiveSearchBar(value: String, onValueChange: (String) -> Unit) {
                 },
             )
             if (value.isNotEmpty()) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Cancel01,
                     contentDescription = "清空",
                     tint = Rite.SilverDim.copy(alpha = 0.5f),
@@ -735,7 +734,7 @@ private fun MemoryArchiveCard(
                 exit = fadeOut() + shrinkVertically(),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.PencilEdit01,
                         contentDescription = "改写",
                         tint = Rite.SilverDim.copy(alpha = 0.7f),
@@ -743,7 +742,7 @@ private fun MemoryArchiveCard(
                             .size(15.dp)
                             .clickable(onClick = onEdit),
                     )
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Delete02,
                         contentDescription = "抹去",
                         tint = Rite.Error.copy(alpha = 0.8f),

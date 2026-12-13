@@ -35,6 +35,7 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.CustomColors
 
@@ -67,7 +68,7 @@ fun DeveloperPage(vm: DeveloperVM = koinViewModel()) {
                         Text(text = "Developer")
                     },
                     icon = {
-                        Icon(HugeIcons.FileScript, null)
+                        RiteGlyph(HugeIcons.FileScript, null)
                     }
                 )
             }

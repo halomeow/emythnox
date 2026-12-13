@@ -15,7 +15,14 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -57,6 +64,7 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.rememberAssistantState
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
@@ -73,35 +81,48 @@ fun AssistantPicker(
     val defaultAssistantName = stringResource(R.string.assistant_page_default_assistant)
     var showPicker by remember { mutableStateOf(false) }
 
-    NavigationDrawerItem(
-        icon = {
-            Icon(HugeIcons.LookTop, contentDescription = null)
-        },
-        label = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = state.currentAssistant.name.ifEmpty { defaultAssistantName },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+    // 侧栏底部只留这一行：一条竖银线 + 蝴蝶结记号 + 当前助手名，右端是它的头像。
+    // 不用 NavigationDrawerItem：那东西自带胶囊选中底，是这套纸上最刺眼的一处 Material。
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable { showPicker = true }
+            .padding(vertical = 10.dp, horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(11.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(15.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.40f), Color.Transparent)
+                    )
                 )
-
-                Spacer(Modifier.weight(1f))
-
-                UIAvatar(
-                    name = state.currentAssistant.name.ifEmpty { defaultAssistantName },
-                    value = state.currentAssistant.avatar,
-                    onClick = onClickSetting
-                )
-            }
-        },
-        onClick = {
-            showPicker = true
-        },
-        modifier = modifier,
-        selected = false,
-    )
+        )
+        RiteGlyph(
+            imageVector = HugeIcons.LookTop,
+            contentDescription = null,
+            size = 15.dp,
+            tint = Rite.Silver.copy(alpha = 0.92f),
+        )
+        Text(
+            text = state.currentAssistant.name.ifEmpty { defaultAssistantName },
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            fontFamily = FontFamily.Serif,
+            fontSize = 13.sp,
+            letterSpacing = 2.sp,
+            color = Rite.Silver.copy(alpha = 0.92f),
+            modifier = Modifier.weight(1f),
+        )
+        UIAvatar(
+            name = state.currentAssistant.name.ifEmpty { defaultAssistantName },
+            value = state.currentAssistant.avatar,
+            onClick = onClickSetting,
+        )
+    }
 
     if (showPicker) {
         AssistantPickerSheet(
@@ -258,7 +279,7 @@ private fun AssistantItem(
                     onEdit()
                 }
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Edit03,
                     contentDescription = null
                 )

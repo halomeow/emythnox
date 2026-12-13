@@ -55,6 +55,7 @@ import me.rerere.workspace.WorkspaceStorageArea
 import org.koin.compose.koinInject
 import java.io.File
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
@@ -135,7 +136,7 @@ internal fun EditedFilesList(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.File02,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
@@ -202,7 +203,7 @@ internal fun EditedFilesList(
                             .padding(16.dp)
                             .fillMaxWidth(),
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.FileImport,
                             contentDescription = null,
                             modifier = Modifier.padding(4.dp),
@@ -248,7 +249,7 @@ internal fun EditedFilesList(
                             .padding(16.dp)
                             .fillMaxWidth(),
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Share08,
                             contentDescription = null,
                             modifier = Modifier.padding(4.dp),

@@ -34,6 +34,7 @@ import dev.emyth.app.R
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 @Composable
@@ -51,7 +52,7 @@ fun ConversationSystemPromptButton(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         GhostKeyContent(onClick = { expanded = !expanded }) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Setting07,
                 contentDescription = null,
                 modifier = Modifier.size(14.dp),

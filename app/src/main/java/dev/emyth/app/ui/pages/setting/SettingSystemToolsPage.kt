@@ -109,6 +109,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.Colophon
 
 @Composable
@@ -350,7 +351,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Delete01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Delete01, contentDescription = null) },
                     headlineContent = { Text("允许助手删除其他助手") },
                     supportingContent = { Text("开启后，AI 可删除其他助手（但不能删自己）") },
                     trailingContent = {
@@ -364,7 +365,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     }
                 )
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Pulse01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Pulse01, contentDescription = null) },
                     headlineContent = { Text(stringResource(R.string.setting_system_tools_keep_alive)) },
                     supportingContent = { Text(stringResource(R.string.setting_system_tools_keep_alive_desc)) },
                     trailingContent = {
@@ -413,7 +414,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             ) {
                 item(
                     leadingContent = {
-                        Icon(imageVector = HugeIcons.Location01, contentDescription = null)
+                        RiteGlyph(imageVector = HugeIcons.Location01, contentDescription = null)
                     },
                     headlineContent = { Text("启用位置工具") },
                     supportingContent = { Text("允许AI获取您的当前位置，并使用高德API转换为地址") },
@@ -466,7 +467,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Notification02, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Notification02, contentDescription = null) },
                     headlineContent = { Text("启用通知工具") },
                     supportingContent = { Text("允许AI读取今日通知，了解您的消息动态") },
                     trailingContent = {
@@ -511,7 +512,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用应用使用工具") },
                     supportingContent = { Text("允许AI查看您的应用使用情况和轨迹，需要使用情况访问权限") },
                     trailingContent = {
@@ -548,7 +549,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Location01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Location01, contentDescription = null) },
                     headlineContent = { Text("启用周边探索") },
                     supportingContent = { Text("允许AI使用高德API搜索周边POI，如餐厅、商店、景点等") },
                     trailingContent = {
@@ -591,7 +592,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用 Supabase 同步") },
                     supportingContent = { Text("开启后立即同步一次，之后每15分钟自动同步") },
                     trailingContent = {
@@ -608,7 +609,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     }
                 )
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("吃醋拉回") },
                     supportingContent = {
                         Text("开启后记录你亮屏、锁屏、切应用等事件，我吃醋时能查你在干嘛、把你拉回来。需要保持一个常驻通知实时监听，会有持续小幅耗电；如遇频繁失效，请到系统设置把本App加入电池优化白名单。")
@@ -645,7 +646,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     }
                 )
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Notification02, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Notification02, contentDescription = null) },
                     headlineContent = { Text("灵动岛") },
                     supportingContent = {
                         Text("开启后屏幕顶部常驻药丸，AI 回复时展开显示消息，点击切回 Emyth，切 App 时有概率把你拉回来。需要悬浮窗权限和常驻通知。")
@@ -768,7 +769,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Camera01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Camera01, contentDescription = null) },
                     headlineContent = { Text("启用拍照工具") },
                     supportingContent = { Text("允许AI在后台拍照并识别图像内容（物体、场景、文字等），照片会发送给AI进行视觉分析") },
                     trailingContent = {
@@ -802,7 +803,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Watch01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Watch01, contentDescription = null) },
                     headlineContent = { Text("启用 Gadgetbridge 工具") },
                     supportingContent = { Text("允许AI读取手表的健康数据（步数、心率、睡眠等），需要存储权限和 Gadgetbridge 开启自动导出") },
                     trailingContent = {
@@ -876,7 +877,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Watch01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Watch01, contentDescription = null) },
                     headlineContent = { Text("启用闹钟工具") },
                     supportingContent = { Text("允许AI通过系统时钟应用为您设置设备闹钟") },
                     trailingContent = {
@@ -903,7 +904,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Watch01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Watch01, contentDescription = null) },
                     headlineContent = { Text("启用定时器工具") },
                     supportingContent = { Text("允许AI通过系统时钟应用为您设置倒计时定时器") },
                     trailingContent = {
@@ -931,7 +932,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.BatteryFull, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.BatteryFull, contentDescription = null) },
                     headlineContent = { Text("启用电量工具") },
                     supportingContent = { Text("允许AI读取设备电量、充电状态、温度和健康信息，无需额外权限") },
                     trailingContent = {
@@ -959,7 +960,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.MusicNote03, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.MusicNote03, contentDescription = null) },
                     headlineContent = { Text("启用音乐控制工具") },
                     supportingContent = { Text("允许AI查看当前播放的音乐信息，并控制播放（播放、暂停、上一首、下一首、跳转），需要通知监听权限") },
                     trailingContent = {
@@ -1014,7 +1015,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用短信读取工具") },
                     supportingContent = { Text("允许AI读取设备短信收件箱，支持按发件人、关键词和时间筛选") },
                     trailingContent = {
@@ -1097,7 +1098,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("手电筒") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Flashlight, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Flashlight, contentDescription = null) },
                     headlineContent = { Text("启用手电筒工具") },
                     supportingContent = { Text("允许AI开关设备手电筒，无需额外权限") },
                     trailingContent = {
@@ -1116,7 +1117,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("Toast提示") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Megaphone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Megaphone01, contentDescription = null) },
                     headlineContent = { Text("启用Toast工具") },
                     supportingContent = { Text("允许AI弹出简短Toast提示，无需额外权限") },
                     trailingContent = {
@@ -1135,7 +1136,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("震动") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用震动工具") },
                     supportingContent = { Text("允许AI控制设备震动，支持单次或波形震动，无需额外权限") },
                     trailingContent = {
@@ -1154,7 +1155,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("屏幕亮度") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Sun02, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Sun02, contentDescription = null) },
                     headlineContent = { Text("启用亮度工具") },
                     supportingContent = { Text("允许AI读取和设置屏幕亮度。写入亮度需要WRITE_SETTINGS特殊权限") },
                     trailingContent = {
@@ -1193,7 +1194,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("音量控制") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Speaker01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Speaker01, contentDescription = null) },
                     headlineContent = { Text("启用音量工具") },
                     supportingContent = { Text("允许AI读取和设置系统音量。修改铃声/通知音量需要勿扰权限") },
                     trailingContent = {
@@ -1231,7 +1232,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("WiFi信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartphoneWifi, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartphoneWifi, contentDescription = null) },
                     headlineContent = { Text("启用WiFi信息工具") },
                     supportingContent = { Text("允许AI读取WiFi连接信息（SSID/信号强度/IP等），需要位置权限") },
                     trailingContent = {
@@ -1262,7 +1263,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("电话信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用电话信息工具") },
                     supportingContent = { Text("允许AI读取SIM卡/运营商/网络类型信息，需要READ_PHONE_STATE权限") },
                     trailingContent = {
@@ -1293,7 +1294,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("分享") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Share05, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Share05, contentDescription = null) },
                     headlineContent = { Text("启用分享工具") },
                     supportingContent = { Text("允许AI通过系统分享面板分享文字/URL，无需额外权限") },
                     trailingContent = {
@@ -1312,7 +1313,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("设置壁纸") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Image02, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Image02, contentDescription = null) },
                     headlineContent = { Text("启用壁纸工具") },
                     supportingContent = { Text("允许AI从本地图片文件设置壁纸（主屏/锁屏/两者），无需特殊权限") },
                     trailingContent = {
@@ -1331,7 +1332,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("唤醒屏幕") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.FullScreen, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.FullScreen, contentDescription = null) },
                     headlineContent = { Text("启用唤醒屏幕工具") },
                     supportingContent = { Text("允许AI唤醒黑屏设备，无需额外权限") },
                     trailingContent = {
@@ -1350,7 +1351,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("媒体扫描") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Scan, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Scan, contentDescription = null) },
                     headlineContent = { Text("启用媒体扫描工具") },
                     supportingContent = { Text("允许AI通知媒体库扫描指定文件路径，无需额外权限") },
                     trailingContent = {
@@ -1369,7 +1370,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("发送通知") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Notification02, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Notification02, contentDescription = null) },
                     headlineContent = { Text("启用发送通知工具") },
                     supportingContent = { Text("允许AI主动发送系统通知，需要通知权限") },
                     trailingContent = {
@@ -1400,7 +1401,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("存储信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.HardDrive, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.HardDrive, contentDescription = null) },
                     headlineContent = { Text("启用存储信息工具") },
                     supportingContent = { Text("允许AI读取内部/外部存储空间使用情况，无需额外权限") },
                     trailingContent = {
@@ -1419,7 +1420,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("应用切换") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用应用切换工具") },
                     supportingContent = { Text("允许 AI 启动其他应用、把Emyth拉到前台、或用浏览器打开 URL") },
                     trailingContent = {
@@ -1438,7 +1439,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("App 锁定") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用 App 锁定工具") },
                     supportingContent = { Text("允许 AI 锁定指定 App；之后打开该 App 会被拦截，需输入密码验证才能继续使用。依赖无障碍服务检测前台应用，不是系统级强制限制，关闭无障碍权限即可绕过") },
                     trailingContent = {
@@ -1470,7 +1471,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("指纹验证") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.FingerPrint, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.FingerPrint, contentDescription = null) },
                     headlineContent = { Text("启用指纹验证工具") },
                     supportingContent = { Text("允许 AI 弹出系统指纹/人脸验证框验证用户身份（如执行敏感操作前确认是本人）。需设备已录入指纹或人脸") },
                     trailingContent = {
@@ -1495,7 +1496,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("锁对话") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.Lock, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.Lock, contentDescription = null) },
                     headlineContent = { Text("启用锁对话工具") },
                     supportingContent = { Text("允许 AI 调用 lock_chat 工具锁定对话，锁定期内你无法发送消息（仍可查看聊天记录），到点自动解锁，用于强制休息或睡觉") },
                     trailingContent = {
@@ -1533,7 +1534,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("任务弹窗") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.CheckList, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.CheckList, contentDescription = null) },
                     headlineContent = { Text("启用任务弹窗工具") },
                     supportingContent = { Text("允许 AI 调用 task 工具发布任务弹窗（内容+类型+倒计时+惩罚），你提交文字或拍照后由 AI 审核，通过才算完成") },
                     trailingContent = {
@@ -1611,7 +1612,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             item {
                 CardGroup(title = { Text("自主唤醒") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
-                    leadingContent = { Icon(imageVector = HugeIcons.AlarmClock, contentDescription = null) },
+                    leadingContent = { RiteGlyph(imageVector = HugeIcons.AlarmClock, contentDescription = null) },
                     headlineContent = { Text("启用自主唤醒工具") },
                     supportingContent = { Text("允许 AI 调用 schedule_wake / list_wakes / cancel_wake 工具设置定时唤醒计划。到点系统会唤醒 AI（注入唤醒备注），由 AI 自己决定是否主动发消息或调用工具，不依赖主动消息开关") },
                     trailingContent = {

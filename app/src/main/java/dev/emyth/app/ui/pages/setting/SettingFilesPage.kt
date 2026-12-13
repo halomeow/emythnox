@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.pages.setting
 
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Image02
 import me.rerere.hugeicons.stroke.Delete01
@@ -164,7 +165,7 @@ fun SettingFilesPage(
     }
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -294,7 +295,6 @@ private fun FilesHeader(
                             if (selected) Rite.SilverBlueDeep.copy(alpha = 0.55f)
                             else Color.Transparent
                         )
-                        .riteEdgeLine(Rite.SilverLine.copy(alpha = if (selected) 0.50f else 0.16f))
                         .clickable { onFolderSelected(folder) }
                         .padding(horizontal = 11.dp, vertical = 5.dp),
                 ) {
@@ -363,7 +363,7 @@ private fun FileTile(
                             .aspectRatio(4f / 3f),
                     contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Image02,
                             contentDescription = null,
                         tint = Rite.SilverDim.copy(alpha = 0.45f),
@@ -383,7 +383,7 @@ private fun FileTile(
                     .clickable(onClick = onDelete)
                     .padding(5.dp),
                 ) {
-                    Icon(
+                    RiteGlyph(
                     imageVector = HugeIcons.Delete01,
                     contentDescription = stringResource(R.string.setting_files_page_delete_content_description),
                     tint = Rite.SilverDim.copy(alpha = 0.85f),

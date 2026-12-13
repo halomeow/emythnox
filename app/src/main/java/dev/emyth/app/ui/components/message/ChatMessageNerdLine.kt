@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -57,7 +58,7 @@ fun ChatMessageNerdLine(
                     // Input tokens
                     StatsItem(
                         icon = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Upload02,
                                 contentDescription = "Input",
                                 tint = color,
@@ -77,7 +78,7 @@ fun ChatMessageNerdLine(
                     // Output tokens
                     StatsItem(
                         icon = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Download04,
                                 contentDescription = "Output",
                                 modifier = Modifier.size(12.dp)
@@ -97,7 +98,7 @@ fun ChatMessageNerdLine(
                         val seconds = (duration.toMillis() / 1000f).toFixed(1)
                         StatsItem(
                             icon = {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.Zap,
                                     contentDescription = "Speed",
                                     modifier = Modifier.size(12.dp)
@@ -110,7 +111,7 @@ fun ChatMessageNerdLine(
 
                         StatsItem(
                             icon = {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.Clock02,
                                     contentDescription = "Duration",
                                     modifier = Modifier.size(12.dp)

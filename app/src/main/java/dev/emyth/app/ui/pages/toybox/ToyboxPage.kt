@@ -82,6 +82,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.rite.Colophon
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteHeader
 import dev.emyth.app.ui.theme.Rite
 import me.rerere.hugeicons.stroke.File02
@@ -180,18 +181,11 @@ fun ToyboxPage() {
     }
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
-                title = {
-                    Text(
-                        color = Rite.Silver,
-                        fontFamily = FontFamily.Serif,
-                        letterSpacing = 3.sp,
-                        fontSize = 18.sp,
-                        text = "玩具箱",
-            )
-        },
+                // 标题交给列表里的 RiteHeader，顶栏只留回来的蝴蝶结
+                title = {},
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors,
             )
@@ -210,10 +204,7 @@ fun ToyboxPage() {
                 verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
                 item("header") {
-                Column {
-                    RiteHeader(title = "玩　具　箱", latin = "THE CURIOSITIES", titleSize = 19)
-                    ToyHeader()
-                }
+                RiteHeader(title = "玩　具　箱", latin = "THE CURIOSITIES", titleSize = 19)
             }
 
                 item("play-title") { SectionRule("玩　具", "TOYS") }
@@ -309,19 +300,6 @@ fun ToyboxPage() {
 @Composable
 private fun ToyBackdrop() {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xFF0A0B0F),
-                            Rite.Ink,
-                            Color(0xFF07080A),
-                        )
-                    )
-                )
-        )
 
         val transition = rememberInfiniteTransition(label = "toybox")
         val breath by transition.animateFloat(
@@ -372,42 +350,6 @@ private fun ToyBackdrop() {
     }
 }
 
-/** 标题：一线垂银 + 玩具箱 + 小字 */
-@Composable
-private fun ToyHeader() {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .width(1.dp)
-                .height(28.dp)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.44f))
-                    )
-                )
-        )
-        Spacer(Modifier.height(9.dp))
-        Text(
-            text = "玩　具　箱",
-            color = Rite.Silver,
-            fontFamily = FontFamily.Serif,
-            fontSize = 17.sp,
-            letterSpacing = 5.sp,
-        )
-        Spacer(Modifier.height(5.dp))
-        Text(
-            text = "TOY BOX",
-            color = Rite.SilverDim.copy(alpha = 0.32f),
-            fontFamily = FontFamily.Serif,
-            fontSize = 8.sp,
-            letterSpacing = 3.4.sp,
-        )
-        Spacer(Modifier.height(12.dp))
-    }
-}
 
 /** 分区标：左端一小段银线 + 中文 + 英文小字 */
 @Composable
@@ -485,7 +427,7 @@ private fun ToySlab(
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.matchParentSize().alpha(0.12f),
             )
-            Icon(
+            RiteGlyph(
                 imageVector = toy.icon,
                 contentDescription = toy.title,
                 tint = Rite.Silver.copy(alpha = 0.74f),
@@ -548,7 +490,7 @@ private fun FileSlab(
                 .background(Rite.SilverLine.copy(alpha = if (isApk) 0.40f else 0.16f))
         )
         Spacer(Modifier.width(11.dp))
-        Icon(
+        RiteGlyph(
             imageVector = if (isApk) HugeIcons.AppStore else HugeIcons.File02,
             contentDescription = null,
             tint = if (isApk) Rite.Silver.copy(alpha = 0.8f) else Rite.SilverDim.copy(alpha = 0.6f),

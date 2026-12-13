@@ -62,6 +62,7 @@ import dev.emyth.app.ui.pages.setting.SearchAbilityTagLine
 import me.rerere.search.SearchServiceOptions
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -99,7 +100,7 @@ fun SearchPickerButton(
                 contentAlignment = Alignment.Center
             ) {
                 if (model?.tools?.contains(BuiltInTools.Search) == true) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.AiSearch02,
                         contentDescription = stringResource(R.string.use_web_search),
                     )
@@ -109,7 +110,7 @@ fun SearchPickerButton(
                         color = Color.Transparent
                     )
                 } else {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Search01,
                         contentDescription = stringResource(R.string.use_web_search),
                     )
@@ -211,7 +212,7 @@ private fun AppSearchSettings(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(HugeIcons.GlobalSearch, null)
+            RiteGlyph(HugeIcons.GlobalSearch, null)
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -237,7 +238,7 @@ private fun AppSearchSettings(
                     navBackStack.navigate(Screen.SettingSearch)
                 }
             ) {
-                Icon(HugeIcons.Settings03, null)
+                RiteGlyph(HugeIcons.Settings03, null)
             }
             Switch(
                 checked = enableSearch,
@@ -319,7 +320,7 @@ private fun BuiltInSearchSetting(model: Model) {
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(HugeIcons.GlobalSearch, null)
+            RiteGlyph(HugeIcons.GlobalSearch, null)
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp)

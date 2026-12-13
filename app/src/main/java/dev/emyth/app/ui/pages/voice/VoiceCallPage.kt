@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.voice
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -370,7 +371,7 @@ private fun PipCallContent(
             enabled = true,
             onClick = onHangUp,
                 ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Cancel01,
                             contentDescription = "挂断",
                 tint = Silver,
@@ -536,7 +537,7 @@ private fun FullCallContent(
                 enabled = canControl,
                 onClick = onToggleSpeak,
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = if (uiState.isSpeakerOn) HugeIcons.VolumeHigh else HugeIcons.VolumeOff,
                     contentDescription = "免提",
                     tint = if (uiState.isSpeakerOn) Silver else SilverDim,
@@ -549,7 +550,7 @@ private fun FullCallContent(
                 enabled = canControl,
                 onClick = onToggleMute,
             ) {
-                    Icon(
+                    RiteGlyph(
                     imageVector = if (uiState.isMuted) HugeIcons.MicOff01 else HugeIcons.Mic01,
                     contentDescription = "静音",
                     tint = if (uiState.isMuted) Silver else SilverDim,
@@ -563,7 +564,7 @@ private fun FullCallContent(
                 enabled = true,
                 onClick = onHangUp,
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Cancel01,
                     contentDescription = "挂断",
                     tint = Silver,
@@ -832,7 +833,7 @@ private fun RiteInputRow(
                 .clickable(onClick = onSend),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.ArrowUp01,
                 contentDescription = "发送",
                 tint = Silver,

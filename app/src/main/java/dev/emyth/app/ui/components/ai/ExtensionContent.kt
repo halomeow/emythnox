@@ -40,6 +40,7 @@ import dev.emyth.app.data.model.QuickMessage
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun ModeInjectionsContent(
@@ -211,7 +212,7 @@ private fun ManageButton(onClick: () -> Unit) {
         horizontalArrangement = Arrangement.End,
     ) {
         GhostKeyContent(onClick = onClick) {
-            Icon(Lucide.ExternalLink, contentDescription = null, modifier = Modifier.size(16.dp))
+            RiteGlyph(Lucide.ExternalLink, contentDescription = null, modifier = Modifier.size(16.dp))
             Text(
                 text = stringResource(R.string.extension_content_manage),
                 modifier = Modifier.padding(start = 4.dp),
@@ -241,7 +242,7 @@ fun ExtensionEmptyState(
         )
         if (buttonText != null && onAction != null) {
             GhostKeyContent(onClick = onAction) {
-                Icon(HugeIcons.Link01, contentDescription = null)
+                RiteGlyph(HugeIcons.Link01, contentDescription = null)
                 Text(buttonText)
             }
         }

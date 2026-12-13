@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.pages.assistant
 
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Copy01
 import me.rerere.hugeicons.stroke.Add01
@@ -150,7 +151,7 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
     }
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -165,7 +166,7 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
                 navigationIcon = { BackButton() },
                 actions = {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { createState.open(Assistant()) }) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Add01,
                             contentDescription = stringResource(R.string.assistant_page_add),
                             tint = Rite.SilverDim,
@@ -315,19 +316,6 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
 @Composable
 private fun CompanionBackdrop() {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xFF0B0C10),
-                            Rite.Ink,
-                            Rite.Void,
-                        )
-                    )
-                )
-        )
 
         val transition = rememberInfiniteTransition(label = "companion")
         val breath by transition.animateFloat(
@@ -461,7 +449,7 @@ private fun CompanionSearch(
                 .padding(horizontal = 2.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Search01,
                 contentDescription = null,
                 tint = Rite.SilverDim.copy(alpha = 0.6f),
@@ -497,7 +485,7 @@ private fun CompanionSearch(
             )
             if (value.isNotEmpty()) {
                 Spacer(Modifier.width(8.dp))
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Cancel01,
                     contentDescription = "清空",
                     tint = Rite.SilverDim.copy(alpha = 0.5f),
@@ -557,7 +545,6 @@ private fun CompanionTags(
                             if (selected) Rite.SilverBlueDeep.copy(alpha = 0.55f)
                             else Color.Transparent
                         )
-                        .riteEdgeLine(Rite.SilverLine.copy(alpha = if (selected) 0.50f else 0.16f))
                         .clickable {
                                 onUpdateSelectedTagIds(
                                 if (selected) selectedTagIds - tag.id else selectedTagIds + tag.id
@@ -693,7 +680,7 @@ private fun CompanionSlab(
             onClick = onShowActions,
             modifier = Modifier.size(34.dp),
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.MoreVertical,
                 contentDescription = stringResource(R.string.assistant_page_actions),
                 tint = Rite.SilverDim.copy(alpha = 0.6f),
@@ -931,7 +918,7 @@ private fun CompanionActionSheet(
                 tint = Rite.Silver,
                 onClick = { onCopy() },
                             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Copy01,
                     contentDescription = null,
                     tint = Rite.SilverDim,
@@ -947,7 +934,7 @@ private fun CompanionActionSheet(
                     tint = Rite.Error,
                     onClick = { showDeleteDialog = true },
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Delete01,
                         contentDescription = null,
                         tint = Rite.Error,

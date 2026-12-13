@@ -74,7 +74,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
@@ -146,6 +148,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 enum class ExpandState {
     Collapsed, Files,
@@ -626,7 +629,7 @@ fun ChatInput(
                                 onClick = {
                                     expandToggle(ExpandState.Files)
                                 }) {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = if (expand == ExpandState.Files) HugeIcons.Cancel01 else HugeIcons.Add01,
                                     contentDescription = stringResource(R.string.more_options)
                                 )
@@ -662,7 +665,7 @@ fun ChatInput(
                                             color = Rite.SilverBlue,
                                         )
                                     } else {
-                                        Icon(
+                                        RiteGlyph(
                                             imageVector = HugeIcons.Voice,
                                             contentDescription = "Voice",
                                             tint = Rite.SilverDim,
@@ -681,7 +684,6 @@ fun ChatInput(
                                     contentAlignment = Alignment.Center,
                                     modifier = Modifier
                                         .size(30.dp)
-                                        .clip(RoundedCornerShape(1.dp))
                                         .combinedClickable(
                                             enabled = loading || !state.isEmpty(),
                                             onClick = {
@@ -698,31 +700,32 @@ fun ChatInput(
                                         state.isEmpty() -> Rite.SilverDim.copy(alpha = 0.4f)
                                         else -> Rite.Silver
                                     }
-                                    val ringColor = when {
-                                        loading -> Rite.Error.copy(alpha = 0.9f)
-                                        state.isEmpty() -> Rite.Outline
-                                        else -> Rite.SilverLine.copy(alpha = 0.75f)
-                                    }
-                                    // 圆环 + 银箭头：跟输入框的银线是同一套语汇
-                                    Canvas(modifier = Modifier.fillMaxSize()) {
-                                        drawCircle(
-                                            color = ringColor,
-                                            radius = size.minDimension / 2f - 0.7.dp.toPx(),
-                                            style = androidx.compose.ui.graphics.drawscope.Stroke(
-                                                width = 0.9.dp.toPx()
+                                    // 不再画圆环——全站的圆只留给唱片、头像与通话光环。
+                                    // 这里是一枚压在纸上的蝴蝶结：有字时它自己亮起来。
+                                    Image(
+                                        painter = painterResource(R.drawable.home_bow),
+                                        contentDescription = null,
+                                        contentScale = ContentScale.Fit,
+                                        modifier = Modifier
+                                            .size(22.dp)
+                                            .alpha(
+                                                when {
+                                                    loading -> 0.55f
+                                                    state.isEmpty() -> 0.18f
+                                                    else -> 0.78f
+                                                }
                                             ),
-                                        )
-                                    }
+                                    )
                                     if (loading) {
                                         KeepScreenOn()
-                                        Icon(
+                                        RiteGlyph(
                                             imageVector = HugeIcons.Cancel01,
                                             contentDescription = stringResource(R.string.stop),
                                             tint = contentColor,
                                             modifier = Modifier.size(18.dp)
                                         )
                                     } else {
-                                        Icon(
+                                        RiteGlyph(
                                             imageVector = HugeIcons.ArrowUp02,
                                             contentDescription = stringResource(R.string.send),
                                             tint = contentColor,
@@ -888,7 +891,7 @@ private fun TextInputRow(
                         letterSpacing = 1.2.sp,
                     )
                     Spacer(Modifier.weight(1f))
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Cancel01,
                         contentDescription = stringResource(R.string.cancel_edit),
                         modifier = Modifier.clickable { state.clearInput() }
@@ -926,7 +929,7 @@ private fun TextInputRow(
                             ?: MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.width(8.dp))
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Cancel01,
                         contentDescription = "取消引用",
                         modifier = Modifier.clickable { state.clearQuote() }
@@ -1017,7 +1020,7 @@ private fun TextInputRow(
                         onClick = {
                             isFullScreen = !isFullScreen
                         }) {
-                        Icon(HugeIcons.FullScreen, null)
+                        RiteGlyph(HugeIcons.FullScreen, null)
                     }
                 }
             },
@@ -1046,7 +1049,7 @@ private fun QuickMessageButton(
         onClick = {
             expanded = !expanded
         }) {
-        Icon(HugeIcons.Zap, null)
+        RiteGlyph(HugeIcons.Zap, null)
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },

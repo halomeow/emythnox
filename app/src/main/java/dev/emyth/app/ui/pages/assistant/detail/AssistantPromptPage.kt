@@ -103,6 +103,7 @@ import kotlin.uuid.Uuid
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -264,7 +265,7 @@ private fun AssistantPromptContent(
                             },
                             enabled = assistant.messageTemplate != "{{ message }}",
                         ) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Refresh03,
                                 contentDescription = null,
                             )
@@ -443,7 +444,7 @@ private fun AssistantPromptContent(
                                     )
                                 }
                             ) {
-                                Icon(HugeIcons.Cancel01, null)
+                                RiteGlyph(HugeIcons.Cancel01, null)
                             }
                         }
                         OutlinedTextField(
@@ -483,7 +484,7 @@ private fun AssistantPromptContent(
                         )
                     )
                 }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(HugeIcons.Add01, null)
+                    RiteGlyph(HugeIcons.Add01, null)
                 }
             }
         }
@@ -538,7 +539,7 @@ private fun AssistantPromptContent(
                             )
                         )
                     }, modifier = Modifier.weight(1f)) {
-                        Icon(HugeIcons.Add01, null)
+                        RiteGlyph(HugeIcons.Add01, null)
                     }
                 }
             }
@@ -600,7 +601,7 @@ private fun AssistantRegexCard(
                         expanded = !expanded
                     }
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                         contentDescription = null
                     )
@@ -755,7 +756,7 @@ private fun AssistantRegexCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        Icon(HugeIcons.Delete01, null)
+                        RiteGlyph(HugeIcons.Delete01, null)
                         Text(stringResource(R.string.delete))
                     }
                 }

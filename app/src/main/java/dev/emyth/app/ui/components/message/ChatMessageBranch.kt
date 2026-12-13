@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -41,7 +42,7 @@ fun ChatMessageBranchSelector(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (node.messages.size > 1) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.ArrowLeft01,
                 contentDescription = "Prev",
                 modifier = Modifier
@@ -69,7 +70,7 @@ fun ChatMessageBranchSelector(
                 style = MaterialTheme.typography.bodySmall
             )
 
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.ArrowRight01,
                 contentDescription = "Next",
                 modifier = Modifier

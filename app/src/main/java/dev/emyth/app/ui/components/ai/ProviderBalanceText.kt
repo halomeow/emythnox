@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -74,7 +75,7 @@ fun ProviderBalanceText(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(
+        RiteGlyph(
             imageVector = HugeIcons.MoneyBag02,
             contentDescription = null,
             modifier = Modifier.size(style.fontSize.toDp()),

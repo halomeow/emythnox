@@ -49,7 +49,6 @@ fun ListSelectableItem(
                         if (checked) Rite.SilverBlueDeep else Color.Transparent,
                         RoundedCornerShape(1.dp)
                     )
-                    .riteEdgeLine(if (checked) Rite.SilverLine.copy(alpha = 0.85f) else Rite.Outline)
                     .clickable { onSelectChange(key) },
                 contentAlignment = Alignment.Center
             ) {

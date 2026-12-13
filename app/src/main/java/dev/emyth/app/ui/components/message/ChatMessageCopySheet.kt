@@ -45,6 +45,7 @@ import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun ChatMessageCopySheet(
@@ -79,7 +80,7 @@ fun ChatMessageCopySheet(
                         onDismissRequest()
                     }
                 ) {
-                    Icon(HugeIcons.Cancel01, null)
+                    RiteGlyph(HugeIcons.Cancel01, null)
                 }
 
                 Text(
@@ -91,7 +92,7 @@ fun ChatMessageCopySheet(
                     context.copyMessageToClipboard(message)
                     onDismissRequest()
                 }) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Copy01,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)

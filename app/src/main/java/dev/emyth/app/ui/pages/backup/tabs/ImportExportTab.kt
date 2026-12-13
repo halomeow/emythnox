@@ -54,6 +54,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun ImportExportTab(
@@ -246,7 +247,7 @@ fun ImportExportTab(
                         if (isExporting) {
                             CircularWavyProgressIndicator(modifier = Modifier.size(24.dp))
                         } else {
-                            Icon(HugeIcons.File01, null)
+                            RiteGlyph(HugeIcons.File01, null)
                         }
                     },
                 )
@@ -272,7 +273,7 @@ fun ImportExportTab(
                         if (isRestoring) {
                             CircularWavyProgressIndicator(modifier = Modifier.size(24.dp))
                         } else {
-                            Icon(HugeIcons.FileImport, null)
+                            RiteGlyph(HugeIcons.FileImport, null)
                         }
                     },
                 )
@@ -300,7 +301,7 @@ fun ImportExportTab(
                         if (isRestoring && importType == "chatbox") {
                             CircularWavyProgressIndicator(modifier = Modifier.size(24.dp))
                         } else {
-                            Icon(HugeIcons.FileImport, null)
+                            RiteGlyph(HugeIcons.FileImport, null)
                         }
                     },
                 )
@@ -318,7 +319,7 @@ fun ImportExportTab(
                         if (isRestoring && importType == "cherry") {
                             CircularWavyProgressIndicator(modifier = Modifier.size(24.dp))
                         } else {
-                            Icon(HugeIcons.FileImport, null)
+                            RiteGlyph(HugeIcons.FileImport, null)
                         }
                     },
                 )
@@ -337,7 +338,7 @@ fun ImportExportTab(
                         if (isRestoring && importType == "deepseek") {
                             CircularWavyProgressIndicator(modifier = Modifier.size(24.dp))
                         } else {
-                            Icon(HugeIcons.FileImport, null)
+                            RiteGlyph(HugeIcons.FileImport, null)
                         }
                     },
                 )

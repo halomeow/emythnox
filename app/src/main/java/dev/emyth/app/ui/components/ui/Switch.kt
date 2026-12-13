@@ -110,7 +110,6 @@ fun Switch(
             .size(width = dimensions.trackWidth, height = dimensions.trackHeight)
             .clip(SwitchShape)
             .background(currentTrackColor)
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (checked) 0.45f else 0.18f))
             .clickable(
                 enabled = enabled,
                 indication = null,

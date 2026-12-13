@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.voice
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -157,14 +158,14 @@ private fun VoiceFavoriteCard(
         }
 
         IconButton(shape = RoundedCornerShape(1.dp), onClick = onPlay) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Play,
                 contentDescription = "播放",
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
         IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Delete01,
                 contentDescription = "删除",
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),

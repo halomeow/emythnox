@@ -35,12 +35,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.PlusSign
 import org.koin.androidx.compose.koinViewModel
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.components.rite.EmptyMark
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 /**
  * 文件夹内插件列表页
@@ -92,11 +93,7 @@ fun PluginFolderPage(
                         overflow = TextOverflow.Ellipsis
                     )
                 },
-                navigationIcon = {
-                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
-                        Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
-                    }
-                },
+                navigationIcon = { BackButton(onClick = onNavigateBack) },
                 colors = CustomColors.topBarColors,
             )
         },
@@ -104,7 +101,7 @@ fun PluginFolderPage(
             ExtendedFloatingActionButton(
                 shape = RoundedCornerShape(1.dp),
                 onClick = { filePickerLauncher.launch("application/zip") },
-                icon = { Icon(HugeIcons.PlusSign, null) },
+                icon = { RiteGlyph(HugeIcons.PlusSign, null) },
                 text = { Text("导入插件") }
             )
         },

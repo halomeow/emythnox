@@ -51,6 +51,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.SolidKey
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -90,7 +91,7 @@ fun MiniAppEditPage(
                 actions = {
                     if (isEditing) {
                         IconButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteDialog = true }) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Delete01,
                                 contentDescription = "删除",
                                 tint = MaterialTheme.colorScheme.error,
@@ -119,7 +120,7 @@ fun MiniAppEditPage(
                 placeholder = { Text("例如：每日一言") },
                 singleLine = true,
                 leadingIcon = {
-                    Icon(HugeIcons.Rocket01, contentDescription = null)
+                    RiteGlyph(HugeIcons.Rocket01, contentDescription = null)
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                 colors = RiteCtl.outlined(),

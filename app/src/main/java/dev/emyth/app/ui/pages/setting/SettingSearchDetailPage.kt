@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import androidx.compose.ui.graphics.Color
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Play
 import me.rerere.hugeicons.stroke.Delete01
@@ -75,6 +76,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 
@@ -124,7 +126,7 @@ fun SettingSearchDetailPage(
                                 nav.popBackStack()
                             }
                         ) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Delete01,
                                 contentDescription = stringResource(R.string.delete)
                             )
@@ -307,7 +309,7 @@ private fun SearchTestSection(
                             strokeWidth = 2.dp
                         )
                     } else {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Play,
                             contentDescription = stringResource(R.string.setting_page_search_test_run)
                         )
@@ -327,7 +329,7 @@ private fun SearchTestSection(
                     searchResult.items.forEachIndexed { index, item ->
                         RiteCard(
                             colors = CardDefaults.cardColors(
-                                containerColor = Rite.Ink
+                                containerColor = Color.Transparent
                             )
                         ) {
                             Column(

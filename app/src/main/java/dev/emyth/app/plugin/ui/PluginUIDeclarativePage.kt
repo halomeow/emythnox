@@ -82,7 +82,6 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Delete02
 import me.rerere.hugeicons.stroke.Search01
 import dev.emyth.app.plugin.data.PluginDataStore
@@ -98,12 +97,14 @@ import java.util.Base64
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.components.rite.GhostKey
 import dev.emyth.app.ui.components.rite.GhostKeyContent
@@ -140,11 +141,7 @@ fun PluginUIDeclarativePage(
                             letterSpacing = 2.5.sp,
                         )
                     },
-                    navigationIcon = {
-                        IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
-                            Icon(HugeIcons.ArrowLeft01, contentDescription = "Back")
-                        }
-                    },
+                    navigationIcon = { BackButton(onClick = onNavigateBack) },
                     colors = CustomColors.topBarColors,
                 )
             }
@@ -407,11 +404,7 @@ fun PluginUIDeclarativePage(
                         letterSpacing = 2.5.sp,
                     )
                 },
-                navigationIcon = {
-                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
-                        Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
-                    }
-                },
+                navigationIcon = { BackButton(onClick = onNavigateBack) },
                 colors = CustomColors.topBarColors,
             )
         }
@@ -632,7 +625,7 @@ private fun RenderSearchBar(component: PluginUIComponent, searchQuery: String, o
         onValueChange = onSearchChange,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         placeholder = { Text(placeholder) },
-        leadingIcon = { Icon(HugeIcons.Search01, contentDescription = null) },
+        leadingIcon = { RiteGlyph(HugeIcons.Search01, contentDescription = null) },
         singleLine = true,
         shape = RoundedCornerShape(1.dp),
         colors = RiteCtl.outlined(),
@@ -772,7 +765,7 @@ private fun CardGridItem(
                     onClick = { onDelete(key) },
                     modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(28.dp).clip(RoundedCornerShape(1.dp)).background(Rite.ErrorWash)
                 ) {
-                    Icon(HugeIcons.Delete02, contentDescription = "删除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
+                    RiteGlyph(HugeIcons.Delete02, contentDescription = "删除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
                 }
             }
         }
@@ -830,7 +823,7 @@ private fun RenderCardList(
                                 mapOf(deleteKeyField to key, "name" to (item["name"]?.jsonPrimitive?.contentOrNull ?: key))
                             )
                         }) {
-                            Icon(HugeIcons.Delete02, contentDescription = "删除", tint = MaterialTheme.colorScheme.error)
+                            RiteGlyph(HugeIcons.Delete02, contentDescription = "删除", tint = MaterialTheme.colorScheme.error)
                         }
                     }
                 }

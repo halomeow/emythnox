@@ -144,7 +144,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                 ) {
                     PresetThemes.forEach { preset ->
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clickable { vm.updateSettings(settings.copy(themeId = preset.id)) }) {
-                            Box(modifier = Modifier.size(30.dp).clip(RoundedCornerShape(1.dp)).background(preset.standardLight.primary).then(if (settings.themeId == preset.id) Modifier.riteEdgeLine(MaterialTheme.colorScheme.primary) else Modifier.riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)))
+                            Box(modifier = Modifier.size(30.dp).clip(RoundedCornerShape(1.dp)).background(preset.standardLight.primary).then(if (settings.themeId == preset.id) Modifier else Modifier))
                             Spacer(Modifier.height(4.dp))
                             Text(text = preset.id, style = MaterialTheme.typography.labelSmall, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                         }
@@ -169,9 +169,9 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                                 val lightScheme = remember(custom.id, custom.primaryColorArgb, custom.secondaryColorArgb, custom.tertiaryColorArgb) { custom.generateColorScheme(dark = false) }
                                 Row(modifier = Modifier.fillMaxWidth().clickable { vm.updateSettings(settings.copy(themeId = custom.id)) }.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Box {
-                                        Box(Modifier.offset(x = 0.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.primary).riteEdgeLine(Rite.SilverLine.copy(alpha = 0.4f)))
-                                        Box(Modifier.offset(x = 10.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.secondary).riteEdgeLine(Rite.SilverLine.copy(alpha = 0.4f)))
-                                        Box(Modifier.offset(x = 20.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.tertiary).riteEdgeLine(Rite.SilverLine.copy(alpha = 0.4f)))
+                                        Box(Modifier.offset(x = 0.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.primary))
+                                        Box(Modifier.offset(x = 10.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.secondary))
+                                        Box(Modifier.offset(x = 20.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.tertiary))
                                     }
                                     Spacer(Modifier.width(44.dp))
                                     Text(custom.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
@@ -232,14 +232,14 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     }
                     Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically,) {
                         Text("二级色", Modifier.weight(1f))
-                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.secondaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).riteEdgeLine(MaterialTheme.colorScheme.outline).clickable { showSecondaryPicker = true })
+                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.secondaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).clickable { showSecondaryPicker = true })
                         if (theme.secondaryColorArgb != null) {
                             GhostKey(text = "重置", onClick = { editingTheme = theme.copy(secondaryColorArgb = null) })
                         }
                     }
                     Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically,) {
                         Text("三级色", Modifier.weight(1f))
-                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.tertiaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).riteEdgeLine(MaterialTheme.colorScheme.outline).clickable { showTertiaryPicker = true })
+                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.tertiaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).clickable { showTertiaryPicker = true })
                         if (theme.tertiaryColorArgb != null) {
                             GhostKey(text = "重置", onClick = { editingTheme = theme.copy(tertiaryColorArgb = null) })
                         }

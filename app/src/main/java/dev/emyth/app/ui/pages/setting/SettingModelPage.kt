@@ -76,6 +76,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -163,7 +164,7 @@ private fun DefaultTranslationModelSetting(
             Text(stringResource(R.string.setting_model_page_translate_model_desc))
         },
         icon = {
-            Icon(HugeIcons.Earth, null)
+            RiteGlyph(HugeIcons.Earth, null)
         },
         actions = {
             Box(modifier = Modifier.weight(1f)) {
@@ -188,7 +189,7 @@ private fun DefaultTranslationModelSetting(
                 },
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(HugeIcons.Tools, null)
+                RiteGlyph(HugeIcons.Tools, null)
             }
         }
     )
@@ -278,7 +279,7 @@ private fun DefaultSuggestionModelSetting(
             Text(stringResource(R.string.setting_model_page_suggestion_model_desc))
         },
         icon = {
-            Icon(HugeIcons.MessageMultiple01, null)
+            RiteGlyph(HugeIcons.MessageMultiple01, null)
         },
         actions = {
             Box(modifier = Modifier.weight(1f)) {
@@ -304,7 +305,7 @@ private fun DefaultSuggestionModelSetting(
                 },
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(HugeIcons.Tools, null)
+                RiteGlyph(HugeIcons.Tools, null)
             }
         }
     )
@@ -380,7 +381,7 @@ private fun DefaultTitleModelSetting(
             Text(stringResource(R.string.setting_model_page_title_model_desc))
         },
         icon = {
-            Icon(HugeIcons.Notebook01, null)
+            RiteGlyph(HugeIcons.Notebook01, null)
         },
         actions = {
             Box(modifier = Modifier.weight(1f)) {
@@ -406,7 +407,7 @@ private fun DefaultTitleModelSetting(
                 },
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(HugeIcons.Tools, null)
+                RiteGlyph(HugeIcons.Tools, null)
             }
         }
     )
@@ -469,7 +470,7 @@ private fun DefaultChatModelSetting(
 ) {
     ModelFeatureCard(
         icon = {
-            Icon(HugeIcons.Message01, null)
+            RiteGlyph(HugeIcons.Message01, null)
         },
         title = {
             Text(
@@ -524,7 +525,7 @@ private fun DefaultOcrModelSetting(
             Text(stringResource(R.string.setting_model_page_ocr_model_desc))
         },
         icon = {
-            Icon(HugeIcons.View, null)
+            RiteGlyph(HugeIcons.View, null)
         },
         actions = {
             Box(modifier = Modifier.weight(1f)) {
@@ -549,7 +550,7 @@ private fun DefaultOcrModelSetting(
                 },
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(HugeIcons.Tools, null)
+                RiteGlyph(HugeIcons.Tools, null)
             }
         }
     )
@@ -626,7 +627,7 @@ private fun DefaultCompressModelSetting(
             Text(stringResource(R.string.setting_model_page_compress_model_desc))
         },
         icon = {
-            Icon(HugeIcons.FileZip, null)
+            RiteGlyph(HugeIcons.FileZip, null)
         },
         actions = {
             Box(modifier = Modifier.weight(1f)) {
@@ -651,7 +652,7 @@ private fun DefaultCompressModelSetting(
                 },
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(HugeIcons.Tools, null)
+                RiteGlyph(HugeIcons.Tools, null)
             }
         }
     )

@@ -60,7 +60,6 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import me.rerere.ai.provider.ModelType
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.ArrowRight01
 import me.rerere.hugeicons.stroke.CheckmarkCircle01
 import me.rerere.hugeicons.stroke.Database02
@@ -77,8 +76,10 @@ import kotlin.uuid.Uuid
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKeyContent
@@ -132,14 +133,7 @@ fun PluginDetailPage(
                         letterSpacing = 2.5.sp,
                     )
                 },
-                navigationIcon = {
-                    IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
-                        Icon(
-                            imageVector = HugeIcons.ArrowLeft01,
-                            contentDescription = "返回"
-                        )
-                    }
-                },
+                navigationIcon = { BackButton(onClick = onNavigateBack) },
                 colors = CustomColors.topBarColors,
             )
         }
@@ -227,7 +221,7 @@ fun PluginDetailPage(
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 SolidKeyContent(onClick = { viewModel.updatePluginConfig(pluginId, configValues) }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(imageVector = HugeIcons.CheckmarkCircle01, contentDescription = null)
+                    RiteGlyph(imageVector = HugeIcons.CheckmarkCircle01, contentDescription = null)
                     Spacer(modifier = Modifier.size(8.dp))
                     Text("保存配置")
                 }
@@ -267,7 +261,7 @@ private fun FolderSelector(
             label = { Text("所属文件夹") },
             supportingText = { Text("点击选择文件夹，移动插件到其他分组") },
             leadingIcon = {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Folder01,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
@@ -275,7 +269,7 @@ private fun FolderSelector(
             },
             trailingIcon = {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { expanded = !expanded }) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.ArrowRight01,
                         contentDescription = null
                     )
@@ -361,13 +355,13 @@ private fun CustomPageEntry(
     onClick: () -> Unit
 ) {
     SolidKeyContent(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
-        Icon(HugeIcons.Database02, contentDescription = null)
+        RiteGlyph(HugeIcons.Database02, contentDescription = null)
         Spacer(modifier = Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(label, style = MaterialTheme.typography.bodyLarge)
             Text(description, style = MaterialTheme.typography.bodySmall)
         }
-        Icon(HugeIcons.ArrowRight01, contentDescription = "进入")
+        RiteGlyph(HugeIcons.ArrowRight01, contentDescription = "进入")
     }
 }
 

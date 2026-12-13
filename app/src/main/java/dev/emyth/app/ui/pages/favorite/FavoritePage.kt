@@ -117,7 +117,7 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
     val undoText = stringResource(R.string.history_page_undo)
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 navigationIcon = { BackButton() },
@@ -225,11 +225,7 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
 @Composable
 private fun CabinetBackdrop() {
     Box(Modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Brush.verticalGradient(listOf(Color(0xFF0B0B0C), Rite.Void, Color(0xFF070708))))
-        )
+
         Image(
             painter = painterResource(R.drawable.rite_texture_dark),
             contentDescription = null,
@@ -341,7 +337,7 @@ private fun SwipeableSeal(
                     .fillMaxSize()
                     .clip(SealShape)
                     .background(Rite.ErrorWash.copy(alpha = 0.9f))
-                    .riteEdgeLine(Rite.Error.copy(alpha = 0.30f)),
+                    ,
                 contentAlignment = Alignment.CenterEnd,
             ) {
                 Row(

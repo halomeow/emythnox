@@ -6,12 +6,9 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tick01
-import me.rerere.hugeicons.stroke.ArrowDown01
-import me.rerere.hugeicons.stroke.ArrowUp01
-import me.rerere.hugeicons.stroke.ArrowDownDouble
-import me.rerere.hugeicons.stroke.ArrowUpDouble
 import me.rerere.hugeicons.stroke.CursorPointer01
 import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.Cancel01
@@ -85,11 +82,9 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.fastCoerceAtLeast
 import androidx.compose.ui.zIndex
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.rerere.ai.core.MessageRole
@@ -251,7 +246,6 @@ private fun ChatListNormal(
 ) {
     val scope = rememberCoroutineScope()
     val loadingState by rememberUpdatedState(loading)
-    var isRecentScroll by remember { mutableStateOf(false) }
     val conversationUpdated by rememberUpdatedState(conversation)
     val density = LocalDensity.current
     val activity = LocalContext.current as? dev.emyth.app.RouteActivity
@@ -317,18 +311,6 @@ private fun ChatListNormal(
                         }
                     }
                 }
-            }
-        }
-
-        // 判断最近是否滚动
-        LaunchedEffect(state.isScrollInProgress) {
-            if (state.isScrollInProgress) {
-                isRecentScroll = true
-                delay(1500)
-                isRecentScroll = false
-            } else {
-                delay(1500)
-                isRecentScroll = false
             }
         }
 
@@ -502,7 +484,7 @@ private fun ChatListNormal(
                                 selectedItems.clear()
                             }
                         ) {
-                            Icon(HugeIcons.Cancel01, null)
+                            RiteGlyph(HugeIcons.Cancel01, null)
                         }
                     }
                     Tooltip(
@@ -520,7 +502,7 @@ private fun ChatListNormal(
                                 }
                             }
                         ) {
-                            Icon(HugeIcons.CursorPointer01, null)
+                            RiteGlyph(HugeIcons.CursorPointer01, null)
                         }
                     }
                     Tooltip(
@@ -538,7 +520,7 @@ private fun ChatListNormal(
                                 }
                             }
                         ) {
-                            Icon(HugeIcons.Tick01, null)
+                            RiteGlyph(HugeIcons.Tick01, null)
                         }
                     }
                 }
@@ -571,14 +553,6 @@ private fun ChatListNormal(
                         ),
                 )
             }
-
-            // 消息快速跳转
-            MessageJumper(
-                show = isRecentScroll && !state.isScrollInProgress && settings.displaySetting.showMessageJumper && !captureProgress,
-                onLeft = settings.displaySetting.messageJumperOnLeft,
-                scope = scope,
-                state = state
-            )
 
             // Suggestion
             if (conversation.chatSuggestions.isNotEmpty() && !captureProgress) {
@@ -660,7 +634,7 @@ private fun buildHighlightedText(
 /**
  * 极速滚动条（会话页专用）。
  *
- * 贴着屏幕右缘的一条 1dp 银灰虚线轨道，滑块是一枚小蝴蝶。
+ * 贴着屏幕右缘的一条渐隐细银线，滑块是一枚蝴蝶结。
  * 拖动滑块按手指在轨道上的绝对高度换算目标项，直接 scrollToItem，长会话一路拽到底；
  * 不拖的时候滑块跟着列表走，并且淡到几乎看不见。
  */
@@ -721,34 +695,36 @@ private fun FastScroller(
     ) {
         val trackHeight = maxHeight
 
-        // 轨道：银灰虚线
+        // 轨道：一条通体渐隐的细银线，不做虚线——虚线读起来像脚手架
         Canvas(modifier = Modifier.fillMaxSize()) {
             val x = size.width - 9.dp.toPx()
-            val dash = 3.dp.toPx()
-            val gap = 4.dp.toPx()
-            val top = 8.dp.toPx()
-            val bottom = size.height - 8.dp.toPx()
-            var y = top
-            while (y < bottom) {
-                drawLine(
-                    color = Color(0xFFCBD3E2).copy(alpha = 0.14f),
-                    start = Offset(x, y),
-                    end = Offset(x, (y + dash).coerceAtMost(bottom)),
-                    strokeWidth = 1.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-                y += dash + gap
-            }
+            val top = 10.dp.toPx()
+            val bottom = size.height - 10.dp.toPx()
+            val line = Brush.verticalGradient(
+                listOf(
+                    Color.Transparent,
+                    Rite.SilverLine.copy(alpha = if (dragging) 0.30f else 0.13f),
+                    Rite.SilverLine.copy(alpha = if (dragging) 0.30f else 0.13f),
+                    Color.Transparent,
+                ),
+            )
+            drawLine(
+                brush = line,
+                start = Offset(x, top),
+                end = Offset(x, bottom),
+                strokeWidth = 0.7.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
         }
 
-        // 滑块：小蝴蝶
+        // 滑块：一枚系在丝线上的蝴蝶结
         Image(
-            painter = painterResource(R.drawable.home_moth),
+            painter = painterResource(R.drawable.home_bow),
             contentDescription = "快速滚动",
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .size(12.dp)
+                .size(13.dp)
                 .graphicsLayer {
                     translationX = (-3).dp.toPx()
                     translationY = (trackHeight.toPx() - 12.dp.toPx()) * ratio
@@ -797,7 +773,7 @@ private fun ChatListPreview(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             placeholder = { Text(stringResource(R.string.history_page_search)) },
             leadingIcon = {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Search01,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp)
@@ -806,7 +782,7 @@ private fun ChatListPreview(
             trailingIcon = {
                 if (searchQuery.isNotEmpty()) {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { searchQuery = "" }) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Cancel01,
                             contentDescription = "Clear",
                             modifier = Modifier.size(20.dp)
@@ -924,80 +900,3 @@ private fun ChatSuggestionsRow(
     }
 }
 
-@Composable
-private fun BoxScope.MessageJumper(
-    show: Boolean,
-    onLeft: Boolean,
-    scope: CoroutineScope,
-    state: LazyListState
-) {
-    AnimatedVisibility(
-        visible = show,
-        modifier = Modifier.align(if (onLeft) Alignment.CenterStart else Alignment.CenterEnd),
-        enter = slideInHorizontally(
-            initialOffsetX = { if (onLeft) -it * 2 else it * 2 },
-        ),
-        exit = slideOutHorizontally(
-            targetOffsetX = { if (onLeft) -it * 2 else it * 2 },
-        )
-    ) {
-        // 一根竖银轴，四枚箭头挂在上面。按下只提亮，不给圆底也不给浮起。
-        Box(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(
-                Modifier
-                    .width(1.dp)
-                    .fillMaxHeight()
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                Color.Transparent,
-                                Rite.SilverLine.copy(alpha = 0.22f),
-                                Rite.SilverLine.copy(alpha = 0.22f),
-                                Color.Transparent,
-                            )
-                        )
-                    )
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
-                JumperGlyph(HugeIcons.ArrowUpDouble) {
-                    scope.launch { state.scrollToItem(0) }
-                }
-                JumperGlyph(HugeIcons.ArrowUp01) {
-                    scope.launch {
-                        state.animateScrollToItem(
-                            (state.firstVisibleItemIndex - 1).fastCoerceAtLeast(0)
-                )
-            }
-                    }
-                JumperGlyph(HugeIcons.ArrowDown01) {
-                    scope.launch { state.animateScrollToItem(state.firstVisibleItemIndex + 1) }
-            }
-                JumperGlyph(HugeIcons.ArrowDownDouble) {
-                    scope.launch { state.scrollToItem(state.layoutInfo.totalItemsCount - 1) }
-            }
-        }
-    }
-}
-}
-
-@Composable
-private fun JumperGlyph(icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .size(28.dp)
-            .clip(RoundedCornerShape(1.dp))
-            .background(Rite.Void.copy(alpha = 0.72f))
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = Rite.SilverDim.copy(alpha = 0.78f),
-            modifier = Modifier.size(15.dp),
-        )
-    }
-}

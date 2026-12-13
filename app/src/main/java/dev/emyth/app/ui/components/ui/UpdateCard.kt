@@ -38,6 +38,7 @@ import androidx.compose.ui.util.fastForEach
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dokar.sonner.ToastType
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Download01
@@ -153,7 +154,7 @@ fun UpdateCard(vm: ChatVM) {
                             .clickable { dismissed = true },
                         contentAlignment = Alignment.Center,
                     ) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Cancel01,
                                 contentDescription = stringResource(R.string.update_card_close),
                             tint = Rite.SilverDim.copy(alpha = 0.6f),
@@ -245,7 +246,6 @@ fun UpdateCard(vm: ChatVM) {
                                 .fillMaxWidth()
                                 .clip(SlabShape)
                                 .background(Rite.Slate.copy(alpha = 0.7f))
-                                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
                                 .clickable { downloadHandler(downloadItem) }
                                 .padding(start = 0.dp, end = 13.dp, top = 11.dp, bottom = 11.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -265,7 +265,7 @@ fun UpdateCard(vm: ChatVM) {
                                     )
                             )
                             Spacer(Modifier.width(12.dp))
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Download01,
                                 contentDescription = null,
                                 tint = Rite.SilverBlue.copy(alpha = 0.8f),

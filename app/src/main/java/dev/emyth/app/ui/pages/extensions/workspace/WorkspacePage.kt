@@ -46,6 +46,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Delete01
@@ -140,7 +141,7 @@ fun WorkspacePage() {
     var deleteTarget by remember { mutableStateOf<WorkspaceEntity?>(null) }
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -205,12 +206,11 @@ fun WorkspacePage() {
                         Box(
                             modifier = Modifier
                                 .clip(SlabShape)
-                                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.30f))
                                 .clickable { showAddDialog = true }
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
+                        RiteGlyph(
                                     imageVector = HugeIcons.Add01,
                             contentDescription = null,
                                     tint = Rite.SilverDim.copy(alpha = 0.85f),
@@ -286,19 +286,6 @@ fun WorkspacePage() {
 @Composable
 private fun AtelierBackdrop() {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xFF0C0D11),
-                            Rite.Void,
-                            Color(0xFF07080A),
-                        )
-                    )
-                )
-        )
 
         val transition = rememberInfiniteTransition(label = "atelier")
         val breath by transition.animateFloat(
@@ -460,7 +447,7 @@ private fun AtelierSlab(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = atelier.icon,
                 contentDescription = atelier.label,
                 tint = Rite.SilverBlue.copy(alpha = 0.85f),
@@ -532,7 +519,7 @@ private fun WorkspaceSlab(
                 )
         )
         Spacer(Modifier.width(12.dp))
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Folder01,
                 contentDescription = null,
             tint = Rite.SilverDim.copy(alpha = 0.75f),
@@ -561,7 +548,7 @@ private fun WorkspaceSlab(
             }
             Box {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.MoreVertical,
                         contentDescription = null,
                     tint = Rite.SilverDim.copy(alpha = 0.6f),
@@ -582,7 +569,7 @@ private fun WorkspaceSlab(
                         )
                     },
                         leadingIcon = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Delete01,
                                 contentDescription = null,
                             tint = Rite.Error,

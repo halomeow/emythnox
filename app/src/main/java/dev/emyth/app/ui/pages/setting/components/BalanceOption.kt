@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.setting.components
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowUp01
@@ -72,12 +73,12 @@ fun SettingProviderBalanceOption(
                 }
             ) {
                 if (expand) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.ArrowUp01,
                         contentDescription = null,
                     )
                 } else {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.ArrowDown01,
                         contentDescription = null,
                     )
@@ -121,7 +122,7 @@ fun SettingProviderBalanceOption(
                         }
                     }
                 ) {
-                    Icon(HugeIcons.Refresh03, null)
+                    RiteGlyph(HugeIcons.Refresh03, null)
                 }
             }
         }

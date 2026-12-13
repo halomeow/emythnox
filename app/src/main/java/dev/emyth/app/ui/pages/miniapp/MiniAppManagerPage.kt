@@ -62,6 +62,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteFabKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.shape.RoundedCornerShape
 
@@ -98,8 +100,8 @@ fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
                 horizontalAlignment = Alignment.End,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                SmallFloatingActionButton(
-                    shape = RoundedCornerShape(1.dp),
+                RiteFabKey(
+                    imageVector = HugeIcons.Puzzle,
                     onClick = {
                         zipPicker.launch(
                             arrayOf(
@@ -109,18 +111,17 @@ fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
                                 "*/*"
                             )
                         )
-                    }
-                ) {
-                    Icon(HugeIcons.Puzzle, contentDescription = "导入本地小应用")
-                }
-                FloatingActionButton(
-                    shape = RoundedCornerShape(1.dp),
+                    },
+                    label = "装　盒",
+                    small = true,
+                )
+                RiteFabKey(
+                    imageVector = HugeIcons.Add01,
                     onClick = {
                         navController.navigate(Screen.MiniAppEdit(id = null))
-                    }
-                ) {
-                    Icon(HugeIcons.Add01, contentDescription = null)
-                }
+                    },
+                    label = "新　造",
+                )
             }
         },
         modifier = Modifier,
@@ -140,7 +141,7 @@ fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.AppStore,
                             contentDescription = null,
                             modifier = Modifier.size(48.dp),
@@ -202,7 +203,7 @@ private fun MiniAppCard(
                 .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Rocket01,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
@@ -230,7 +231,7 @@ private fun MiniAppCard(
             }
             Box {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { menuExpanded = true }) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.MoreVertical,
                         contentDescription = "更多操作",
                     )
@@ -242,7 +243,7 @@ private fun MiniAppCard(
                     DropdownMenuItem(
                         text = { Text("编辑") },
                         leadingIcon = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Edit01,
                                 contentDescription = null,
                             )
@@ -255,7 +256,7 @@ private fun MiniAppCard(
                     DropdownMenuItem(
                         text = { Text("删除", color = MaterialTheme.colorScheme.error) },
                         leadingIcon = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.Delete01,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,

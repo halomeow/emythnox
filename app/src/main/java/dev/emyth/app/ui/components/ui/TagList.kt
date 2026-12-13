@@ -46,6 +46,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun TagsInput(
@@ -70,7 +71,7 @@ fun TagsInput(
             InputChip(shape = RoundedCornerShape(1.dp), onClick = {}, label = {
                 Text(tag.name)
             }, selected = false, trailingIcon = {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Cancel01,
                     contentDescription = null,
                     modifier = Modifier
@@ -92,7 +93,7 @@ fun TagsInput(
             modifier = Modifier
                 .clip(RoundedCornerShape(1.dp))
                 .clickable { showAddDialog = true }) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Add01,
                 contentDescription = stringResource(R.string.add),
                 modifier = Modifier

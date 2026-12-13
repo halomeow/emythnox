@@ -58,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.util.Log
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -177,7 +178,6 @@ fun HighlightCodeBlock(
 
     Column(
         modifier = modifier
-            .riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)
             .clip(MaterialTheme.shapes.large)
             .background(MaterialTheme.colorScheme.surfaceContainer),
     ) {
@@ -298,7 +298,7 @@ fun HighlightCodeBlock(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = if (isExpanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
@@ -469,7 +469,7 @@ private fun HighlightCodeActions(
                 )
             }
 
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Download04,
                 contentDescription = stringResource(id = R.string.chat_page_save),
                 tint = iconTint,
@@ -526,7 +526,7 @@ private fun HighlightCodeActions(
                     .size(iconSize)
             )
 
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Copy01,
                 contentDescription = stringResource(id = R.string.code_block_copy),
                 tint = iconTint,
@@ -543,7 +543,7 @@ private fun HighlightCodeActions(
 
             val resolvedLanguage = resolveHighlightLanguage(language)
             if (canInlinePreview) {
-                Icon(
+                RiteGlyph(
                     imageVector = if (previewMode) HugeIcons.Code else HugeIcons.View,
                     contentDescription = if (previewMode) "Code" else stringResource(id = R.string.code_block_preview),
                     tint = iconTint,
@@ -558,7 +558,7 @@ private fun HighlightCodeActions(
             }
 
             if (completeCodeBlock && resolvedLanguage in PREVIEWABLE_LANGUAGES) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Eye,
                     contentDescription = stringResource(id = R.string.code_block_preview),
                     tint = iconTint,

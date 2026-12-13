@@ -69,6 +69,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
@@ -402,7 +403,7 @@ private fun ThemePackList(
         supportingContent = { Text("只使用预设主题 / 自定义主题") },
         trailingContent = {
             if (selectedId == null) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Tick01,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary
@@ -437,7 +438,7 @@ private fun ThemePackList(
             trailingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (selectedId == pack.id) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Tick01,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
@@ -445,7 +446,7 @@ private fun ThemePackList(
                     }
                     if (!pack.isBuiltin) {
                         IconButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = pack }) {
-                            Icon(imageVector = HugeIcons.Delete01, contentDescription = "删除主题包")
+                            RiteGlyph(imageVector = HugeIcons.Delete01, contentDescription = "删除主题包")
                         }
                     }
                 }

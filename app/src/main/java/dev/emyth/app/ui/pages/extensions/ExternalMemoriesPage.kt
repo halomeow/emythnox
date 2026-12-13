@@ -65,6 +65,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteFabKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -95,9 +97,11 @@ fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showAddDialog = true }) {
-                Icon(HugeIcons.Add01, contentDescription = null)
-            }
+            RiteFabKey(
+                imageVector = HugeIcons.Add01,
+                onClick = { showAddDialog = true },
+                label = "记　下",
+            )
         },
         modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor,
@@ -239,7 +243,7 @@ private fun ExternalMemoryItem(
 
             Box {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { expanded = true }) {
-                    Icon(HugeIcons.MoreVertical, contentDescription = null)
+                    RiteGlyph(HugeIcons.MoreVertical, contentDescription = null)
                 }
                 DropdownMenu(
                     expanded = expanded,
@@ -247,7 +251,7 @@ private fun ExternalMemoryItem(
                 ) {
                     DropdownMenuItem(
                         text = { Text("编辑") },
-                        leadingIcon = { Icon(HugeIcons.Edit01, null) },
+                        leadingIcon = { RiteGlyph(HugeIcons.Edit01, null) },
                         onClick = {
                             expanded = false
                             onEdit()
@@ -255,7 +259,7 @@ private fun ExternalMemoryItem(
                     )
                     DropdownMenuItem(
                         text = { Text("删除") },
-                        leadingIcon = { Icon(HugeIcons.Delete01, null) },
+                        leadingIcon = { RiteGlyph(HugeIcons.Delete01, null) },
                         onClick = {
                             expanded = false
                             onDelete()

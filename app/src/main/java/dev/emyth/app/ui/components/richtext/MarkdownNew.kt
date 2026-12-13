@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.richtext
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -473,7 +474,7 @@ private fun HtmlListItem(
                             contentAlignment = Alignment.Center,
                         ) {
                             if (isChecked) {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.Tick01,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,

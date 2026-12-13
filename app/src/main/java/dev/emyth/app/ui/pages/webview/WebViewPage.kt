@@ -47,6 +47,7 @@ import dev.emyth.app.ui.theme.JetbrainsMono
 import dev.emyth.app.utils.base64Decode
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
@@ -102,7 +103,7 @@ fun WebViewPage(url: String, content: String) {
                 },
                 actions = {
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { state.reload() }) {
-                        Icon(HugeIcons.Refresh01, contentDescription = "Refresh")
+                        RiteGlyph(HugeIcons.Refresh01, contentDescription = "Refresh")
                     }
 
                     IconButton(
@@ -110,7 +111,7 @@ fun WebViewPage(url: String, content: String) {
                         onClick = { state.goForward() },
                         enabled = state.canGoForward
                     ) {
-                        Icon(HugeIcons.ArrowRight01, contentDescription = "Forward")
+                        RiteGlyph(HugeIcons.ArrowRight01, contentDescription = "Forward")
                     }
 
                     val urlHandler = LocalUriHandler.current
@@ -118,7 +119,7 @@ fun WebViewPage(url: String, content: String) {
                         shape = RoundedCornerShape(1.dp),
                         onClick = { showDropdown = true }
                     ) {
-                        Icon(HugeIcons.MoreVertical, contentDescription = "More options")
+                        RiteGlyph(HugeIcons.MoreVertical, contentDescription = "More options")
 
                         DropdownMenu(
                             expanded = showDropdown,
@@ -126,7 +127,7 @@ fun WebViewPage(url: String, content: String) {
                         ) {
                             DropdownMenuItem(
                                 text = { Text("Open in Browser") },
-                                leadingIcon = { Icon(HugeIcons.Earth, contentDescription = null) },
+                                leadingIcon = { RiteGlyph(HugeIcons.Earth, contentDescription = null) },
                                 onClick = {
                                     showDropdown = false
                                     state.currentUrl?.let { url ->
@@ -138,7 +139,7 @@ fun WebViewPage(url: String, content: String) {
                             )
                             DropdownMenuItem(
                                 text = { Text("Console Logs") },
-                                leadingIcon = { Icon(HugeIcons.Bug01, contentDescription = null) },
+                                leadingIcon = { RiteGlyph(HugeIcons.Bug01, contentDescription = null) },
                                 onClick = {
                                     showDropdown = false
                                     showConsoleSheet = true

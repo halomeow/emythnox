@@ -76,6 +76,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -110,7 +111,7 @@ fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
                         shape = RoundedCornerShape(1.dp),
                         onClick = { showAddDialog = true }
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Add01,
                             contentDescription = stringResource(R.string.setting_page_search_add_provider)
                         )
@@ -327,7 +328,7 @@ private fun SearchProviderCard(
             }
 
             IconButton(shape = RoundedCornerShape(1.dp), onClick = { showMenu = true }) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.MoreVertical,
                     contentDescription = null
                 )
@@ -342,7 +343,7 @@ private fun SearchProviderCard(
                             onEdit()
                         },
                         leadingIcon = {
-                            Icon(HugeIcons.PencilEdit01, contentDescription = null)
+                            RiteGlyph(HugeIcons.PencilEdit01, contentDescription = null)
                         }
                     )
                     DropdownMenuItem(
@@ -352,7 +353,7 @@ private fun SearchProviderCard(
                             onDelete()
                         },
                         leadingIcon = {
-                            Icon(HugeIcons.Delete01, contentDescription = null)
+                            RiteGlyph(HugeIcons.Delete01, contentDescription = null)
                         },
                         enabled = canDelete
                     )

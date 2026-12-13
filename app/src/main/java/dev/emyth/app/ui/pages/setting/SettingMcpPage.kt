@@ -115,6 +115,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -171,7 +172,7 @@ fun SettingMcpPage(vm: SettingVM = koinViewModel()) {
                             showImportDialog = true
                         }
                     ) {
-                        Icon(HugeIcons.FileImport, null)
+                        RiteGlyph(HugeIcons.FileImport, null)
                     }
                     IconButton(
                         shape = RoundedCornerShape(1.dp),
@@ -179,7 +180,7 @@ fun SettingMcpPage(vm: SettingVM = koinViewModel()) {
                             creationState.open(McpServerConfig.StreamableHTTPServer())
                         }
                     ) {
-                        Icon(HugeIcons.Add01, null)
+                        RiteGlyph(HugeIcons.Add01, null)
                     }
                 },
                 colors = CustomColors.topBarColors
@@ -282,7 +283,7 @@ private fun McpServerItem(
                         scope.launch { dismissBoxState.reset() }
                     }
                 ) {
-                    Icon(HugeIcons.Cancel01, null)
+                    RiteGlyph(HugeIcons.Cancel01, null)
                 }
                 FilledTonalIconButton(
                     shape = RoundedCornerShape(1.dp),
@@ -290,7 +291,7 @@ private fun McpServerItem(
                         onDelete()
                     }
                 ) {
-                    Icon(HugeIcons.Delete01, null)
+                    RiteGlyph(HugeIcons.Delete01, null)
                 }
             }
         },
@@ -311,19 +312,19 @@ private fun McpServerItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 when (status) {
-                    McpStatus.Idle -> Icon(HugeIcons.MessageBlocked, null)
+                    McpStatus.Idle -> RiteGlyph(HugeIcons.MessageBlocked, null)
                     McpStatus.Connecting -> CircularProgressIndicator(
                         modifier = Modifier.size(
                             24.dp
                         )
                     )
 
-                    McpStatus.Connected -> Icon(HugeIcons.McpServer, null)
+                    McpStatus.Connected -> RiteGlyph(HugeIcons.McpServer, null)
                     is McpStatus.Reconnecting -> CircularProgressIndicator(
                         modifier = Modifier.size(24.dp)
                     )
-                    is McpStatus.Error -> Icon(HugeIcons.AlertCircle, null)
-                    McpStatus.NeedsAuthorization -> Icon(HugeIcons.AlertCircle, null)
+                    is McpStatus.Error -> RiteGlyph(HugeIcons.AlertCircle, null)
+                    McpStatus.NeedsAuthorization -> RiteGlyph(HugeIcons.AlertCircle, null)
                     McpStatus.Authorizing -> CircularProgressIndicator(
                         modifier = Modifier.size(24.dp)
                     )
@@ -388,7 +389,7 @@ private fun McpServerItem(
                         onEdit(item)
                     }
                 ) {
-                    Icon(HugeIcons.Settings03, null)
+                    RiteGlyph(HugeIcons.Settings03, null)
                 }
             }
         }
@@ -763,7 +764,7 @@ colors = SegmentedButtonDefaults.colors(
                                 }
                             )
                         }) {
-                            Icon(
+                            RiteGlyph(
                                 HugeIcons.Delete01,
                                 contentDescription = stringResource(R.string.setting_mcp_page_delete_header)
                             )
@@ -786,7 +787,7 @@ colors = SegmentedButtonDefaults.colors(
                         }
                     )
                 }, modifier = Modifier.fillMaxWidth()) {
-                    Icon(
+                    RiteGlyph(
                         HugeIcons.Add01,
                         contentDescription = stringResource(R.string.setting_mcp_page_add_header)
                     )
@@ -922,7 +923,7 @@ private fun McpToolCard(
                     onClick = { expanded = !expanded },
                     modifier = Modifier.size(32.dp)
                 ) {
-                    Icon(
+                    RiteGlyph(
                         if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp)

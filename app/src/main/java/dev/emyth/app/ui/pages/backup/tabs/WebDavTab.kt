@@ -72,6 +72,7 @@ import dev.emyth.app.utils.onSuccess
 import dev.emyth.app.utils.toLocalDateTime
 import java.time.Instant
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
@@ -180,7 +181,7 @@ fun WebDavTab(
                                     HugeIcons.View
                                 }
                                 IconButton(shape = RoundedCornerShape(1.dp), onClick = { passwordVisible = !passwordVisible }) {
-                                    Icon(imageVector = image, contentDescription = null)
+                                    RiteGlyph(imageVector = image, contentDescription = null)
                                 }
                             },
                             singleLine = true,
@@ -293,7 +294,7 @@ fun WebDavTab(
                         modifier = Modifier.size(18.dp)
                     )
                 } else {
-                    Icon(HugeIcons.Upload02, contentDescription = null, modifier = Modifier.size(18.dp))
+                    RiteGlyph(HugeIcons.Upload02, contentDescription = null, modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(

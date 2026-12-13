@@ -98,6 +98,7 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
@@ -147,7 +148,7 @@ fun ModelSelector(
                         onSelect(Model())
                     }
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Cancel01,
                         contentDescription = "Clear"
                     )
@@ -168,7 +169,7 @@ fun ModelSelector(
                     color = Color.Transparent
                 )
             } else {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Brain02,
                     contentDescription = stringResource(R.string.setting_model_page_chat_model),
                     modifier = Modifier.size(20.dp)
@@ -373,7 +374,7 @@ private fun ColumnScope.ModelList(
                 unfocusedContainerColor = Color.Transparent,
             ),
             leadingIcon = {
-                Icon(HugeIcons.Search01, null)
+                RiteGlyph(HugeIcons.Search01, null)
             },
             maxLines = 1,
         )
@@ -441,7 +442,7 @@ private fun ColumnScope.ModelList(
                                     }
                                 }
                             ) {
-                                Icon(
+                                RiteGlyph(
                                     HeartIcon,
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp),
@@ -450,7 +451,7 @@ private fun ColumnScope.ModelList(
                             }
                         },
                         dragHandle = {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.DragDropHorizontal,
                                 contentDescription = null,
                                 modifier = Modifier.longPressDraggableHandle(
@@ -527,14 +528,14 @@ private fun ColumnScope.ModelList(
                             }
                         ) {
                             if (favorite) {
-                                Icon(
+                                RiteGlyph(
                                     HeartIcon,
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp),
                                     tint = MaterialTheme.colorScheme.primary,
                                 )
                             } else {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.Favourite,
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp)
@@ -710,7 +711,7 @@ fun ModelModalityTag(model: Model) {
         type = TagType.SUCCESS
     ) {
         model.inputModalities.fastForEach { modality ->
-            Icon(
+            RiteGlyph(
                 imageVector = when (modality) {
                     Modality.TEXT -> HugeIcons.Text
                     Modality.IMAGE -> HugeIcons.Image03
@@ -721,13 +722,13 @@ fun ModelModalityTag(model: Model) {
                     .padding(1.dp)
             )
         }
-        Icon(
+        RiteGlyph(
             imageVector = HugeIcons.ArrowRight01,
             contentDescription = null,
             modifier = Modifier.size(LocalTextStyle.current.lineHeight.toDp())
         )
         model.outputModalities.fastForEach { modality ->
-            Icon(
+            RiteGlyph(
                 imageVector = when (modality) {
                     Modality.TEXT -> HugeIcons.Text
                     Modality.IMAGE -> HugeIcons.Image03
@@ -749,7 +750,7 @@ fun ModelAbilityTag(model: Model) {
                 Tag(
                     type = TagType.WARNING
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Tools,
                         contentDescription = null,
                         modifier = Modifier.size(LocalTextStyle.current.lineHeight.toDp())

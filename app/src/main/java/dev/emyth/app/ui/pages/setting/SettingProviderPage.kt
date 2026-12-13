@@ -96,6 +96,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -196,12 +197,12 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 placeholder = { Text(stringResource(R.string.setting_provider_page_search_providers)) },
                 leadingIcon = {
-                    Icon(HugeIcons.Search01, contentDescription = null)
+                    RiteGlyph(HugeIcons.Search01, contentDescription = null)
                 },
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(shape = RoundedCornerShape(1.dp), onClick = { searchQuery = "" }) {
-                            Icon(HugeIcons.Cancel01, contentDescription = "Clear")
+                            RiteGlyph(HugeIcons.Cancel01, contentDescription = "Clear")
                         }
                     }
                 },
@@ -247,7 +248,7 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                                             }
                                         )
                                 ) {
-                                    Icon(
+                                    RiteGlyph(
                                         imageVector = HugeIcons.DragDropHorizontal,
                                         contentDescription = null
                                     )
@@ -290,7 +291,7 @@ private fun ImportProviderButton(
             showImportDialog = true
         }
     ) {
-        Icon(HugeIcons.FileImport, null)
+        RiteGlyph(HugeIcons.FileImport, null)
     }
 
     if (showImportDialog) {
@@ -331,7 +332,7 @@ private fun ImportProviderButton(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.Camera01,
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp)
@@ -360,7 +361,7 @@ private fun ImportProviderButton(
                                 verticalAlignment = Alignment.CenterVertically,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.Image02,
                                     contentDescription = null,
                                     modifier = Modifier.size(20.dp)
@@ -477,7 +478,7 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
             dialogState.open(ProviderSetting.OpenAI())
         }
     ) {
-        Icon(HugeIcons.Add01, "Add")
+        RiteGlyph(HugeIcons.Add01, "Add")
     }
 
     if (dialogState.isEditing) {

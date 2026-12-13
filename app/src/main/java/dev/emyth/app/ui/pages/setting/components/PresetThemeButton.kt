@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.setting.components
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tick01
 import androidx.compose.foundation.Canvas
@@ -105,7 +106,7 @@ fun PresetThemeButton(
                 )
             }
             if (selected) {
-                Icon(
+                RiteGlyph(
                     HugeIcons.Tick01,
                     contentDescription = null,
                     tint = scheme.contentColorFor(scheme.onPrimary)

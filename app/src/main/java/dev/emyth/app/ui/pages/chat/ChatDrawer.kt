@@ -139,6 +139,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -219,7 +220,8 @@ fun ChatDrawerContent(
 
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp),
-        drawerContainerColor = Color(0xFF08090C),
+        // 半透明：底下的石纹衬纸要从抽屉里透出来，不能是一块纯黑
+        drawerContainerColor = Color(0xF0050507),
         drawerShape = RoundedCornerShape(topEnd = 1.dp, bottomEnd = 1.dp),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -309,7 +311,7 @@ fun ChatDrawerContent(
                             }
                         )
 
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.PencilEdit01,
                             contentDescription = "Edit",
                             modifier = Modifier
@@ -413,89 +415,6 @@ fun ChatDrawerContent(
                 }
             )
 
-            Row(
-                horizontalArrangement = Arrangement.SpaceAround,
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 8.dp)
-                    .alpha(settings.displaySetting.drawerItemAlpha)
-            ) {
-                DrawerAction(
-                    icon = {
-                        Icon(
-                            imageVector = HugeIcons.LookTop,
-                            contentDescription = stringResource(R.string.assistant_page_title)
-                        )
-                    },
-                    label = {
-                        Text(stringResource(R.string.assistant_page_title))
-                    },
-                    onClick = {
-                        navController.navigate(Screen.Assistant)
-                    },
-                )
-
-                    DrawerAction(
-                        icon = {
-                        Icon(HugeIcons.Tools, null)
-                        },
-                        label = {
-                        Text("工坊")
-                        },
-                        onClick = {
-                        navController.navigate(Screen.Workspaces)
-                        },
-                    )
-
-                DrawerAction(
-                    icon = {
-                        Icon(HugeIcons.InLove, stringResource(R.string.favorite_page_title))
-                    },
-                    label = {
-                        Text(stringResource(R.string.favorite_page_title))
-                    },
-                    onClick = {
-                        navController.navigate(Screen.Favorite)
-                    },
-                )
-
-                DrawerAction(
-                    icon = {
-                        Icon(HugeIcons.ChartColumn, "统计数据")
-                    },
-                    label = {
-                        Text("统计数据")
-                    },
-                    onClick = {
-                        navController.navigate(Screen.Stats)
-                    },
-                )
-
-                Spacer(Modifier.weight(1f))
-
-                DrawerAction(
-                    icon = {
-                        Icon(HugeIcons.Puzzle, "玩具箱")
-                    },
-                    label = {
-                        Text("玩具箱")
-                    },
-                    onClick = {
-                        navController.navigate(Screen.Toybox)
-                    },
-                )
-
-                DrawerAction(
-                    icon = {
-                        Icon(HugeIcons.Settings03, null)
-                    },
-                    label = { Text(stringResource(R.string.settings)) },
-                    onClick = {
-                        navController.navigate(Screen.Setting)
-                    },
-                )
-            }
         }
         }
     }
@@ -596,7 +515,7 @@ fun ChatDrawerContent(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Icon(HugeIcons.Folder01, null)
+                        RiteGlyph(HugeIcons.Folder01, null)
                         Text(
                             text = stringResource(R.string.chat_page_remove_from_folder),
                             style = MaterialTheme.typography.titleMedium,
@@ -627,7 +546,7 @@ fun ChatDrawerContent(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Icon(HugeIcons.Folder01, null)
+                                RiteGlyph(HugeIcons.Folder01, null)
                                 Text(
                                     text = folder.name,
                                     style = MaterialTheme.typography.titleMedium,
@@ -902,11 +821,12 @@ private fun CurtainVeil() {
             modifier = Modifier
                 .fillMaxSize()
                 .background(
+                    // 幕布底不再是三块实色：留着一点透明度，石纹与壁纸透上来
                     Brush.verticalGradient(
                         listOf(
-                            Color(0xFF0B0D12),
-                            Color(0xFF060709),
-                            Color(0xFF0A0B10),
+                            Color(0xE60B0D12),
+                            Color(0xD9060709),
+                            Color(0xE60A0B10),
                         )
                     )
                 )
@@ -980,7 +900,7 @@ private fun DrawerActions(
             alpha = drawerItemAlpha,
             onClick = { navController.navigate(Screen.MessageSearch) },
         ) { tint, modifier ->
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Search01,
                 contentDescription = null,
                 modifier = modifier.size(15.dp),
@@ -992,7 +912,7 @@ private fun DrawerActions(
             alpha = drawerItemAlpha,
             onClick = { navController.navigate(Screen.History) },
         ) { tint, modifier ->
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.TransactionHistory,
                 contentDescription = null,
                 modifier = modifier.size(15.dp),
@@ -1044,49 +964,6 @@ private fun Modifier.riteClickableRow(onClick: () -> Unit): Modifier =
     this.clickable(onClick = onClick)
 
 private fun silverAlpha(a: Float): Color = Rite.Silver.copy(alpha = a.coerceIn(0f, 1f))
-/**
- * 侧栏底部的一枚格位：一条竖银线 + 图标，没有底盘也没有圆圈。
- * 按下只把图标提亮，像指尖按在蚀刻铜版上。
- */
-@Composable
-private fun DrawerAction(
-    modifier: Modifier = Modifier,
-    icon: @Composable () -> Unit,
-    label: @Composable () -> Unit,
-    onClick: () -> Unit,
-) {
-    Column(
-        modifier = modifier
-            .riteClickableRow(onClick)
-            .padding(vertical = 6.dp, horizontal = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(5.dp),
-    ) {
-        Tooltip(tooltip = { label() }) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Box(
-                modifier = Modifier
-                        .size(18.dp),
-                    contentAlignment = Alignment.Center,
-            ) {
-                    CompositionLocalProvider(LocalContentColor provides Rite.Silver.copy(alpha = 0.72f)) {
-                icon()
-                    }
-                }
-                Box(
-                    modifier = Modifier
-                        .width(9.dp)
-                        .height(0.8.dp)
-                        .background(Rite.SilverLine.copy(alpha = 0.22f))
-                )
-            }
-        }
-    }
-}
-
 @Composable
 private fun FolderBar(
     folders: List<Folder>,
@@ -1127,7 +1004,7 @@ private fun FolderBar(
                 ) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.chat_page_rename)) },
-                        leadingIcon = { Icon(HugeIcons.PencilEdit01, null) },
+                        leadingIcon = { RiteGlyph(HugeIcons.PencilEdit01, null) },
                         onClick = {
                             onRename(folder)
                             menuExpanded = false
@@ -1135,7 +1012,7 @@ private fun FolderBar(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.chat_page_delete)) },
-                        leadingIcon = { Icon(HugeIcons.Delete01, null) },
+                        leadingIcon = { RiteGlyph(HugeIcons.Delete01, null) },
                         onClick = {
                             onDelete(folder)
                             menuExpanded = false
@@ -1180,7 +1057,7 @@ private fun FolderChip(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             if (icon != null) {
-                Icon(
+                RiteGlyph(
                     icon,
                     null,
                     modifier = Modifier.size(11.dp),

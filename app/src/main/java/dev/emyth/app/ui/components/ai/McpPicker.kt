@@ -59,6 +59,7 @@ import dev.emyth.app.ui.components.ui.TagType
 import dev.emyth.app.ui.components.ui.ToggleSurface
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -112,7 +113,7 @@ fun McpPickerButton(
                             }
                         }
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.McpServer,
                             contentDescription = stringResource(R.string.mcp_picker_title),
                         )
@@ -193,7 +194,7 @@ fun McpPickerListItem(
             if (loading) {
                 CircularProgressIndicator(modifier = Modifier.size(24.dp))
             } else {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.McpServer,
                     contentDescription = stringResource(R.string.mcp_picker_title),
                 )
@@ -309,19 +310,19 @@ fun McpPicker(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     when (status) {
-                        McpStatus.Idle -> Icon(HugeIcons.Icon1stBracket, null)
+                        McpStatus.Idle -> RiteGlyph(HugeIcons.Icon1stBracket, null)
                         McpStatus.Connecting -> CircularProgressIndicator(
                             modifier = Modifier.size(
                                 24.dp
                             )
                         )
 
-                        McpStatus.Connected -> Icon(HugeIcons.McpServer, null)
+                        McpStatus.Connected -> RiteGlyph(HugeIcons.McpServer, null)
                         is McpStatus.Reconnecting -> CircularProgressIndicator(
                             modifier = Modifier.size(24.dp)
                         )
-                        is McpStatus.Error -> Icon(HugeIcons.Alert01, null)
-                        McpStatus.NeedsAuthorization -> Icon(HugeIcons.Alert01, null)
+                        is McpStatus.Error -> RiteGlyph(HugeIcons.Alert01, null)
+                        McpStatus.NeedsAuthorization -> RiteGlyph(HugeIcons.Alert01, null)
                         McpStatus.Authorizing -> CircularProgressIndicator(
                             modifier = Modifier.size(24.dp)
                         )

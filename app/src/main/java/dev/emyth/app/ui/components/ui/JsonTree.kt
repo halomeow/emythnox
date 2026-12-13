@@ -48,6 +48,7 @@ import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowRight01
 import dev.emyth.app.ui.theme.JetbrainsMono
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
@@ -126,7 +127,7 @@ private fun JsonObjectNode(
                 .padding(vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = if (expanded) HugeIcons.ArrowDown01 else HugeIcons.ArrowRight01,
                 contentDescription = null,
                 modifier = Modifier
@@ -189,7 +190,7 @@ private fun JsonArrayNode(
                 .padding(vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = if (expanded) HugeIcons.ArrowDown01 else HugeIcons.ArrowRight01,
                 contentDescription = null,
                 modifier = Modifier

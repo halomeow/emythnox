@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
@@ -92,14 +93,13 @@ fun ErrorCardsDisplay(
                     Row(
                     modifier = Modifier
                         .clip(SlabShape)
-                        .riteEdgeLine(Rite.Error.copy(alpha = 0.4f))
                         .background(Rite.Error.copy(alpha = 0.10f))
                         .clickable(onClick = onClearAllErrors)
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Delete01,
                             contentDescription = null,
                         modifier = Modifier.size(12.dp),
@@ -235,7 +235,7 @@ fun ErrorCard(
                 },
             contentAlignment = Alignment.Center,
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Copy01,
                     contentDescription = "Copy error message",
                 tint = Rite.SilverDim.copy(alpha = 0.6f),
@@ -248,7 +248,7 @@ fun ErrorCard(
                 .clickable(onClick = onDismiss),
             contentAlignment = Alignment.Center,
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Cancel01,
                     contentDescription = stringResource(R.string.chat_page_dismiss_error),
                 tint = Rite.SilverDim.copy(alpha = 0.6f),

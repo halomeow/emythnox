@@ -81,6 +81,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
@@ -572,7 +573,7 @@ private fun ReferenceSlotSheet(
                         Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("${slot.name}（${slot.images.size} 张）", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                             IconButton(shape = RoundedCornerShape(1.dp), onClick = { ReferenceImageStore.deleteSlot(context, slot.name); slots = ReferenceImageStore.listSlots(context) }) {
-                                Icon(HugeIcons.Delete01, "删除", tint = MaterialTheme.colorScheme.error)
+                                RiteGlyph(HugeIcons.Delete01, "删除", tint = MaterialTheme.colorScheme.error)
                             }
                         }
                     }

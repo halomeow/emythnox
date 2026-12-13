@@ -75,6 +75,7 @@ import dev.emyth.app.data.db.entity.WorkshopSessionEntity
 import dev.emyth.app.data.workshop.WorkshopPromptPack
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import me.rerere.hugeicons.HugeIcons
@@ -200,7 +201,7 @@ fun WorkshopPage() {
         scrimColor = Rite.Void.copy(alpha = 0.72f),
         drawerContent = {
             ModalDrawerSheet(
-                drawerContainerColor = Color(0xFF08090C),
+                drawerContainerColor = Color(0xF0050507),
                 drawerShape = RoundedCornerShape(topEnd = 1.dp, bottomEnd = 1.dp),
             ) {
                 // 单册头：一线垂银 + 计数 + 新建
@@ -298,7 +299,7 @@ fun WorkshopPage() {
         },
     ) {
         Scaffold(
-            containerColor = Rite.Void,
+            containerColor = Color.Transparent,
             snackbarHost = { SnackbarHost(snackbarHostState) },
             topBar = {
                 TopAppBar(
@@ -502,19 +503,6 @@ fun WorkshopPage() {
 @Composable
 private fun WorkshopBackdrop() {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xFF0B0C10),
-                            Rite.Void,
-                            Color(0xFF07080A),
-                        )
-                    )
-                )
-        )
 
         val transition = rememberInfiniteTransition(label = "workshop")
         val breath by transition.animateFloat(
@@ -659,7 +647,6 @@ private fun SessionRow(
             .fillMaxWidth()
             .clip(SlabShape)
             .background(if (selected) Rite.SilverBlueDeep.copy(alpha = 0.42f) else Color.Transparent)
-            .riteEdgeLine(if (selected) Rite.SilverLine.copy(alpha = 0.28f) else Color.Transparent)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(start = 0.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -705,7 +692,7 @@ private fun SessionRow(
                 .combinedClickable(onClick = onDelete),
             contentAlignment = Alignment.Center,
         ) {
-                Icon(
+                RiteGlyph(
                     HugeIcons.Delete01,
                 contentDescription = "撕掉这张",
                 modifier = Modifier.size(13.dp),
@@ -820,7 +807,7 @@ private fun MessageSlab(
                     .combinedClickable(onClick = onDelete),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(
+                RiteGlyph(
                     HugeIcons.Delete01,
                     contentDescription = "删掉这条",
                     modifier = Modifier.size(12.dp),
@@ -901,7 +888,7 @@ private fun FileArea(
                         )
                 )
                 Spacer(Modifier.width(11.dp))
-                        Icon(
+                        RiteGlyph(
                             HugeIcons.Folder01,
                             null,
                     modifier = Modifier.size(14.dp),
@@ -949,7 +936,7 @@ private fun FileArea(
                         .combinedClickable(onClick = { onDelete(file) }),
                     contentAlignment = Alignment.Center,
                     ) {
-                            Icon(
+                            RiteGlyph(
                                 HugeIcons.Delete01,
                         contentDescription = "删掉这个文件",
                         modifier = Modifier.size(12.dp),
@@ -1011,9 +998,7 @@ private fun InputBar(
                     attachments.forEach { file ->
                         Row(
                             modifier = Modifier
-                                .clip(SlabShape)
-                                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.18f))
-                                .background(Rite.Slate.copy(alpha = 0.8f)),
+                                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.18f)),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                                 Text(
@@ -1033,7 +1018,7 @@ private fun InputBar(
                                     .combinedClickable(onClick = { onRemoveAttachment(file) }),
                                 contentAlignment = Alignment.Center,
                                 ) {
-                                    Icon(
+                                    RiteGlyph(
                                         HugeIcons.Delete01,
                                         contentDescription = "移除",
                                     modifier = Modifier.size(11.dp),
@@ -1124,19 +1109,32 @@ private fun SendKey(canSend: Boolean, sending: Boolean, onSend: () -> Unit) {
         animationSpec = infiniteRepeatable(tween(1600), RepeatMode.Reverse),
         label = "send-glow",
     )
+    // 不铺石板、不描边：寄出是一枚压在施工单页脚的银印，
+    // 只有能寄的时候它才透出一点呼吸的光。
     Box(
         modifier = Modifier
             .size(42.dp)
-            .clip(SlabShape)
-            .background(Rite.SilverBlueDeep.copy(alpha = 0.32f))
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (canSend) 0.22f + glow * 0.42f else 0.12f))
             .combinedClickable(enabled = canSend, onClick = onSend),
         contentAlignment = Alignment.Center,
     ) {
+        if (canSend && !sending) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .background(
+                        Brush.radialGradient(
+                            listOf(
+                                Rite.SilverBlue.copy(alpha = 0.10f * glow),
+                                Color.Transparent,
+                            )
+                        )
+                    )
+            )
+        }
         if (sending) {
             DotLoading(size = 6.dp, color = Rite.SilverBlue)
         } else {
-            Icon(
+            RiteGlyph(
                 HugeIcons.ArrowUp01,
                 contentDescription = "寄出",
                 modifier = Modifier.size(17.dp),
@@ -1266,7 +1264,7 @@ private fun PromptPackDialog(
                                     .combinedClickable(onClick = { onDelete(pack) }),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(
+                                RiteGlyph(
                                     HugeIcons.Delete01,
                                     contentDescription = "删掉这包",
                                     modifier = Modifier.size(12.dp),
@@ -1366,25 +1364,24 @@ private fun SilverRule(modifier: Modifier = Modifier) {
     )
 }
 
-/** 方钤：只有边框与图标的方形键 */
+/** 银印：一枚没有底面也没有框的记号，压在施工单的页角上 */
 @Composable
 private fun RiteSquareKey(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     onClick: () -> Unit,
     enabled: Boolean = true,
+    description: String? = null,
 ) {
     Box(
         modifier = Modifier
-            .size(34.dp)
-            .clip(SlabShape)
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (enabled) 0.26f else 0.10f))
+            .size(30.dp)
             .combinedClickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
+        RiteGlyph(
             icon,
-            contentDescription = null,
-            modifier = Modifier.size(15.dp),
+            contentDescription = description,
+            size = 14.dp,
             tint = (if (enabled) Rite.SilverDim else Rite.SilverDim.copy(alpha = 0.3f)),
         )
     }
@@ -1405,7 +1402,7 @@ private fun RiteTextKey(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
-            Icon(
+            RiteGlyph(
                 icon,
                 contentDescription = null,
                 modifier = Modifier.size(11.dp),
@@ -1431,7 +1428,6 @@ private fun RiteCheck(checked: Boolean, onClick: () -> Unit) {
             .size(15.dp)
             .clip(SlabShape)
             .background(if (checked) Rite.SilverBlueDeep else Color.Transparent)
-            .riteEdgeLine(if (checked) Rite.SilverLine else Rite.Outline)
             .combinedClickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

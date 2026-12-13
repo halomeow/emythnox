@@ -6,6 +6,9 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.layout.width
+import dev.emyth.app.ui.components.rite.RiteSeal
 import android.net.Uri
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -76,6 +79,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.Alignment
 import dev.emyth.app.ui.components.ui.toComposeColor
 import kotlinx.coroutines.delay
@@ -126,6 +134,7 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 private const val CHAT_BACKGROUND_MAX_DIM = 1440
 
@@ -437,7 +446,8 @@ private fun ChatPageContent(
     TTSAutoPlay(vm = vm, setting = setting, conversation = conversation)
 
     Surface(
-        color = MaterialTheme.colorScheme.background,
+        // 不铺实色：全站衬纸在 RouteActivity 底下，这一层必须透明它才透得上来
+        color = Color.Transparent,
         modifier = Modifier.fillMaxSize()
     ) {
         Box(
@@ -735,14 +745,23 @@ private fun TopBar(
     TopAppBar(
         colors = CustomColors.topBarColors,
         navigationIcon = {
-            if (!bigScreen) {
-                IconButton(
-                    shape = RoundedCornerShape(1.dp),
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // 回首页：一枚蝴蝶结，划屏退不出这一页，得有路可走。
+                // 大屏走 PermanentNavigationDrawer，侧栏常驻，所以这里不再藏它。
+                HomeBow(
                     onClick = {
-                        scope.launch { drawerState.open() }
+                        navController.clearAndNavigate(Screen.Home)
                     }
-                ) {
-                    Icon(HugeIcons.Menu03, "Messages")
+                )
+                if (!bigScreen) {
+                    IconButton(
+                        shape = RoundedCornerShape(1.dp),
+                        onClick = {
+                            scope.launch { drawerState.open() }
+                        }
+                    ) {
+                        RiteGlyph(HugeIcons.Menu03, "Messages")
+                    }
                 }
             }
         },
@@ -786,50 +805,39 @@ private fun TopBar(
             }
         },
         actions = {
-            IconButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    onVoiceCall()
-                }
-            ) {
-                Icon(HugeIcons.Voice, "Voice Call")
-            }
-
-            IconButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    onClickMenu()
-                }
-            ) {
-                Icon(if (previewMode) HugeIcons.Cancel01 else HugeIcons.LeftToRightListBullet, "Chat Options")
-            }
-
-            IconButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    onNewChat()
-                }
-            ) {
-                Icon(HugeIcons.MessageAdd01, "New Message")
-            }
+            // 三枚银印，不套 IconButton：没有水波纹、没有 48dp 的点击方框
+            RiteSeal(
+                imageVector = HugeIcons.Voice,
+                onClick = { onVoiceCall() },
+                size = 17.dp,
+                tint = Rite.SilverDim.copy(alpha = 0.9f),
+            )
+            RiteSeal(
+                imageVector = if (previewMode) HugeIcons.Cancel01 else HugeIcons.LeftToRightListBullet,
+                onClick = { onClickMenu() },
+                size = 17.dp,
+                tint = Rite.SilverDim.copy(alpha = 0.9f),
+            )
+            RiteSeal(
+                imageVector = HugeIcons.MessageAdd01,
+                onClick = { onNewChat() },
+                size = 17.dp,
+                tint = Rite.SilverDim.copy(alpha = 0.9f),
+            )
+            Spacer(Modifier.width(6.dp))
         },
     )
-    // 顶栏下缘一道收笔银线，只走七成宽
-    Box(
-        Modifier
+    // 顶栏下缘：一羽银线（素材），两端落在纸外
+    Image(
+        painter = painterResource(R.drawable.rite_hairline),
+        contentDescription = null,
+        contentScale = ContentScale.FillWidth,
+        modifier = Modifier
             .align(Alignment.TopCenter)
-            .offset(y = 64.dp)
-            .fillMaxWidth(0.72f)
-            .height(0.8.dp)
-            .background(
-                Brush.horizontalGradient(
-                    listOf(
-                        Color.Transparent,
-                        Rite.SilverLine.copy(alpha = 0.20f),
-                        Color.Transparent,
-                    )
-                )
-            )
+            .offset(y = 62.dp)
+            .fillMaxWidth(0.78f)
+            .height(7.dp)
+            .alpha(0.30f),
     )
     }
     titleState.EditStateContent { title, onUpdate ->
@@ -900,5 +908,23 @@ private fun formatLockRemaining(ms: Long): String {
         h > 0 -> "${h} 小时 ${m} 分"
         m > 0 -> "${m} 分 ${s} 秒"
         else -> "${s} 秒"
+    }
+}
+
+/** 顶栏左端的回首页：一枚素蝴蝶结，按下回到落脚处 */
+@Composable
+private fun HomeBow(onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(40.dp)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.home_bow),
+            contentDescription = "回首页",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(19.dp),
+        )
     }
 }

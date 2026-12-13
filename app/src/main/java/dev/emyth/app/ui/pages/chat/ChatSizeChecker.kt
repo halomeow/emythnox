@@ -23,6 +23,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 // 消息节点数量警告阈值
 const val MESSAGE_NODE_WARNING_THRESHOLD = 768
@@ -74,7 +75,7 @@ fun ConversationSizeWarningDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Alert01,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.tertiary

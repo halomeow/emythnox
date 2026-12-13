@@ -53,6 +53,7 @@ import kotlinx.coroutines.flow.collect
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 /** 灵动岛点击后弹出的 Compose 聊天浮窗：直接跟当前助手的最近会话对话。 */
 @Composable
@@ -103,7 +104,7 @@ fun IslandChatContent(onClose: () -> Unit) {
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f),
             )
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Cancel01,
                 contentDescription = "关闭",
                 modifier = Modifier

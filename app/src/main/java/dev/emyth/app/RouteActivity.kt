@@ -341,6 +341,17 @@ class RouteActivity : ComponentActivity() {
         val scope = rememberCoroutineScope()
         val tts = rememberCustomTtsState()
 
+        // 数据还没读出来时不能判定同意与否，否则每次冷启动都会先闪一屏声明页。
+        // 这一帧只铺底，等真实设置到位再决定进哪。
+        if (settings.init) {
+            androidx.compose.foundation.layout.Box(
+                modifier = androidx.compose.ui.Modifier
+                    .fillMaxSize()
+                    .background(dev.emyth.app.ui.theme.Rite.Void)
+            )
+            return
+        }
+
         // 首次启动：未同意免责声明时强制展示
         if (!settings.disclaimerAccepted) {
             DisclaimerPage(
@@ -435,6 +446,22 @@ class RouteActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background)
+                        // 全站同一张衬纸：底下压石纹，上面盖一层暗角。
+                        // 页面自己不再铺实色底，于是每页都是同一张纸的另一段。
+                        .paint(
+                            painter = painterResource(id = R.drawable.home_bg_stone),
+                            contentScale = ContentScale.Crop,
+                            alpha = 0.55f,
+                        )
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    Color(0xCC050506),
+                                    Color(0x99050506),
+                                    Color(0xE6050506),
+                                )
+                            )
+                        )
                         .let { base ->
                             if (settings.themeId == "pearltide") {
                                 base.paint(

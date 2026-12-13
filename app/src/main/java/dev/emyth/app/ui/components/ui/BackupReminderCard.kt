@@ -32,6 +32,7 @@ import me.rerere.hugeicons.stroke.DatabaseRestore
 import dev.emyth.app.R
 import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
@@ -55,7 +56,7 @@ fun BackupReminderCard(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.DatabaseRestore,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
@@ -83,7 +84,7 @@ fun BackupReminderCard(
                 onClick = { dismissed = true },
                 modifier = Modifier.size(32.dp),
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Cancel01,
                     contentDescription = stringResource(R.string.backup_page_reminder_dismiss),
                     modifier = Modifier.size(16.dp),

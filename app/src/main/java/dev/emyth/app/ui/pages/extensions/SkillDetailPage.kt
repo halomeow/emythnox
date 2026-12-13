@@ -70,6 +70,8 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteFabKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun SkillDetailPage(skillName: String) {
@@ -100,9 +102,11 @@ fun SkillDetailPage(skillName: String) {
             )
         },
         floatingActionButton = {
-            FloatingActionButton(shape = RoundedCornerShape(1.dp), onClick = { showAddDialog = true }) {
-                Icon(Lucide.Plus, contentDescription = null)
-            }
+            RiteFabKey(
+                imageVector = Lucide.Plus,
+                onClick = { showAddDialog = true },
+                label = "添　枝",
+            )
         },
         modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor,
@@ -210,7 +214,7 @@ private fun FileItem(
                 .padding(start = (16 + depth * 20).dp, end = 4.dp, top = 2.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = Lucide.FileText,
                 contentDescription = null,
                 modifier = Modifier.size(16.dp),
@@ -230,7 +234,7 @@ private fun FileItem(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             IconButton(shape = RoundedCornerShape(1.dp), onClick = onEdit, modifier = Modifier.size(36.dp)) {
-                Icon(
+                RiteGlyph(
                     imageVector = Lucide.FilePen,
                     contentDescription = stringResource(R.string.edit),
                     modifier = Modifier.size(16.dp),
@@ -238,7 +242,7 @@ private fun FileItem(
             }
             if (skillFile.relativePath != "SKILL.md") {
                 IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete, modifier = Modifier.size(36.dp)) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = Lucide.Trash2,
                         contentDescription = stringResource(R.string.delete),
                         modifier = Modifier.size(16.dp),
@@ -272,13 +276,13 @@ private fun DirItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = if (expanded) Lucide.ChevronDown else Lucide.ChevronRight,
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                Icon(
+                RiteGlyph(
                     imageVector = if (expanded) Lucide.FolderOpen else Lucide.Folder,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),

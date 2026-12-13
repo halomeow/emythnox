@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -124,7 +125,7 @@ fun SettingQqBotPage(vm: SettingVM = koinViewModel()) {
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     item(
-                        leadingContent = { Icon(imageVector = HugeIcons.Message01, contentDescription = null) },
+                        leadingContent = { RiteGlyph(imageVector = HugeIcons.Message01, contentDescription = null) },
                         headlineContent = { Text("QQ Bot 是什么") },
                         supportingContent = { Text("把你的 QQ 机器人变成 AI 入口: 别人私聊你的 bot, 会由当前助手回复. 只处理私聊消息.") }
                     )

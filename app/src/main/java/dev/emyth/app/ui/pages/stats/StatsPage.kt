@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.pages.stats
 
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ChartColumn
 import me.rerere.hugeicons.stroke.Cpu
@@ -95,7 +96,7 @@ fun StatsPage(vm: StatsVM = koinViewModel()) {
     val stats by vm.stats.collectAsStateWithLifecycle()
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -147,19 +148,7 @@ fun StatsPage(vm: StatsVM = koinViewModel()) {
 @Composable
 private fun StatsBackdrop() {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color(0xFF0C0D11),
-                            Rite.Void,
-                            Color(0xFF07080A),
-                        )
-                    )
-                )
-        )
+
         val transition = rememberInfiniteTransition(label = "stats")
         val breath by transition.animateFloat(
             initialValue = 0f,
@@ -257,15 +246,14 @@ private fun StatsHeader() {
 /** 热力图：一页星图，越密越亮 */
 @Composable
 private fun HeatmapSlab(conversationsPerDay: Map<LocalDate, Int>) {
-        Column(
+        // 不铺底、不描边：热力图是这页的一整页星图，不是一张卡片
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(SlabShape)
-            .background(Rite.Slate.copy(alpha = 0.74f))
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.14f))
-            .padding(horizontal = 14.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.20f))
+            .padding(horizontal = 4.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
@@ -436,7 +424,6 @@ private fun HeatmapCell(alpha: Float, sizeDp: Int) {
             .size(sizeDp.dp)
             .clip(SlabShape)
             .background(color)
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = if (alpha > 0f) 0.10f else 0.05f), 0.5.dp)
     )
 }
 
@@ -511,9 +498,6 @@ private fun StatSlab(
 ) {
     Row(
         modifier = modifier
-            .clip(SlabShape)
-            .background(Rite.Slate.copy(alpha = 0.70f))
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
             .padding(start = 0.dp, end = 14.dp, top = 13.dp, bottom = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -547,7 +531,7 @@ private fun StatSlab(
                 letterSpacing = 1.2.sp,
             )
         }
-            Icon(
+            RiteGlyph(
                 imageVector = icon,
                 contentDescription = null,
             tint = Rite.SilverBlue.copy(alpha = 0.7f),

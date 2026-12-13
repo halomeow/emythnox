@@ -461,7 +461,18 @@ class SettingsStore(
             Log.w(TAG, "Cannot update dummy settings")
             return
         }
-        settingsFlow.value = settings
+        // 同意是一次性的。任何一个进程（灵动岛、通话服务、后台助手）拿着旧快照回写设置，
+        // 都不能把已同意的状态改回 false——否则冷启动就又先弹一屏声明页。
+        val current = settingsFlow.value
+        val effective = if (current.disclaimerAccepted && !settings.disclaimerAccepted) {
+            settings.copy(
+                disclaimerAccepted = true,
+                disclaimerAcceptedAt = current.disclaimerAcceptedAt,
+            )
+        } else {
+            settings
+        }
+        settingsFlow.value = effective
         dataStore.edit { preferences ->
             preferences[DYNAMIC_COLOR] = settings.dynamicColor
             preferences[THEME_ID] = settings.themeId
@@ -474,8 +485,11 @@ class SettingsStore(
             preferences[DEVELOPER_MODE] = settings.developerMode
             preferences[DISPLAY_SETTING] = JsonInstant.encodeToString(settings.displaySetting)
 
-            preferences[DISCLAIMER_ACCEPTED] = settings.disclaimerAccepted
-            preferences[DISCLAIMER_ACCEPTED_AT] = settings.disclaimerAcceptedAt
+            // 只在同意时才写；不写 false，已落盘的同意因此不会被覆盖
+            if (effective.disclaimerAccepted) {
+                preferences[DISCLAIMER_ACCEPTED] = true
+                preferences[DISCLAIMER_ACCEPTED_AT] = effective.disclaimerAcceptedAt
+            }
 
             preferences[ENABLE_WEB_SEARCH] = settings.enableWebSearch
             preferences[FAVORITE_MODELS] = JsonInstant.encodeToString(settings.favoriteModels)

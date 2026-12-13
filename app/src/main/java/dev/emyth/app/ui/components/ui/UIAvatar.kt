@@ -62,6 +62,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
@@ -194,7 +195,7 @@ fun UIAvatar(
                     .background(Rite.Slate),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Edit03,
                     contentDescription = "Edit",
                     modifier = Modifier

@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEach
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -347,7 +348,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                     size = 10.dp
                 )
             } else {
-                Icon(
+                RiteGlyph(
                     imageVector = getToolIcon(tool.toolName, memoryAction),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
@@ -375,7 +376,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                         onClick = { showDenyDialog = true },
                         modifier = Modifier.size(28.dp),
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Cancel01,
                             contentDescription = stringResource(R.string.chat_message_tool_deny),
                             modifier = Modifier.size(14.dp)
@@ -386,7 +387,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                         onClick = { onToolApproval(tool.toolCallId, true, "") },
                         modifier = Modifier.size(28.dp),
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Tick01,
                             contentDescription = stringResource(R.string.chat_message_tool_approve),
                             modifier = Modifier.size(14.dp)
@@ -543,7 +544,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                 modifier = Modifier.weight(1f),
                             )
                             SolidKeyContent(onClick = { createZipLauncher.launch(zipName) }, enabled = fileContents.isNotEmpty(), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
-                                Icon(
+                                RiteGlyph(
                                     imageVector = HugeIcons.FileDownload,
                                     contentDescription = "Download ZIP",
                                     modifier = Modifier.size(14.dp),
@@ -988,7 +989,7 @@ private fun GenericToolPreview(
                         }
                     }
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Delete01,
                         contentDescription = "Delete memory"
                     )
@@ -1084,7 +1085,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
             if (loading) {
                 DotLoading(size = 10.dp)
             } else {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.BubbleChatQuestion,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
@@ -1267,7 +1268,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                 else -> !answers[q.id].isNullOrBlank()
                             }
                         }, modifier = Modifier.align(Alignment.End)) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Tick01,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
@@ -1333,7 +1334,7 @@ private fun TtsVoiceBar(
                 },
             contentAlignment = Alignment.Center
         ) {
-            Icon(
+            RiteGlyph(
                 imageVector = if (playbackState.status == PlaybackStatus.Playing) HugeIcons.Pause else HugeIcons.Play,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimary,
@@ -1388,7 +1389,7 @@ private fun TtsVoiceBar(
         Spacer(modifier = Modifier.width(6.dp))
 
         // 收藏按钮
-        Icon(
+        RiteGlyph(
             imageVector = HugeIcons.Favourite,
             contentDescription = "收藏",
             tint = Rite.Silver.copy(alpha = 0.6f),

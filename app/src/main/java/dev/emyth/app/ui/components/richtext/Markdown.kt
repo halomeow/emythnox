@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.richtext
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -383,7 +384,7 @@ private fun MarkdownNode(
                     contentAlignment = Alignment.Center,
                 ) {
                     if (isChecked) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Tick01,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary

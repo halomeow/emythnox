@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -110,7 +111,7 @@ fun ColumnScope.ChatMessageActionButtons(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(
+        RiteGlyph(
             imageVector = HugeIcons.Copy01,
             contentDescription = stringResource(R.string.copy),
             modifier = Modifier
@@ -120,7 +121,7 @@ fun ColumnScope.ChatMessageActionButtons(
                 .size(16.dp)
         )
 
-        Icon(
+        RiteGlyph(
             imageVector = HugeIcons.Refresh03,
             contentDescription = stringResource(R.string.regenerate),
             modifier = Modifier
@@ -141,7 +142,7 @@ fun ColumnScope.ChatMessageActionButtons(
             val displaySettings = LocalDisplaySettings.current
             val isSpeaking by tts.isSpeaking.collectAsState()
             val isAvailable by tts.isAvailable.collectAsState()
-            Icon(
+            RiteGlyph(
                 imageVector = if (isSpeaking) HugeIcons.StopCircle else HugeIcons.VolumeHigh,
                 contentDescription = stringResource(R.string.tts),
                 modifier = Modifier
@@ -171,7 +172,7 @@ fun ColumnScope.ChatMessageActionButtons(
 
             // Translation button
             if (onTranslate != null) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Translate,
                     contentDescription = stringResource(R.string.translate),
                     modifier = Modifier
@@ -189,7 +190,7 @@ fun ColumnScope.ChatMessageActionButtons(
             }
         }
 
-        Icon(
+        RiteGlyph(
             imageVector = HugeIcons.MoreVertical,
             contentDescription = stringResource(R.string.more_options),
             modifier = Modifier
@@ -295,7 +296,7 @@ private fun ActionRow(
                 .background(accent.copy(alpha = if (danger) 0.8f else 0.32f))
         )
         Spacer(Modifier.width(12.dp))
-        Icon(
+        RiteGlyph(
             imageVector = icon,
             contentDescription = null,
             tint = accent,

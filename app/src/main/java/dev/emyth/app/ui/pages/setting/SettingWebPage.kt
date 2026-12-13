@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import android.content.Intent
 import android.os.Build
 
@@ -186,10 +188,9 @@ fun SettingWebPage() {
             )
         },
         floatingActionButton = {
-            ExtendedFloatingActionButton(
-                shape = RoundedCornerShape(1.dp),
+            GhostKeyContent(
                 onClick = {
-                    if (serverState.isLoading) return@ExtendedFloatingActionButton
+                    if (serverState.isLoading) return@GhostKeyContent
                     if (!serverState.isRunning) {
                         if (permissionState.allPermissionsGranted) {
                             showStartRiskDialog = true
@@ -207,34 +208,30 @@ fun SettingWebPage() {
                         }
                     }
                 },
-                icon = {
-                    if (serverState.isLoading) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(24.dp),
-                            strokeWidth = 3.dp,
-                        )
-                    } else {
-                        Icon(
-                            imageVector = if (serverState.isRunning) HugeIcons.Stop else HugeIcons.Play,
-                            contentDescription = null,
-                        )
-                    }
-                },
-                text = {
-                    Text(
-                        if (serverState.isRunning) {
-                            stringResource(R.string.setting_page_web_server_stop)
-                        } else {
-                            stringResource(R.string.setting_page_web_server_start)
-                        }
+            ) {
+                if (serverState.isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(15.dp),
+                        strokeWidth = 1.6.dp,
+                        color = Rite.SilverDim,
                     )
-                },
-                containerColor = if (serverState.isRunning) {
-                    Rite.ErrorWash
                 } else {
-                    Rite.SilverBlueDeep
-                },
-            )
+                    RiteGlyph(
+                        imageVector = if (serverState.isRunning) HugeIcons.Stop else HugeIcons.Play,
+                        size = 15.dp,
+                        tint = if (serverState.isRunning) Rite.Error else Rite.SilverDim,
+                    )
+                }
+                Text(
+                    if (serverState.isRunning) {
+                        stringResource(R.string.setting_page_web_server_stop)
+                    } else {
+                        stringResource(R.string.setting_page_web_server_start)
+                    },
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.sp,
+                )
+            }
         },
         modifier = Modifier,
         containerColor = CustomColors.topBarColors.containerColor,
@@ -342,7 +339,7 @@ fun SettingWebPage() {
                                 },
                                 trailingIcon = {
                                     IconButton(shape = RoundedCornerShape(1.dp), onClick = { passwordVisible = !passwordVisible }) {
-                                        Icon(
+                                        RiteGlyph(
                                             imageVector = if (passwordVisible) HugeIcons.ViewOff else HugeIcons.View,
                                             contentDescription = null
                                         )

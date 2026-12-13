@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.voice
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.RepeatMode
@@ -203,7 +204,7 @@ fun CallingPage(
                         modifier = Modifier.fillMaxSize().alpha(0.5f),
                         contentScale = ContentScale.Crop,
                     )
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.Cancel01,
                             contentDescription = "取消呼叫",
                         tint = Silver,

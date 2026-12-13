@@ -91,6 +91,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
@@ -149,13 +150,13 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
                 NavigationBarItem(
                     selected = selectedPage == 0,
                     onClick = { selectedPage = 0 },
-                    icon = { Icon(HugeIcons.VolumeHigh, contentDescription = null) },
+                    icon = { RiteGlyph(HugeIcons.VolumeHigh, contentDescription = null) },
                     label = { Text(stringResource(R.string.speech_tab_tts)) }
                 )
                 NavigationBarItem(
                     selected = selectedPage == 1,
                     onClick = { selectedPage = 1 },
-                    icon = { Icon(HugeIcons.Mic01, contentDescription = null) },
+                    icon = { RiteGlyph(HugeIcons.Mic01, contentDescription = null) },
                     label = { Text(stringResource(R.string.speech_tab_asr)) }
                 )
             }
@@ -343,7 +344,7 @@ private fun TTSProviderList(
                                     }
                                 )
                         ) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.DragDropHorizontal,
                                 contentDescription = null
                             )
@@ -421,7 +422,7 @@ private fun ASRProviderList(
                                     }
                                 )
                         ) {
-                            Icon(
+                            RiteGlyph(
                                 imageVector = HugeIcons.DragDropHorizontal,
                                 contentDescription = null
                             )
@@ -467,7 +468,7 @@ private fun AddTTSProviderButton(onAdd: (TTSProviderSetting) -> Unit) {
             showBottomSheet = true
         }
     ) {
-        Icon(HugeIcons.Add01, stringResource(R.string.setting_tts_page_add_provider_content_description))
+        RiteGlyph(HugeIcons.Add01, stringResource(R.string.setting_tts_page_add_provider_content_description))
     }
 
     if (showBottomSheet) {
@@ -533,7 +534,7 @@ private fun AddASRProviderButton(onAdd: (ASRProviderSetting) -> Unit) {
             shape = RoundedCornerShape(1.dp),
             onClick = { showTypeMenu = true }
         ) {
-            Icon(HugeIcons.Add01, stringResource(R.string.setting_asr_page_add_provider))
+            RiteGlyph(HugeIcons.Add01, stringResource(R.string.setting_asr_page_add_provider))
         }
         DropdownMenu(
             expanded = showTypeMenu,
@@ -738,7 +739,7 @@ private fun TTSProviderItem(
                             }
                         }
                     ) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = if (isSpeaking) HugeIcons.StopCircle else HugeIcons.VolumeHigh,
                             contentDescription = if (isSpeaking) stringResource(R.string.stop) else stringResource(R.string.test_tts),
                             tint = if (isSpeaking) MaterialTheme.colorScheme.error else LocalContentColor.current
@@ -750,7 +751,7 @@ private fun TTSProviderItem(
                     shape = RoundedCornerShape(1.dp),
                     onClick = { showDropdownMenu = true }
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Tools,
                         contentDescription = stringResource(R.string.setting_tts_page_more_options_content_description)
                     )
@@ -765,7 +766,7 @@ private fun TTSProviderItem(
                                 onEdit()
                             },
                             leadingIcon = {
-                                Icon(HugeIcons.PencilEdit01, contentDescription = null)
+                                RiteGlyph(HugeIcons.PencilEdit01, contentDescription = null)
                             }
                         )
                         DropdownMenuItem(
@@ -775,7 +776,7 @@ private fun TTSProviderItem(
                                 onDelete()
                             },
                             leadingIcon = {
-                                Icon(HugeIcons.Delete01, contentDescription = null)
+                                RiteGlyph(HugeIcons.Delete01, contentDescription = null)
                             },
                             enabled = provider.id != DEFAULT_SYSTEM_TTS_ID
                         )
@@ -872,7 +873,7 @@ private fun ASRProviderItem(
                     shape = RoundedCornerShape(1.dp),
                     onClick = { showDropdownMenu = true }
                 ) {
-                    Icon(
+                    RiteGlyph(
                         imageVector = HugeIcons.Tools,
                         contentDescription = stringResource(R.string.setting_tts_page_more_options_content_description)
                     )
@@ -887,7 +888,7 @@ private fun ASRProviderItem(
                                 onEdit()
                             },
                             leadingIcon = {
-                                Icon(HugeIcons.PencilEdit01, contentDescription = null)
+                                RiteGlyph(HugeIcons.PencilEdit01, contentDescription = null)
                             }
                         )
                         DropdownMenuItem(
@@ -897,7 +898,7 @@ private fun ASRProviderItem(
                                 onDelete()
                             },
                             leadingIcon = {
-                                Icon(HugeIcons.Delete01, contentDescription = null)
+                                RiteGlyph(HugeIcons.Delete01, contentDescription = null)
                             }
                         )
                     }

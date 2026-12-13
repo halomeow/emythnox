@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.pages.log
 
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Delete01
 import androidx.compose.foundation.clickable
@@ -91,7 +92,7 @@ fun LogPage() {
     var logs by remember { mutableStateOf(Logging.getRecentLogs()) }
 
     Scaffold(
-        containerColor = Rite.Void,
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -109,14 +110,13 @@ fun LogPage() {
                         modifier = Modifier
                             .size(34.dp)
                             .clip(SlabShape)
-                            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.26f))
                             .clickable {
                             Logging.clear()
                             logs = Logging.getRecentLogs()
                             },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
+                        RiteGlyph(
                             HugeIcons.Delete01,
                             contentDescription = stringResource(R.string.delete),
                             modifier = Modifier.size(15.dp),
@@ -143,15 +143,7 @@ fun LogPage() {
 @Composable
 private fun LogBackdrop() {
     Box(modifier = Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color(0xFF0B0C10), Rite.Void, Color(0xFF07080A))
-                    )
-                )
-        )
+
         val transition = rememberInfiniteTransition(label = "log")
         val breath by transition.animateFloat(
             initialValue = 0f,

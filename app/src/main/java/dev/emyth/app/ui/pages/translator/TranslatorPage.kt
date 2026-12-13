@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.translator
 
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 import android.content.ClipData
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Clipboard
@@ -73,6 +74,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.SolidKeyContent
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 @Composable
 fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
@@ -168,7 +170,7 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
                         }
                     }
                 }) {
-                    Icon(HugeIcons.Clipboard, null)
+                    RiteGlyph(HugeIcons.Clipboard, null)
                     Text("粘贴文本", modifier = Modifier.padding(start = 4.dp))
                 }
             }
@@ -211,7 +213,7 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
                         )
                     }
                 }) {
-                    Icon(HugeIcons.Clipboard, null)
+                    RiteGlyph(HugeIcons.Clipboard, null)
                     Text("复制翻译结果", modifier = Modifier.padding(start = 4.dp))
                 }
             }
@@ -313,8 +315,7 @@ private fun BottomBar(
             )
         },
         floatingActionButton = {
-            FloatingActionButton(
-                shape = RoundedCornerShape(1.dp),
+            GhostKeyContent(
                 onClick = {
                     if (translating) {
                         onCancelTranslation()
@@ -322,28 +323,18 @@ private fun BottomBar(
                         onTranslate()
                     }
                 },
-                containerColor = BottomAppBarDefaults.bottomAppBarFabColor,
-                elevation = FloatingActionButtonDefaults.bottomAppBarFabElevation()
             ) {
                 if (!translating) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(horizontal = 8.dp)
-                    ) {
-                        Icon(
-                            HugeIcons.LanguageCircle,
-                            contentDescription = null,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Text(
-                            stringResource(R.string.translator_page_translate),
-                            modifier = Modifier.padding(start = 4.dp)
-                        )
-                    }
-                } else {
-                    Text(stringResource(R.string.translator_page_cancel))
+                    RiteGlyph(HugeIcons.LanguageCircle, null, Modifier.size(17.dp))
                 }
+                Text(
+                    stringResource(
+                        if (translating) R.string.translator_page_cancel
+                        else R.string.translator_page_translate
+                    ),
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.sp,
+                )
             }
         }
     )

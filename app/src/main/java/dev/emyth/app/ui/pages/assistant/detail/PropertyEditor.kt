@@ -46,6 +46,7 @@ import dev.emyth.app.ui.theme.themeCodePalette
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.SolidKeyContent
+import dev.emyth.app.ui.components.rite.RiteGlyph
 
 private val jsonLenient = Json {
     ignoreUnknownKeys = true
@@ -106,7 +107,7 @@ fun CustomHeaders(headers: List<CustomHeader>, onUpdate: (List<CustomHeader>) ->
                             updatedHeaders.removeAt(index)
                             onUpdate(updatedHeaders)
                         }) {
-                            Icon(
+                            RiteGlyph(
                                 HugeIcons.Delete01,
                                 contentDescription = stringResource(R.string.assistant_page_delete_header)
                             )
@@ -122,7 +123,7 @@ fun CustomHeaders(headers: List<CustomHeader>, onUpdate: (List<CustomHeader>) ->
             updatedHeaders.add(CustomHeader("", ""))
             onUpdate(updatedHeaders)
         }, modifier = Modifier.fillMaxWidth()) {
-            Icon(HugeIcons.Add01, contentDescription = stringResource(R.string.assistant_page_add_header))
+            RiteGlyph(HugeIcons.Add01, contentDescription = stringResource(R.string.assistant_page_add_header))
             Spacer(Modifier.width(4.dp))
             Text(stringResource(R.string.assistant_page_add_header))
         }
@@ -211,7 +212,7 @@ fun CustomBodies(customBodies: List<CustomBody>, onUpdate: (List<CustomBody>) ->
                             updatedBodies.removeAt(index)
                             onUpdate(updatedBodies)
                         }) {
-                            Icon(
+                            RiteGlyph(
                                 HugeIcons.Delete01,
                                 contentDescription = stringResource(R.string.assistant_page_delete_body)
                             )
@@ -227,7 +228,7 @@ fun CustomBodies(customBodies: List<CustomBody>, onUpdate: (List<CustomBody>) ->
             updatedBodies.add(CustomBody("", JsonPrimitive("")))
             onUpdate(updatedBodies)
         }, modifier = Modifier.fillMaxWidth()) {
-            Icon(HugeIcons.Add01, contentDescription = stringResource(R.string.assistant_page_add_body))
+            RiteGlyph(HugeIcons.Add01, contentDescription = stringResource(R.string.assistant_page_add_body))
             Spacer(Modifier.width(4.dp))
             Text(stringResource(R.string.assistant_page_add_body))
         }

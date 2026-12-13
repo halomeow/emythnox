@@ -142,6 +142,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -208,7 +209,7 @@ fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
                             shareSheetState.show(provider)
                         }
                     ) {
-                        Icon(HugeIcons.Share01, null)
+                        RiteGlyph(HugeIcons.Share01, null)
                     }
                 },
                 colors = CustomColors.topBarColors,
@@ -219,7 +220,7 @@ fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
                 NavigationBarItem(
                     selected = pager.currentPage == 0,
                     label = { Text(stringResource(id = R.string.setting_provider_page_configuration)) },
-                    icon = { Icon(HugeIcons.Tools, null) },
+                    icon = { RiteGlyph(HugeIcons.Tools, null) },
                     onClick = {
                         scope.launch {
                             pager.animateScrollToPage(0)
@@ -229,7 +230,7 @@ fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
                 NavigationBarItem(
                     selected = pager.currentPage == 1,
                     label = { Text(stringResource(id = R.string.setting_provider_page_models)) },
-                    icon = { Icon(HugeIcons.Package01, null) },
+                    icon = { RiteGlyph(HugeIcons.Package01, null) },
                     onClick = {
                         scope.launch {
                             pager.animateScrollToPage(1)
@@ -324,7 +325,7 @@ private fun SettingProviderConfigPage(
                         showDeleteDialog = true
                     },
                 ) {
-                    Icon(HugeIcons.Delete01, null)
+                    RiteGlyph(HugeIcons.Delete01, null)
                 }
             }
 
@@ -335,7 +336,7 @@ private fun SettingProviderConfigPage(
                 },
                 enabled = !internalProvider.isUsingDefaultBaseUrl(),
             ) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.Refresh03,
                     contentDescription = stringResource(R.string.setting_model_page_reset_to_default)
                 )
@@ -763,7 +764,7 @@ private fun AddModelButton(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Icon(
+                RiteGlyph(
                     HugeIcons.Add01,
                     contentDescription = stringResource(R.string.setting_provider_page_add_model)
                 )
@@ -797,7 +798,7 @@ private fun AddModelButton(
                             }
                         }
                     ) {
-                        Icon(HugeIcons.ArrowDown01, null)
+                        RiteGlyph(HugeIcons.ArrowDown01, null)
                     }
                 },
                 shape = RiteSheetShape,
@@ -986,9 +987,9 @@ private fun ModelPicker(
                                     }
                                 ) {
                                     if (selectedModels.any { model -> model.modelId == it.modelId }) {
-                                        Icon(HugeIcons.Cancel01, null)
+                                        RiteGlyph(HugeIcons.Cancel01, null)
                                     } else {
-                                        Icon(HugeIcons.Add01, null)
+                                        RiteGlyph(HugeIcons.Add01, null)
                                     }
                                 }
                             }
@@ -1025,7 +1026,7 @@ private fun ModelPicker(
                 showModal = true
             }
         ) {
-            Icon(HugeIcons.Package01, null)
+            RiteGlyph(HugeIcons.Package01, null)
         }
     }
 }
@@ -1256,7 +1257,7 @@ private fun ModelCard(
                             },
                             modifier = Modifier.align(Alignment.CenterStart)
                         ) {
-                            Icon(HugeIcons.Cancel01, null)
+                            RiteGlyph(HugeIcons.Cancel01, null)
                         }
                         Text(
                             text = stringResource(R.string.setting_provider_page_edit_model),
@@ -1314,7 +1315,7 @@ private fun ModelCard(
                         }
                     }
                 ) {
-                    Icon(HugeIcons.Cancel01, null)
+                    RiteGlyph(HugeIcons.Cancel01, null)
                 }
                 FilledIconButton(
                     shape = RoundedCornerShape(1.dp),
@@ -1325,7 +1326,7 @@ private fun ModelCard(
                         }
                     }
                 ) {
-                    Icon(
+                    RiteGlyph(
                         HugeIcons.Delete01,
                         contentDescription = stringResource(R.string.chat_page_delete)
                     )
@@ -1391,7 +1392,7 @@ private fun ModelCard(
                         dialogState.open(model.copy())
                     }
                 ) {
-                    Icon(HugeIcons.Tools, "Edit")
+                    RiteGlyph(HugeIcons.Tools, "Edit")
                 }
             }
         }
@@ -1534,7 +1535,7 @@ private fun ProviderOverrideSettings(
                                 showProviderConfig = true
                             }
                         ) {
-                            Icon(HugeIcons.Tools, contentDescription = "Edit override")
+                            RiteGlyph(HugeIcons.Tools, contentDescription = "Edit override")
                         }
                         IconButton(
                             shape = RoundedCornerShape(1.dp),
@@ -1542,7 +1543,7 @@ private fun ProviderOverrideSettings(
                                 onUpdateProviderOverride(null)
                             }
                         ) {
-                            Icon(HugeIcons.Cancel01, contentDescription = "Remove override")
+                            RiteGlyph(HugeIcons.Cancel01, contentDescription = "Remove override")
                         }
                     }
                 }
@@ -1557,7 +1558,7 @@ private fun ProviderOverrideSettings(
                 )
                 showProviderConfig = true
             }, modifier = Modifier.fillMaxWidth()) {
-                Icon(HugeIcons.Add01, contentDescription = null)
+                RiteGlyph(HugeIcons.Add01, contentDescription = null)
                 Spacer(modifier = Modifier.size(8.dp))
                 Text(stringResource(R.string.setting_provider_page_add_provider_override))
             }

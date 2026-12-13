@@ -121,6 +121,7 @@ import me.rerere.hugeicons.stroke.Shuffle
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.GhostKey
 import dev.emyth.app.ui.components.rite.GhostKeyContent
 
@@ -246,7 +247,7 @@ fun MusicPage() {
                         if (!repo.hasAudioPermission(context)) permissionLauncher.launch(perm)
                         audioPicker.launch(arrayOf("audio/*"))
                     }) {
-                        Icon(
+                        RiteGlyph(
                             imageVector = HugeIcons.MusicNote01,
                             contentDescription = "导入音乐",
                             tint = Silver.copy(alpha = 0.9f),
@@ -848,7 +849,7 @@ private fun TransportRow(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         SideKey(onClick = onMode) {
-            Icon(
+            RiteGlyph(
                 imageVector = when (mode) {
                     PlayMode.Sequence -> HugeIcons.Repeat
                     PlayMode.Single -> HugeIcons.RepeatOne01
@@ -864,7 +865,7 @@ private fun TransportRow(
             )
         }
         SideKey(onClick = onPrev) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Previous,
                 contentDescription = "上一首",
                 tint = SilverDim.copy(alpha = 0.9f),
@@ -882,7 +883,7 @@ private fun TransportRow(
             PlayButterfly(isPlaying = isPlaying)
         }
         SideKey(onClick = onNext) {
-            Icon(
+            RiteGlyph(
                 imageVector = HugeIcons.Next,
                 contentDescription = "下一首",
                 tint = SilverDim.copy(alpha = 0.9f),
@@ -892,7 +893,7 @@ private fun TransportRow(
         // 定时停播：点一下在 15 / 30 / 60 / 关 之间轮转，开着时键下方挂剩余时间
         SideKey(onClick = onSleep) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(
+                RiteGlyph(
                     imageVector = HugeIcons.AlarmClock,
                     contentDescription = if (sleepActive) "定时停播（剩余 $sleepLeftSec 秒）" else "定时停播",
                     tint = if (sleepActive) Silver.copy(alpha = 0.92f) else SilverDim.copy(alpha = 0.55f),

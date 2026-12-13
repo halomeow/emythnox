@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.richtext
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import android.graphics.BitmapFactory
 import android.util.Base64
 import android.webkit.JavascriptInterface
@@ -172,7 +173,7 @@ fun Mermaid(
                         preview = true
                     },
                 ) {
-                    Icon(
+                    RiteGlyph(
                         HugeIcons.View,
                         contentDescription = "Prewview"
                     )
@@ -186,7 +187,7 @@ fun Mermaid(
                         )
                     },
                 ) {
-                    Icon(
+                    RiteGlyph(
                         HugeIcons.Download01,
                         contentDescription = stringResource(R.string.mermaid_export)
                     )
@@ -223,7 +224,7 @@ fun Mermaid(
                             preview = false
                         }
                     ) {
-                        Icon(
+                        RiteGlyph(
                             HugeIcons.Cancel01,
                             contentDescription = "Close"
                         )

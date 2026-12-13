@@ -50,6 +50,7 @@ import dev.emyth.app.ui.components.ui.icons.ReasoningLow
 import dev.emyth.app.ui.components.ui.icons.ReasoningMedium
 import kotlin.math.roundToInt
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
@@ -151,7 +152,7 @@ fun ReasoningPicker(
                     if (reasoningLevel.isEnabled) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurface
                 )
-                Icon(
+                RiteGlyph(
                     imageVector = when (reasoningLevel) {
                         ReasoningLevel.OFF -> HugeIcons.Idea
                         ReasoningLevel.AUTO -> HugeIcons.Idea01
@@ -283,12 +284,12 @@ private fun ReasoningScale(
 @Composable
 private fun ReasoningIcon(level: ReasoningLevel) {
     when (level) {
-        ReasoningLevel.OFF -> Icon(HugeIcons.Idea, null)
-        ReasoningLevel.AUTO -> Icon(HugeIcons.Idea01, null)
-        ReasoningLevel.LOW -> Icon(ReasoningLow, null)
-        ReasoningLevel.MEDIUM -> Icon(ReasoningMedium, null)
-        ReasoningLevel.HIGH -> Icon(ReasoningHigh, null)
-        ReasoningLevel.XHIGH -> Icon(ReasoningHigh, null)
+        ReasoningLevel.OFF -> RiteGlyph(HugeIcons.Idea, null)
+        ReasoningLevel.AUTO -> RiteGlyph(HugeIcons.Idea01, null)
+        ReasoningLevel.LOW -> RiteGlyph(ReasoningLow, null)
+        ReasoningLevel.MEDIUM -> RiteGlyph(ReasoningMedium, null)
+        ReasoningLevel.HIGH -> RiteGlyph(ReasoningHigh, null)
+        ReasoningLevel.XHIGH -> RiteGlyph(ReasoningHigh, null)
     }
 }
 

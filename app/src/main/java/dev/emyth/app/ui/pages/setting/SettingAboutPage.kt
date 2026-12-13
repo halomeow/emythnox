@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Code
 import me.rerere.hugeicons.stroke.Earth
@@ -156,14 +157,14 @@ fun SettingAboutPage() {
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = LocalIndication.current,
                             ),
-                            leadingContent = { Icon(HugeIcons.Code, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.Code, null) },
                             supportingContent = {
                                 Text("${BuildConfig.VERSION_NAME} / ${BuildConfig.VERSION_CODE} / ${BuildConfig.GIT_COMMIT} / ${BuildConfig.BUILD_TIME}")
                             },
                             headlineContent = { Text(stringResource(R.string.about_page_version)) },
                         )
                         item(
-                            leadingContent = { Icon(HugeIcons.SmartPhone01, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.SmartPhone01, null) },
                             supportingContent = {
                                 Text("${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} / Android ${android.os.Build.VERSION.RELEASE} / SDK ${android.os.Build.VERSION.SDK_INT}")
                             },
@@ -178,7 +179,7 @@ fun SettingAboutPage() {
                     ) {
                         item(
                             onClick = { context.openUrl("https://github.com/Xiaoyun0629/emyth") },
-                            leadingContent = { Icon(HugeIcons.Earth, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.Earth, null) },
                             supportingContent = {
                                 Text("https://github.com/Xiaoyun0629/emyth")
                             },
@@ -186,7 +187,7 @@ fun SettingAboutPage() {
                         )
                         item(
                             onClick = { context.openUrl("https://github.com/Xiaoyun0629/emyth") },
-                            leadingContent = { Icon(HugeIcons.Github, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.Github, null) },
                             supportingContent = {
                                 Text("https://github.com/Xiaoyun0629/emyth")
                             },
@@ -194,7 +195,7 @@ fun SettingAboutPage() {
                         )
                         item(
                             onClick = { context.openUrl("https://github.com/Xiaoyun0629/emyth/blob/main/LICENSE") },
-                            leadingContent = { Icon(HugeIcons.File02, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.File02, null) },
                             supportingContent = {
                                 Text("https://github.com/Xiaoyun0629/emyth/blob/main/LICENSE")
                             },
@@ -209,7 +210,7 @@ fun SettingAboutPage() {
                     ) {
                         item(
                             onClick = { context.openUrl("https://github.com/rikkahub/rikkahub") },
-                            leadingContent = { Icon(HugeIcons.Github, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.Github, null) },
                             supportingContent = {
                                 Text(stringResource(R.string.about_page_upstream_desc))
                             },
@@ -231,7 +232,7 @@ fun SettingAboutPage() {
                                     )
                                 )
                             },
-                            leadingContent = { Icon(HugeIcons.File02, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.File02, null) },
                             supportingContent = { Text(stringResource(R.string.legal_user_agreement_desc)) },
                             headlineContent = { Text(stringResource(R.string.legal_user_agreement_title)) },
                         )
@@ -244,7 +245,7 @@ fun SettingAboutPage() {
                                     )
                                 )
                             },
-                            leadingContent = { Icon(HugeIcons.File02, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.File02, null) },
                             supportingContent = { Text(stringResource(R.string.legal_privacy_policy_desc)) },
                             headlineContent = { Text(stringResource(R.string.legal_privacy_policy_title)) },
                         )
@@ -257,7 +258,7 @@ fun SettingAboutPage() {
                                     )
                                 )
                             },
-                            leadingContent = { Icon(HugeIcons.SecurityCheck, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.SecurityCheck, null) },
                             supportingContent = { Text(stringResource(R.string.legal_disclaimer_desc)) },
                             headlineContent = { Text(stringResource(R.string.legal_disclaimer_title)) },
                         )
@@ -270,7 +271,7 @@ fun SettingAboutPage() {
                                     )
                                 )
                             },
-                            leadingContent = { Icon(HugeIcons.SecurityCheck, null) },
+                            leadingContent = { RiteGlyph(HugeIcons.SecurityCheck, null) },
                             supportingContent = { Text(stringResource(R.string.legal_plugin_security_desc)) },
                             headlineContent = { Text(stringResource(R.string.legal_plugin_security_title)) },
                         )

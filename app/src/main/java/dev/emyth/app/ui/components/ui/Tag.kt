@@ -70,7 +70,6 @@ fun Tag(
             modifier = modifier
                 .clip(TagShape)
                 .background(background)
-                .riteEdgeLine(accent.copy(alpha = 0.22f))
                 .let {
                     if (onClick != null) {
                         it.clickable { onClick() }
