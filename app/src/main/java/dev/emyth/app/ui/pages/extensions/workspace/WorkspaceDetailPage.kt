@@ -95,6 +95,7 @@ import me.rerere.workspace.WorkspaceShellStatus
 import me.rerere.workspace.WorkspaceStorageArea
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun WorkspaceDetailPage(id: String) {
@@ -431,7 +432,7 @@ private fun RootfsCard(
     onInstall: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    Card(colors = CustomColors.cardColorsOnSurfaceContainer) {
+    RiteCard(colors = CustomColors.cardColorsOnSurfaceContainer) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -473,7 +474,7 @@ private fun ToolApprovalCard(
     approvals: Map<String, Boolean>,
     onChange: (String, Boolean) -> Unit,
 ) {
-    Card(colors = CustomColors.cardColorsOnSurfaceContainer) {
+    RiteCard(colors = CustomColors.cardColorsOnSurfaceContainer) {
         Column(modifier = Modifier.padding(8.dp)) {
             Text(
                 text = stringResource(R.string.workspace_detail_tool_approval_title),
@@ -564,7 +565,7 @@ private fun FileRow(
     showDelete: Boolean = true,
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
-    Card(
+    RiteCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         colors = CustomColors.cardColorsOnSurfaceContainer,

@@ -77,6 +77,7 @@ import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.reflect.full.primaryConstructor
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
@@ -236,7 +237,7 @@ private fun AddProviderDialog(
                 items(SearchServiceOptions.TYPES.keys.toList()) { type ->
                     val name = SearchServiceOptions.TYPES[type] ?: "Unknown"
                     val isSelected = selectedType == type
-                    Card(
+                    RiteCard(
                         onClick = { selectedType = type },
                         colors = CardDefaults.cardColors(
                             containerColor = if (isSelected) {
@@ -300,7 +301,7 @@ private fun SearchProviderCard(
 ) {
     var showMenu by remember { mutableStateOf(false) }
 
-    Card(
+    RiteCard(
         modifier = modifier,
         colors = CardDefaults.cardColors(
             containerColor = CustomColors.listItemColors.containerColor
@@ -399,7 +400,7 @@ private fun CommonOptions(
     var commonOptions by remember(settings.searchCommonOptions) {
         mutableStateOf(settings.searchCommonOptions)
     }
-    Card(
+    RiteCard(
         colors = CardDefaults.cardColors(
             containerColor = CustomColors.listItemColors.containerColor
         )

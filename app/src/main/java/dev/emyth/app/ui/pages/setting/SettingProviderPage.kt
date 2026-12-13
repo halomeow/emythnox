@@ -41,7 +41,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridS
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -97,6 +96,7 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
@@ -534,7 +534,7 @@ private fun ProviderItem(
     dragHandle: @Composable () -> Unit,
     onClick: () -> Unit
 ) {
-    Card(
+    RiteCard(
         modifier = modifier,
         colors = CardDefaults.cardColors(
             containerColor = if (provider.enabled) {

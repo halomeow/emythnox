@@ -30,7 +30,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -102,6 +101,7 @@ import kotlin.uuid.Uuid
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun ModelSelector(
@@ -608,7 +608,7 @@ private fun ModelItem(
 ) {
     val navController = LocalNavController.current
     val interactionSource = remember { MutableInteractionSource() }
-    Card(
+    RiteCard(
         modifier = modifier,
         colors = CardDefaults.cardColors(
             containerColor = if (select) Rite.SilverBlueDeep else MaterialTheme.colorScheme.surface,

@@ -117,6 +117,7 @@ import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingMcpPage(vm: SettingVM = koinViewModel()) {
@@ -289,7 +290,7 @@ private fun McpServerItem(
         enableDismissFromEndToStart = true,
         modifier = modifier
     ) {
-        Card(
+        RiteCard(
             colors = CardDefaults.cardColors(
                 containerColor = CustomColors.listItemColors.containerColor
             )
@@ -861,7 +862,7 @@ private fun McpToolCard(
     onNeedsApprovalChange: (Boolean) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    Card(
+    RiteCard(
         colors = CardDefaults.cardColors(
             containerColor = CustomColors.listItemColors.containerColor
         )

@@ -33,14 +33,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -119,6 +117,7 @@ import kotlin.time.DurationUnit
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun ChatExportSheet(
@@ -154,7 +153,7 @@ fun ChatExportSheet(
 
                 val markdownSuccessMessage =
                     stringResource(id = R.string.chat_page_export_success, "Markdown")
-                OutlinedCard(
+                RiteCard(
                     onClick = {
                         exportToMarkdown(context, conversation, selectedMessages)
                         toaster.show(
@@ -180,7 +179,7 @@ fun ChatExportSheet(
 
                 val imageSuccessMessage =
                     stringResource(id = R.string.chat_page_export_success, "Image")
-                OutlinedCard(
+                RiteCard(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column {
@@ -608,7 +607,7 @@ private fun ExportedChatMessage(
                                 if (part.text.isNotBlank()) {
                                     ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
                                         if (message.role == MessageRole.USER) {
-                                            Card(
+                                            RiteCard(
                                                 shape = MaterialTheme.shapes.medium,
                                             ) {
                                                 MarkdownBlock(
@@ -618,7 +617,7 @@ private fun ExportedChatMessage(
                                             }
                                         } else {
                                             if (settings.displaySetting.showAssistantBubble) {
-                                                Card(
+                                                RiteCard(
                                                     shape = MaterialTheme.shapes.medium,
                                                     colors = CardDefaults.cardColors(
                                                         containerColor = Rite.Ink,

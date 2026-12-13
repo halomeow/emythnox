@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -59,6 +58,7 @@ import java.io.File
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 private const val DEFAULT_VISIBLE_COUNT = 3
 private val WORKSPACE_FILE_TOOL_NAMES = setOf("workspace_write_file", "workspace_edit_file")
@@ -188,7 +188,7 @@ internal fun EditedFilesList(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Card(
+                RiteCard(
                     onClick = {
                         val p = selectedPath ?: return@Card
                         exportLauncher.launch(p.substringAfterLast('/'))
@@ -213,7 +213,7 @@ internal fun EditedFilesList(
                         )
                     }
                 }
-                Card(
+                RiteCard(
                     onClick = {
                         val p = selectedPath ?: return@Card
                         selectedPath = null

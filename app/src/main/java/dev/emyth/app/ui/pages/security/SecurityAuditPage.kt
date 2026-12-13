@@ -52,6 +52,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -153,7 +154,7 @@ private fun AuditLogCard(log: SecurityAuditEntity) {
         else -> MaterialTheme.colorScheme.onSurfaceVariant
     }
 
-    Card(
+    RiteCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = Rite.Ink

@@ -45,7 +45,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.FilterChip
@@ -126,6 +125,7 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun ImageGenPage(
@@ -713,7 +713,7 @@ private fun ImageGalleryScreen(
                     image?.let {
                         var showPreview by remember { mutableStateOf(false) }
 
-                        Card(
+                        RiteCard(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column {

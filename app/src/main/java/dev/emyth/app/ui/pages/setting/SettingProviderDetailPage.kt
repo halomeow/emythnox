@@ -147,6 +147,7 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
@@ -1347,7 +1348,7 @@ private fun ModelCard(
         gesturesEnabled = true,
         modifier = modifier
     ) {
-        OutlinedCard(
+        RiteCard(
             shape = RoundedCornerShape(2.dp),
             colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
             border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f)),
@@ -1449,7 +1450,7 @@ private fun BuiltInToolsSettings(
 
         availableTools.forEach { (tool, info) ->
             val (title, description) = info
-            Card(
+            RiteCard(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -1513,7 +1514,7 @@ private fun ProviderOverrideSettings(
         )
 
         if (providerOverride != null) {
-            OutlinedCard(
+            RiteCard(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(2.dp),
                 colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),

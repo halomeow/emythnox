@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -63,6 +62,7 @@ import org.koin.core.parameter.parametersOf
 import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
 import dev.emyth.app.data.model.Tag as DataTag
+import dev.emyth.app.ui.components.rite.RiteCard
  
 @Composable
 fun AssistantBasicPage(id: String) {
@@ -152,7 +152,7 @@ internal fun AssistantBasicContent(
             )
         }
  
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             FormItem(
@@ -290,7 +290,7 @@ internal fun AssistantBasicContent(
             )
         }
  
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             FormItem(
@@ -532,7 +532,7 @@ internal fun AssistantBasicContent(
             }
         }
  
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             BackgroundPicker(

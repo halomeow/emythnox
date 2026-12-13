@@ -103,6 +103,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun AssistantPromptPage(id: String) {
@@ -164,7 +165,7 @@ private fun AssistantPromptContent(
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             Column(
@@ -215,7 +216,7 @@ private fun AssistantPromptContent(
             }
         }
 
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             FormItem(
@@ -241,7 +242,7 @@ private fun AssistantPromptContent(
             )
         }
 
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             FormItem(
@@ -380,7 +381,7 @@ private fun AssistantPromptContent(
             }
         }
 
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             FormItem(
@@ -482,7 +483,7 @@ private fun AssistantPromptContent(
             }
         }
 
-        Card(
+        RiteCard(
             colors = CustomColors.cardColorsOnSurfaceContainer
         ) {
             FormItem(
@@ -556,7 +557,7 @@ private fun AssistantRegexCard(
     var expanded by remember {
         mutableStateOf(false)
     }
-    ElevatedCard(
+    RiteCard(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(

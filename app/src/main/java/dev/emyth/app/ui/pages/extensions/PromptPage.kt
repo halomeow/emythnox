@@ -122,6 +122,7 @@ import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun PromptPage(vm: PromptVM = koinViewModel()) {
@@ -396,7 +397,7 @@ private fun ModeInjectionCard(
         enableDismissFromStartToEnd = false,
         modifier = modifier
     ) {
-        Card(
+        RiteCard(
             shape = SlabShape,
             border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f)),
             colors = CardDefaults.cardColors(
@@ -870,7 +871,7 @@ private fun LorebookCard(
         enableDismissFromStartToEnd = false,
         modifier = modifier
     ) {
-        Card(
+        RiteCard(
             shape = SlabShape,
             border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f)),
             colors = CardDefaults.cardColors(
@@ -1104,7 +1105,7 @@ private fun RegexInjectionEntryCard(
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    Card(
+    RiteCard(
         modifier = Modifier.fillMaxWidth(),
         shape = SlabShape,
         border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.11f)),

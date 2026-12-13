@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -75,6 +74,7 @@ import me.rerere.search.SearchService
 import me.rerere.search.SearchServiceOptions
 import org.koin.androidx.compose.koinViewModel
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingSearchDetailPage(
@@ -143,7 +143,7 @@ fun SettingSearchDetailPage(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item("config") {
-                Card(
+                RiteCard(
                     colors = CardDefaults.cardColors(
                         containerColor = CustomColors.listItemColors.containerColor
                     )
@@ -251,7 +251,7 @@ private fun SearchTestSection(
     var result by remember { mutableStateOf<Result<SearchResult>?>(null) }
     val scope = rememberCoroutineScope()
 
-    Card(
+    RiteCard(
         colors = CardDefaults.cardColors(
             containerColor = CustomColors.listItemColors.containerColor
         )
@@ -321,7 +321,7 @@ private fun SearchTestSection(
                         )
                     }
                     searchResult.items.forEachIndexed { index, item ->
-                        Card(
+                        RiteCard(
                             colors = CardDefaults.cardColors(
                                 containerColor = Rite.Ink
                             )

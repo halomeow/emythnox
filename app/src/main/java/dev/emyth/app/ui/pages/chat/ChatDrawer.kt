@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DrawerDefaults
 import androidx.compose.material3.DropdownMenu
@@ -63,7 +62,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -1001,6 +1002,10 @@ private fun Modifier.riteClickableRow(onClick: () -> Unit): Modifier =
     this.clickable(onClick = onClick)
 
 private fun silverAlpha(a: Float): Color = Rite.Silver.copy(alpha = a.coerceIn(0f, 1f))
+/**
+ * 侧栏底部的一枚格位：一条竖银线 + 图标，没有底盘也没有圆圈。
+ * 按下只把图标提亮，像指尖按在蚀刻铜版上。
+ */
 @Composable
 private fun DrawerAction(
     modifier: Modifier = Modifier,
@@ -1008,24 +1013,33 @@ private fun DrawerAction(
     label: @Composable () -> Unit,
     onClick: () -> Unit,
 ) {
-    Surface(
-        onClick = onClick,
-        modifier = modifier,
-        color = Rite.SilverBlueDeep,
-        shape = CircleShape,
-        contentColor = MaterialTheme.colorScheme.onSurface,
+    Column(
+        modifier = modifier
+            .riteClickableRow(onClick)
+            .padding(vertical = 6.dp, horizontal = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
-        Tooltip(
-            tooltip = {
-                label()
-            }
-        ) {
-            Box(
-                modifier = Modifier
-                    .padding(10.dp)
-                    .size(20.dp),
+        Tooltip(tooltip = { label() }) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                icon()
+                Box(
+                    modifier = Modifier
+                        .size(18.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CompositionLocalProvider(LocalContentColor provides Rite.Silver.copy(alpha = 0.72f)) {
+                        icon()
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .width(9.dp)
+                        .height(0.8.dp)
+                        .background(Rite.SilverLine.copy(alpha = 0.22f))
+                )
             }
         }
     }

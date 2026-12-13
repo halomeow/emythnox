@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FloatingActionButton
@@ -64,6 +63,7 @@ import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
@@ -187,7 +187,7 @@ private fun ExternalMemoryItem(
 ) {
     var expanded by remember { mutableStateOf(false) }
 
-    Card(
+    RiteCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CustomColors.cardColorsOnSurfaceContainer
     ) {

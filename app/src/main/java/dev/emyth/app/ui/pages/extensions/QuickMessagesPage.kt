@@ -60,6 +60,7 @@ import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun QuickMessagesPage(vm: QuickMessagesVM = koinViewModel()) {
@@ -182,7 +183,7 @@ private fun QuickMessageCard(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
 
-    Card(
+    RiteCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CustomColors.cardColorsOnSurfaceContainer,
     ) {

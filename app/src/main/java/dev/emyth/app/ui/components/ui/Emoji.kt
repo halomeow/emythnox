@@ -31,7 +31,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -70,6 +69,7 @@ import dev.emyth.app.data.event.AppEventBus
 import dev.emyth.app.utils.Emoji
 import dev.emyth.app.utils.EmojiData
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Preview
 @Composable
@@ -137,7 +137,7 @@ fun EmojiPicker(
                         val category = data.categories[index]
                         val isSelected = selectedCategoryIndex == index
 
-                        Card(
+                        RiteCard(
                             modifier = Modifier
                                 .clickable {
                                     selectedCategoryIndex = index

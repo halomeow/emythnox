@@ -105,6 +105,7 @@ import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingPage(vm: SettingVM = koinViewModel()) {
@@ -440,7 +441,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
 @Composable
 private fun ProviderConfigWarningCard(navController: Navigator) {
-    Card(
+    RiteCard(
         modifier = Modifier.padding(8.dp),
         colors = CardDefaults.cardColors(
             containerColor = Rite.ErrorWash

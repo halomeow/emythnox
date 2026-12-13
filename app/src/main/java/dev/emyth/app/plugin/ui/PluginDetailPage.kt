@@ -24,7 +24,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -76,6 +75,7 @@ import dev.emyth.app.ui.components.ai.ModelSelector
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.components.rite.RiteCard
 
 /**
  * 插件详情页面
@@ -504,7 +504,7 @@ private fun SupabaseSetupInstructions() {
     val clipboardManager: ClipboardManager = LocalClipboardManager.current
     var copiedIndex by remember { mutableStateOf(-1) }
 
-    Card(
+    RiteCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = Rite.SilverBlueDeep
@@ -562,7 +562,7 @@ private fun CopyableCodeBlock(
     copiedIndex: Int,
     onCopy: (Int, String) -> Unit
 ) {
-    Card(
+    RiteCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface

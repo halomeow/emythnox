@@ -59,6 +59,7 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
@@ -179,7 +180,7 @@ private fun MiniAppCard(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
 
-    Card(
+    RiteCard(
         modifier = Modifier.fillMaxWidth(),
         colors = CustomColors.cardColorsOnSurfaceContainer,
         onClick = onOpen,

@@ -79,6 +79,7 @@ import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingModelPage(vm: SettingVM = koinViewModel()) {
@@ -722,7 +723,7 @@ private fun ModelFeatureCard(
     title: @Composable () -> Unit,
     actions: @Composable RowScope.() -> Unit
 ) {
-    OutlinedCard(
+    RiteCard(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.outlinedCardColors(
             containerColor = CustomColors.listItemColors.containerColor

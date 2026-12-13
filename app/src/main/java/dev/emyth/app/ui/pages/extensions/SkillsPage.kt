@@ -69,6 +69,7 @@ import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SkillsPage() {
@@ -207,7 +208,7 @@ private fun SkillCard(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
 
-    Card(
+    RiteCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         colors = CustomColors.cardColorsOnSurfaceContainer,

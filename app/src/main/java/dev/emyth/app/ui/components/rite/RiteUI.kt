@@ -12,6 +12,11 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.CardColors
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CardElevation
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -637,4 +642,85 @@ fun RiteDialogSurface(
             content()
         }
     }
+}
+
+/* ---------------------------------------------------------------------------
+ * 陈列位卡片
+ *
+ * 全站的 Card / OutlinedCard / ElevatedCard 都换成这个。语序与 Material 的 Card
+ * 一致（参数名、顺序、ColumnScope），所以调用点只改函数名。
+ *
+ * 它不做「框」：底是半透明的暗衬纸，顶上压一道左实右虚的银线，纸纹极淡。
+ * 四边不闭合，于是卡片与页面之间没有边界，只有层次。
+ * ------------------------------------------------------------------------- */
+
+@Composable
+fun RiteCard(
+    modifier: Modifier = Modifier,
+    shape: Shape = RoundedCornerShape(1.dp),
+    colors: CardColors = CardDefaults.cardColors(containerColor = Color.Transparent),
+    elevation: CardElevation = CardDefaults.cardElevation(),
+    border: BorderStroke? = null,
+    onClick: (() -> Unit)? = null,
+    enabled: Boolean = true,
+    contentPadding: Dp = 0.dp,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val tint = colors.containerColor
+    Box(
+        modifier
+            .alpha(if (enabled) 1f else 0.45f)
+            .clip(shape)
+            .then(if (onClick != null && enabled) Modifier.clickableNoRipple(onClick) else Modifier)
+    ) {
+        // 衬纸：暗面 + 极淡纸纹
+        Box(
+            Modifier
+                .matchParentSize()
+                .background(if (tint.alpha > 0.01f) tint else Rite.Panel.copy(alpha = 0.62f))
+        )
+        Image(
+            painter = painterResource(dev.emyth.app.R.drawable.rite_paper_grunge),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier.matchParentSize().alpha(0.055f),
+        )
+        // 顶缘一道收笔银线，只走六成宽
+        Box(
+            Modifier
+                .fillMaxWidth(0.62f)
+                .height(0.8.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Rite.SilverLine.copy(alpha = 0.26f), Color.Transparent)
+                    )
+                )
+        )
+        if (border != null) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .border(border.width, border.brush, shape)
+            )
+        }
+        Column(
+            Modifier.padding(contentPadding.coerceAtLeast(0.dp)),
+            content = content,
+        )
+    }
+}
+
+/** 带默认内边距的陈列位，省得每个调用点自己写 padding */
+@Composable
+fun RiteSection(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    RiteCard(
+        modifier = modifier,
+        onClick = onClick,
+        contentPadding = 14.dp,
+        content = content,
+    )
 }

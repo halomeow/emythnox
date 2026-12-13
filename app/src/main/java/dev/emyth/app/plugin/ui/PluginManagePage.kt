@@ -79,6 +79,7 @@ import dev.emyth.app.plugin.model.PluginInfo
 import dev.emyth.app.ui.components.ui.RiskConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 private const val TAG = "PluginManagePage"
 
@@ -354,7 +355,7 @@ private fun PluginFolderContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Card(
+            RiteCard(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
                     containerColor = Rite.ErrorWash.copy(alpha = 0.6f)
@@ -428,7 +429,7 @@ private fun PluginFolderContent(
 
         if (ungroupedPlugins.isEmpty() && folders.isNotEmpty()) {
             item {
-                Card(
+                RiteCard(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
                         containerColor = Rite.Slate
@@ -463,7 +464,7 @@ private fun FolderCard(
     onClick: () -> Unit,
     onLongClick: () -> Unit
 ) {
-    Card(
+    RiteCard(
         modifier = Modifier
             .fillMaxWidth()
             .combinedClickable(
@@ -511,7 +512,7 @@ internal fun PluginCard(
 ) {
     var showDeleteConfirm by remember { mutableStateOf(false) }
 
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    RiteCard(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

@@ -31,6 +31,7 @@ import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.DatabaseRestore
 import dev.emyth.app.R
 import dev.emyth.app.data.datastore.Settings
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun BackupReminderCard(
@@ -45,7 +46,7 @@ fun BackupReminderCard(
 
     if (!isDue || dismissed) return
 
-    Card(onClick = onClick) {
+    RiteCard(onClick = onClick) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

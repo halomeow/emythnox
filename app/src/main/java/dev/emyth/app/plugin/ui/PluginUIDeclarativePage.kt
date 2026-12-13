@@ -37,7 +37,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -102,6 +101,7 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
  
 private const val TAG = "PluginUIDeclarative"
  
@@ -576,7 +576,7 @@ private fun RenderStats(component: PluginUIComponent, queryResults: Map<String, 
                 }
                 else -> "0"
             }
-            Card(
+            RiteCard(
                 modifier = Modifier.weight(1f),
                 colors = CardDefaults.cardColors(containerColor = Rite.SilverBlueDeep)
             ) {
@@ -693,7 +693,7 @@ private fun CardGridItem(
     onDelete: ((String) -> Unit)?,
     deleteKeyField: String
 ) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    RiteCard(modifier = Modifier.fillMaxWidth()) {
         Box {
             Column {
                 val imageUrl = imageField?.let { item[it]?.jsonPrimitive?.contentOrNull }
@@ -768,7 +768,7 @@ private fun RenderCardList(
  
     Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
         filteredItems.forEach { item ->
-            Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+            RiteCard(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 Row(modifier = Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(text = item[titleField]?.jsonPrimitive?.contentOrNull ?: "", style = MaterialTheme.typography.bodyLarge)

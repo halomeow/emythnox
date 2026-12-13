@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Card
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,6 +50,7 @@ import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.data.wake.VoiceWakeStore
 import dev.emyth.app.ui.activity.VoiceWakeEnrollActivity
 import java.io.File
+import dev.emyth.app.ui.components.rite.RiteCard
 
 /** 语音唤醒设置页（独立入口，不在系统工具里）。 */
 @Composable
@@ -86,7 +86,7 @@ fun VoiceWakeSettingPage() {
     }
 
     Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Card(modifier = Modifier.fillMaxWidth()) {
+        RiteCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -125,7 +125,7 @@ fun VoiceWakeSettingPage() {
 
         Spacer(Modifier.height(12.dp))
 
-        Card(modifier = Modifier.fillMaxWidth()) {
+        RiteCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("唤醒词", fontSize = 16.sp)
                 Spacer(Modifier.height(6.dp))
@@ -148,7 +148,7 @@ fun VoiceWakeSettingPage() {
 
         Spacer(Modifier.height(12.dp))
 
-        Card(modifier = Modifier.fillMaxWidth()) {
+        RiteCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -190,7 +190,7 @@ fun VoiceWakeSettingPage() {
 
         Spacer(Modifier.height(12.dp))
 
-        Card(modifier = Modifier.fillMaxWidth()) {
+        RiteCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text("外观", fontSize = 16.sp)
                 Spacer(Modifier.height(10.dp))
@@ -216,7 +216,7 @@ fun VoiceWakeSettingPage() {
 
         Spacer(Modifier.height(12.dp))
 
-        Card(modifier = Modifier.fillMaxWidth()) {
+        RiteCard(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),

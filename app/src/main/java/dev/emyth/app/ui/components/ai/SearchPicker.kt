@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -66,6 +65,7 @@ import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SearchPickerButton(
@@ -264,7 +264,7 @@ private fun AppSearchSettings(
                     MaterialTheme.colorScheme.onSurface
                 }
             )
-            Card(
+            RiteCard(
                 colors = CardDefaults.cardColors(
                     containerColor = containerColor.value,
                     contentColor = textColor.value,
