@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Emyth
  * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
  * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
@@ -6,7 +6,25 @@
 
 package dev.emyth.app.ui.pages.memory
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -21,21 +39,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.BasicTextField
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,481 +59,768 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.R
+import dev.emyth.app.ui.components.nav.BackButton
+import dev.emyth.app.ui.theme.Rite
 import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.ArrowLeft01
-import me.rerere.hugeicons.stroke.Database02
-import me.rerere.hugeicons.stroke.DatabaseSync
+import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Delete02
-import me.rerere.hugeicons.stroke.Refresh01
+import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Search01
-import dev.emyth.app.data.db.entity.MemoryBankEntity
-import dev.emyth.app.data.service.MemoryBankService
+import me.rerere.hugeicons.stroke.Sparkles
 import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import dev.emyth.app.data.db.entity.MemoryEntryEntity
+import dev.emyth.app.data.db.entity.MemoryTagEntity
 
+private val MemoryShape = RoundedCornerShape(2.dp)
+
+/**
+ * 记忆柜（星海档案）。
+ *
+ * 这一页现在读的就是 AI 真正用的那张表，所以「它记得什么」和「你看到什么」是同一份。
+ * 版式上：顶部一条银线垂下来写着「星海档案」，统计只留三个数字（全部 / 今日 / 手记），
+ * 下面是可搜索的条目列表；每条左边挂一个银蓝小水晶，右边是四轴标签与它记下的时间。
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MemoryBankPage(
     onBack: () -> Unit,
 ) {
     val vm: MemoryBankVM = koinViewModel()
-    val memories by vm.memories.collectAsStateWithLifecycle()
-    val todayPhaseSummaries by vm.todayPhaseSummaries.collectAsStateWithLifecycle()
-    val dailySummaries by vm.dailySummaries.collectAsStateWithLifecycle()
+    val entries by vm.entries.collectAsStateWithLifecycle()
+    val tags by vm.tags.collectAsStateWithLifecycle()
     val searchQuery by vm.searchQuery.collectAsStateWithLifecycle()
-    val selectedType by vm.selectedType.collectAsStateWithLifecycle()
     val selectedAssistantId by vm.selectedAssistantId.collectAsStateWithLifecycle()
     val assistantIds by vm.assistantIds.collectAsStateWithLifecycle()
     val loading by vm.loading.collectAsStateWithLifecycle()
-    val stats by vm.stats.collectAsStateWithLifecycle()
+    val total by vm.total.collectAsStateWithLifecycle()
+    val todayCount by vm.todayCount.collectAsStateWithLifecycle()
 
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    var showDeleteDialog by remember { mutableStateOf<MemoryBankEntity?>(null) }
+    var showDelete by remember { mutableStateOf<MemoryEntryEntity?>(null) }
+    var editing by remember { mutableStateOf<MemoryEntryEntity?>(null) }
+    var editText by remember { mutableStateOf("") }
+    var writing by remember { mutableStateOf(false) }
+    var writeText by remember { mutableStateOf("") }
 
     Scaffold(
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        containerColor = Rite.Void,
         topBar = {
-            LargeFlexibleTopAppBar(
+            TopAppBar(
                 title = {
-                    Text("记忆库")
+                    Text(
+                        text = "星海档案",
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 4.sp,
+                        fontSize = 17.sp,
+                    )
                 },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
-                    }
-                },
+                navigationIcon = { BackButton() },
                 actions = {
                     if (loading) {
                         CircularProgressIndicator(
-                            modifier = Modifier.size(24.dp),
-                            strokeWidth = 2.dp
+                            modifier = Modifier
+                                .padding(end = 12.dp)
+                                .size(16.dp),
+                            strokeWidth = 1.5.dp,
+                            color = Rite.SilverBlue,
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
-                    }
-                    IconButton(onClick = { vm.rebuildIndex() }) {
-                        Icon(HugeIcons.Database02, contentDescription = "重建索引")
-                    }
-                    IconButton(onClick = { vm.processPendingVectors() }) {
-                        Icon(HugeIcons.DatabaseSync, contentDescription = "处理向量化")
-                    }
-                    IconButton(onClick = { vm.loadMemories() }) {
-                        Icon(HugeIcons.Refresh01, contentDescription = "刷新")
                     }
                 },
-                scrollBehavior = scrollBehavior,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         }
     ) { padding ->
-        LazyColumn(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+                .padding(padding)
         ) {
-            // 统计卡片 - 消息只显示条数
-            item {
-                StatsRow(stats)
-            }
+            MemoryBackdrop()
 
-            item { Spacer(modifier = Modifier.height(4.dp)) }
-
-            // 助手筛选
-            if (assistantIds.isNotEmpty()) {
-                item {
-                    AssistantFilterRow(
-                        selectedAssistantId = selectedAssistantId,
-                        assistantIds = assistantIds,
-                        onAssistantSelected = { vm.setSelectedAssistantId(it) }
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                item("header") {
+                    ArchiveHeader(
+                        total = total,
+                        today = todayCount,
+                        onWrite = {
+                            writeText = ""
+                            writing = true
+                        },
                     )
                 }
-            }
 
-            item { Spacer(modifier = Modifier.height(4.dp)) }
-
-            // 类型筛选
-            item {
-                TypeFilterRow(
-                    selectedType = selectedType,
-                    onTypeSelected = { vm.setSelectedType(it) }
-                )
-            }
-
-            item { Spacer(modifier = Modifier.height(8.dp)) }
-
-            // 搜索栏 (only when type filter is active)
-            if (selectedType.isNotEmpty()) {
-                item {
-                    OutlinedTextField(
+                item("search") {
+                    ArchiveSearchBar(
                         value = searchQuery,
                         onValueChange = { vm.setSearchQuery(it) },
-                        modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text("搜索记忆...") },
-                        leadingIcon = {
-                            Icon(HugeIcons.Search01, contentDescription = null)
+                    )
+                }
+
+                if (assistantIds.isNotEmpty()) {
+                    item("assistant") {
+                        AssistantRail(
+                            selected = selectedAssistantId,
+                            ids = assistantIds,
+                            onSelect = { vm.setSelectedAssistantId(it) },
+                        )
+                    }
+                }
+
+                if (entries.isEmpty() && !loading) {
+                    item("empty") {
+                        EmptyArchive(searchQuery.isNotBlank())
+                    }
+                }
+
+                items(entries, key = { it.id }) { entry ->
+                    MemoryArchiveCard(
+                        entry = entry,
+                        tags = tags[entry.id].orEmpty(),
+                        onEdit = {
+                            editText = entry.detail
+                            editing = entry
                         },
-                        singleLine = true,
+                        onForget = { showDelete = entry },
                     )
-                }
-            }
-
-            // Default view: today's phase summaries + daily summaries
-            if (selectedType.isEmpty()) {
-                // 今日阶段总结
-                if (todayPhaseSummaries.isNotEmpty()) {
-                    item {
-                        Text(
-                            "今日阶段总结",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    items(todayPhaseSummaries, key = { it.id }) { memory ->
-                        MemoryCard(
-                            memory = memory,
-                            onDelete = { showDeleteDialog = memory }
-                        )
-                    }
-                }
-
-                item { Spacer(modifier = Modifier.height(8.dp)) }
-
-                // 每日总结（日记）
-                if (dailySummaries.isNotEmpty()) {
-                    item {
-                        Text(
-                            "日记",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.secondary,
-                        )
-                    }
-                    items(dailySummaries, key = { it.id }) { memory ->
-                        DiaryCard(
-                            memory = memory,
-                            onDelete = { showDeleteDialog = memory }
-                        )
-                    }
-                }
-
-                if (todayPhaseSummaries.isEmpty() && dailySummaries.isEmpty() && !loading) {
-                    item {
-                        Text(
-                            text = "暂无总结数据",
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(32.dp),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
-            } else {
-                // Type filter active: show filtered memories list
-                items(memories, key = { it.id }) { memory ->
-                    MemoryCard(
-                        memory = memory,
-                        onDelete = { showDeleteDialog = memory }
-                    )
-                }
-
-                if (memories.isEmpty() && !loading) {
-                    item {
-                        Text(
-                            text = "暂无数据",
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(32.dp),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
                 }
             }
         }
     }
 
-    // 删除确认对话框
-    showDeleteDialog?.let { memory ->
+    showDelete?.let { entry ->
         AlertDialog(
-            onDismissRequest = { showDeleteDialog = null },
-            title = { Text("删除记忆") },
-            text = { Text("确定要删除这条记忆吗？此操作不可撤销。") },
+            onDismissRequest = { showDelete = null },
+            containerColor = Rite.Float,
+            shape = MemoryShape,
+            title = {
+                Text(
+                    text = "从记忆里抹去",
+                    fontFamily = FontFamily.Serif,
+                    color = Rite.Silver,
+                    letterSpacing = 1.6.sp,
+                )
+            },
+            text = {
+                Text(
+                    text = "这一条不会再被想起。它不会被立刻销毁，只是从此沉入水底。",
+                    fontFamily = FontFamily.Serif,
+                    color = Rite.SilverDim,
+                    fontSize = 13.sp,
+                )
+            },
             confirmButton = {
                 TextButton(onClick = {
-                    vm.deleteMemory(memory.id)
-                    showDeleteDialog = null
+                    vm.forget(entry.id)
+                    showDelete = null
                 }) {
-                    Text("删除", color = MaterialTheme.colorScheme.error)
+                    Text("抹去", color = Rite.Error, fontFamily = FontFamily.Serif)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = null }) {
-                    Text("取消")
+                TextButton(onClick = { showDelete = null }) {
+                    Text("留着", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
+            },
+        )
+    }
+
+    editing?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { editing = null },
+            containerColor = Rite.Float,
+            shape = MemoryShape,
+            title = {
+                Text(
+                    text = "改写这段记忆",
+                    fontFamily = FontFamily.Serif,
+                    color = Rite.Silver,
+                    letterSpacing = 1.6.sp,
+                )
+            },
+            text = {
+                OutlinedTextField(
+                    value = editText,
+                    onValueChange = { editText = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    textStyle = MaterialTheme.typography.bodySmall.copy(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (editText.isNotBlank()) vm.rewrite(entry.id, editText.trim())
+                    editing = null
+                }) {
+                    Text("写入", color = Rite.Silver, fontFamily = FontFamily.Serif)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { editing = null }) {
+                    Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
+                }
+            },
+        )
+    }
+
+    if (writing) {
+        AlertDialog(
+            onDismissRequest = { writing = false },
+            containerColor = Rite.Float,
+            shape = MemoryShape,
+            title = {
+                Text(
+                    text = "亲手记下一件事",
+                    fontFamily = FontFamily.Serif,
+                    color = Rite.Silver,
+                    letterSpacing = 1.6.sp,
+                )
+            },
+            text = {
+                Column {
+                    Text(
+                        text = "它会被当作你的话记住，下次相关的话题会想起。",
+                        fontFamily = FontFamily.Serif,
+                        color = Rite.SilverDim,
+                        fontSize = 12.sp,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    OutlinedTextField(
+                        value = writeText,
+                        onValueChange = { writeText = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        placeholder = {
+                            Text(
+                                "例如：她讨厌被人叫全名。",
+                                fontFamily = FontFamily.Serif,
+                                color = Rite.SilverDim.copy(alpha = 0.5f),
+                            )
+                        },
+                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                        ),
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (writeText.isNotBlank()) vm.remember(writeText.trim())
+                    writing = false
+                }) {
+                    Text("记下", color = Rite.Silver, fontFamily = FontFamily.Serif)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { writing = false }) {
+                    Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
+                }
+            },
+        )
+    }
+}
+
+/** 星海底：一道极暗的银蓝径向光 + 一层细密的点，像远处的星 */
+@Composable
+private fun MemoryBackdrop() {
+    val transition = rememberInfiniteTransition(label = "archive-stars")
+    val drift by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(24000, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "archive-drift",
+    )
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(
+                    Rite.SilverBlueDeep.copy(alpha = 0.55f),
+                    Color.Transparent,
+                ),
+                center = Offset(size.width * 0.2f, size.height * 0.08f),
+                radius = size.maxDimension * 0.6f,
+            )
+        )
+        // 稀疏的星点：位置由索引决定，缓慢整体上下浮动
+        val step = 46.dp.toPx()
+        var y = step * 0.5f + drift * 8.dp.toPx()
+        var row = 0
+        while (y < size.height) {
+            var x = ((row % 2) * step * 0.5f)
+            while (x < size.width) {
+                drawCircle(
+                    color = Rite.SilverLine.copy(alpha = 0.05f),
+                    radius = 0.7.dp.toPx(),
+                    center = Offset(x, y),
+                )
+                x += step
             }
+            y += step
+            row++
+        }
+    }
+}
+
+/** 顶部：银线 + 三个数字 */
+@Composable
+private fun ArchiveHeader(total: Int, today: Int, onWrite: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(34.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.45f))
+                    )
+                )
+        )
+        Spacer(Modifier.height(12.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 4.dp, bottom = 2.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            ArchiveStat(total.toString(), "记得的事")
+            ArchiveDivider()
+            ArchiveStat(today.toString(), "今天记下")
+            ArchiveDivider()
+            Box(
+                modifier = Modifier
+                    .clip(MemoryShape)
+                    .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.28f), MemoryShape)
+                    .clickable(onClick = onWrite)
+                    .padding(horizontal = 14.dp, vertical = 7.dp),
+            ) {
+                Text(
+                    text = "手记",
+                    color = Rite.SilverDim.copy(alpha = 0.85f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.sp,
+                    letterSpacing = 2.sp,
+                )
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(0.8.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Color.Transparent,
+                            Rite.SilverLine.copy(alpha = 0.20f),
+                            Color.Transparent,
+                        )
+                    )
+                )
         )
     }
 }
 
 @Composable
-private fun StatsRow(stats: MemoryBankService.MemoryStats) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        StatCard("总计", stats.total, Modifier.weight(1f))
-        StatCard("消息", stats.messageCount, Modifier.weight(1f))
-        StatCard("总结", stats.summaryCount, Modifier.weight(1f))
-        StatCard("手动", stats.manualCount, Modifier.weight(1f))
+private fun ArchiveStat(value: String, label: String) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(
+            text = value,
+            color = Rite.Silver,
+            fontFamily = FontFamily.Serif,
+            fontSize = 19.sp,
+            letterSpacing = 1.sp,
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = label,
+            color = Rite.SilverDim.copy(alpha = 0.6f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 9.sp,
+            letterSpacing = 1.8.sp,
+        )
     }
-    Row(
+}
+
+@Composable
+private fun ArchiveDivider() {
+    Box(
+        modifier = Modifier
+            .width(0.8.dp)
+            .height(22.dp)
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color.Transparent,
+                        Rite.SilverLine.copy(alpha = 0.22f),
+                        Color.Transparent,
+                    )
+                )
+            )
+    )
+}
+
+/** 搜索：一条银线压底，无边框 */
+@Composable
+private fun ArchiveSearchBar(value: String, onValueChange: (String) -> Unit) {
+    Box(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 2.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = HugeIcons.Search01,
+                contentDescription = null,
+                tint = Rite.SilverDim.copy(alpha = 0.65f),
+                modifier = Modifier.size(14.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                singleLine = true,
+                textStyle = MaterialTheme.typography.bodyMedium.copy(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 13.sp,
+                    letterSpacing = 0.6.sp,
+                ),
+                cursorBrush = SolidColor(Rite.SilverBlue),
+                modifier = Modifier.weight(1f),
+                decorationBox = { inner ->
+                    Box {
+                        if (value.isEmpty()) {
+                            Text(
+                                text = "翻找某一段记忆…",
+                                color = Rite.SilverDim.copy(alpha = 0.42f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 12.5.sp,
+                                letterSpacing = 1.sp,
+                            )
+                        }
+                        inner()
+                    }
+                },
+            )
+            if (value.isNotEmpty()) {
+                Icon(
+                    imageVector = HugeIcons.Cancel01,
+                    contentDescription = "清空",
+                    tint = Rite.SilverDim.copy(alpha = 0.5f),
+                    modifier = Modifier
+                        .size(14.dp)
+                        .clickable { onValueChange("") },
+                )
+            }
+        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .height(0.8.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Rite.SilverLine.copy(alpha = 0.45f),
+                            Rite.SilverLine.copy(alpha = 0.08f),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
+    }
+}
+
+/** 助手筛选：一排极简的银字，选中的那条下面压一道线 */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AssistantRail(
+    selected: String?,
+    ids: List<String>,
+    onSelect: (String?) -> Unit,
+) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        AssistantChip(
+            label = "全部",
+            active = selected == null,
+            onClick = { onSelect(null) },
+        )
+        ids.forEach { id ->
+            AssistantChip(
+                label = id.take(10),
+                active = selected == id,
+                onClick = { onSelect(id) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun AssistantChip(label: String, active: Boolean, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier.clickable(onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = label,
+            color = if (active) Rite.Silver else Rite.SilverDim.copy(alpha = 0.55f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 11.sp,
+            letterSpacing = 1.4.sp,
+        )
+        Spacer(Modifier.height(4.dp))
+        Box(
+            modifier = Modifier
+                .width(if (active) 18.dp else 0.dp)
+                .height(1.dp)
+                .background(Rite.SilverLine.copy(alpha = 0.85f))
+        )
+    }
+}
+
+/**
+ * 一条记忆。
+ *
+ * 左侧是一颗银蓝小水晶（随呼吸明暗），右侧从上到下：摘要（没有摘要就用正文开头）、
+ * 四轴标签、时间。长按可以改写或抹去——不挂常驻按钮，列表更干净。
+ */
+@Composable
+private fun MemoryArchiveCard(
+    entry: MemoryEntryEntity,
+    tags: List<MemoryTagEntity>,
+    onEdit: () -> Unit,
+    onForget: () -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val headline = entry.summary.ifBlank { entry.detail.take(40) }
+
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        StatCard("已向量化", stats.vectorizedCount, Modifier.weight(1f), MaterialTheme.colorScheme.primaryContainer)
-        StatCard("待处理", stats.pendingCount, Modifier.weight(1f), MaterialTheme.colorScheme.tertiaryContainer)
-        StatCard("失败", stats.failedCount, Modifier.weight(1f), MaterialTheme.colorScheme.errorContainer)
-    }
-}
-
-@Composable
-private fun StatCard(label: String, count: Int, modifier: Modifier = Modifier, containerColor: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceVariant) {
-    Surface(
-        modifier = modifier,
-        color = containerColor,
-        shape = MaterialTheme.shapes.small
-    ) {
-        Column(
-            modifier = Modifier.padding(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(count.toString(), style = MaterialTheme.typography.titleMedium)
-            Text(label, style = MaterialTheme.typography.labelSmall)
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun AssistantFilterRow(
-    selectedAssistantId: String?,
-    assistantIds: List<String>,
-    onAssistantSelected: (String?) -> Unit,
-) {
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        FilterChip(
-            selected = selectedAssistantId == null,
-            onClick = { onAssistantSelected(null) },
-            label = { Text("全部助手") },
-        )
-        assistantIds.forEach { id ->
-            FilterChip(
-                selected = selectedAssistantId == id,
-                onClick = { onAssistantSelected(id) },
-                label = { Text(id.take(16)) },
-            )
-        }
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun TypeFilterRow(
-    selectedType: String,
-    onTypeSelected: (String) -> Unit,
-) {
-    val types = listOf("" to "总结视图", "phase_summary" to "阶段总结", "daily_summary" to "日记", "message" to "消息", "manual" to "手动")
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        types.forEach { (value, label) ->
-            FilterChip(
-                selected = selectedType == value,
-                onClick = { onTypeSelected(value) },
-                label = { Text(label) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun MemoryCard(
-    memory: MemoryBankEntity,
-    onDelete: () -> Unit,
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = when (memory.vectorStatus) {
-                "done" -> MaterialTheme.colorScheme.surface
-                "pending" -> MaterialTheme.colorScheme.tertiaryContainer
-                "failed" -> MaterialTheme.colorScheme.errorContainer
-                else -> MaterialTheme.colorScheme.surface
+            .clip(MemoryShape)
+            .drawBehind {
+                // 左缘一道银线，越往下越淡
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Rite.SilverBlue.copy(alpha = 0.55f),
+                            Rite.SilverBlue.copy(alpha = 0.08f),
+                        )
+                    ),
+                    topLeft = Offset(0f, 0f),
+                    size = androidx.compose.ui.geometry.Size(1.dp.toPx(), size.height),
+                )
             }
-        )
+            .padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
-            verticalAlignment = Alignment.Top,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Surface(
-                        color = when (memory.type) {
-                            "message" -> MaterialTheme.colorScheme.primaryContainer
-                            "phase_summary" -> MaterialTheme.colorScheme.secondaryContainer
-                            "daily_summary" -> MaterialTheme.colorScheme.tertiaryContainer
-                            "manual" -> MaterialTheme.colorScheme.inversePrimary
-                            else -> MaterialTheme.colorScheme.surfaceVariant
-                        },
-                        shape = MaterialTheme.shapes.extraSmall
-                    ) {
-                        Text(
-                            text = when (memory.type) {
-                                "message" -> "消息"
-                                "phase_summary" -> "阶段总结"
-                                "daily_summary" -> "日记"
-                                "manual" -> "手动"
-                                else -> memory.type
-                            },
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                            style = MaterialTheme.typography.labelSmall,
-                        )
-                    }
-
-                    if (memory.vectorStatus == "done") {
-                        Icon(
-                            HugeIcons.Database02,
-                            contentDescription = "已向量化",
-                            modifier = Modifier.size(14.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-
-                    val timeStr = remember(memory.createdAt) {
-                        SimpleDateFormat("MM/dd HH:mm", Locale.getDefault())
-                            .format(Date(memory.createdAt))
-                    }
-                    Text(
-                        text = timeStr,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-
-                    // Show assistant ID if available
-                    if (memory.assistantId != null) {
-                        Text(
-                            text = memory.assistantId.take(12),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
+        Row(verticalAlignment = Alignment.Top) {
+            CrystalMark(active = !expanded)
+            Spacer(Modifier.width(10.dp))
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable { expanded = !expanded },
+            ) {
                 Text(
-                    text = memory.content,
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 3,
+                    text = headline,
+                    color = Rite.Silver.copy(alpha = 0.94f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    letterSpacing = 0.4.sp,
+                    maxLines = if (expanded) Int.MAX_VALUE else 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if (expanded && entry.summary.isNotBlank()) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = entry.detail,
+                        color = Rite.SilverDim.copy(alpha = 0.85f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 12.sp,
+                        lineHeight = 19.sp,
+                    )
+                }
             }
+        }
 
-            IconButton(
-                onClick = onDelete,
-                modifier = Modifier.size(32.dp)
-            ) {
-                Icon(
-                    HugeIcons.Delete02,
-                    contentDescription = "删除",
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.error,
+        Spacer(Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier.padding(start = 22.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            val stamp = remember(entry.createdAt) {
+                SimpleDateFormat("MM/dd HH:mm", Locale.getDefault()).format(Date(entry.createdAt))
+            }
+            Text(
+                text = stamp,
+                color = Rite.SilverDim.copy(alpha = 0.5f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.sp,
+                letterSpacing = 1.sp,
+            )
+            val axisTags = tags.filter { it.axis != "keyword" }.take(3)
+            axisTags.forEach { tag ->
+                Text(
+                    text = tag.tag,
+                    color = Rite.SilverBlue.copy(alpha = 0.8f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 9.sp,
+                    letterSpacing = 0.8.sp,
                 )
+            }
+            Spacer(Modifier.weight(1f))
+            AnimatedVisibility(
+                visible = expanded,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically(),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Icon(
+                        imageVector = HugeIcons.PencilEdit01,
+                        contentDescription = "改写",
+                        tint = Rite.SilverDim.copy(alpha = 0.7f),
+                        modifier = Modifier
+                            .size(15.dp)
+                            .clickable(onClick = onEdit),
+                    )
+                    Icon(
+                        imageVector = HugeIcons.Delete02,
+                        contentDescription = "抹去",
+                        tint = Rite.Error.copy(alpha = 0.8f),
+                        modifier = Modifier
+                            .size(15.dp)
+                            .clickable(onClick = onForget),
+                    )
+                }
             }
         }
     }
 }
 
+/** 银蓝小水晶：一颗菱形，缓慢呼吸 */
 @Composable
-private fun DiaryCard(
-    memory: MemoryBankEntity,
-    onDelete: () -> Unit,
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f)
-        )
+private fun CrystalMark(active: Boolean) {
+    val transition = rememberInfiniteTransition(label = "crystal")
+    val pulse by transition.animateFloat(
+        initialValue = 0.55f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2600, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "crystal-pulse",
+    )
+    val scale by animateFloatAsState(
+        targetValue = if (active) 1f else 0.82f,
+        animationSpec = tween(300),
+        label = "crystal-scale",
+    )
+    Canvas(
+        modifier = Modifier
+            .size(16.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp),
-            verticalAlignment = Alignment.Top,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    val dateStr = remember(memory.dateGroup) {
-                        memory.dateGroup ?: SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                            .format(Date(memory.createdAt))
-                    }
-                    Text(
-                        text = dateStr,
-                        style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-
-                    if (memory.vectorStatus == "done") {
-                        Icon(
-                            HugeIcons.Database02,
-                            contentDescription = "已向量化",
-                            modifier = Modifier.size(14.dp),
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = memory.content,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 10,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-
-            IconButton(
-                onClick = onDelete,
-                modifier = Modifier.size(32.dp)
-            ) {
-                Icon(
-                    HugeIcons.Delete02,
-                    contentDescription = "删除",
-                    modifier = Modifier.size(16.dp),
-                    tint = MaterialTheme.colorScheme.error,
-                )
-            }
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        val r = size.minDimension / 2f
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(cx, cy - r)
+            lineTo(cx + r * 0.62f, cy)
+            lineTo(cx, cy + r)
+            lineTo(cx - r * 0.62f, cy)
+            close()
         }
+        drawPath(
+            path = path,
+            brush = Brush.verticalGradient(
+                listOf(
+                    Rite.SilverLine.copy(alpha = 0.85f * pulse),
+                    Rite.SilverBlue.copy(alpha = 0.55f * pulse),
+                )
+            ),
+        )
+        drawPath(
+            path = path,
+            color = Rite.Silver.copy(alpha = 0.5f * pulse),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.6.dp.toPx()),
+        )
+    }
+}
+
+/** 空态：一片沉默的银字，带一枚小素材 */
+@Composable
+private fun EmptyArchive(searched: Boolean) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 48.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.home_deco_moon),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .size(72.dp)
+                .graphicsLayer { alpha = 0.4f },
+        )
+        Spacer(Modifier.height(16.dp))
+        Text(
+            text = if (searched) "档案里没有这一段" else "它还没有记住任何事",
+            color = Rite.SilverDim.copy(alpha = 0.7f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 12.sp,
+            letterSpacing = 2.sp,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = if (searched) "换一个词试试" else "聊过的话会自己沉到这一层",
+            color = Rite.SilverDim.copy(alpha = 0.4f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 10.sp,
+            letterSpacing = 1.4.sp,
+        )
     }
 }

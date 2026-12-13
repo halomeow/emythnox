@@ -694,7 +694,7 @@ private fun RiteDisc(
         Canvas(modifier = Modifier.fillMaxSize()) {
             drawCircle(
                 color = SilverLine.copy(alpha = if (enabled) 0.16f else 0.08f),
-                radius = size.minDimension / 2f - 6.dp.toPx(),
+                radius = this.size.minDimension / 2f - 6.dp.toPx(),
                 style = Stroke(width = 0.6.dp.toPx()),
             )
         }

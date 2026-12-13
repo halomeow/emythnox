@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Emyth
  * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
  * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
@@ -12,27 +12,30 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import dev.emyth.app.data.db.entity.MemoryBankEntity
+import dev.emyth.app.data.db.entity.MemoryEntryEntity
+import dev.emyth.app.data.db.entity.MemoryTagEntity
 import dev.emyth.app.data.service.MemoryBankService
 
+/**
+ * 记忆柜的 ViewModel。
+ *
+ * 之前这里读的是旧 `memory_bank` 表，而 AI 实际读写的是新版 `memory_entries`，
+ * 于是出现「AI 记得、用户看不见」。现在两个入口共用同一张表：
+ * 记忆柜看到的，就是每次对话里被磁铁召回的那批条目。
+ */
 class MemoryBankVM(
     private val memoryBankService: MemoryBankService,
 ) : ViewModel() {
 
-    private val _memories = MutableStateFlow<List<MemoryBankEntity>>(emptyList())
-    val memories: StateFlow<List<MemoryBankEntity>> = _memories.asStateFlow()
+    private val _entries = MutableStateFlow<List<MemoryEntryEntity>>(emptyList())
+    val entries: StateFlow<List<MemoryEntryEntity>> = _entries.asStateFlow()
 
-    private val _todayPhaseSummaries = MutableStateFlow<List<MemoryBankEntity>>(emptyList())
-    val todayPhaseSummaries: StateFlow<List<MemoryBankEntity>> = _todayPhaseSummaries.asStateFlow()
-
-    private val _dailySummaries = MutableStateFlow<List<MemoryBankEntity>>(emptyList())
-    val dailySummaries: StateFlow<List<MemoryBankEntity>> = _dailySummaries.asStateFlow()
+    /** entryId -> 四轴标签，用于在卡片上显示「它为什么会想起这条」 */
+    private val _tags = MutableStateFlow<Map<Int, List<MemoryTagEntity>>>(emptyMap())
+    val tags: StateFlow<Map<Int, List<MemoryTagEntity>>> = _tags.asStateFlow()
 
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
-
-    private val _selectedType = MutableStateFlow("")
-    val selectedType: StateFlow<String> = _selectedType.asStateFlow()
 
     private val _selectedAssistantId = MutableStateFlow<String?>(null)
     val selectedAssistantId: StateFlow<String?> = _selectedAssistantId.asStateFlow()
@@ -43,43 +46,33 @@ class MemoryBankVM(
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading.asStateFlow()
 
-    private val _stats = MutableStateFlow(MemoryBankService.MemoryStats())
-    val stats: StateFlow<MemoryBankService.MemoryStats> = _stats.asStateFlow()
+    private val _total = MutableStateFlow(0)
+    val total: StateFlow<Int> = _total.asStateFlow()
+
+    private val _todayCount = MutableStateFlow(0)
+    val todayCount: StateFlow<Int> = _todayCount.asStateFlow()
 
     init {
-        loadMemories()
+        load()
     }
 
-    fun loadMemories() {
+    fun load() {
         viewModelScope.launch {
             _loading.value = true
             try {
-                // Load assistant IDs for filter
                 _assistantIds.value = memoryBankService.getAssistantIds()
-
-                // Update stats using COUNT queries (fast, no full load)
-                _stats.value = memoryBankService.getStats(_selectedAssistantId.value)
-
-                // Load display data based on type filter
-                val selectedType = _selectedType.value
                 val assistantId = _selectedAssistantId.value
+                _total.value = memoryBankService.countEntries(assistantId)
+                _todayCount.value = memoryBankService.countEntriesToday(assistantId)
 
-                if (selectedType.isEmpty()) {
-                    // No type filter: show today's phase summaries + daily summaries (diaries)
-                    _todayPhaseSummaries.value = memoryBankService.getTodayPhaseSummaries(assistantId)
-                    _dailySummaries.value = memoryBankService.getDailySummaries(assistantId)
-                    _memories.value = emptyList()
+                val keyword = _searchQuery.value.trim()
+                val list = if (keyword.isEmpty()) {
+                    memoryBankService.listEntriesForUi(assistantId, 300)
                 } else {
-                    // Type filter active: show matching memories in list
-                    _memories.value = memoryBankService.searchMemories(
-                        keyword = _searchQuery.value,
-                        type = selectedType,
-                        limit = 100,
-                        assistantId = assistantId,
-                    )
-                    _todayPhaseSummaries.value = emptyList()
-                    _dailySummaries.value = emptyList()
+                    memoryBankService.searchEntries(keyword, assistantId, 300)
                 }
+                _entries.value = list
+                _tags.value = memoryBankService.tagsOfEntries(list.map { it.id })
             } finally {
                 _loading.value = false
             }
@@ -88,44 +81,49 @@ class MemoryBankVM(
 
     fun setSearchQuery(query: String) {
         _searchQuery.value = query
-        loadMemories()
-    }
-
-    fun setSelectedType(type: String) {
-        _selectedType.value = type
-        loadMemories()
+        load()
     }
 
     fun setSelectedAssistantId(assistantId: String?) {
         _selectedAssistantId.value = assistantId
-        loadMemories()
+        load()
     }
 
-    fun deleteMemory(id: Int) {
+    /** 从记忆里抹掉一条：软删，召回不再命中 */
+    fun forget(id: Int) {
         viewModelScope.launch {
-            memoryBankService.deleteMemory(id)
-            loadMemories()
+            memoryBankService.forgetEntry(id)
+            load()
         }
     }
 
-    fun rebuildIndex() {
+    /** 改写一条记忆的正文，改完重新打标 */
+    fun rewrite(id: Int, detail: String) {
         viewModelScope.launch {
-            _loading.value = true
-            try {
-                memoryBankService.rebuildIndex()
-                loadMemories()
-            } finally {
-                _loading.value = false
-            }
+            memoryBankService.editEntry(id, detail)
+            load()
         }
     }
 
-    fun processPendingVectors() {
+    /** 手写一条新记忆 */
+    fun remember(detail: String) {
+        viewModelScope.launch {
+            memoryBankService.rememberEntry(
+                detail = detail,
+                assistantId = _selectedAssistantId.value,
+                sourceType = "manual",
+            )
+            load()
+        }
+    }
+
+    /** 给还没打标的历史条目补摘要与四轴 */
+    fun tagPending() {
         viewModelScope.launch {
             _loading.value = true
             try {
-                memoryBankService.processPendingVectors()
-                loadMemories()
+                memoryBankService.tagPendingEntries(60)
+                load()
             } finally {
                 _loading.value = false
             }

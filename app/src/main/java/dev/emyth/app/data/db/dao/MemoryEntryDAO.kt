@@ -78,6 +78,25 @@ interface MemoryEntryDAO {
     @Query("UPDATE memory_entries SET summary = :summary, updated_at = :updatedAt WHERE id = :id")
     suspend fun updateSummary(id: Int, summary: String, updatedAt: Long)
 
+    /** 记忆柜搜索：摘要和正文都命中 */
+    @Query(
+        """
+        SELECT * FROM memory_entries
+        WHERE active = 1
+          AND (:assistantId IS NULL OR assistant_id IS NULL OR assistant_id = :assistantId)
+          AND (detail LIKE '%' || :keyword || '%' OR summary LIKE '%' || :keyword || '%')
+        ORDER BY created_at DESC
+        LIMIT :limit
+        """
+    )
+    suspend fun searchEntries(keyword: String, assistantId: String?, limit: Int): List<MemoryEntryEntity>
+
+    @Query("SELECT DISTINCT assistant_id FROM memory_entries WHERE assistant_id IS NOT NULL")
+    suspend fun getDistinctAssistantIds(): List<String>
+
+    @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 1 AND created_at >= :since")
+    suspend fun countActiveSince(since: Long): Int
+
     @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 1")
     suspend fun countActive(): Int
 

@@ -45,7 +45,9 @@ class MemoryBankService(
     val recallCount: Int = 3
 
     suspend fun getAssistantIds(): List<String> = withContext(Dispatchers.IO) {
-        memoryBankDAO.getDistinctAssistantIds()
+        (memoryBankDAO.getDistinctAssistantIds() + memoryEntryDAO.getDistinctAssistantIds())
+            .filter { it.isNotBlank() }
+            .distinct()
     }
 
     suspend fun getStats(assistantId: String? = null): MemoryStats = withContext(Dispatchers.IO) {
@@ -347,6 +349,37 @@ class MemoryBankService(
     suspend fun listEntries(limit: Int = 300): List<MemoryEntryEntity> = withContext(Dispatchers.IO) {
         memoryEntryDAO.getActiveEntriesLimit(null, limit)
     }
+
+    /** 记忆柜列表：按助手过滤，实时观察 */
+    suspend fun listEntriesForUi(assistantId: String?, limit: Int = 300): List<MemoryEntryEntity> =
+        withContext(Dispatchers.IO) { memoryEntryDAO.getActiveEntriesLimit(assistantId, limit) }
+
+    /** 记忆柜搜索：正文与摘要都命中 */
+    suspend fun searchEntries(keyword: String, assistantId: String?, limit: Int = 300): List<MemoryEntryEntity> =
+        withContext(Dispatchers.IO) {
+            if (keyword.isBlank()) memoryEntryDAO.getActiveEntriesLimit(assistantId, limit)
+            else memoryEntryDAO.searchEntries(keyword, assistantId, limit)
+        }
+
+    suspend fun countEntries(assistantId: String? = null): Int = withContext(Dispatchers.IO) {
+        if (assistantId == null) memoryEntryDAO.countActive()
+        else memoryEntryDAO.countActiveByAssistant(assistantId)
+    }
+
+    /** 今天记下的条目数：判断「它今天记住了几件事」 */
+    suspend fun countEntriesToday(assistantId: String? = null): Int = withContext(Dispatchers.IO) {
+        val startOfDay = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            .parse(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()))
+            ?.time ?: 0L
+        memoryEntryDAO.countActiveSince(startOfDay)
+    }
+
+    /** 批量取标签，记忆柜一次性显示全部条目的四轴 */
+    suspend fun tagsOfEntries(entryIds: List<Int>): Map<Int, List<MemoryTagEntity>> =
+        withContext(Dispatchers.IO) {
+            if (entryIds.isEmpty()) emptyMap()
+            else memoryEntryDAO.getTagsOfEntries(entryIds).groupBy { it.entryId }
+        }
 
     suspend fun getEntryTags(entryId: Int): List<MemoryTagEntity> = withContext(Dispatchers.IO) {
         memoryEntryDAO.getTagsOfEntry(entryId)
