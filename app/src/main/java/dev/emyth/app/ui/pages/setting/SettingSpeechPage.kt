@@ -96,6 +96,7 @@ import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
@@ -221,29 +222,17 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            editingTTSProvider = null
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.cancel))
-                    }
+                    GhostKey(text = stringResource(R.string.cancel), onClick = {
+                        editingTTSProvider = null
+                    }, modifier = Modifier.weight(1f))
 
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            val newProviders = settings.ttsProviders.map {
-                                if (it.id == provider.id) currentProvider else it
-                            }
-                            vm.updateSettings(settings.copy(ttsProviders = newProviders))
-                            editingTTSProvider = null
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.chat_page_save))
-                    }
+                    GhostKey(text = stringResource(R.string.chat_page_save), onClick = {
+                        val newProviders = settings.ttsProviders.map {
+                            if (it.id == provider.id) currentProvider else it
+                        }
+                        vm.updateSettings(settings.copy(ttsProviders = newProviders))
+                        editingTTSProvider = null
+                    }, modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -289,29 +278,17 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            editingASRProvider = null
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.cancel))
-                    }
+                    GhostKey(text = stringResource(R.string.cancel), onClick = {
+                        editingASRProvider = null
+                    }, modifier = Modifier.weight(1f))
 
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            val newProviders = settings.asrProviders.map {
-                                if (it.id == provider.id) currentProvider else it
-                            }
-                            vm.updateSettings(settings.copy(asrProviders = newProviders))
-                            editingASRProvider = null
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.chat_page_save))
-                    }
+                    GhostKey(text = stringResource(R.string.chat_page_save), onClick = {
+                        val newProviders = settings.asrProviders.map {
+                            if (it.id == provider.id) currentProvider else it
+                        }
+                        vm.updateSettings(settings.copy(asrProviders = newProviders))
+                        editingASRProvider = null
+                    }, modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -531,26 +508,14 @@ private fun AddTTSProviderButton(onAdd: (TTSProviderSetting) -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showBottomSheet = false
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.cancel))
-                    }
+                    GhostKey(text = stringResource(R.string.cancel), onClick = {
+                        showBottomSheet = false
+                    }, modifier = Modifier.weight(1f))
 
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            onAdd(currentProvider)
-                            showBottomSheet = false
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.setting_tts_page_add))
-                    }
+                    GhostKey(text = stringResource(R.string.setting_tts_page_add), onClick = {
+                        onAdd(currentProvider)
+                        showBottomSheet = false
+                    }, modifier = Modifier.weight(1f))
                 }
             }
         }
@@ -655,26 +620,14 @@ private fun AddASRProviderButton(onAdd: (ASRProviderSetting) -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showBottomSheet = false
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.cancel))
-                    }
+                    GhostKey(text = stringResource(R.string.cancel), onClick = {
+                        showBottomSheet = false
+                    }, modifier = Modifier.weight(1f))
 
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            onAdd(currentProvider)
-                            showBottomSheet = false
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(stringResource(R.string.setting_tts_page_add))
-                    }
+                    GhostKey(text = stringResource(R.string.setting_tts_page_add), onClick = {
+                        onAdd(currentProvider)
+                        showBottomSheet = false
+                    }, modifier = Modifier.weight(1f))
                 }
             }
         }

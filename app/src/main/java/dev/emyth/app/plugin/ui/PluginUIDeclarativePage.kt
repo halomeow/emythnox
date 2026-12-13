@@ -105,6 +105,9 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 private const val TAG = "PluginUIDeclarative"
  
@@ -500,13 +503,13 @@ fun PluginUIDeclarativePage(
             },
             text = { Text(action.confirmDialog?.message ?: "确定要执行此操作吗？") },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKey(text = "确定", onClick = {
                     confirmAction = null
                     scope.launch { executeAction(action, fv) }
-                }) { Text("确定") }
+                })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { confirmAction = null }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { confirmAction = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -854,13 +857,13 @@ private fun RenderButtonRow(
             val variant = obj["variant"]?.jsonPrimitive?.contentOrNull ?: "secondary"
             val isForm = obj["isForm"]?.jsonPrimitive?.booleanOrNull ?: false
             when (variant) {
-                "primary" -> Button(shape = RoundedCornerShape(1.dp), onClick = { if (isForm) onOpenForm(component) }, modifier = Modifier.weight(1f)) {
+                "primary" -> SolidKeyContent(onClick = { if (isForm) onOpenForm(component) }, modifier = Modifier.weight(1f)) {
                     if (icon != null) Text(icon); Spacer(Modifier.width(4.dp)); Text(label)
                 }
-                "text" -> TextButton(shape = RoundedCornerShape(1.dp), onClick = {}, modifier = Modifier.weight(1f)) {
+                "text" -> GhostKeyContent(onClick = {}, modifier = Modifier.weight(1f)) {
                     if (icon != null) Text(icon); Spacer(Modifier.width(4.dp)); Text(label)
                 }
-                else -> OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = {}, modifier = Modifier.weight(1f)) {
+                else -> GhostKeyContent(onClick = {}, modifier = Modifier.weight(1f)) {
                     if (icon != null) Text(icon); Spacer(Modifier.width(4.dp)); Text(label)
                 }
             }
@@ -873,9 +876,15 @@ private fun RenderDialogFormTrigger(component: PluginUIComponent, onOpenForm: (P
     val triggerLabel = component.props.stringField("triggerLabel") ?: "添加"
     val triggerVariant = component.props.stringField("triggerVariant") ?: "primary"
     when (triggerVariant) {
-        "primary" -> Button(shape = RoundedCornerShape(1.dp), onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
-        "secondary" -> OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
-        else -> FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) { Text(triggerLabel) }
+        "primary" -> SolidKeyContent(onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+            Text(triggerLabel)
+        }
+        "secondary" -> GhostKeyContent(onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+            Text(triggerLabel)
+        }
+        else -> SolidKeyContent(onClick = { onOpenForm(component) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+            Text(triggerLabel)
+        }
     }
 }
  
@@ -976,7 +985,7 @@ private fun DialogFormSheet(
                         )
                     }
                     "image" -> {
-                        OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = { onPickImage(name) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                        GhostKeyContent(onClick = { onPickImage(name) }, modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                             Text(if (formValues.containsKey(name)) "✓ 已选择图片" else "选择图片")
                         }
                     }
@@ -991,11 +1000,7 @@ private fun DialogFormSheet(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(bottom = 4.dp)
                             )
-                            OutlinedButton(
-                                shape = RoundedCornerShape(1.dp),
-                                onClick = { onPickFile(name) },
-                                modifier = Modifier.fillMaxWidth()
-                            ) {
+                            GhostKeyContent(onClick = { onPickFile(name) }, modifier = Modifier.fillMaxWidth()) {
                                 if (hasFile) {
                                     Text("✓ ${displayName ?: "已选择文件"}")
                                 } else {
@@ -1044,8 +1049,10 @@ private fun DialogFormSheet(
  
             Spacer(modifier = Modifier.height(16.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text("取消") }
-                Button(shape = RoundedCornerShape(1.dp), onClick = { onSubmit(formValues) }) { Text(submitLabel) }
+                GhostKey(text = "取消", onClick = onDismiss)
+                SolidKeyContent(onClick = { onSubmit(formValues) }) {
+                    Text(submitLabel)
+                }
             }
         }
     }

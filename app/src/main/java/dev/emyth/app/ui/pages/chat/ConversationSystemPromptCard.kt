@@ -33,6 +33,8 @@ import me.rerere.hugeicons.stroke.Setting07
 import dev.emyth.app.R
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 @Composable
 fun ConversationSystemPromptButton(
@@ -48,10 +50,7 @@ fun ConversationSystemPromptButton(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        TextButton(
-            shape = RoundedCornerShape(1.dp),
-            onClick = { expanded = !expanded },
-        ) {
+        GhostKeyContent(onClick = { expanded = !expanded }) {
             Icon(
                 imageVector = HugeIcons.Setting07,
                 contentDescription = null,
@@ -89,25 +88,15 @@ fun ConversationSystemPromptButton(
                     modifier = Modifier.align(Alignment.End),
                 ) {
                     if (!customSystemPrompt.isNullOrBlank()) {
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                editText = ""
-                                onSystemPromptChange(null)
-                            },
-                        ) {
-                            Text(stringResource(R.string.chat_page_conversation_system_prompt_clear))
-                        }
+                        GhostKey(text = stringResource(R.string.chat_page_conversation_system_prompt_clear), onClick = {
+                            editText = ""
+                            onSystemPromptChange(null)
+                        })
                     }
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            onSystemPromptChange(editText.ifBlank { null })
-                            expanded = false
-                        },
-                    ) {
-                        Text(stringResource(R.string.chat_page_conversation_system_prompt_save))
-                    }
+                    GhostKey(text = stringResource(R.string.chat_page_conversation_system_prompt_save), onClick = {
+                        onSystemPromptChange(editText.ifBlank { null })
+                        expanded = false
+                    })
                 }
             }
         }

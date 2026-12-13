@@ -68,6 +68,8 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 class SafeModeActivity : ComponentActivity() {
     private val settingsStore by inject<SettingsStore>()
@@ -111,13 +113,7 @@ class SafeModeActivity : ComponentActivity() {
                             style = MaterialTheme.typography.bodyLarge,
                         )
 
-                        Button(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = { showAssistantPicker = true },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(stringResource(R.string.safe_mode_switch_assistant))
-                        }
+                        SolidKey(text = stringResource(R.string.safe_mode_switch_assistant), onClick = { showAssistantPicker = true }, modifier = Modifier.fillMaxWidth())
 
                         if (stackTrace != null) {
                             Row(
@@ -128,15 +124,10 @@ class SafeModeActivity : ComponentActivity() {
                                     text = stringResource(R.string.safe_mode_crash_report),
                                     style = MaterialTheme.typography.titleSmall,
                                 )
-                                OutlinedButton(
-                                    shape = RoundedCornerShape(1.dp),
-                                    onClick = {
-                                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                        cm.setPrimaryClip(ClipData.newPlainText("crash", stackTrace))
-                                    }
-                                ) {
-                                    Text(stringResource(R.string.safe_mode_copy))
-                                }
+                                GhostKey(text = stringResource(R.string.safe_mode_copy), onClick = {
+                                    val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                    cm.setPrimaryClip(ClipData.newPlainText("crash", stackTrace))
+                                })
                             }
                             RiteCard(
                                 modifier = Modifier

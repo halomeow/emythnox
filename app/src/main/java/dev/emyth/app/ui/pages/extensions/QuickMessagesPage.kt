@@ -65,6 +65,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun QuickMessagesPage(vm: QuickMessagesVM = koinViewModel()) {
@@ -319,18 +320,10 @@ private fun EditQuickMessageDialog(
             }
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = { onConfirm(quickMessageTitle.trim(), quickMessageContent.trim()) },
-                enabled = quickMessageTitle.isNotBlank() && quickMessageContent.isNotBlank(),
-            ) {
-                Text(stringResource(R.string.assistant_page_save))
-            }
+            GhostKey(text = stringResource(R.string.assistant_page_save), onClick = { onConfirm(quickMessageTitle.trim(), quickMessageContent.trim()) }, enabled = quickMessageTitle.isNotBlank() && quickMessageContent.isNotBlank())
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
-            }
+            GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

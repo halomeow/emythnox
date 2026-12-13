@@ -150,6 +150,8 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 private object ToolNames {
     const val MEMORY = "memory_tool"
@@ -540,12 +542,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                 color = Rite.Silver,
                                 modifier = Modifier.weight(1f),
                             )
-                            FilledTonalButton(
-                                shape = RoundedCornerShape(1.dp),
-                                onClick = { createZipLauncher.launch(zipName) },
-                                enabled = fileContents.isNotEmpty(),
-                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-                            ) {
+                            SolidKeyContent(onClick = { createZipLauncher.launch(zipName) }, enabled = fileContents.isNotEmpty(), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
                                 Icon(
                                     imageVector = HugeIcons.FileDownload,
                                     contentDescription = "Download ZIP",
@@ -1252,29 +1249,24 @@ private fun ChainOfThoughtScope.AskUserToolStep(
 
                 // Submit button
                 if (isPending && onToolAnswer != null) {
-                    FilledTonalButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            val answerPayload = buildJsonObject {
-                                put("answers", buildJsonObject {
-                                    questions.forEach { q ->
-                                        when (q.selectionType) {
-                                            "multi" -> put(q.id, JsonPrimitive(multiAnswers[q.id]?.joinToString(", ") ?: ""))
-                                            else -> put(q.id, JsonPrimitive(answers[q.id] ?: ""))
-                                        }
+                    SolidKeyContent(onClick = {
+                        val answerPayload = buildJsonObject {
+                            put("answers", buildJsonObject {
+                                questions.forEach { q ->
+                                    when (q.selectionType) {
+                                        "multi" -> put(q.id, JsonPrimitive(multiAnswers[q.id]?.joinToString(", ") ?: ""))
+                                        else -> put(q.id, JsonPrimitive(answers[q.id] ?: ""))
                                     }
-                                })
-                            }
-                            onToolAnswer(tool.toolCallId, answerPayload.toString())
-                        },
-                        enabled = questions.all { q ->
+                                }
+                            })
+                        }
+                        onToolAnswer(tool.toolCallId, answerPayload.toString())
+                    }, enabled = questions.all { q ->
                             when (q.selectionType) {
                                 "multi" -> !multiAnswers[q.id].isNullOrEmpty()
                                 else -> !answers[q.id].isNullOrBlank()
                             }
-                        },
-                        modifier = Modifier.align(Alignment.End),
-                    ) {
+                        }, modifier = Modifier.align(Alignment.End)) {
                         Icon(
                             imageVector = HugeIcons.Tick01,
                             contentDescription = null,
@@ -1432,14 +1424,10 @@ private fun ToolDenyReasonDialog(
             )
         },
         confirmButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = { onConfirm(reason) }) {
-                Text(stringResource(R.string.chat_message_tool_deny))
-            }
+            GhostKey(text = stringResource(R.string.chat_message_tool_deny), onClick = { onConfirm(reason) })
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                Text(stringResource(android.R.string.cancel))
-            }
+            GhostKey(text = stringResource(android.R.string.cancel), onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

@@ -133,6 +133,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 @Composable
 fun PromptPage(vm: PromptVM = koinViewModel()) {
@@ -603,14 +604,14 @@ private fun ModeInjectionEditSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
             ) {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
+                GhostKeyContent(onClick = onDismiss) {
                     Text(
                         text = stringResource(R.string.prompt_page_cancel),
                         color = Rite.SilverDim,
                         fontFamily = FontFamily.Serif,
                     )
                 }
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
+                GhostKeyContent(onClick = onConfirm) {
                     Text(
                         text = stringResource(R.string.prompt_page_confirm),
                         color = Rite.Silver,
@@ -1076,14 +1077,14 @@ private fun LorebookEditSheet(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
             ) {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
+                GhostKeyContent(onClick = onDismiss) {
                     Text(
                         text = stringResource(R.string.prompt_page_cancel),
                         color = Rite.SilverDim,
                         fontFamily = FontFamily.Serif,
                     )
                 }
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
+                GhostKeyContent(onClick = onConfirm) {
                     Text(
                         text = stringResource(R.string.prompt_page_confirm),
                         color = Rite.Silver,
@@ -1374,11 +1375,7 @@ private fun RegexInjectionEditDialog(
         },
         confirmButton = {
             val canSave = entry.keywords.isNotEmpty() || entry.constantActive
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = onConfirm,
-                enabled = canSave
-            ) {
+            GhostKeyContent(onClick = onConfirm, enabled = canSave) {
                 Text(
                     text = stringResource(R.string.prompt_page_confirm),
                     color = if (canSave) Rite.Silver else Rite.SilverDim.copy(alpha = 0.35f),
@@ -1388,7 +1385,7 @@ private fun RegexInjectionEditDialog(
             }
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
+            GhostKeyContent(onClick = onDismiss) {
                 Text(
                     text = stringResource(R.string.prompt_page_cancel),
                     color = Rite.SilverDim,

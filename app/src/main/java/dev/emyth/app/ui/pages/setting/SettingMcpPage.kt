@@ -120,6 +120,9 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 @Composable
 fun SettingMcpPage(vm: SettingVM = koinViewModel()) {
@@ -368,26 +371,14 @@ private fun McpServerItem(
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.error,
                         )
-                        Button(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = { mcpManager.startAuthorization(item, context) },
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                        ) {
-                            Text("OAuth 授权")
-                        }
+                        SolidKey(text = "OAuth 授权", onClick = { mcpManager.startAuthorization(item, context) }, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp))
                     }
                     if (status == McpStatus.Authorizing) {
                         Text(
                             text = "正在授权，请在浏览器中完成…",
                             style = MaterialTheme.typography.labelSmall,
                         )
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = { mcpManager.cancelAuthorization(item) },
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
-                        ) {
-                            Text("取消授权")
-                        }
+                        GhostKey(text = "取消授权", onClick = { mcpManager.cancelAuthorization(item) }, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp))
                     }
                 }
 
@@ -479,16 +470,11 @@ private fun McpServerConfigModal(state: EditState<McpServerConfig>) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
                 ) {
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            if (config.commonOptions.name.isNotBlank()) {
-                                state.confirm()
-                            }
+                    GhostKey(text = stringResource(R.string.setting_mcp_page_save), onClick = {
+                        if (config.commonOptions.name.isNotBlank()) {
+                            state.confirm()
                         }
-                    ) {
-                        Text(stringResource(R.string.setting_mcp_page_save))
-                    }
+                    })
                 }
             }
         }
@@ -785,25 +771,21 @@ colors = SegmentedButtonDefaults.colors(
                     }
                 }
 
-                Button(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        val updatedHeaders = config.commonOptions.headers.toMutableList()
-                        updatedHeaders.add("" to "")
-                        update(
-                            when (config) {
-                                is McpServerConfig.SseTransportServer -> config.copy(
-                                    commonOptions = config.commonOptions.copy(headers = updatedHeaders)
-                                )
+                SolidKeyContent(onClick = {
+                    val updatedHeaders = config.commonOptions.headers.toMutableList()
+                    updatedHeaders.add("" to "")
+                    update(
+                        when (config) {
+                            is McpServerConfig.SseTransportServer -> config.copy(
+                                commonOptions = config.commonOptions.copy(headers = updatedHeaders)
+                            )
 
-                                is McpServerConfig.StreamableHTTPServer -> config.copy(
-                                    commonOptions = config.commonOptions.copy(headers = updatedHeaders)
-                                )
-                            }
-                        )
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                            is McpServerConfig.StreamableHTTPServer -> config.copy(
+                                commonOptions = config.commonOptions.copy(headers = updatedHeaders)
+                            )
+                        }
+                    )
+                }, modifier = Modifier.fillMaxWidth()) {
                     Icon(
                         HugeIcons.Add01,
                         contentDescription = stringResource(R.string.setting_mcp_page_add_header)
@@ -1050,26 +1032,19 @@ private fun McpImportModal(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
             ) {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                    Text(stringResource(R.string.cancel))
-                }
-                Button(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        try {
-                            val configs = parseMcpServersFromJson(jsonText.trim())
-                            if (configs.isEmpty()) {
-                                errorMessage = noValidConfigMsg
-                            } else {
-                                onImport(configs)
-                            }
-                        } catch (e: Exception) {
-                            errorMessage = parseErrorMsg.format(e.message ?: "")
+                GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss)
+                SolidKey(text = stringResource(R.string.setting_mcp_page_import_confirm), onClick = {
+                    try {
+                        val configs = parseMcpServersFromJson(jsonText.trim())
+                        if (configs.isEmpty()) {
+                            errorMessage = noValidConfigMsg
+                        } else {
+                            onImport(configs)
                         }
+                    } catch (e: Exception) {
+                        errorMessage = parseErrorMsg.format(e.message ?: "")
                     }
-                ) {
-                    Text(stringResource(R.string.setting_mcp_page_import_confirm))
-                }
+                })
             }
         }
     }

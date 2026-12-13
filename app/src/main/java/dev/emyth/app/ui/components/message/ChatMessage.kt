@@ -155,6 +155,7 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKey
  
 internal data class LiveBubbleBlurContext(
     val imageBitmap: ImageBitmap? = null,
@@ -833,14 +834,9 @@ private fun MessagePartsBlock(
                     }
                 }
             }
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    expand = !expand
-                }
-            ) {
-                Text(stringResource(R.string.citations_count, annotations.size))
-            }
+            GhostKey(text = stringResource(R.string.citations_count, annotations.size), onClick = {
+                expand = !expand
+            })
         }
     }
  

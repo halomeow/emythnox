@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SearchPage(vm: SearchVM = koinViewModel()) {
@@ -94,20 +95,13 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
             },
             text = { Text(stringResource(R.string.search_page_rebuild_index_desc)) },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        showRebuildDialog = false
-                        vm.rebuildIndex()
-                    }
-                ) {
-                    Text(stringResource(R.string.confirm))
-                }
+                GhostKey(text = stringResource(R.string.confirm), onClick = {
+                    showRebuildDialog = false
+                    vm.rebuildIndex()
+                })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showRebuildDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
+                GhostKey(text = stringResource(R.string.cancel), onClick = { showRebuildDialog = false })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

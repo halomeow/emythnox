@@ -100,6 +100,7 @@ import me.rerere.hugeicons.stroke.Puzzle
 import me.rerere.hugeicons.stroke.Rocket01
 import me.rerere.hugeicons.stroke.Tools
 import me.rerere.hugeicons.stroke.Zap
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 /**
  * 工坊：匠作 + 工房。
@@ -712,11 +713,7 @@ private fun AddWorkspaceDialog(
             }
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = { onConfirm(name) },
-                enabled = name.isNotBlank(),
-            ) {
+            GhostKeyContent(onClick = { onConfirm(name) }, enabled = name.isNotBlank()) {
                 Text(
                     text = "立起来",
                     color = if (name.isNotBlank()) Rite.Silver else Rite.SilverDim.copy(alpha = 0.35f),
@@ -726,7 +723,7 @@ private fun AddWorkspaceDialog(
             }
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
+            GhostKeyContent(onClick = onDismiss) {
                 Text("算了", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
             }
         },

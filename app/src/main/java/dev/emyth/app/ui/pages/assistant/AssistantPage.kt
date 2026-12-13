@@ -116,6 +116,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 private val SlabShape = RoundedCornerShape(1.dp)
 
@@ -837,7 +838,7 @@ private fun AssistantCreationSheet(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { state.dismiss() }) {
+                    GhostKeyContent(onClick = { state.dismiss() }) {
                         Text(
                             text = stringResource(R.string.assistant_page_cancel),
                             color = Rite.SilverDim,
@@ -845,7 +846,7 @@ private fun AssistantCreationSheet(
                         )
                     }
                     Spacer(Modifier.width(4.dp))
-                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { state.confirm() }) {
+                    GhostKeyContent(onClick = { state.confirm() }) {
                         Text(
                             text = stringResource(R.string.assistant_page_save),
                             color = Rite.Silver,
@@ -981,13 +982,10 @@ private fun CompanionActionSheet(
                 )
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        showDeleteDialog = false
-                        onDelete()
-                    }
-                ) {
+                GhostKeyContent(onClick = {
+                    showDeleteDialog = false
+                    onDelete()
+                }) {
                     Text(
                         text = stringResource(R.string.confirm),
                         color = Rite.Error,
@@ -996,7 +994,7 @@ private fun CompanionActionSheet(
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteDialog = false }) {
+                GhostKeyContent(onClick = { showDeleteDialog = false }) {
                     Text(
                         text = stringResource(R.string.cancel),
                         color = Rite.SilverDim,

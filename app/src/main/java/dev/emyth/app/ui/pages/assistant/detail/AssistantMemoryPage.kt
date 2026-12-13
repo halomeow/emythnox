@@ -77,6 +77,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.EmptyMark
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun AssistantMemoryPage(id: String) {
@@ -178,24 +179,14 @@ private fun AssistantMemoryContent(
                 )
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        memoryDialogState.confirm()
-                    }
-                ) {
-                    Text(stringResource(R.string.assistant_page_save))
-                }
+                GhostKey(text = stringResource(R.string.assistant_page_save), onClick = {
+                    memoryDialogState.confirm()
+                })
             },
             dismissButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        memoryDialogState.dismiss()
-                    }
-                ) {
-                    Text(stringResource(R.string.assistant_page_cancel))
-                }
+                GhostKey(text = stringResource(R.string.assistant_page_cancel), onClick = {
+                    memoryDialogState.dismiss()
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -477,14 +468,10 @@ private fun ExternalMemoryPickerDialog(
             }
         },
         confirmButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = { onConfirm(currentSelection) }) {
-                Text("确定")
-            }
+            GhostKey(text = "确定", onClick = { onConfirm(currentSelection) })
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                Text("取消")
-            }
+            GhostKey(text = "取消", onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

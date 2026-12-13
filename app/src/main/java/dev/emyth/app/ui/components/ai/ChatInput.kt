@@ -145,6 +145,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKey
 
 enum class ExpandState {
     Collapsed, Files,
@@ -1117,13 +1118,9 @@ private fun FullScreenEditor(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Row {
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                onDone()
-                            }) {
-                            Text(stringResource(R.string.chat_page_save))
-                        }
+                        GhostKey(text = stringResource(R.string.chat_page_save), onClick = {
+                            onDone()
+                        })
                     }
                     TextField(
                         state = state.textContent,

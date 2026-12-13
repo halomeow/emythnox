@@ -81,6 +81,8 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 /**
  * 插件详情页面
@@ -224,11 +226,7 @@ fun PluginDetailPage(
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
-                Button(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = { viewModel.updatePluginConfig(pluginId, configValues) },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                SolidKeyContent(onClick = { viewModel.updatePluginConfig(pluginId, configValues) }, modifier = Modifier.fillMaxWidth()) {
                     Icon(imageVector = HugeIcons.CheckmarkCircle01, contentDescription = null)
                     Spacer(modifier = Modifier.size(8.dp))
                     Text("保存配置")
@@ -362,11 +360,7 @@ private fun CustomPageEntry(
     description: String,
     onClick: () -> Unit
 ) {
-    FilledTonalButton(
-        shape = RoundedCornerShape(1.dp),
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    SolidKeyContent(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Icon(HugeIcons.Database02, contentDescription = null)
         Spacer(modifier = Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -600,11 +594,7 @@ private fun CopyableCodeBlock(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = { onCopy(index, code) },
-                    modifier = Modifier.padding(0.dp)
-                ) {
+                GhostKeyContent(onClick = { onCopy(index, code) }, modifier = Modifier.padding(0.dp)) {
                     Text(
                         text = if (copiedIndex == index) "已复制 ✓" else "复制",
                         style = MaterialTheme.typography.labelSmall

@@ -51,6 +51,7 @@ import dev.emyth.app.utils.jsonPrimitiveOrNull
 import dev.emyth.app.R
 import org.koin.compose.koinInject
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 @Composable
 fun AssistantImporter(
@@ -131,24 +132,16 @@ private fun SillyTavernImporter(
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        OutlinedButton(
-            shape = RoundedCornerShape(1.dp),
-            onClick = {
-                pngPickerLauncher.launch(arrayOf("image/png"))
-            },
-            enabled = !isLoading
-        ) {
+        GhostKeyContent(onClick = {
+            pngPickerLauncher.launch(arrayOf("image/png"))
+        }, enabled = !isLoading) {
             AutoAIIcon(name = "tavern", modifier = Modifier.padding(end = 8.dp))
             Text(text = if (isLoading) stringResource(R.string.assistant_importer_importing) else stringResource(R.string.assistant_importer_import_tavern_png))
         }
 
-        OutlinedButton(
-            shape = RoundedCornerShape(1.dp),
-            onClick = {
-                jsonPickerLauncher.launch(arrayOf("application/json"))
-            },
-            enabled = !isLoading
-        ) {
+        GhostKeyContent(onClick = {
+            jsonPickerLauncher.launch(arrayOf("application/json"))
+        }, enabled = !isLoading) {
             AutoAIIcon(name = "tavern", modifier = Modifier.padding(end = 8.dp))
             Text(text = if (isLoading) stringResource(R.string.assistant_importer_importing) else stringResource(R.string.assistant_importer_import_tavern_json))
         }

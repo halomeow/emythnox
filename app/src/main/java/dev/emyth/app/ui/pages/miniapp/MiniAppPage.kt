@@ -61,6 +61,9 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 private const val TAG = "MiniAppPage"
 
@@ -223,19 +226,14 @@ fun MiniAppPage(
             }
 
             if (mainButtonVisible) {
-                Button(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        webView?.evaluateJavascript(
-                            "window.__bridgeFireEvent('mainButtonClicked');",
-                            null
-                        )
-                    },
-                    modifier = Modifier
+                SolidKeyContent(onClick = {
+                    webView?.evaluateJavascript(
+                        "window.__bridgeFireEvent('mainButtonClicked');",
+                        null
+                    )
+                }, modifier = Modifier
                         .fillMaxWidth()
-                        .padding(16.dp),
-                    enabled = mainButtonEnabled && !mainButtonProgress,
-                ) {
+                        .padding(16.dp), enabled = mainButtonEnabled && !mainButtonProgress) {
                     if (mainButtonProgress) {
                         CircularProgressIndicator(
                             modifier = Modifier.padding(end = 8.dp),
@@ -254,33 +252,27 @@ fun MiniAppPage(
             title = { data.title?.let { Text(it) } },
             text = { Text(data.message) },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        popupData = null
-                        val buttonId = data.buttons.firstOrNull()?.id ?: ""
-                        webView?.evaluateJavascript(
-                            "window.__bridgeResult('${data.callbackId}', {buttonId:'$buttonId'});",
-                            null
-                        )
-                    }
-                ) {
+                GhostKeyContent(onClick = {
+                    popupData = null
+                    val buttonId = data.buttons.firstOrNull()?.id ?: ""
+                    webView?.evaluateJavascript(
+                        "window.__bridgeResult('${data.callbackId}', {buttonId:'$buttonId'});",
+                        null
+                    )
+                }) {
                     Text(data.buttons.firstOrNull()?.text ?: "确定")
                 }
             },
             dismissButton = if (data.buttons.size > 1) {
                 {
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            popupData = null
-                            val buttonId = data.buttons.getOrNull(1)?.id ?: ""
-                            webView?.evaluateJavascript(
-                                "window.__bridgeResult('${data.callbackId}', {buttonId:'$buttonId'});",
-                                null
-                            )
-                        }
-                    ) {
+                    GhostKeyContent(onClick = {
+                        popupData = null
+                        val buttonId = data.buttons.getOrNull(1)?.id ?: ""
+                        webView?.evaluateJavascript(
+                            "window.__bridgeResult('${data.callbackId}', {buttonId:'$buttonId'});",
+                            null
+                        )
+                    }) {
                         Text(data.buttons.getOrNull(1)?.text ?: "取消")
                     }
                 }
@@ -320,9 +312,7 @@ fun MiniAppPage(
             onDismissRequest = { alertMessage = null },
             text = { Text(message) },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { alertMessage = null }) {
-                    Text("确定")
-                }
+                GhostKey(text = "确定", onClick = { alertMessage = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

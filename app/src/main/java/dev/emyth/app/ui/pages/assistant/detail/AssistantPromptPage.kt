@@ -106,6 +106,8 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 @Composable
 fun AssistantPromptPage(id: String) {
@@ -465,26 +467,22 @@ private fun AssistantPromptContent(
                         )
                     }
                 }
-                Button(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        val lastRole = assistant.presetMessages.lastOrNull()?.role ?: MessageRole.ASSISTANT
-                        val nextRole = when (lastRole) {
-                            MessageRole.USER -> MessageRole.ASSISTANT
-                            MessageRole.ASSISTANT -> MessageRole.USER
-                            else -> MessageRole.USER
-                        }
-                        onUpdate(
-                            assistant.copy(
-                                presetMessages = assistant.presetMessages + UIMessage(
-                                    role = nextRole,
-                                    parts = listOf(UIMessagePart.Text(""))
-                                )
+                SolidKeyContent(onClick = {
+                    val lastRole = assistant.presetMessages.lastOrNull()?.role ?: MessageRole.ASSISTANT
+                    val nextRole = when (lastRole) {
+                        MessageRole.USER -> MessageRole.ASSISTANT
+                        MessageRole.ASSISTANT -> MessageRole.USER
+                        else -> MessageRole.USER
+                    }
+                    onUpdate(
+                        assistant.copy(
+                            presetMessages = assistant.presetMessages + UIMessage(
+                                role = nextRole,
+                                parts = listOf(UIMessagePart.Text(""))
                             )
                         )
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                    )
+                }, modifier = Modifier.fillMaxWidth()) {
                     Icon(HugeIcons.Add01, null)
                 }
             }
@@ -518,36 +516,28 @@ private fun AssistantPromptContent(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    OutlinedButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            val existingNames = assistant.regexes.map { it.name }.toSet()
-                            val pack = BuiltinRegexPacks.AI_TASTE_CLEANSE.filter { it.name !in existingNames }
-                            if (pack.isNotEmpty()) {
-                                onUpdate(
-                                    assistant.copy(
-                                        regexes = assistant.regexes + pack
-                                    )
-                                )
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("AI味净化包", maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                    Button(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
+                    GhostKeyContent(onClick = {
+                        val existingNames = assistant.regexes.map { it.name }.toSet()
+                        val pack = BuiltinRegexPacks.AI_TASTE_CLEANSE.filter { it.name !in existingNames }
+                        if (pack.isNotEmpty()) {
                             onUpdate(
                                 assistant.copy(
-                                    regexes = assistant.regexes + AssistantRegex(
-                                        id = Uuid.random()
-                                    )
+                                    regexes = assistant.regexes + pack
                                 )
                             )
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
+                        }
+                    }, modifier = Modifier.weight(1f)) {
+                        Text("AI味净化包", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    SolidKeyContent(onClick = {
+                        onUpdate(
+                            assistant.copy(
+                                regexes = assistant.regexes + AssistantRegex(
+                                    id = Uuid.random()
+                                )
+                            )
+                        )
+                    }, modifier = Modifier.weight(1f)) {
                         Icon(HugeIcons.Add01, null)
                     }
                 }
@@ -752,18 +742,15 @@ private fun AssistantRegexCard(
                     )
                 }
 
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        onUpdate(
-                            assistant.copy(
-                                regexes = assistant.regexes.filterIndexed { i, _ ->
-                                    i != index
-                                }
-                            )
+                GhostKeyContent(onClick = {
+                    onUpdate(
+                        assistant.copy(
+                            regexes = assistant.regexes.filterIndexed { i, _ ->
+                                i != index
+                            }
                         )
-                    }
-                ) {
+                    )
+                }) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),

@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun AssistantExtensionsPage(id: String) {
@@ -133,13 +134,7 @@ fun AssistantExtensionsPage(id: String) {
                                         vm.update(assistant.copy(quickMessageIds = newIds))
                                     },
                                 )
-                                TextButton(
-                                    shape = RoundedCornerShape(1.dp),
-                                    onClick = { navController.navigate(Screen.QuickMessages) },
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(stringResource(R.string.assistant_extensions_page_goto_extensions))
-                                }
+                                GhostKey(text = stringResource(R.string.assistant_extensions_page_goto_extensions), onClick = { navController.navigate(Screen.QuickMessages) }, modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }
@@ -163,13 +158,7 @@ fun AssistantExtensionsPage(id: String) {
                                         vm.update(assistant.copy(modeInjectionIds = newIds))
                                     },
                                 )
-                                TextButton(
-                                    shape = RoundedCornerShape(1.dp),
-                                    onClick = { navController.navigate(Screen.Prompts) },
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(stringResource(R.string.assistant_extensions_page_goto_prompts))
-                                }
+                                GhostKey(text = stringResource(R.string.assistant_extensions_page_goto_prompts), onClick = { navController.navigate(Screen.Prompts) }, modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }
@@ -193,13 +182,7 @@ fun AssistantExtensionsPage(id: String) {
                                         vm.update(assistant.copy(lorebookIds = newIds))
                                     },
                                 )
-                                TextButton(
-                                    shape = RoundedCornerShape(1.dp),
-                                    onClick = { navController.navigate(Screen.Prompts) },
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(stringResource(R.string.assistant_extensions_page_goto_prompts))
-                                }
+                                GhostKey(text = stringResource(R.string.assistant_extensions_page_goto_prompts), onClick = { navController.navigate(Screen.Prompts) }, modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }
@@ -223,13 +206,7 @@ fun AssistantExtensionsPage(id: String) {
                                         vm.update(assistant.copy(enabledSkills = newSkills))
                                     },
                                 )
-                                TextButton(
-                                    shape = RoundedCornerShape(1.dp),
-                                    onClick = { navController.navigate(Screen.Skills) },
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(stringResource(R.string.assistant_extensions_page_goto_extensions))
-                                }
+                                GhostKey(text = stringResource(R.string.assistant_extensions_page_goto_extensions), onClick = { navController.navigate(Screen.Skills) }, modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }

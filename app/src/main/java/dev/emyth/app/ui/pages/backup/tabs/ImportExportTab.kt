@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun ImportExportTab(
@@ -367,9 +368,7 @@ fun ImportExportTab(
                 )
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { deepSeekImportResult = null }) {
-                    Text(stringResource(R.string.confirm))
-                }
+                GhostKey(text = stringResource(R.string.confirm), onClick = { deepSeekImportResult = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

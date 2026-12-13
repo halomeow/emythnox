@@ -48,6 +48,7 @@ import dev.emyth.app.ui.hooks.CustomTtsState
 import me.rerere.tts.model.PlaybackState
 import me.rerere.tts.model.PlaybackStatus
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 @Composable
 fun TTSController() {
@@ -185,19 +186,15 @@ private fun TelegramVoiceBar(
             Spacer(modifier = Modifier.width(2.dp))
 
             // Speed button
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    when (playbackState.speed) {
-                        0.8f -> ttsState.setSpeed(1.0f)
-                        1.0f -> ttsState.setSpeed(1.2f)
-                        1.2f -> ttsState.setSpeed(1.5f)
-                        1.5f -> ttsState.setSpeed(0.8f)
-                        else -> ttsState.setSpeed(1.0f)
-                    }
-                },
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp)
-            ) {
+            GhostKeyContent(onClick = {
+                when (playbackState.speed) {
+                    0.8f -> ttsState.setSpeed(1.0f)
+                    1.0f -> ttsState.setSpeed(1.2f)
+                    1.2f -> ttsState.setSpeed(1.5f)
+                    1.5f -> ttsState.setSpeed(0.8f)
+                    else -> ttsState.setSpeed(1.0f)
+                }
+            }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 4.dp)) {
                 Text(
                     text = "${"%.1f".format(playbackState.speed)}x",
                     fontSize = 11.sp,

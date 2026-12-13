@@ -104,6 +104,7 @@ import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Sparkles
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 private val MemoryShape = RoundedCornerShape(1.dp)
 
@@ -248,7 +249,7 @@ fun MemoryBankPage(
                 )
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKeyContent(onClick = {
                     vm.forget(entry.id)
                     showDelete = null
                 }) {
@@ -256,7 +257,7 @@ fun MemoryBankPage(
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDelete = null }) {
+                GhostKeyContent(onClick = { showDelete = null }) {
                     Text("留着", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },
@@ -290,7 +291,7 @@ fun MemoryBankPage(
                 )
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKeyContent(onClick = {
                     if (editText.isNotBlank()) vm.rewrite(entry.id, editText.trim())
                     editing = null
                 }) {
@@ -298,7 +299,7 @@ fun MemoryBankPage(
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { editing = null }) {
+                GhostKeyContent(onClick = { editing = null }) {
                     Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },
@@ -348,7 +349,7 @@ fun MemoryBankPage(
                 }
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKeyContent(onClick = {
                     if (writeText.isNotBlank()) vm.remember(writeText.trim())
                     writing = false
                 }) {
@@ -356,7 +357,7 @@ fun MemoryBankPage(
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { writing = false }) {
+                GhostKeyContent(onClick = { writing = false }) {
                     Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },

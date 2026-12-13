@@ -54,6 +54,9 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.EmptyMark
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun WorkflowDetailScreen(
@@ -116,7 +119,7 @@ fun WorkflowDetailScreen(
                 ) },
             text = { Text("确定删除「${currentLoaded.entity.name}」及其全部运行历史？") },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKeyContent(onClick = {
                     showDeleteConfirm = false
                     vm.delete(currentLoaded.entity.id) { nav.popBackStack() }
                 }) {
@@ -124,7 +127,7 @@ fun WorkflowDetailScreen(
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = false }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { showDeleteConfirm = false })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -157,23 +160,23 @@ fun WorkflowDetailScreen(
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 10.dp),
                 ) {
-                    Button(shape = RoundedCornerShape(1.dp), onClick = {
+                    SolidKey(text = "立即运行", onClick = {
                         scope.launch {
                             val outcome = vm.runNow(currentLoaded.entity.id)
                             history = vm.history(currentLoaded.entity.id)
                             loaded = vm.get(currentLoaded.entity.id)
                             snackbarHostState.showSnackbar("运行结束：${outcome.status.name}")
                         }
-                    }) { Text("立即运行") }
-                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                    })
+                    GhostKey(text = "编辑", onClick = {
                         nav.navigate(
                             Screen.Chat(
                                 id = kotlin.uuid.Uuid.random().toString(),
                                 text = "帮我修改工作流「${currentLoaded.entity.name}」".base64Encode(),
                             )
                         )
-                    }) { Text("编辑") }
-                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = true }) {
+                    })
+                    GhostKeyContent(onClick = { showDeleteConfirm = true }) {
                         Text("删除", color = MaterialTheme.colorScheme.error)
                     }
                 }
@@ -281,10 +284,9 @@ private fun ActionRow(index: Int, action: WorkflowAction) {
                 modifier = Modifier.padding(start = 4.dp))
         }
         if (action.args.isNotEmpty()) {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = { expanded = !expanded },
-                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)) {
+            GhostKeyContent(onClick = { expanded = !expanded }, contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)) {
                 Text(if (expanded) "收起参数" else "展开参数",
-                    style = MaterialTheme.typography.bodySmall)
+                style = MaterialTheme.typography.bodySmall)
             }
             if (expanded) {
                 Text(

@@ -70,6 +70,8 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.SolidKey
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 /**
  * 微信 Bot 设置页.
@@ -179,83 +181,79 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                             )
                         },
                         trailingContent = {
-                            FilledTonalButton(
-                                shape = RoundedCornerShape(1.dp),
-                                enabled = !isLoggingIn,
-                                onClick = {
-                                    scope.launch {
-                                        isLoggingIn = true
-                                        loginStatus = "获取二维码..."
-                                        try {
-                                            val qr = client.getQrcode(botSetting.baseUrl)
-                                            qrContent = qr.qrcodeImgContent
-                                            loginStatus = "请用微信扫码"
-                                            android.util.Log.d("SettingWeixinBot", "qrcode_img_content = ${qr.qrcodeImgContent.take(200)}")
-                                            qrBitmap = withContext(Dispatchers.Default) {
-                                                try {
-                                                    renderQrCode(qr.qrcodeImgContent, 480)
-                                                } catch (re: Exception) {
-                                                    android.util.Log.e("SettingWeixinBot", "renderQrCode failed", re)
-                                                    loginStatus = "二维码渲染失败, 请用下方链接扫码: ${re.message}"
-                                                    null
-                                                }
+                            SolidKeyContent(onClick = {
+                                scope.launch {
+                                    isLoggingIn = true
+                                    loginStatus = "获取二维码..."
+                                    try {
+                                        val qr = client.getQrcode(botSetting.baseUrl)
+                                        qrContent = qr.qrcodeImgContent
+                                        loginStatus = "请用微信扫码"
+                                        android.util.Log.d("SettingWeixinBot", "qrcode_img_content = ${qr.qrcodeImgContent.take(200)}")
+                                        qrBitmap = withContext(Dispatchers.Default) {
+                                            try {
+                                                renderQrCode(qr.qrcodeImgContent, 480)
+                                            } catch (re: Exception) {
+                                                android.util.Log.e("SettingWeixinBot", "renderQrCode failed", re)
+                                                loginStatus = "二维码渲染失败, 请用下方链接扫码: ${re.message}"
+                                                null
                                             }
-                                            // 轮询扫码状态, 最多 5 分钟
-                                            val deadline = System.currentTimeMillis() + 5 * 60_000
-                                            var currentQrcode = qr.qrcode
-                                            var refreshCount = 0
-                                            var confirmed = false
-                                            while (System.currentTimeMillis() < deadline && !confirmed) {
-                                                val st = client.getQrcodeStatus(currentQrcode, botSetting.baseUrl)
-                                                when (st.status) {
-                                                    "confirmed" -> {
-                                                        update(
-                                                            botSetting.copy(
-                                                                botToken = st.botToken ?: "",
-                                                                baseUrl = st.baseUrl ?: botSetting.baseUrl,
-                                                                botId = st.botId ?: "",
-                                                            )
-                                                        )
-                                                        loginStatus = "登录成功!"
-                                                        confirmed = true
-                                                    }
-                                                    "scaned" -> loginStatus = "已扫码, 请在微信确认..."
-                                                    "expired" -> {
-                                                        refreshCount++
-                                                        if (refreshCount > 3) {
-                                                            loginStatus = "二维码多次过期, 请重试"
-                                                            break
-                                                        }
-                                                        loginStatus = "二维码过期, 刷新中..."
-                                                        val newQr = client.getQrcode(botSetting.baseUrl)
-                                                        currentQrcode = newQr.qrcode
-                                                        android.util.Log.d("SettingWeixinBot", "refresh qrcode_img_content = ${newQr.qrcodeImgContent.take(200)}")
-                                                        qrBitmap = withContext(Dispatchers.Default) {
-                                                            try {
-                                                                renderQrCode(newQr.qrcodeImgContent, 480)
-                                                            } catch (re: Exception) {
-                                                                android.util.Log.e("SettingWeixinBot", "renderQrCode(refresh) failed", re)
-                                                                loginStatus = "二维码渲染失败: ${re.message}"
-                                                                null
-                                                            }
-                                                        }
-                                                    }
-                                                    else -> loginStatus = "等待扫码..." // wait
-                                                }
-                                                delay(1000)
-                                            }
-                                            if (!confirmed && loginStatus == "等待扫码...") {
-                                                loginStatus = "登录超时"
-                                            }
-                                            qrBitmap = null
-                                        } catch (e: Exception) {
-                                            loginStatus = "登录失败: ${e.message ?: e::class.simpleName}"
-                                        } finally {
-                                            isLoggingIn = false
                                         }
+                                        // 轮询扫码状态, 最多 5 分钟
+                                        val deadline = System.currentTimeMillis() + 5 * 60_000
+                                        var currentQrcode = qr.qrcode
+                                        var refreshCount = 0
+                                        var confirmed = false
+                                        while (System.currentTimeMillis() < deadline && !confirmed) {
+                                            val st = client.getQrcodeStatus(currentQrcode, botSetting.baseUrl)
+                                            when (st.status) {
+                                                "confirmed" -> {
+                                                    update(
+                                                        botSetting.copy(
+                                                            botToken = st.botToken ?: "",
+                                                            baseUrl = st.baseUrl ?: botSetting.baseUrl,
+                                                            botId = st.botId ?: "",
+                                                        )
+                                                    )
+                                                    loginStatus = "登录成功!"
+                                                    confirmed = true
+                                                }
+                                                "scaned" -> loginStatus = "已扫码, 请在微信确认..."
+                                                "expired" -> {
+                                                    refreshCount++
+                                                    if (refreshCount > 3) {
+                                                        loginStatus = "二维码多次过期, 请重试"
+                                                        break
+                                                    }
+                                                    loginStatus = "二维码过期, 刷新中..."
+                                                    val newQr = client.getQrcode(botSetting.baseUrl)
+                                                    currentQrcode = newQr.qrcode
+                                                    android.util.Log.d("SettingWeixinBot", "refresh qrcode_img_content = ${newQr.qrcodeImgContent.take(200)}")
+                                                    qrBitmap = withContext(Dispatchers.Default) {
+                                                        try {
+                                                            renderQrCode(newQr.qrcodeImgContent, 480)
+                                                        } catch (re: Exception) {
+                                                            android.util.Log.e("SettingWeixinBot", "renderQrCode(refresh) failed", re)
+                                                            loginStatus = "二维码渲染失败: ${re.message}"
+                                                            null
+                                                        }
+                                                    }
+                                                }
+                                                else -> loginStatus = "等待扫码..." // wait
+                                            }
+                                            delay(1000)
+                                        }
+                                        if (!confirmed && loginStatus == "等待扫码...") {
+                                            loginStatus = "登录超时"
+                                        }
+                                        qrBitmap = null
+                                    } catch (e: Exception) {
+                                        loginStatus = "登录失败: ${e.message ?: e::class.simpleName}"
+                                    } finally {
+                                        isLoggingIn = false
                                     }
                                 }
-                            ) {
+                            }, enabled = !isLoggingIn) {
                                 Text(if (isLoggingIn) "登录中..." else if (botSetting.botToken.isNotBlank()) "重新登录" else "扫码登录")
                             }
                         }
@@ -267,11 +265,11 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                         item(
                             headlineContent = { Text("退出登录") },
                             trailingContent = {
-                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                SolidKey(text = "退出", onClick = {
                                     WeixinBotService.stop(context)
                                     update(botSetting.copy(botToken = "", botId = ""))
                                     loginStatus = "已退出"
-                                }) { Text("退出") }
+                                })
                             }
                         )
                     }
@@ -318,11 +316,11 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                            SolidKey(text = "用浏览器打开二维码链接", onClick = {
                                 val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
                                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                 try { context.startActivity(intent) } catch (_: Exception) {}
-                            }) { Text("用浏览器打开二维码链接") }
+                            })
                         }
                     }
                 }

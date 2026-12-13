@@ -22,6 +22,7 @@ import dev.emyth.app.data.model.Conversation
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 // 消息节点数量警告阈值
 const val MESSAGE_NODE_WARNING_THRESHOLD = 768
@@ -86,9 +87,7 @@ fun ConversationSizeWarningDialog(
             Text(text = stringResource(R.string.chat_size_dialog_content, sizeInfo.nodeCount))
         },
         confirmButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                Text(stringResource(R.string.confirm))
-            }
+            GhostKey(text = stringResource(R.string.confirm), onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

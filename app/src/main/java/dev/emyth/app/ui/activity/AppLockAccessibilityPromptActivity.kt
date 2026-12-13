@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.SolidKey
 
 class AppLockAccessibilityPromptActivity : ComponentActivity() {
 
@@ -67,16 +68,10 @@ class AppLockAccessibilityPromptActivity : ComponentActivity() {
                                 modifier = Modifier.padding(16.dp)
                             )
                         }
-                        Button(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                                finish()
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(text = "去开启")
-                        }
+                        SolidKey(text = "去开启", onClick = {
+                            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                            finish()
+                        }, modifier = Modifier.fillMaxWidth())
                     }
                 }
             }

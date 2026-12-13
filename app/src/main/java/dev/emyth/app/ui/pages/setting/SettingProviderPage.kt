@@ -99,6 +99,9 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 @Composable
 fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
@@ -317,16 +320,12 @@ private fun ImportProviderButton(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         // 主要操作：扫描二维码
-                        Button(
-                            onClick = {
-                                showImportDialog = false
-                                scanQrCodeLauncher.launch(null)
-                            },
-                            modifier = Modifier
+                        SolidKeyContent(onClick = {
+                            showImportDialog = false
+                            scanQrCodeLauncher.launch(null)
+                        }, modifier = Modifier
                                 .fillMaxWidth()
-                                .height(56.dp),
-                            shape = MaterialTheme.shapes.large
-                        ) {
+                                .height(56.dp), shape = MaterialTheme.shapes.large) {
                             Row(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically,
@@ -346,20 +345,16 @@ private fun ImportProviderButton(
                         }
 
                         // 次要操作：从相册选择
-                        OutlinedButton(
-                            onClick = {
-                                showImportDialog = false
-                                pickImageLauncher.launch(
-                                    androidx.activity.result.PickVisualMediaRequest(
-                                        ActivityResultContracts.PickVisualMedia.ImageOnly
-                                    )
+                        GhostKeyContent(onClick = {
+                            showImportDialog = false
+                            pickImageLauncher.launch(
+                                androidx.activity.result.PickVisualMediaRequest(
+                                    ActivityResultContracts.PickVisualMedia.ImageOnly
                                 )
-                            },
-                            modifier = Modifier
+                            )
+                        }, modifier = Modifier
                                 .fillMaxWidth()
-                                .height(56.dp),
-                            shape = MaterialTheme.shapes.large
-                        ) {
+                                .height(56.dp), shape = MaterialTheme.shapes.large) {
                             Row(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically,
@@ -382,10 +377,7 @@ private fun ImportProviderButton(
             },
             confirmButton = {},
             dismissButton = {
-                TextButton(
-                    onClick = { showImportDialog = false },
-                    shape = MaterialTheme.shapes.large
-                ) {
+                GhostKeyContent(onClick = { showImportDialog = false }, shape = MaterialTheme.shapes.large) {
                     Text(
                         text = stringResource(R.string.cancel),
                         style = MaterialTheme.typography.labelLarge
@@ -510,24 +502,14 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
                 }
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        dialogState.confirm()
-                    }
-                ) {
-                    Text(stringResource(R.string.setting_provider_page_add))
-                }
+                GhostKey(text = stringResource(R.string.setting_provider_page_add), onClick = {
+                    dialogState.confirm()
+                })
             },
             dismissButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        dialogState.dismiss()
-                    }
-                ) {
-                    Text(stringResource(R.string.cancel))
-                }
+                GhostKey(text = stringResource(R.string.cancel), onClick = {
+                    dialogState.dismiss()
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

@@ -52,6 +52,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.collect
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKey
 
 /** 灵动岛点击后弹出的 Compose 聊天浮窗：直接跟当前助手的最近会话对话。 */
 @Composable
@@ -139,19 +140,14 @@ fun IslandChatContent(onClose: () -> Unit) {
                     unfocusedIndicatorColor = Color.Transparent,
                 ),
             )
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    val id = conversationId
-                    val text = input.trim()
-                    if (id != null && text.isNotBlank()) {
-                        chatService.sendMessage(id, listOf(UIMessagePart.Text(text)), true)
-                        input = ""
-                    }
-                },
-            ) {
-                Text("发送")
-            }
+            GhostKey(text = "发送", onClick = {
+                val id = conversationId
+                val text = input.trim()
+                if (id != null && text.isNotBlank()) {
+                    chatService.sendMessage(id, listOf(UIMessagePart.Text(text)), true)
+                    input = ""
+                }
+            })
         }
     }
 }

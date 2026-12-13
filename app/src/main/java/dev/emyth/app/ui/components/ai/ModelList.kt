@@ -102,6 +102,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 @Composable
 fun ModelSelector(
@@ -121,13 +122,9 @@ fun ModelSelector(
         Row(
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    popup = true
-                },
-                modifier = modifier
-            ) {
+            GhostKeyContent(onClick = {
+                popup = true
+            }, modifier = modifier) {
                 model?.modelId?.let {
                     AutoAIIcon(
                         it, Modifier

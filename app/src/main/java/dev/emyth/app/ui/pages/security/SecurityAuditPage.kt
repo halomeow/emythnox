@@ -57,6 +57,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.EmptyMark
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,20 +78,13 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 ) },
             text = { Text("确定要删除所有安全审计日志吗？此操作不可恢复。") },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        vm.clearAll()
-                        showClearConfirm = false
-                    }
-                ) {
-                    Text("确认删除")
-                }
+                GhostKey(text = "确认删除", onClick = {
+                    vm.clearAll()
+                    showClearConfirm = false
+                })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showClearConfirm = false }) {
-                    Text("取消")
-                }
+                GhostKey(text = "取消", onClick = { showClearConfirm = false })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

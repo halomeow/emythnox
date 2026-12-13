@@ -40,6 +40,8 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun BackgroundPicker(
@@ -75,21 +77,15 @@ fun BackgroundPicker(
             Text(stringResource(R.string.assistant_page_chat_background_desc))
         }
     ) {
-        Button(
-            shape = RoundedCornerShape(1.dp),
-            onClick = {
-                showPickOption = true
+        SolidKey(
+            text = if (background != null) {
+                stringResource(R.string.assistant_page_change_background)
+            } else {
+                stringResource(R.string.assistant_page_select_background)
             },
+            onClick = { showPickOption = true },
             modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = if (background != null) {
-                    stringResource(R.string.assistant_page_change_background)
-                } else {
-                    stringResource(R.string.assistant_page_select_background)
-                }
-            )
-        }
+        )
 
         if (background != null) {
             Row(
@@ -103,14 +99,9 @@ fun BackgroundPicker(
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f)
                 )
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        onUpdate(null)
-                    }
-                ) {
-                    Text(stringResource(R.string.assistant_page_remove))
-                }
+                GhostKey(text = stringResource(R.string.assistant_page_remove), onClick = {
+                    onUpdate(null)
+                })
             }
 
             AsyncImage(
@@ -135,50 +126,27 @@ fun BackgroundPicker(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Button(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showPickOption = false
-                            imagePickerLauncher.launch("image/*")
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.assistant_page_select_from_gallery))
-                    }
-                    Button(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showPickOption = false
-                            urlInput = ""
-                            showUrlInput = true
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(stringResource(R.string.assistant_page_enter_image_url))
-                    }
+                    SolidKey(text = stringResource(R.string.assistant_page_select_from_gallery), onClick = {
+                        showPickOption = false
+                        imagePickerLauncher.launch("image/*")
+                    }, modifier = Modifier.fillMaxWidth())
+                    SolidKey(text = stringResource(R.string.assistant_page_enter_image_url), onClick = {
+                        showPickOption = false
+                        urlInput = ""
+                        showUrlInput = true
+                    }, modifier = Modifier.fillMaxWidth())
                     if (background != null) {
-                        Button(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                showPickOption = false
-                                onUpdate(null)
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(stringResource(R.string.assistant_page_remove_background))
-                        }
+                        SolidKey(text = stringResource(R.string.assistant_page_remove_background), onClick = {
+                            showPickOption = false
+                            onUpdate(null)
+                        }, modifier = Modifier.fillMaxWidth())
                     }
                 }
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        showPickOption = false
-                    }
-                ) {
-                    Text(stringResource(R.string.assistant_page_cancel))
-                }
+                GhostKey(text = stringResource(R.string.assistant_page_cancel), onClick = {
+                    showPickOption = false
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -205,27 +173,17 @@ fun BackgroundPicker(
                 )
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        if (urlInput.isNotBlank()) {
-                            onUpdate(urlInput.trim())
-                            showUrlInput = false
-                        }
-                    }
-                ) {
-                    Text(stringResource(R.string.assistant_page_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
+                GhostKey(text = stringResource(R.string.assistant_page_confirm), onClick = {
+                    if (urlInput.isNotBlank()) {
+                        onUpdate(urlInput.trim())
                         showUrlInput = false
                     }
-                ) {
-                    Text(stringResource(R.string.assistant_page_cancel))
-                }
+                })
+            },
+            dismissButton = {
+                GhostKey(text = stringResource(R.string.assistant_page_cancel), onClick = {
+                    showUrlInput = false
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

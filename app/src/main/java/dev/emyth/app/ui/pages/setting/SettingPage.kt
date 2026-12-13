@@ -112,6 +112,8 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun SettingPage(vm: SettingVM = koinViewModel()) {
@@ -137,19 +139,15 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             },
             text = { Text(stringResource(R.string.setting_page_sponsor_alert_desc)) },
             confirmButton = {
-                Button(shape = RoundedCornerShape(1.dp), onClick = {
+                SolidKey(text = stringResource(R.string.setting_page_sponsor_alert_confirm), onClick = {
                     vm.updateSettings(settings.copy(sponsorAlertDismissedAt = settings.launchCount))
                     navController.navigate(Screen.SettingDonate)
-                }) {
-                    Text(stringResource(R.string.setting_page_sponsor_alert_confirm))
-                }
+                })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKey(text = stringResource(R.string.setting_page_sponsor_alert_dismiss), onClick = {
                     vm.updateSettings(settings.copy(sponsorAlertDismissedAt = settings.launchCount))
-                }) {
-                    Text(stringResource(R.string.setting_page_sponsor_alert_dismiss))
-                }
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -516,14 +514,9 @@ private fun ProviderConfigWarningCard(navController: Navigator) {
                 )
             )
 
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    navController.navigate(Screen.SettingProvider)
-                }
-            ) {
-                Text(stringResource(R.string.setting_page_config))
-            }
+            GhostKey(text = stringResource(R.string.setting_page_config), onClick = {
+                navController.navigate(Screen.SettingProvider)
+            })
         }
     }
 }

@@ -125,6 +125,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.GhostKey
 
 private const val CHAT_BACKGROUND_MAX_DIM = 1440
 
@@ -855,24 +856,14 @@ private fun TopBar(
                 )
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        titleState.confirm()
-                    }
-                ) {
-                    Text(stringResource(R.string.chat_page_save))
-                }
+                GhostKey(text = stringResource(R.string.chat_page_save), onClick = {
+                    titleState.confirm()
+                })
             },
             dismissButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        titleState.dismiss()
-                    }
-                ) {
-                    Text(stringResource(R.string.chat_page_cancel))
-                }
+                GhostKey(text = stringResource(R.string.chat_page_cancel), onClick = {
+                    titleState.dismiss()
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -895,9 +886,7 @@ private fun LockChatBar(remaining: Long, message: String, backgroundColor: Long?
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        TextButton(shape = RoundedCornerShape(1.dp), onClick = onRequestUnlock) {
-            Text("申请解除")
-        }
+        GhostKey(text = "申请解除", onClick = onRequestUnlock)
     }
 }
 

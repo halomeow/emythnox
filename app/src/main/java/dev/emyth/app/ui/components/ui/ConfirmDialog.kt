@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 private val SlabShape = RoundedCornerShape(1.dp)
 
@@ -52,7 +53,7 @@ fun RikkaConfirmDialog(
         },
         text = text,
         confirmButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
+            GhostKeyContent(onClick = onConfirm) {
                 Text(
                     text = confirmText,
                     color = Rite.Silver,
@@ -62,13 +63,13 @@ fun RikkaConfirmDialog(
             }
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
+            GhostKeyContent(onClick = onDismiss) {
                 Text(
-                    text = dismissText,
-                    color = Rite.SilverDim,
-                    fontFamily = FontFamily.Serif,
-    )
-}
+                                text = dismissText,
+                                color = Rite.SilverDim,
+                                fontFamily = FontFamily.Serif,
+                )
+            }
         },
     )
 }

@@ -121,6 +121,8 @@ import me.rerere.hugeicons.stroke.Shuffle
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 private val Silver = Color(0xFFEDE7F0)
 private val SilverDim = Color(0xFFA69EAC)
@@ -443,16 +445,16 @@ fun MusicPage() {
                 )
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKey(text = "确定", onClick = {
                     if (renameText.isNotBlank()) {
                         repo.renameSong(song.id, renameText.trim())
                         scope.launch { reload() }
                     }
                     renaming = null
-                }) { Text("确定") }
+                })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { renaming = null }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { renaming = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -512,16 +514,16 @@ fun MusicPage() {
                 )
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKey(text = "确定", onClick = {
                     if (renamePlaylistText.isNotBlank()) {
                         repo.renamePlaylist(playlist.id, renamePlaylistText.trim())
                         playlists = repo.playlists()
                     }
                     renamingPlaylist = null
-                }) { Text("确定") }
+                })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { renamingPlaylist = null }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { renamingPlaylist = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -542,7 +544,7 @@ fun MusicPage() {
             },
             text = { Text("「${playlist.name}」和里面的歌曲文件会一起删掉。") },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKeyContent(onClick = {
                     val playing = state.currentSong?.playlistId == playlist.id
                     if (playing) player.pause()
                     val ok = repo.deletePlaylist(playlist.id)
@@ -554,10 +556,12 @@ fun MusicPage() {
                         scope.launch { reload() }
                     }
                     pendingDeletePlaylist = null
-                }) { Text("删除", color = Color(0xFFB86A6A)) }
+                }) {
+                    Text("删除", color = Color(0xFFB86A6A))
+                }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDeletePlaylist = null }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { pendingDeletePlaylist = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -578,15 +582,17 @@ fun MusicPage() {
             },
             text = { Text("「${song.title}」会从歌单和磁盘上一起删掉。") },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKeyContent(onClick = {
                     if (state.currentSong?.id == song.id) player.pause()
                     repo.deleteSong(song.id)
                     scope.launch { reload() }
                     pendingDelete = null
-                }) { Text("删除", color = Color(0xFFB86A6A)) }
+                }) {
+                    Text("删除", color = Color(0xFFB86A6A))
+                }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = null }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { pendingDelete = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

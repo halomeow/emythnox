@@ -78,6 +78,8 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 @Composable
 fun S3Tab(
@@ -272,65 +274,51 @@ fun S3Tab(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
         ) {
-            OutlinedButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    scope.launch {
-                        try {
-                            vm.testS3()
-                            toaster.show(
-                                context.getString(R.string.backup_page_connection_success),
-                                type = ToastType.Success
-                            )
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                            toaster.show(
-                                context.getString(
-                                    R.string.backup_page_connection_failed,
-                                    e.message ?: ""
-                                ),
-                                type = ToastType.Error
-                            )
-                        }
+            GhostKey(text = stringResource(R.string.backup_page_test_connection), onClick = {
+                scope.launch {
+                    try {
+                        vm.testS3()
+                        toaster.show(
+                            context.getString(R.string.backup_page_connection_success),
+                            type = ToastType.Success
+                        )
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                        toaster.show(
+                            context.getString(
+                                R.string.backup_page_connection_failed,
+                                e.message ?: ""
+                            ),
+                            type = ToastType.Error
+                        )
                     }
                 }
-            ) {
-                Text(stringResource(R.string.backup_page_test_connection))
-            }
-            OutlinedButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    vm.loadS3BackupFileItems()
-                    showBackupFiles = true
-                }
-            ) {
-                Text(stringResource(R.string.backup_page_restore))
-            }
+            })
+            GhostKey(text = stringResource(R.string.backup_page_restore), onClick = {
+                vm.loadS3BackupFileItems()
+                showBackupFiles = true
+            })
 
-            Button(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    scope.launch {
-                        isBackingUp = true
-                        runCatching {
-                            vm.backupToS3()
-                            vm.loadS3BackupFileItems()
-                            toaster.show(
-                                context.getString(R.string.backup_page_backup_success),
-                                type = ToastType.Success
-                            )
-                        }.onFailure {
-                            it.printStackTrace()
-                            toaster.show(
-                                it.message ?: context.getString(R.string.backup_page_unknown_error),
-                                type = ToastType.Error
-                            )
-                        }
-                        isBackingUp = false
+            SolidKeyContent(onClick = {
+                scope.launch {
+                    isBackingUp = true
+                    runCatching {
+                        vm.backupToS3()
+                        vm.loadS3BackupFileItems()
+                        toaster.show(
+                            context.getString(R.string.backup_page_backup_success),
+                            type = ToastType.Success
+                        )
+                    }.onFailure {
+                        it.printStackTrace()
+                        toaster.show(
+                            it.message ?: context.getString(R.string.backup_page_unknown_error),
+                            type = ToastType.Error
+                        )
                     }
-                },
-                enabled = !isBackingUp
-            ) {
+                    isBackingUp = false
+                }
+            }, enabled = !isBackingUp) {
                 if (isBackingUp) {
                     CircularWavyProgressIndicator(
                         modifier = Modifier.size(18.dp)
@@ -529,22 +517,12 @@ private fun S3BackupItemCard(
                         horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.End),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                onDelete(item)
-                            },
-                            enabled = !isRestoring
-                        ) {
-                            Text(stringResource(R.string.backup_page_delete))
-                        }
-                        Button(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                onRestore(item)
-                            },
-                            enabled = !isRestoring
-                        ) {
+                        GhostKey(text = stringResource(R.string.backup_page_delete), onClick = {
+                            onDelete(item)
+                        }, enabled = !isRestoring)
+                        SolidKeyContent(onClick = {
+                            onRestore(item)
+                        }, enabled = !isRestoring) {
                             if (isRestoring) {
                                 CircularWavyProgressIndicator(
                                     modifier = Modifier.size(16.dp)

@@ -44,6 +44,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun ProviderConfigure(
@@ -598,13 +599,7 @@ private fun ColumnScope.ProviderConfigureGoogle(
         }
 
         if (provider.useServiceAccount) {
-            OutlinedButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = { serviceAccountJsonLauncher.launch(arrayOf("application/json", "*/*")) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(stringResource(R.string.setting_provider_page_import_service_account_json))
-            }
+            GhostKey(text = stringResource(R.string.setting_provider_page_import_service_account_json), onClick = { serviceAccountJsonLauncher.launch(arrayOf("application/json", "*/*")) }, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(
                 value = provider.serviceAccountEmail,
                 onValueChange = {

@@ -17,7 +17,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 /**
  * 创建并记住权限状态
@@ -43,9 +43,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
  * )
  *
  * // 请求权限
- * Button(onClick = { permissionState.requestPermissions() }) {
- *     Text("请求权限")
- * }
+ * SolidKeyContent(onClick = { permissionState.requestPermissions() }) {
+     *     Text("请求权限")
+     * 
+ }
  *
  * // 检查权限状态
  * if (permissionState.allRequiredPermissionsGranted) {

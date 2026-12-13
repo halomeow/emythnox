@@ -77,6 +77,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 private val SlabShape = RoundedCornerShape(1.dp)
 
@@ -136,16 +137,13 @@ fun SettingFilesPage(
                 }
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        scope.launch {
-                            val ok = filesManager.delete(target.id, deleteFromDisk = true)
-                            toaster.show(if (ok) deletedToast else deleteFailedToast)
-                            pendingDelete = null
-                        }
+                GhostKeyContent(onClick = {
+                    scope.launch {
+                        val ok = filesManager.delete(target.id, deleteFromDisk = true)
+                        toaster.show(if (ok) deletedToast else deleteFailedToast)
+                        pendingDelete = null
                     }
-                ) {
+                }) {
                     Text(
                         text = stringResource(R.string.setting_files_page_delete_action),
                         color = Rite.Error,
@@ -154,7 +152,7 @@ fun SettingFilesPage(
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = null }) {
+                GhostKeyContent(onClick = { pendingDelete = null }) {
                     Text(
                         text = stringResource(R.string.setting_files_page_cancel_action),
                         color = Rite.SilverDim,

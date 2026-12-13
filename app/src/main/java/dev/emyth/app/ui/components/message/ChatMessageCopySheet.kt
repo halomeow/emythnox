@@ -44,6 +44,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 @Composable
 fun ChatMessageCopySheet(
@@ -86,13 +87,10 @@ fun ChatMessageCopySheet(
                     style = MaterialTheme.typography.headlineSmall,
                 )
 
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        context.copyMessageToClipboard(message)
-                        onDismissRequest()
-                    }
-                ) {
+                GhostKeyContent(onClick = {
+                    context.copyMessageToClipboard(message)
+                    onDismissRequest()
+                }) {
                     Icon(
                         imageVector = HugeIcons.Copy01,
                         contentDescription = null,

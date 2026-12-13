@@ -38,6 +38,7 @@ import dev.emyth.app.ui.components.ui.RabbitLoadingIndicator
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun CompressContextDialog(
@@ -176,25 +177,19 @@ fun CompressContextDialog(
         },
         confirmButton = {
             if (isLoading) {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKey(text = stringResource(R.string.cancel), onClick = {
                     currentJob?.cancel()
                     currentJob = null
-                }) {
-                    Text(stringResource(R.string.cancel))
-                }
+                })
             } else {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKey(text = stringResource(R.string.confirm), onClick = {
                     currentJob = onConfirm(additionalPrompt, selectedTokens, keepRecentMessages, saveToMemory)
-                }) {
-                    Text(stringResource(R.string.confirm))
-                }
+                })
             }
         },
         dismissButton = {
             if (!isLoading) {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                    Text(stringResource(R.string.cancel))
-                }
+                GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss)
             }
         },
         containerColor = Rite.Panel,

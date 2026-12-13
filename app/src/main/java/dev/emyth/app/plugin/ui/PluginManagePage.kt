@@ -85,6 +85,9 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.EmptyMark
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKey
 
 private const val TAG = "PluginManagePage"
 
@@ -219,14 +222,10 @@ fun PluginManagePage(
                 }
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { viewModel.confirmImport() }) {
-                    Text("确认安装")
-                }
+                GhostKey(text = "确认安装", onClick = { viewModel.confirmImport() })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { viewModel.cancelImportPreview() }) {
-                    Text("取消")
-                }
+                GhostKey(text = "取消", onClick = { viewModel.cancelImportPreview() })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -350,7 +349,7 @@ fun PluginManagePage(
                 )
             },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKeyContent(onClick = {
                     viewModel.deleteFolder(folder.id)
                     showDeleteFolderConfirm = null
                 }) {
@@ -358,7 +357,7 @@ fun PluginManagePage(
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteFolderConfirm = null }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { showDeleteFolderConfirm = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -600,12 +599,12 @@ internal fun PluginCard(
             },
             text = { Text("确定要删除插件 \"${plugin.manifest.name}\" 吗？此操作不可撤销。") },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { onDelete(); showDeleteConfirm = false }) {
+                GhostKeyContent(onClick = { onDelete(); showDeleteConfirm = false }) {
                     Text("删除", color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteConfirm = false }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { showDeleteConfirm = false })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -642,14 +641,10 @@ private fun CreateFolderDialog(
             )
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = { onConfirm(folderName) },
-                enabled = folderName.isNotBlank()
-            ) { Text("创建") }
+            GhostKey(text = "创建", onClick = { onConfirm(folderName) }, enabled = folderName.isNotBlank())
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text("取消") }
+            GhostKey(text = "取消", onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
@@ -686,18 +681,14 @@ private fun RenameFolderDialog(
             )
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = { onConfirm(folderName) },
-                enabled = folderName.isNotBlank() && folderName != folder.name
-            ) { Text("保存") }
+            GhostKey(text = "保存", onClick = { onConfirm(folderName) }, enabled = folderName.isNotBlank() && folderName != folder.name)
         },
         dismissButton = {
             Row {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
+                GhostKeyContent(onClick = onDelete) {
                     Text("删除", color = MaterialTheme.colorScheme.error)
                 }
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text("取消") }
+                GhostKey(text = "取消", onClick = onDismiss)
             }
         },
         shape = RitePanelShape,
@@ -751,8 +742,6 @@ private fun StoragePermissionGate(onGrantClick: () -> Unit) {
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(24.dp))
-        Button(shape = RoundedCornerShape(1.dp), onClick = onGrantClick) {
-            Text("授予权限")
-        }
+        SolidKey(text = "授予权限", onClick = onGrantClick)
     }
 }

@@ -45,6 +45,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun TagsInput(
@@ -183,40 +184,31 @@ fun TagsInput(
                 }
             }
         }, confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    if (tagName.isNotBlank()) {
-                        val trimmedName = tagName.trim()
-                        // 检查是否已存在同名标签
-                        val existingTag =
-                            tags.find { it.name.equals(trimmedName, ignoreCase = true) }
-                        if (existingTag != null) {
-                            // 如果存在同名标签，显示错误信息
-                            showError = true
-                        } else {
-                            // 创建新标签
-                            val newTag = Tag(id = Uuid.random(), name = trimmedName)
-                            onValueChange(value + newTag.id, tags + newTag)
-                            showAddDialog = false
-                            tagName = ""
-                            showError = false
-                        }
+            GhostKey(text = stringResource(R.string.confirm), onClick = {
+                if (tagName.isNotBlank()) {
+                    val trimmedName = tagName.trim()
+                    // 检查是否已存在同名标签
+                    val existingTag =
+                        tags.find { it.name.equals(trimmedName, ignoreCase = true) }
+                    if (existingTag != null) {
+                        // 如果存在同名标签，显示错误信息
+                        showError = true
+                    } else {
+                        // 创建新标签
+                        val newTag = Tag(id = Uuid.random(), name = trimmedName)
+                        onValueChange(value + newTag.id, tags + newTag)
+                        showAddDialog = false
+                        tagName = ""
+                        showError = false
                     }
-                }, enabled = tagName.isNotBlank()
-            ) {
-                Text(stringResource(R.string.confirm))
-            }
+                }
+            }, enabled = tagName.isNotBlank())
         }, dismissButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    showAddDialog = false
-                    tagName = ""
-                    showError = false
-                }) {
-                Text(stringResource(R.string.cancel))
-            }
+            GhostKey(text = stringResource(R.string.cancel), onClick = {
+                showAddDialog = false
+                tagName = ""
+                showError = false
+            })
         },
             shape = RitePanelShape,
             containerColor = Rite.Panel, )

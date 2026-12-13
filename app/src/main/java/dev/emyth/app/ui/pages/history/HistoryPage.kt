@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun HistoryPage(vm: HistoryVM = koinViewModel()) {
@@ -171,23 +172,13 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
             },
             text = { Text(stringResource(R.string.history_page_delete_all_confirmation)) },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        vm.deleteAllConversations()
-                        showDeleteAllDialog = false
-                    }
-                ) {
-                    Text(stringResource(R.string.history_page_delete))
-                }
+                GhostKey(text = stringResource(R.string.history_page_delete), onClick = {
+                    vm.deleteAllConversations()
+                    showDeleteAllDialog = false
+                })
             },
             dismissButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = { showDeleteAllDialog = false }
-                ) {
-                    Text(stringResource(R.string.history_page_cancel))
-                }
+                GhostKey(text = stringResource(R.string.history_page_cancel), onClick = { showDeleteAllDialog = false })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

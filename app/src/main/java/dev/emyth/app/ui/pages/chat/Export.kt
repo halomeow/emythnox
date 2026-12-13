@@ -120,6 +120,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun ChatExportSheet(
@@ -218,37 +219,32 @@ fun ChatExportSheet(
                                 .padding(horizontal = 16.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.End
                         ) {
-                            Button(
-                                shape = RoundedCornerShape(1.dp),
-                                onClick = {
-                                    scope.launch {
-                                        runCatching {
-                                            exportToImage(
-                                                context = context,
-                                                scope = scope,
-                                                density = density,
-                                                conversation = conversation,
-                                                messages = selectedMessages,
-                                                settings = settings,
-                                                options = imageExportOptions
-                                            )
-                                        }.onFailure {
-                                            it.printStackTrace()
-                                            toaster.show(
-                                                message = "Failed to export image: ${it.message}",
-                                                type = ToastType.Error
-                                            )
-                                        }
+                            SolidKey(text = stringResource(R.string.mermaid_export), onClick = {
+                                scope.launch {
+                                    runCatching {
+                                        exportToImage(
+                                            context = context,
+                                            scope = scope,
+                                            density = density,
+                                            conversation = conversation,
+                                            messages = selectedMessages,
+                                            settings = settings,
+                                            options = imageExportOptions
+                                        )
+                                    }.onFailure {
+                                        it.printStackTrace()
+                                        toaster.show(
+                                            message = "Failed to export image: ${it.message}",
+                                            type = ToastType.Error
+                                        )
                                     }
-                                    toaster.show(
-                                        imageSuccessMessage,
-                                        type = ToastType.Success
-                                    )
-                                    onDismissRequest()
                                 }
-                            ) {
-                                Text(stringResource(R.string.mermaid_export))
-                            }
+                                toaster.show(
+                                    imageSuccessMessage,
+                                    type = ToastType.Success
+                                )
+                                onDismissRequest()
+                            })
                         }
                     }
                 }

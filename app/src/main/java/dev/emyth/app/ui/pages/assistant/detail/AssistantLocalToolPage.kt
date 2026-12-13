@@ -86,6 +86,8 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.SolidKey
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 @Composable
 fun AssistantLocalToolPage(id: String) {
@@ -406,7 +408,7 @@ private fun AssistantLocalToolContent(
                             )
                         }
                         Spacer(Modifier.height(8.dp))
-                        Button(shape = RoundedCornerShape(1.dp), onClick = {
+                        SolidKeyContent(onClick = {
                             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
                                 openLocalFilesAccessSettings(context)
                             } else {
@@ -476,9 +478,7 @@ private fun AssistantLocalToolContent(
                             }
                         )
                         Spacer(Modifier.height(8.dp))
-                        Button(shape = RoundedCornerShape(1.dp), onClick = { showReferenceSheet = true }) {
-                            Text("管理参考图")
-                        }
+                        SolidKey(text = "管理参考图", onClick = { showReferenceSheet = true })
                     }
                 },
                 trailingContent = {
@@ -561,9 +561,7 @@ private fun ReferenceSlotSheet(
                     modifier = Modifier.weight(1f),
                     colors = RiteCtl.outlined(),
                 )
-                Button(shape = RoundedCornerShape(1.dp), onClick = { imagePickerLauncher.launch("image/*") }, enabled = slotName.isNotBlank()) {
-                    Text("选图")
-                }
+                SolidKey(text = "选图", onClick = { imagePickerLauncher.launch("image/*") }, enabled = slotName.isNotBlank())
             }
 
             if (slots.isEmpty()) {

@@ -57,6 +57,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
@@ -382,7 +383,7 @@ colors = SegmentedButtonDefaults.colors(
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 if (displaySetting.customFontPath.isNotBlank()) {
-                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                    GhostKey(text = "清除", onClick = {
                                         File(displaySetting.customFontPath).delete()
                                         updateDisplaySetting(
                                             displaySetting.copy(
@@ -390,11 +391,11 @@ colors = SegmentedButtonDefaults.colors(
                                                 chatFontFamily = ChatFontFamily.DEFAULT
                                             )
                                         )
-                                    }) { Text("清除") }
+                                    })
                                 }
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "选择字体", onClick = {
                                     fontPickerLauncher.launch(arrayOf("*/*"))
-                                }) { Text("选择字体") }
+                                })
                             }
                         },
                     )

@@ -69,6 +69,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SkillDetailPage(skillName: String) {
@@ -336,10 +337,10 @@ private fun EditFileDialog(
             )
         },
         confirmButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = { onConfirm(content) }) { Text(stringResource(R.string.skill_detail_page_save)) }
+            GhostKey(text = stringResource(R.string.skill_detail_page_save), onClick = { onConfirm(content) })
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
@@ -399,16 +400,10 @@ private fun AddFileDialog(
             }
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = { onConfirm(fileName.trim(), content) },
-                enabled = fileName.isNotBlank() && !fileNameError,
-            ) {
-                Text(stringResource(R.string.skill_detail_page_create))
-            }
+            GhostKey(text = stringResource(R.string.skill_detail_page_create), onClick = { onConfirm(fileName.trim(), content) }, enabled = fileName.isNotBlank() && !fileNameError)
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

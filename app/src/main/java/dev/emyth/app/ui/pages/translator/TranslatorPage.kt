@@ -72,6 +72,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 @Composable
 fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
@@ -160,16 +161,13 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
                     textStyle = MaterialTheme.typography.headlineSmall,
                 )
 
-                FilledTonalButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        scope.launch {
-                            clipboard.getClipEntry()?.clipData?.getText()?.let {
-                                vm.updateInputText(it)
-                            }
+                SolidKeyContent(onClick = {
+                    scope.launch {
+                        clipboard.getClipEntry()?.clipData?.getText()?.let {
+                            vm.updateInputText(it)
                         }
                     }
-                ) {
+                }) {
                     Icon(HugeIcons.Clipboard, null)
                     Text("粘贴文本", modifier = Modifier.padding(start = 4.dp))
                 }
@@ -202,20 +200,17 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
             }
 
             AnimatedVisibility(translatedText.isNotBlank()) {
-                FilledTonalButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        scope.launch {
-                            clipboard.setClipEntry(
-                                ClipEntry(
-                                    ClipData.newPlainText(
-                                        null, translatedText
-                                    )
+                SolidKeyContent(onClick = {
+                    scope.launch {
+                        clipboard.setClipEntry(
+                            ClipEntry(
+                                ClipData.newPlainText(
+                                    null, translatedText
                                 )
                             )
-                        }
+                        )
                     }
-                ) {
+                }) {
                     Icon(HugeIcons.Clipboard, null)
                     Text("复制翻译结果", modifier = Modifier.padding(start = 4.dp))
                 }

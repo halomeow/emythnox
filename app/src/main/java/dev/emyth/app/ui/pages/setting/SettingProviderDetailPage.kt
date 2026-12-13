@@ -149,6 +149,10 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.GhostKeyContent
+import dev.emyth.app.ui.components.rite.SolidKey
+import dev.emyth.app.ui.components.rite.SolidKeyContent
 
 @Composable
 fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
@@ -337,14 +341,9 @@ private fun SettingProviderConfigPage(
                 )
             }
 
-            Button(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    onEdit(internalProvider)
-                }
-            ) {
-                Text(stringResource(R.string.setting_provider_page_save))
-            }
+            SolidKey(text = stringResource(R.string.setting_provider_page_save), onClick = {
+                onEdit(internalProvider)
+            })
         }
 
         // 硅基流动图标
@@ -374,20 +373,13 @@ private fun SettingProviderConfigPage(
                 Text(stringResource(R.string.setting_provider_page_delete_dialog_text))
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { showDeleteDialog = false }) {
-                    Text(stringResource(R.string.cancel))
-                }
+                GhostKey(text = stringResource(R.string.cancel), onClick = { showDeleteDialog = false })
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        showDeleteDialog = false
-                        onDelete()
-                    }
-                ) {
-                    Text(stringResource(R.string.delete))
-                }
+                GhostKey(text = stringResource(R.string.delete), onClick = {
+                    showDeleteDialog = false
+                    onDelete()
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -763,12 +755,9 @@ private fun AddModelButton(
             }
         )
 
-        Button(
-            shape = RoundedCornerShape(1.dp),
-            onClick = {
-                dialogState.open(Model())
-            }
-        ) {
+        SolidKeyContent(onClick = {
+            dialogState.open(Model())
+        }) {
             Row(
                 modifier = Modifier,
                 horizontalArrangement = Arrangement.Center,
@@ -845,24 +834,14 @@ private fun AddModelButton(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     ) {
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                dialogState.dismiss()
-                            },
-                        ) {
-                            Text(stringResource(R.string.cancel))
-                        }
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                if (modelState.modelId.isNotBlank() && modelState.displayName.isNotBlank()) {
-                                    dialogState.confirm()
-                                }
-                            },
-                        ) {
-                            Text(stringResource(R.string.setting_provider_page_add))
-                        }
+                        GhostKey(text = stringResource(R.string.cancel), onClick = {
+                            dialogState.dismiss()
+                        })
+                        GhostKey(text = stringResource(R.string.setting_provider_page_add), onClick = {
+                            if (modelState.modelId.isNotBlank() && modelState.displayName.isNotBlank()) {
+                                dialogState.confirm()
+                            }
+                        })
                     }
                 }
             }
@@ -926,16 +905,13 @@ private fun ModelPicker(
                         selectedModels.none { it.modelId == model.modelId }
                     }
 
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            if (unselectedCount > 0) {
-                                onAllModelSelected(filteredModels)
-                            } else {
-                                onAllModelDeselected(filteredModels)
-                            }
-                        },
-                    ) {
+                    GhostKeyContent(onClick = {
+                        if (unselectedCount > 0) {
+                            onAllModelSelected(filteredModels)
+                        } else {
+                            onAllModelDeselected(filteredModels)
+                        }
+                    }) {
                         Text(
                             if (unselectedCount > 0) stringResource(
                                 R.string.setting_provider_page_select_all,
@@ -1306,24 +1282,14 @@ private fun ModelCard(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     ) {
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                dialogState.dismiss()
-                            },
-                        ) {
-                            Text(stringResource(R.string.cancel))
-                        }
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                if (editingModel.displayName.isNotBlank()) {
-                                    dialogState.confirm()
-                                }
-                            },
-                        ) {
-                            Text(stringResource(R.string.confirm))
-                        }
+                        GhostKey(text = stringResource(R.string.cancel), onClick = {
+                            dialogState.dismiss()
+                        })
+                        GhostKey(text = stringResource(R.string.confirm), onClick = {
+                            if (editingModel.displayName.isNotBlank()) {
+                                dialogState.confirm()
+                            }
+                        })
                     }
                 }
             }
@@ -1582,19 +1548,15 @@ private fun ProviderOverrideSettings(
                 }
             }
         } else {
-            Button(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    editingProvider = parentProvider?.copyProvider(
-                        id = Uuid.random(),
-                        builtIn = false,
-                        models = emptyList(), // 这里必须设置为空，不然会导致循环依赖JSON
-                        description = {},
-                    )
-                    showProviderConfig = true
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            SolidKeyContent(onClick = {
+                editingProvider = parentProvider?.copyProvider(
+                    id = Uuid.random(),
+                    builtIn = false,
+                    models = emptyList(), // 这里必须设置为空，不然会导致循环依赖JSON
+                    description = {},
+                )
+                showProviderConfig = true
+            }, modifier = Modifier.fillMaxWidth()) {
                 Icon(HugeIcons.Add01, contentDescription = null)
                 Spacer(modifier = Modifier.size(8.dp))
                 Text(stringResource(R.string.setting_provider_page_add_provider_override))
@@ -1644,25 +1606,15 @@ private fun ProviderOverrideSettings(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     ) {
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                showProviderConfig = false
-                                editingProvider = null
-                            },
-                        ) {
-                            Text(stringResource(R.string.cancel))
-                        }
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                onUpdateProviderOverride(internalProvider)
-                                showProviderConfig = false
-                                editingProvider = null
-                            },
-                        ) {
-                            Text(stringResource(R.string.setting_provider_page_save))
-                        }
+                        GhostKey(text = stringResource(R.string.cancel), onClick = {
+                            showProviderConfig = false
+                            editingProvider = null
+                        })
+                        GhostKey(text = stringResource(R.string.setting_provider_page_save), onClick = {
+                            onUpdateProviderOverride(internalProvider)
+                            showProviderConfig = false
+                            editingProvider = null
+                        })
                     }
                 }
             }

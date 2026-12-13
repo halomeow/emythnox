@@ -64,6 +64,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 /**
  * A multi-line text input component with a header and file import functionality.
@@ -269,13 +270,10 @@ private fun FullScreenTextEditor(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Row {
-                        TextButton(
-                            shape = RoundedCornerShape(1.dp),
-                            onClick = {
-                                state.setTextAndPlaceCursorAtEnd(editingText)
-                                onDismiss()
-                            }
-                        ) {
+                        GhostKeyContent(onClick = {
+                            state.setTextAndPlaceCursorAtEnd(editingText)
+                            onDismiss()
+                        }) {
                             Text(
                                 text = stringResource(R.string.text_area_save),
                                 color = Rite.Silver,

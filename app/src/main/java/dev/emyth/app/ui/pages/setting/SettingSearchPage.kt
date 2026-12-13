@@ -79,6 +79,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
@@ -274,20 +275,13 @@ private fun AddProviderDialog(
             }
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    val instance = selectedType.primaryConstructor!!.callBy(mapOf())
-                    onConfirm(instance)
-                }
-            ) {
-                Text(stringResource(R.string.confirm))
-            }
+            GhostKey(text = stringResource(R.string.confirm), onClick = {
+                val instance = selectedType.primaryConstructor!!.callBy(mapOf())
+                onConfirm(instance)
+            })
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
-            }
+            GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss)
         },
         shape = RitePanelShape,
     )

@@ -61,6 +61,8 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun TextAvatar(
@@ -216,58 +218,29 @@ fun UIAvatar(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Button(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showPickOption = false
-                            imagePickerLauncher.launch("image/*")
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(text = stringResource(id = R.string.avatar_pick_image))
-                    }
-                    Button(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showPickOption = false
-                            navController.navigate(Screen.EmojiPicker)
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(text = stringResource(id = R.string.avatar_pick_emoji))
-                    }
-                    Button(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showPickOption = false
-                            urlInput = ""
-                            showUrlInput = true
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(text = stringResource(id = R.string.avatar_input_url))
-                    }
-                    Button(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            showPickOption = false
-                            onUpdate?.invoke(Avatar.Dummy)
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Text(text = stringResource(id = R.string.avatar_reset))
-                    }
+                    SolidKey(text = stringResource(id = R.string.avatar_pick_image), onClick = {
+                        showPickOption = false
+                        imagePickerLauncher.launch("image/*")
+                    }, modifier = Modifier.fillMaxWidth())
+                    SolidKey(text = stringResource(id = R.string.avatar_pick_emoji), onClick = {
+                        showPickOption = false
+                        navController.navigate(Screen.EmojiPicker)
+                    }, modifier = Modifier.fillMaxWidth())
+                    SolidKey(text = stringResource(id = R.string.avatar_input_url), onClick = {
+                        showPickOption = false
+                        urlInput = ""
+                        showUrlInput = true
+                    }, modifier = Modifier.fillMaxWidth())
+                    SolidKey(text = stringResource(id = R.string.avatar_reset), onClick = {
+                        showPickOption = false
+                        onUpdate?.invoke(Avatar.Dummy)
+                    }, modifier = Modifier.fillMaxWidth())
                 }
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        showPickOption = false
-                    }
-                ) {
-                    Text(stringResource(id = R.string.avatar_cancel))
-                }
+                GhostKey(text = stringResource(id = R.string.avatar_cancel), onClick = {
+                    showPickOption = false
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -293,27 +266,17 @@ fun UIAvatar(
                 )
             },
             confirmButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        if (urlInput.isNotBlank()) {
-                            onUpdate?.invoke(Avatar.Image(urlInput.trim()))
-                            showUrlInput = false
-                        }
-                    }
-                ) {
-                    Text(stringResource(id = R.string.avatar_url_confirm))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
+                GhostKey(text = stringResource(id = R.string.avatar_url_confirm), onClick = {
+                    if (urlInput.isNotBlank()) {
+                        onUpdate?.invoke(Avatar.Image(urlInput.trim()))
                         showUrlInput = false
                     }
-                ) {
-                    Text(stringResource(id = R.string.avatar_cancel))
-                }
+                })
+            },
+            dismissButton = {
+                GhostKey(text = stringResource(id = R.string.avatar_cancel), onClick = {
+                    showUrlInput = false
+                })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -341,13 +304,8 @@ private fun PreviewUIAvatar() {
             loading = loading,
         )
 
-        Button(
-            shape = RoundedCornerShape(1.dp),
-            onClick = {
-                loading = !loading
-            }
-        ) {
-            Text("Toggle Loading")
-        }
+        SolidKey(text = "Toggle Loading", onClick = {
+            loading = !loading
+        })
     }
 }

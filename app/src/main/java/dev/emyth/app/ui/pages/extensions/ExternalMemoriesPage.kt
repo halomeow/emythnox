@@ -70,6 +70,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.EmptyMark
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
@@ -420,32 +421,24 @@ private fun ExternalMemoryEditDialog(
             }
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    onConfirm(
-                        ExternalMemory(
-                            name = name,
-                            supabaseUrl = supabaseUrl,
-                            supabaseKey = supabaseKey,
-                            tableName = tableName.ifBlank { "chat_messages" },
-                            summariesTableName = summariesTableName.ifBlank { "memory_summaries" },
-                            autoSaveMessages = autoSaveMessages,
-                            autoSaveDiarySummary = autoSaveDiarySummary,
-                            recallCount = recallCount.toIntOrNull() ?: 5,
-                            embeddingModelId = embeddingModelId,
-                        )
+            GhostKey(text = "保存", onClick = {
+                onConfirm(
+                    ExternalMemory(
+                        name = name,
+                        supabaseUrl = supabaseUrl,
+                        supabaseKey = supabaseKey,
+                        tableName = tableName.ifBlank { "chat_messages" },
+                        summariesTableName = summariesTableName.ifBlank { "memory_summaries" },
+                        autoSaveMessages = autoSaveMessages,
+                        autoSaveDiarySummary = autoSaveDiarySummary,
+                        recallCount = recallCount.toIntOrNull() ?: 5,
+                        embeddingModelId = embeddingModelId,
                     )
-                },
-                enabled = name.isNotBlank() && supabaseUrl.isNotBlank() && supabaseKey.isNotBlank()
-            ) {
-                Text("保存")
-            }
+                )
+            }, enabled = name.isNotBlank() && supabaseUrl.isNotBlank() && supabaseKey.isNotBlank())
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                Text("取消")
-            }
+            GhostKey(text = "取消", onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

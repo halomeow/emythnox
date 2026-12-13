@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,38 +164,25 @@ fun MiniAppEditPage(
                 colors = RiteCtl.outlined(),
             )
 
-            Button(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    val miniApp = MiniApp(
-                        id = existing?.id ?: Uuid.random(),
-                        name = name.trim(),
-                        url = url.trim(),
-                        icon = icon.trim(),
-                        description = description.trim(),
-                        localPath = existing?.localPath,
-                    )
-                    if (existing == null) {
-                        vm.add(miniApp)
-                    } else {
-                        vm.update(miniApp)
-                    }
-                    navController.popBackStack()
-                },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = canSave,
-            ) {
-                Text("保存")
-            }
+            SolidKey(text = "保存", onClick = {
+                val miniApp = MiniApp(
+                    id = existing?.id ?: Uuid.random(),
+                    name = name.trim(),
+                    url = url.trim(),
+                    icon = icon.trim(),
+                    description = description.trim(),
+                    localPath = existing?.localPath,
+                )
+                if (existing == null) {
+                    vm.add(miniApp)
+                } else {
+                    vm.update(miniApp)
+                }
+                navController.popBackStack()
+            }, modifier = Modifier.fillMaxWidth(), enabled = canSave)
 
             if (!isEditing) {
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = { navController.popBackStack() },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text("取消")
-                }
+                GhostKey(text = "取消", onClick = { navController.popBackStack() }, modifier = Modifier.fillMaxWidth())
             }
         }
     }

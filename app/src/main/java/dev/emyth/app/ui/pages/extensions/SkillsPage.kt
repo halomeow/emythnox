@@ -73,6 +73,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SkillsPage() {
@@ -341,16 +342,10 @@ private fun AddSkillDialog(
             )
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = { onConfirm(name, content) },
-                enabled = name.isNotBlank() && !nameError,
-            ) {
-                Text(stringResource(R.string.skills_page_save))
-            }
+            GhostKey(text = stringResource(R.string.skills_page_save), onClick = { onConfirm(name, content) }, enabled = name.isNotBlank() && !nameError)
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
@@ -410,19 +405,13 @@ private fun ImportSkillDialog(
             }
         },
         confirmButton = {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    loading = true
-                    onConfirm(url)
-                },
-                enabled = url.isNotBlank() && !loading,
-            ) {
-                Text(stringResource(R.string.skills_page_import_confirm))
-            }
+            GhostKey(text = stringResource(R.string.skills_page_import_confirm), onClick = {
+                loading = true
+                onConfirm(url)
+            }, enabled = url.isNotBlank() && !loading)
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss, enabled = !loading) { Text(stringResource(R.string.cancel)) }
+            GhostKey(text = stringResource(R.string.cancel), onClick = onDismiss, enabled = !loading)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

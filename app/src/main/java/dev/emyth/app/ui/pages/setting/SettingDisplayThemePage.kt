@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
@@ -465,13 +466,13 @@ private fun ThemePackList(
                 ) },
             text = { Text("确定删除「${pack.name.ifBlank { pack.shortId() }}」吗？") },
             confirmButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                GhostKey(text = "删除", onClick = {
                     onDelete(pack)
                     pendingDelete = null
-                }) { Text("删除") }
+                })
             },
             dismissButton = {
-                TextButton(shape = RoundedCornerShape(1.dp), onClick = { pendingDelete = null }) { Text("取消") }
+                GhostKey(text = "取消", onClick = { pendingDelete = null })
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

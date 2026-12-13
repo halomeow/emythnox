@@ -65,6 +65,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.R
 import dev.emyth.app.ui.theme.Rite
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
 
 /* ---------------------------------------------------------------------------
  * 圣仪装饰语法
@@ -498,29 +500,56 @@ fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = composed {
     this.clickable(interactionSource = source, indication = null, onClick = onClick)
 }
 
-/** 银线小键：取消/次要按钮 */
+/** 银线小键：取消 / 次要 / 危险操作 */
 @Composable
 fun GhostKey(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    danger: Boolean = false,
 ) {
-    Box(
+    GhostKeyContent(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        danger = danger,
+    ) {
+        KeyLabel(text)
+    }
+}
+
+/** 银线小键的内容版：里面可以放图标、数字、任意行内组合 */
+@Composable
+fun GhostKeyContent(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    danger: Boolean = false,
+    content: @Composable RowScope.() -> Unit,
+) {
+    val line = when {
+        !enabled -> Rite.Outline.copy(alpha = 0.45f)
+        danger -> Rite.Error.copy(alpha = 0.55f)
+        else -> Rite.Outline
+    }
+    val tint = when {
+        !enabled -> Rite.SilverDim.copy(alpha = 0.34f)
+        danger -> Rite.Error
+        else -> Rite.SilverDim
+    }
+    Row(
         modifier
             .clip(RoundedCornerShape(1.dp))
-            .riteEdgeLine(if (enabled) Rite.Outline else Rite.Outline.copy(alpha = 0.45f))
+            .riteEdgeLine(line)
             .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
             .padding(horizontal = 14.dp, vertical = 9.dp),
-        contentAlignment = Alignment.Center,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = text,
-            color = if (enabled) Rite.SilverDim else Rite.SilverDim.copy(alpha = 0.34f),
-            fontFamily = FontFamily.Serif,
-            fontSize = 12.sp,
-            letterSpacing = 2.sp,
-        )
+        CompositionLocalProvider(LocalContentColor provides tint) {
+            content()
+        }
     }
 }
 
@@ -533,28 +562,57 @@ fun SolidKey(
     danger: Boolean = false,
     enabled: Boolean = true,
 ) {
+    SolidKeyContent(
+        onClick = onClick,
+        modifier = modifier,
+        danger = danger,
+        enabled = enabled,
+    ) {
+        KeyLabel(text, onSilver = true)
+    }
+}
+
+/** 实心银键的内容版 */
+@Composable
+fun SolidKeyContent(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    danger: Boolean = false,
+    enabled: Boolean = true,
+    content: @Composable RowScope.() -> Unit,
+) {
     val accent = when {
         !enabled -> Rite.Outline
         danger -> Rite.Error
         else -> Rite.Silver
     }
-    Box(
+    val tint = if (enabled) Rite.Void else Rite.SilverDim.copy(alpha = 0.55f)
+    Row(
         modifier
             .clip(RoundedCornerShape(1.dp))
             .background(accent)
             .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
             .padding(horizontal = 16.dp, vertical = 9.dp),
-        contentAlignment = Alignment.Center,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = text,
-            color = if (enabled) Rite.Void else Rite.SilverDim.copy(alpha = 0.55f),
-            fontFamily = FontFamily.Serif,
-            fontSize = 12.sp,
-            letterSpacing = 2.sp,
-            fontWeight = FontWeight.Medium,
-        )
+        CompositionLocalProvider(LocalContentColor provides tint) {
+            content()
+        }
     }
+}
+
+/** 键上的字：细宋、2sp 字距，银面时压到 Medium */
+@Composable
+private fun KeyLabel(text: String, onSilver: Boolean = false) {
+    Text(
+        text = text,
+        color = Color.Unspecified,
+        fontFamily = FontFamily.Serif,
+        fontSize = 12.sp,
+        letterSpacing = 2.sp,
+        fontWeight = if (onSilver) FontWeight.Medium else FontWeight.Normal,
+    )
 }
 
 /** 页底：一行花体小字 + 藏品编号，给页面收尾 */

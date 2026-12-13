@@ -126,6 +126,7 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun ImageGenPage(
@@ -212,14 +213,10 @@ private fun CancelDialog(
         },
         text = { Text(stringResource(R.string.imggen_page_cancel_generation_message)) },
         confirmButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onConfirm) {
-                Text(stringResource(R.string.imggen_page_confirm))
-            }
+            GhostKey(text = stringResource(R.string.imggen_page_confirm), onClick = onConfirm)
         },
         dismissButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
-                Text(stringResource(R.string.imggen_page_cancel))
-            }
+            GhostKey(text = stringResource(R.string.imggen_page_cancel), onClick = onDismiss)
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,
@@ -595,16 +592,11 @@ private fun ReferenceSlotSheet(
                                 style = MaterialTheme.typography.bodyMedium,
                                 modifier = Modifier.weight(1f),
                             )
-                            TextButton(
-                                shape = RoundedCornerShape(1.dp),
-                                onClick = {
-                                    vm.loadReferenceFromSlot(slot.name)
-                                    toaster.show(message = "已加载槽位 ${slot.name}", type = ToastType.Success)
-                                    onDismiss()
-                                },
-                            ) {
-                                Text("加载")
-                            }
+                            GhostKey(text = "加载", onClick = {
+                                vm.loadReferenceFromSlot(slot.name)
+                                toaster.show(message = "已加载槽位 ${slot.name}", type = ToastType.Success)
+                                onDismiss()
+                            })
                             IconButton(
                                 shape = RoundedCornerShape(1.dp),
                                 onClick = {

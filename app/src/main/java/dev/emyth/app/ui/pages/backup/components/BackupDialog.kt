@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun BackupDialog() {
@@ -34,14 +35,9 @@ fun BackupDialog() {
         },
         text = { Text(stringResource(R.string.backup_page_restart_desc)) },
         confirmButton = {
-            Button(
-                shape = RoundedCornerShape(1.dp),
-                onClick = {
-                    exitProcess(0)
-                }
-            ) {
-                Text(stringResource(R.string.backup_page_restart_app))
-            }
+            SolidKey(text = stringResource(R.string.backup_page_restart_app), onClick = {
+                exitProcess(0)
+            })
         },
         shape = RitePanelShape,
         containerColor = Rite.Panel,

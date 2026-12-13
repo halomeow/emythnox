@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
@@ -170,14 +171,14 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 if (displaySetting.inputBackgroundPath.isNotBlank()) {
-                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                    GhostKey(text = "清除", onClick = {
                                         File(displaySetting.inputBackgroundPath).delete()
                                         updateDisplaySetting(displaySetting.copy(inputBackgroundPath = ""))
-                                    }) { Text("清除") }
+                                    })
                                 }
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "选择图片", onClick = {
                                     bgPickerLauncher.launch(arrayOf("image/*"))
-                                }) { Text("选择图片") }
+                                })
                             }
                         },
                     )
@@ -208,14 +209,14 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 if (displaySetting.drawerBackgroundPath.isNotBlank()) {
-                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                    GhostKey(text = "清除", onClick = {
                                         File(displaySetting.drawerBackgroundPath).delete()
                                         updateDisplaySetting(displaySetting.copy(drawerBackgroundPath = ""))
-                                    }) { Text("清除") }
+                                    })
                                 }
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "选择图片", onClick = {
                                     drawerBgPickerLauncher.launch(arrayOf("image/*"))
-                                }) { Text("选择图片") }
+                                })
                             }
                         },
                     )
@@ -332,12 +333,12 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 if (displaySetting.userAvatarFramePath.isNotBlank()) {
-                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                    GhostKey(text = "清除", onClick = {
                                         File(displaySetting.userAvatarFramePath).delete()
                                         updateDisplaySetting(displaySetting.copy(userAvatarFramePath = ""))
-                                    }) { Text("清除") }
+                                    })
                                 }
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { userFramePicker.launch(arrayOf("image/*")) }) { Text("选择") }
+                                GhostKey(text = "选择", onClick = { userFramePicker.launch(arrayOf("image/*")) })
                             }
                         },
                     )
@@ -445,12 +446,12 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                                 if (displaySetting.aiAvatarFramePath.isNotBlank()) {
-                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                    GhostKey(text = "清除", onClick = {
                                         File(displaySetting.aiAvatarFramePath).delete()
                                         updateDisplaySetting(displaySetting.copy(aiAvatarFramePath = ""))
-                                    }) { Text("清除") }
+                                    })
                                 }
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = { aiFramePicker.launch(arrayOf("image/*")) }) { Text("选择") }
+                                GhostKey(text = "选择", onClick = { aiFramePicker.launch(arrayOf("image/*")) })
                             }
                         },
                     )

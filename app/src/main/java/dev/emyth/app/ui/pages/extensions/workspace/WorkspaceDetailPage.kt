@@ -96,6 +96,8 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun WorkspaceDetailPage(id: String) {
@@ -466,13 +468,9 @@ private fun RootfsCard(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                OutlinedButton(shape = RoundedCornerShape(1.dp), onClick = onCancel) {
-                    Text(stringResource(R.string.cancel))
-                }
+                GhostKey(text = stringResource(R.string.cancel), onClick = onCancel)
             } else if (status != WorkspaceShellStatus.READY) {
-                Button(shape = RoundedCornerShape(1.dp), onClick = onInstall) {
-                    Text(stringResource(R.string.workspace_detail_install_rootfs))
-                }
+                SolidKey(text = stringResource(R.string.workspace_detail_install_rootfs), onClick = onInstall)
             }
         }
     }

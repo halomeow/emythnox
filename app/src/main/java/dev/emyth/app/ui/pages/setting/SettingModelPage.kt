@@ -82,6 +82,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 @Composable
 fun SettingModelPage(vm: SettingVM = koinViewModel()) {
@@ -243,18 +244,13 @@ private fun DefaultTranslationModelSetting(
                         maxLines = 10,
                         colors = RiteCtl.outlined(),
                     )
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            vm.updateSettings(
-                                settings.copy(
-                                    translatePrompt = DEFAULT_TRANSLATION_PROMPT
-                                )
+                    GhostKey(text = stringResource(R.string.setting_model_page_reset_to_default), onClick = {
+                        vm.updateSettings(
+                            settings.copy(
+                                translatePrompt = DEFAULT_TRANSLATION_PROMPT
                             )
-                        }
-                    ) {
-                        Text(stringResource(R.string.setting_model_page_reset_to_default))
-                    }
+                        )
+                    })
                 }
             }
         }
@@ -351,18 +347,13 @@ private fun DefaultSuggestionModelSetting(
                         maxLines = 8,
                         colors = RiteCtl.outlined(),
                     )
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            vm.updateSettings(
-                                settings.copy(
-                                    suggestionPrompt = DEFAULT_SUGGESTION_PROMPT
-                                )
+                    GhostKey(text = stringResource(R.string.setting_model_page_reset_to_default), onClick = {
+                        vm.updateSettings(
+                            settings.copy(
+                                suggestionPrompt = DEFAULT_SUGGESTION_PROMPT
                             )
-                        }
-                    ) {
-                        Text(stringResource(R.string.setting_model_page_reset_to_default))
-                    }
+                        )
+                    })
                 }
             }
         }
@@ -458,18 +449,13 @@ private fun DefaultTitleModelSetting(
                         maxLines = 8,
                         colors = RiteCtl.outlined(),
                     )
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            vm.updateSettings(
-                                settings.copy(
-                                    titlePrompt = DEFAULT_TITLE_PROMPT
-                                )
+                    GhostKey(text = stringResource(R.string.setting_model_page_reset_to_default), onClick = {
+                        vm.updateSettings(
+                            settings.copy(
+                                titlePrompt = DEFAULT_TITLE_PROMPT
                             )
-                        }
-                    ) {
-                        Text(stringResource(R.string.setting_model_page_reset_to_default))
-                    }
+                        )
+                    })
                 }
             }
         }
@@ -606,18 +592,13 @@ private fun DefaultOcrModelSetting(
                         maxLines = 10,
                         colors = RiteCtl.outlined(),
                     )
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            vm.updateSettings(
-                                settings.copy(
-                                    ocrPrompt = DEFAULT_OCR_PROMPT
-                                )
+                    GhostKey(text = stringResource(R.string.setting_model_page_reset_to_default), onClick = {
+                        vm.updateSettings(
+                            settings.copy(
+                                ocrPrompt = DEFAULT_OCR_PROMPT
                             )
-                        }
-                    ) {
-                        Text(stringResource(R.string.setting_model_page_reset_to_default))
-                    }
+                        )
+                    })
                 }
             }
         }
@@ -713,18 +694,13 @@ private fun DefaultCompressModelSetting(
                         maxLines = 10,
                         colors = RiteCtl.outlined(),
                     )
-                    TextButton(
-                        shape = RoundedCornerShape(1.dp),
-                        onClick = {
-                            vm.updateSettings(
-                                settings.copy(
-                                    compressPrompt = DEFAULT_COMPRESS_PROMPT
-                                )
+                    GhostKey(text = stringResource(R.string.setting_model_page_reset_to_default), onClick = {
+                        vm.updateSettings(
+                            settings.copy(
+                                compressPrompt = DEFAULT_COMPRESS_PROMPT
                             )
-                        }
-                    ) {
-                        Text(stringResource(R.string.setting_model_page_reset_to_default))
-                    }
+                        )
+                    })
                 }
             }
         }

@@ -51,6 +51,8 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 private enum class LegalTab(
     val titleRes: Int,
@@ -196,21 +198,8 @@ private fun DisclaimerBottomBar(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
         ) {
-            TextButton(
-                shape = RoundedCornerShape(1.dp),
-                onClick = onDecline,
-                modifier = Modifier.weight(1f),
-            ) {
-                Text(stringResource(R.string.disclaimer_decline_button))
-            }
-            Button(
-                shape = RoundedCornerShape(1.dp),
-                onClick = onAccept,
-                modifier = Modifier.weight(1f),
-                enabled = accepted,
-            ) {
-                Text(stringResource(R.string.disclaimer_accept_button))
-            }
+            GhostKey(text = stringResource(R.string.disclaimer_decline_button), onClick = onDecline, modifier = Modifier.weight(1f))
+            SolidKey(text = stringResource(R.string.disclaimer_accept_button), onClick = onAccept, modifier = Modifier.weight(1f), enabled = accepted)
         }
     }
 }

@@ -53,6 +53,7 @@ import java.io.File
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.RiteCtl
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.GhostKey
 
 /** 语音唤醒设置页（独立入口，不在系统工具里）。 */
 @Composable
@@ -138,15 +139,10 @@ fun VoiceWakeSettingPage() {
                     color = if (hasTemplate) androidx.compose.ui.graphics.Color(0xFF4CAF50)
                     else androidx.compose.ui.graphics.Color.Gray
                 )
-                TextButton(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        context.startActivity(Intent(context, VoiceWakeEnrollActivity::class.java))
-                        // 返回后刷新状态
-                    }
-                ) {
-                    Text("录制唤醒词")
-                }
+                GhostKey(text = "录制唤醒词", onClick = {
+                    context.startActivity(Intent(context, VoiceWakeEnrollActivity::class.java))
+                    // 返回后刷新状态
+                })
             }
         }
 
@@ -160,9 +156,7 @@ fun VoiceWakeSettingPage() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text("回应音频", fontSize = 16.sp)
-                    TextButton(shape = RoundedCornerShape(1.dp), onClick = { importLauncher.launch(arrayOf("audio/*", "application/octet-stream", "*/*")) }) {
-                        Text("导入音频")
-                    }
+                    GhostKey(text = "导入音频", onClick = { importLauncher.launch(arrayOf("audio/*", "application/octet-stream", "*/*")) })
                 }
                 Text("唤醒后随机播放一段", fontSize = 12.sp, color = androidx.compose.ui.graphics.Color.Gray)
                 if (responsePaths.isEmpty()) {
@@ -229,15 +223,11 @@ fun VoiceWakeSettingPage() {
                 ) {
                     Text("运行日志", fontSize = 16.sp)
                     Row {
-                        TextButton(shape = RoundedCornerShape(1.dp), onClick = { logs = VoiceWakeStore.getLogs(context) }) {
-                            Text("刷新")
-                        }
-                        TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                        GhostKey(text = "刷新", onClick = { logs = VoiceWakeStore.getLogs(context) })
+                        GhostKey(text = "清空", onClick = {
                             VoiceWakeStore.clearLogs(context)
                             logs = VoiceWakeStore.getLogs(context)
-                        }) {
-                            Text("清空")
-                        }
+                        })
                     }
                 }
                 Spacer(Modifier.height(6.dp))

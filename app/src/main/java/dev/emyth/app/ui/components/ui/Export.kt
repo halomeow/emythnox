@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.GhostKeyContent
 
 private val SlabShape = RoundedCornerShape(1.dp)
 
@@ -80,7 +81,7 @@ fun <T> ExportDialog(
             }
         },
         confirmButton = {
-            TextButton(shape = RoundedCornerShape(1.dp), onClick = onDismiss) {
+            GhostKeyContent(onClick = onDismiss) {
                 Text(
                     text = stringResource(R.string.export_cancel),
                     color = Rite.SilverDim,

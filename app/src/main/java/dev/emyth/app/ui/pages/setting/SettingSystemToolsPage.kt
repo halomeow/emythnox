@@ -314,16 +314,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 安全提示
             item {
-                    CardGroup(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.system_tools_security_warning_title),
-                            color = Rite.Silver,
-                            fontFamily = FontFamily.Serif,
-                            fontSize = 14.sp,
-                            letterSpacing = 2.5.sp,
-                        )
-                    },
+                CardGroup(
+                    title = { Text(stringResource(R.string.system_tools_security_warning_title)) },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     item(
