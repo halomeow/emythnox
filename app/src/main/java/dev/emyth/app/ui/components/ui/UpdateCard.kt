@@ -6,22 +6,31 @@
 
 package dev.emyth.app.ui.components.ui
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Card
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -31,21 +40,24 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEach
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dokar.sonner.ToastType
-import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.Cancel01
-import me.rerere.hugeicons.stroke.Download01
 import dev.emyth.app.BuildConfig
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.richtext.MarkdownBlock
 import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.ui.hooks.useThrottle
 import dev.emyth.app.ui.pages.chat.ChatVM
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.utils.UpdateDownload
 import dev.emyth.app.utils.Version
 import dev.emyth.app.utils.onError
@@ -54,75 +66,93 @@ import dev.emyth.app.utils.toLocalDateTime
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 import kotlin.time.toJavaInstant
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.Cancel01
+import me.rerere.hugeicons.stroke.Download01
 
-@OptIn(ExperimentalTime::class)
+private val SlabShape = RoundedCornerShape(2.dp)
+
+/**
+ * 新版本提示：一枚银线纸条。
+ * 有新版时左缘一线银蓝缓慢呼吸，点开是一页更新账。
+ */
+@OptIn(ExperimentalTime::class, ExperimentalMaterial3Api::class)
 @Composable
 fun UpdateCard(vm: ChatVM) {
     val state by vm.updateState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val toaster = LocalToaster.current
+
     state.onError {
-        Card {
-            Column(
-                modifier = Modifier
-                    .padding(8.dp)
-                    .fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+        NoticeSlab(accent = Rite.Error) {
+            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
                     text = stringResource(R.string.update_card_check_failed),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.error
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 11.5.sp,
+                    letterSpacing = 1.2.sp,
                 )
                 Text(
                     text = it.message ?: stringResource(R.string.update_card_unknown_error),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error
+                    color = Rite.SilverDim.copy(alpha = 0.7f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.sp,
+                    lineHeight = 16.sp,
                 )
             }
         }
     }
+
     state.onSuccess { info ->
         var showDetail by remember { mutableStateOf(false) }
         var dismissed by remember { mutableStateOf(false) }
         val current = remember { Version(BuildConfig.VERSION_NAME) }
         val latest = remember(info) { Version(info.version) }
         if (latest > current && !dismissed) {
-            Card(
-                onClick = {
-                    showDetail = true
-                }
+            NoticeSlab(
+                accent = Rite.SilverBlue,
+                onClick = { showDetail = true },
             ) {
-                Column(
-                    modifier = Modifier
-                        .padding(8.dp)
-                        .fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(5.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.update_card_new_version_found, info.version),
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.weight(1f)
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 11.5.sp,
+                            letterSpacing = 1.2.sp,
                         )
-                        IconButton(onClick = { dismissed = true }) {
-                            Icon(
-                                imageVector = HugeIcons.Cancel01,
-                                contentDescription = stringResource(R.string.update_card_close),
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
+                        MarkdownBlock(
+                            content = info.changelog,
+                            style = androidx.compose.ui.text.TextStyle(
+                                color = Rite.SilverDim.copy(alpha = 0.62f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 10.sp,
+                                lineHeight = 16.sp,
+                            ),
+                            modifier = Modifier.heightIn(max = 140.dp)
+                        )
                     }
-                    MarkdownBlock(
-                        content = info.changelog,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.heightIn(max = 200.dp)
-                    )
+                    Box(
+                        modifier = Modifier
+                            .size(28.dp)
+                            .clickable { dismissed = true },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            imageVector = HugeIcons.Cancel01,
+                            contentDescription = stringResource(R.string.update_card_close),
+                            tint = Rite.SilverDim.copy(alpha = 0.6f),
+                            modifier = Modifier.size(13.dp),
+                        )
+                    }
                 }
             }
         }
@@ -135,60 +165,173 @@ fun UpdateCard(vm: ChatVM) {
             ModalBottomSheet(
                 onDismissRequest = { showDetail = false },
                 sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+                containerColor = Rite.Float,
+                contentColor = Rite.Silver,
+                shape = SlabShape,
+                dragHandle = {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 14.dp, bottom = 2.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .width(56.dp)
+                                .height(1.dp)
+                                .background(Rite.SilverLine.copy(alpha = 0.45f))
+                        )
+                    }
+                },
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 32.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                        .padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 34.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    Text(
-                        text = info.version,
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = Instant.parse(info.publishedAt).toJavaInstant().toLocalDateTime(),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .width(1.dp)
+                                .height(26.dp)
+                                .background(Rite.SilverLine.copy(alpha = 0.5f))
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Column {
+                            Text(
+                                text = info.version,
+                                color = Rite.Silver,
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 18.sp,
+                                letterSpacing = 2.sp,
+                            )
+                            Spacer(Modifier.height(3.dp))
+                            Text(
+                                text = Instant.parse(info.publishedAt).toJavaInstant().toLocalDateTime(),
+                                color = Rite.SilverDim.copy(alpha = 0.45f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 9.5.sp,
+                                letterSpacing = 1.2.sp,
+                            )
+                        }
+                    }
+
                     MarkdownBlock(
                         content = info.changelog,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(300.dp)
                             .verticalScroll(rememberScrollState()),
-                        style = MaterialTheme.typography.bodyMedium
+                        style = androidx.compose.ui.text.TextStyle(
+                            color = Rite.SilverDim,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 11.5.sp,
+                            lineHeight = 19.sp,
+                        )
                     )
+
                     info.downloads.fastForEach { downloadItem ->
-                        OutlinedCard(
-                            onClick = {
-                                downloadHandler(downloadItem)
-                            },
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(SlabShape)
+                                .background(Rite.Slate.copy(alpha = 0.7f))
+                                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
+                                .clickable { downloadHandler(downloadItem) }
+                                .padding(start = 0.dp, end = 13.dp, top = 11.dp, bottom = 11.dp),
+                            verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            ListItem(
-                                headlineContent = {
-                                    Text(
-                                        text = downloadItem.name,
+                            Box(
+                                modifier = Modifier
+                                    .width(1.dp)
+                                    .height(28.dp)
+                                    .background(
+                                        Brush.verticalGradient(
+                                            listOf(
+                                                Color.Transparent,
+                                                Rite.SilverLine.copy(alpha = 0.45f),
+                                                Color.Transparent,
+                                            )
+                                        )
                                     )
-                                },
-                                supportingContent = {
-                                    Text(
-                                        text = downloadItem.size
-                                    )
-                                },
-                                leadingContent = {
-                                    Icon(
-                                        imageVector = HugeIcons.Download01,
-                                        contentDescription = null
-                                    )
-                                }
                             )
+                            Spacer(Modifier.width(12.dp))
+                            Icon(
+                                imageVector = HugeIcons.Download01,
+                                contentDescription = null,
+                                tint = Rite.SilverBlue.copy(alpha = 0.8f),
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = downloadItem.name,
+                                    color = Rite.Silver,
+                                    fontFamily = FontFamily.Serif,
+                                    fontSize = 11.5.sp,
+                                    letterSpacing = 0.6.sp,
+                                )
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    text = downloadItem.size,
+                                    color = Rite.SilverDim.copy(alpha = 0.42f),
+                                    fontFamily = FontFamily.Serif,
+                                    fontSize = 9.5.sp,
+                                    letterSpacing = 1.sp,
+                                )
+                            }
                         }
                     }
+                    Spacer(Modifier.height(4.dp))
                 }
             }
+        }
+    }
+}
+
+/** 纸条：左缘一线呼吸的色带 + 银线框 */
+@Composable
+private fun NoticeSlab(
+    accent: Color,
+    onClick: (() -> Unit)? = null,
+    content: @Composable () -> Unit,
+) {
+    val transition = rememberInfiniteTransition(label = "updateCard")
+    val breath by transition.animateFloat(
+        initialValue = 0.35f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(3000), RepeatMode.Reverse),
+        label = "updateCardBreath",
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(SlabShape)
+            .background(Rite.Float.copy(alpha = 0.92f))
+            .border(0.8.dp, accent.copy(alpha = 0.32f), SlabShape)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(56.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.Transparent,
+                            accent.copy(alpha = 0.25f + breath * 0.65f),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 12.dp, end = 10.dp, top = 11.dp, bottom = 11.dp),
+        ) {
+            content()
         }
     }
 }
