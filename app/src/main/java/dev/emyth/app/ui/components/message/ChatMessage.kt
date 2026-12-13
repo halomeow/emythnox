@@ -143,8 +143,6 @@ import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.ui.context.LocalDisplaySettings
 import dev.emyth.app.ui.theme.extendColors
 import dev.emyth.app.ui.theme.Rite
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import dev.emyth.app.data.datastore.ChatFontFamily
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.layout.ContentScale

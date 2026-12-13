@@ -42,7 +42,6 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -58,6 +57,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SwipeToDismissBox
 import dev.emyth.app.ui.components.ui.Switch
@@ -574,7 +575,15 @@ private fun McpCommonOptionsConfigure(
             ) {
                 transportTypes.forEachIndexed { index, type ->
                     SegmentedButton(
-                        shape = SegmentedButtonDefaults.itemShape(index, transportTypes.size),
+                        shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = Rite.SilverBlueDeep,
+                            activeContentColor = Rite.Silver,
+                            activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                            inactiveContainerColor = Rite.Slate,
+                            inactiveContentColor = Rite.SilverDim,
+                            inactiveBorderColor = Rite.Outline,
+                        ),
                         onClick = {
                             if (index != currentTypeIndex) {
                                 val newConfig = when (index) {

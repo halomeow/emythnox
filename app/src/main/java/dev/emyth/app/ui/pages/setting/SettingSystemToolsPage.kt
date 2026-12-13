@@ -56,7 +56,6 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Camera01
 import me.rerere.hugeicons.stroke.Delete01
 import me.rerere.hugeicons.stroke.Location01
-import me.rerere.hugeicons.stroke.Notification02
 import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.BatteryFull
 import me.rerere.hugeicons.stroke.MusicNote03
@@ -68,12 +67,10 @@ import me.rerere.hugeicons.stroke.Megaphone01
 import me.rerere.hugeicons.stroke.Sun02
 import me.rerere.hugeicons.stroke.Speaker01
 import me.rerere.hugeicons.stroke.SmartphoneWifi
-import me.rerere.hugeicons.stroke.SmartPhone01
 import me.rerere.hugeicons.stroke.Share05
 import me.rerere.hugeicons.stroke.Image02
 import me.rerere.hugeicons.stroke.FullScreen
 import me.rerere.hugeicons.stroke.Scan
-import me.rerere.hugeicons.stroke.Notification02
 import me.rerere.hugeicons.stroke.HardDrive
 import me.rerere.hugeicons.stroke.SlidersHorizontal
 import me.rerere.hugeicons.stroke.FingerPrint

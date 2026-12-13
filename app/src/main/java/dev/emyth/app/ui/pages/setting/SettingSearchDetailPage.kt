@@ -34,6 +34,7 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -383,7 +384,15 @@ internal fun TavilyOptions(
         ) {
             depthOptions.forEachIndexed { index, depth ->
                 SegmentedButton(
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = depthOptions.size),
+                    shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = Rite.SilverBlueDeep,
+                        activeContentColor = Rite.Silver,
+                        activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                        inactiveContainerColor = Rite.Slate,
+                        inactiveContentColor = Rite.SilverDim,
+                        inactiveBorderColor = Rite.Outline,
+                    ),
                     onClick = {
                         onUpdateOptions(options.copy(depth = depth))
                     },
@@ -542,7 +551,15 @@ internal fun SearchLinkUpOptions(
         ) {
             depthOptions.forEachIndexed { index, depth ->
                 SegmentedButton(
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = depthOptions.size),
+                    shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = Rite.SilverBlueDeep,
+                        activeContentColor = Rite.Silver,
+                        activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                        inactiveContainerColor = Rite.Slate,
+                        inactiveContentColor = Rite.SilverDim,
+                        inactiveBorderColor = Rite.Outline,
+                    ),
                     onClick = {
                         onUpdateOptions(options.copy(depth = depth))
                     },
@@ -806,7 +823,15 @@ internal fun RikkaHubOptions(
         ) {
             depthOptions.forEachIndexed { index, depth ->
                 SegmentedButton(
-                    shape = SegmentedButtonDefaults.itemShape(index = index, count = depthOptions.size),
+                    shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = Rite.SilverBlueDeep,
+                        activeContentColor = Rite.Silver,
+                        activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                        inactiveContainerColor = Rite.Slate,
+                        inactiveContentColor = Rite.SilverDim,
+                        inactiveBorderColor = Rite.Outline,
+                    ),
                     onClick = {
                         onUpdateOptions(options.copy(depth = depth))
                     },

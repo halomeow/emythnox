@@ -119,7 +119,6 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.model.Assistant

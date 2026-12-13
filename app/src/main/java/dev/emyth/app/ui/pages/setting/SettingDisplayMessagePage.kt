@@ -22,6 +22,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -244,9 +246,14 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                     SegmentedButton(
                                         selected = displaySetting.chatFontFamily == family,
                                         onClick = { updateDisplaySetting(displaySetting.copy(chatFontFamily = family)) },
-                                        shape = SegmentedButtonDefaults.itemShape(
-                                            index,
-                                            chatFontFamilyOptions.size
+                                        shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                                            activeContainerColor = Rite.SilverBlueDeep,
+                                            activeContentColor = Rite.Silver,
+                                            activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                                            inactiveContainerColor = Rite.Slate,
+                                            inactiveContentColor = Rite.SilverDim,
+                                            inactiveBorderColor = Rite.Outline,
                                         ),
                                     ) {
                                         Text(

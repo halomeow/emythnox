@@ -19,6 +19,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -58,9 +60,14 @@ fun ProviderConfigure(
             ) {
                 ProviderSetting.Types.forEachIndexed { index, type ->
                     SegmentedButton(
-                        shape = SegmentedButtonDefaults.itemShape(
-                            index = index,
-                            count = ProviderSetting.Types.size
+                        shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = Rite.SilverBlueDeep,
+                            activeContentColor = Rite.Silver,
+                            activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                            inactiveContainerColor = Rite.Slate,
+                            inactiveContentColor = Rite.SilverDim,
+                            inactiveBorderColor = Rite.Outline,
                         ),
                         label = {
                             Text(type.simpleName ?: "")
@@ -416,9 +423,14 @@ private fun ColumnScope.ProviderConfigureClaude(
         ) {
             ClaudePromptCacheTtl.entries.forEachIndexed { index, ttl ->
                 SegmentedButton(
-                    shape = SegmentedButtonDefaults.itemShape(
-                        index = index,
-                        count = ClaudePromptCacheTtl.entries.size
+                    shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = Rite.SilverBlueDeep,
+                        activeContentColor = Rite.Silver,
+                        activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                        inactiveContainerColor = Rite.Slate,
+                        inactiveContentColor = Rite.SilverDim,
+                        inactiveBorderColor = Rite.Outline,
                     ),
                     label = {
                         Text(
