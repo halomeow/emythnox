@@ -91,6 +91,14 @@ import dev.emyth.app.ui.context.Navigator
 import dev.emyth.app.ui.hooks.rememberColorMode
 import dev.emyth.app.ui.theme.ColorMode
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import dev.emyth.app.utils.openUrl
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
@@ -133,7 +141,13 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(text = stringResource(R.string.settings))
+                    Text(
+                        text = stringResource(R.string.settings),
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 4.sp,
+                        fontSize = 20.sp,
+                    )
                 },
                 navigationIcon = {
                     BackButton()
@@ -498,14 +512,70 @@ private fun SettingSearchBar(navController: Navigator) {
         )
     }
     Column(modifier = Modifier.padding(horizontal = 8.dp)) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("搜索设置项…") },
-            leadingIcon = { Icon(HugeIcons.GlobalSearch, null) },
-            singleLine = true,
-        )
+        // 搜索栏不做成 Material 的描边框：只有一条银线压在一行衬线字下面，
+        // 像一页账册最上面那行标题。
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 4.dp, bottom = 2.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = HugeIcons.GlobalSearch,
+                    contentDescription = null,
+                    tint = Rite.SilverDim.copy(alpha = 0.7f),
+                    modifier = Modifier.size(15.dp),
+                )
+                Spacer(Modifier.width(10.dp))
+                androidx.compose.material3.BasicTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyMedium.copy(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 0.8.sp,
+                    ),
+                    cursorBrush = androidx.compose.ui.graphics.SolidColor(Rite.SilverBlue),
+                    modifier = Modifier.weight(1f),
+                    decorationBox = { innerTextField ->
+                        Box {
+                            if (query.isEmpty()) {
+                                Text(
+                                    text = "搜索设置项…",
+                                    color = Rite.SilverDim.copy(alpha = 0.45f),
+                                    fontFamily = FontFamily.Serif,
+                                    fontSize = 13.sp,
+                                    letterSpacing = 1.2.sp,
+                                )
+                            }
+                            innerTextField()
+                        }
+                    },
+                )
+            }
+            // 底缘那条银线：左浓右淡
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .height(0.8.dp)
+                    .background(
+                        androidx.compose.ui.graphics.Brush.horizontalGradient(
+                            listOf(
+                                Rite.SilverLine.copy(alpha = 0.55f),
+                                Rite.SilverLine.copy(alpha = 0.10f),
+                                androidx.compose.ui.graphics.Color.Transparent,
+                            )
+                        )
+                    )
+            )
+        }
         if (query.isNotBlank()) {
             val results = entries.filter { e ->
                 e.title.contains(query, ignoreCase = true) || e.kws.any { it.contains(query, ignoreCase = true) }

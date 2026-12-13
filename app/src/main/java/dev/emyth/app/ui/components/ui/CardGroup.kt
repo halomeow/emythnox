@@ -8,6 +8,15 @@ package dev.emyth.app.ui.components.ui
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -39,9 +48,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEachIndexed
 import dev.emyth.app.ui.theme.CustomColors
 
-private val CardGroupCorner = 20.dp
-private val CardGroupItemSpacing = 2.dp
-private val CardGroupInnerCorner = 4.dp
+// 神圣优雅版：放弃 20dp 的大圆角卡片，收成一块几乎直角的石板，
+// 行与行之间不再靠圆角分隔，而是一条极淡的银线。
+private val CardGroupCorner = 2.dp
+private val CardGroupItemSpacing = 0.dp
+private val CardGroupInnerCorner = 0.dp
 
 data class CardGroupItem(
     val onClick: (() -> Unit)?,
@@ -94,13 +105,13 @@ private fun CardGroupListItem(
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
 
-    val topCorner by animateDpAsState(
-        targetValue = if (isPressed || count == 1 || isFirst) CardGroupCorner else CardGroupInnerCorner,
+    // 圆角固定，不再随按下变化；反馈改成左侧那道银线的明暗
+    val topCorner = if (count == 1) CardGroupCorner else if (isFirst) CardGroupCorner else CardGroupInnerCorner
+    val bottomCorner = if (count == 1) CardGroupCorner else if (isLast) CardGroupCorner else CardGroupInnerCorner
+    val railAlpha by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (isPressed) 0.85f else 0.22f,
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
-    )
-    val bottomCorner by animateDpAsState(
-        targetValue = if (isPressed || count == 1 || isLast) CardGroupCorner else CardGroupInnerCorner,
-        animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
+        label = "card-group-rail",
     )
 
     ListItem(
@@ -115,6 +126,20 @@ private fun CardGroupListItem(
                     bottomEnd = bottomCorner,
                 )
             )
+            .drawBehind {
+                // 左缘一道竖向银线：所有设置行共用的记号
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Rite.SilverLine.copy(alpha = railAlpha * 0.35f),
+                            Rite.SilverLine.copy(alpha = railAlpha),
+                            Rite.SilverLine.copy(alpha = railAlpha * 0.35f),
+                        )
+                    ),
+                    topLeft = androidx.compose.ui.geometry.Offset(0f, size.height * 0.12f),
+                    size = androidx.compose.ui.geometry.Size(1.dp.toPx(), size.height * 0.76f),
+                )
+            }
             .then(
                 if (item.onClick != null) {
                     Modifier.clickable(
@@ -143,9 +168,28 @@ fun CardGroup(
 
     Column(modifier = modifier) {
         if (title != null) {
-            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.primary) {
-                ProvideTextStyle(MaterialTheme.typography.titleSmallEmphasized) {
-                    Box(modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 8.dp)) {
+            CompositionLocalProvider(
+                LocalContentColor provides Rite.SilverDim.copy(alpha = 0.72f)
+            ) {
+                ProvideTextStyle(
+                    MaterialTheme.typography.labelMedium.copy(
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Normal,
+                        letterSpacing = 3.sp,
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier.padding(start = 4.dp, top = 20.dp, bottom = 10.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        // 标题前一小段银线，像一段引子
+                        Box(
+                            modifier = Modifier
+                                .width(14.dp)
+                                .height(1.dp)
+                                .background(Rite.SilverLine.copy(alpha = 0.5f))
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
                         title()
                     }
                 }
@@ -155,7 +199,21 @@ fun CardGroup(
         scope.items.fastForEachIndexed { index, item ->
             CardGroupListItem(item = item, count = count, index = index)
             if (index != count - 1) {
-                Spacer(modifier = Modifier.height(CardGroupItemSpacing))
+                // 行间一条几乎看不见的银线，比留白更像一页账册
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(0.8.dp)
+                        .padding(start = 16.dp)
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(
+                                    Rite.SilverLine.copy(alpha = 0.14f),
+                                    Rite.SilverLine.copy(alpha = 0.04f),
+                                )
+                            )
+                        )
+                )
             }
         }
     }
