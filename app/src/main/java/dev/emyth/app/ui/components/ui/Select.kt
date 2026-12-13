@@ -6,18 +6,17 @@
 
 package dev.emyth.app.ui.components.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +26,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import me.rerere.hugeicons.HugeIcons
@@ -51,30 +53,35 @@ fun <T> Select(
         expanded = expanded,
         onExpandedChange = { expanded = it }
     ) {
-        Surface(
-            tonalElevation = 4.dp,
-            shape = RoundedCornerShape(50),
-            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+        Box(
+            modifier = Modifier
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
+                .clip(SlabShape)
+                .background(Rite.Slate.copy(alpha = 0.80f))
+                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.22f), SlabShape)
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(4.dp))
                     .clickable { expanded = true }
-                    .padding(vertical = 8.dp, horizontal = 16.dp),
+                    .padding(vertical = 9.dp, horizontal = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 leading()
                 Text(
                     text = optionToString(selectedOption),
-                    style = MaterialTheme.typography.bodyMedium,
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 12.5.sp,
+                    letterSpacing = 0.6.sp,
                     modifier = Modifier.weight(1f)
                 )
                 trailing()
                 Icon(
                     imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
-                    contentDescription = "expand"
+                    contentDescription = "expand",
+                    tint = Rite.SilverDim.copy(alpha = 0.7f),
                 )
             }
         }
@@ -91,7 +98,13 @@ fun <T> Select(
                         expanded = false
                     },
                     text = {
-                        Text(text = optionToString(option), maxLines = 1)
+                        Text(
+                            text = optionToString(option),
+                            maxLines = 1,
+                            color = Rite.SilverDim,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 12.5.sp,
+                        )
                     },
                     leadingIcon = optionLeading?.let {
                         { it(option) }
@@ -101,3 +114,5 @@ fun <T> Select(
         }
     }
 }
+
+private val SlabShape = androidx.compose.foundation.shape.RoundedCornerShape(2.dp)

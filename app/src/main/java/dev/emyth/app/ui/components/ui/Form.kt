@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ProvideTextStyle
@@ -23,7 +22,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 
 @Composable
 fun FormItem(
@@ -43,13 +46,21 @@ fun FormItem(
             modifier = modifier.weight(1f)
         ) {
             ProvideTextStyle(
-                value = MaterialTheme.typography.titleMedium
+                value = TextStyle(
+                    color = Rite.Silver.copy(alpha = 0.94f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 13.sp,
+                    letterSpacing = 0.8.sp,
+                )
             ) {
                 label()
             }
             ProvideTextStyle(
-                value = MaterialTheme.typography.labelSmall.copy(
-                    color = LocalContentColor.current.copy(alpha = 0.6f)
+                value = TextStyle(
+                    color = Rite.SilverDim.copy(alpha = 0.52f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.sp,
+                    letterSpacing = 0.8.sp,
                 )
             ) {
                 Column(
