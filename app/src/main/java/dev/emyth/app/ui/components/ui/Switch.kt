@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.Text
 import androidx.compose.foundation.border
 import androidx.compose.runtime.Composable
@@ -54,7 +55,7 @@ fun Switch(
     trackColorUnchecked: Color = Color.Transparent,
     thumbColor: Color = Rite.Silver,
     thumbColorUnchecked: Color = Rite.SilverDim.copy(alpha = 0.45f),
-    colors = RiteCtl.switch(),
+    colors: SwitchColors = RiteCtl.switch(),
 ) {
     val dimensions = when (size) {
         SwitchSize.Small -> SwitchDimensions(
