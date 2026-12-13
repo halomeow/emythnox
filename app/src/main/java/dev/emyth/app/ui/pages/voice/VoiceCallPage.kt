@@ -14,8 +14,16 @@ import android.os.IBinder
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,20 +31,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -47,51 +52,65 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.Cancel01
-import me.rerere.hugeicons.stroke.Mic01
-import me.rerere.hugeicons.stroke.MicOff01
-import me.rerere.hugeicons.stroke.ArrowUp01
-import dev.emyth.app.RouteActivity
-import dev.emyth.app.service.VoiceCallService
-import dev.emyth.app.ui.components.ui.permission.PermissionRecordAudio
-import dev.emyth.app.ui.components.ui.permission.rememberPermissionState
 import coil3.compose.AsyncImage
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import dev.emyth.app.data.model.Avatar
+import dev.emyth.app.R
+import dev.emyth.app.RouteActivity
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.getCurrentAssistant
-import dev.emyth.app.ui.theme.LocalThemeTokens
+import dev.emyth.app.data.model.Avatar
+import dev.emyth.app.service.VoiceCallService
 import dev.emyth.app.ui.components.decoration.DecorationBow
 import dev.emyth.app.ui.components.decoration.DecorationScallop
 import dev.emyth.app.ui.components.decoration.rememberActiveDecoration
-import org.koin.java.KoinJavaComponent.getKoin
+import dev.emyth.app.ui.components.ui.permission.PermissionRecordAudio
+import dev.emyth.app.ui.components.ui.permission.rememberPermissionState
 import dev.emyth.app.ui.components.ui.toComposeColor
+import dev.emyth.app.ui.theme.LocalThemeTokens
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.ArrowUp01
+import me.rerere.hugeicons.stroke.Cancel01
+import me.rerere.hugeicons.stroke.Mic01
+import me.rerere.hugeicons.stroke.MicOff01
+import me.rerere.hugeicons.stroke.VolumeHigh
+import me.rerere.hugeicons.stroke.VolumeOff
+import org.koin.java.KoinJavaComponent.getKoin
 import kotlin.uuid.Uuid
 
 private const val TAG = "VoiceCallPage"
 
-// 暖色色板 (用户指定, 原值不动) - 不同状态对应不同主色
-private val ColorIdle = Color(0xFF9D9A55)   // 暗卡其 - 准备就绪
-private val ColorListening = Color(0xFFC6BD56) // 金黄 - 聆听
-private val ColorProcessing = Color(0xFFFDAE4F) // 琥珀 - 思考
-private val ColorSpeaking = Color(0xFFF58232)   // 橙 - 传达
+// 通灵仪式的冷色板：和首页、聊天页同一套银
+private val RiteBase = Color(0xFF0A0B0E)
+private val RiteDeep = Color(0xFF12141A)
+private val Silver = Color(0xFFE8ECF4)
+private val SilverDim = Color(0xFF9AA3B4)
+private val SilverLine = Color(0xFFCBD3E2)
 
-// 暖色深底 (提亮一档, 不再死黑, 让暖色光晕透得出来)
-private val ColorBgWarm = Color(0xFF241A0B)
+// 状态主色（暖色默认值，主题包给了就用主题包的）
+private val ColorIdle = Color(0xFF9D9A55)
+private val ColorListening = Color(0xFFC6BD56)
+private val ColorProcessing = Color(0xFFFDAE4F)
+private val ColorSpeaking = Color(0xFFF58232)
 
 /**
  * 状态 -> 主色
@@ -110,14 +129,15 @@ private fun statusAccentColor(status: VoiceCallStatus): Color {
 }
 
 /**
- * 语音通话页面 (ChatGPT 独立语音模式风格)
+ * 语音通话页面（通灵仪式）
  *
- * - 暖色深色背景 + 随状态微妙变色的径向光晕
- * - 流动光球 (颜色随状态变化)
- * - 多行流式字幕 (聆听/思考显示, 传达/就绪隐藏)
- * - 底部只有两个按钮: 静音 / 挂断
- * - 返回键 = 切后台继续通话 (不挂断)
- * - 业务逻辑全部跑在 VoiceCallService 里, 页面只负责 bind + 显示 uiState
+ * - 冷色银底 + 随状态变色的极淡光晕
+ * - 正中头像叠在金属相框与光环素材上，下方 Serif 大字距名字 + Connecting...
+ * - 头像背后三道银白同心圆由内向外扩散、透明度 0.5 → 0
+ * - 底部三个素材圆盘按钮：免提 / 静音 / 挂断
+ * - 文本输入与字幕沿用聊天页的竖线衬线风格
+ * - 返回键 = 切后台继续通话（不挂断）
+ * - 业务逻辑全部跑在 VoiceCallService 里，页面只负责 bind + 显示 uiState
  */
 @Composable
 fun VoiceCallPage(
@@ -151,10 +171,7 @@ fun VoiceCallPage(
 
     // bind/unbind Service. 关键: onDispose 只解绑, 绝不调用 endCall/stopService
     DisposableEffect(conversationId) {
-        // 如果 Service 还没在跑这个对话的通话, 先 start 再 bind
-        // 如果已经在跑 (用户是从通知点回来的), 只 bind, 不重复 start
         if (VoiceCallService.activeConversationId.value != conversationId.toString()) {
-            // 权限检查: 没权限先请求, 拿到权限后再 start (见下方 LaunchedEffect)
             if (asrPermission.allRequiredPermissionsGranted) {
                 VoiceCallService.start(context, conversationId.toString())
             }
@@ -187,12 +204,11 @@ fun VoiceCallPage(
         }
     }
 
-    // boundService 为 null (绑定还没完成) 时, 显示默认空状态
     val uiState by (boundService?.uiState
         ?: MutableStateFlow(VoiceCallUiState()).asStateFlow())
         .collectAsStateWithLifecycle(initialValue = VoiceCallUiState())
 
-    // 监听通话结束: uiState 变回 Idle 时自动退出页面(覆盖 AI 主动挂断、以及任何导致通话结束的情况)
+    // 通话结束（含 AI 主动挂断）自动退出页面
     var hasCallStarted by remember { mutableStateOf(false) }
     LaunchedEffect(uiState.status) {
         if (uiState.status != VoiceCallStatus.Idle) {
@@ -202,12 +218,11 @@ fun VoiceCallPage(
         }
     }
 
-    // 返回键 = 切后台继续通话, 不挂断. 这是这次改动最核心的行为变化.
+    // 返回键 = 切后台继续通话, 不挂断
     BackHandler {
         onBack()
     }
 
-    // 随状态平滑过渡的主色 (光球 / 标签 / 背景光晕共用)
     val accentColor by animateColorAsState(
         targetValue = statusAccentColor(uiState.status),
         animationSpec = tween(durationMillis = 800),
@@ -215,43 +230,63 @@ fun VoiceCallPage(
     )
 
     val voiceBg = callSettings.voiceCallSetting
-    // 只有声明了装饰层的主题包才画通话页花边和蝴蝶结；普通主题包 decoration 为 null，零影响
     val decoration = rememberActiveDecoration()
+    val bgBase = voiceBg.backgroundColor?.toComposeColor() ?: RiteBase
+    // 背景图：开了"按助手区分"且这个助手有图就用它，否则用全局图
+    val effectiveBgImage = remember(voiceBg, assistant.id) {
+        if (voiceBg.useAssistantBackground) {
+            voiceBg.assistantBackgrounds[assistant.id.toString()].orEmpty().ifBlank { voiceBg.backgroundImage }
+        } else {
+            voiceBg.backgroundImage
+        }
+    }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(voiceBg.backgroundColor?.toComposeColor() ?: ColorBgWarm)
-            // 叠加一层跟随状态的径向暖色光晕, 整屏融入当前状态色
-            // (透明度调高, 让背景真的透出暖色, 而不是死黑一片)
+            .background(bgBase)
             .drawBehind {
+                // 冷色渐变底：上深下更深，右侧一点银蓝
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(bgBase, RiteDeep, Color(0xFF08080A))
+                    )
+                )
                 drawRect(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            accentColor.copy(alpha = 0.45f),
-                            accentColor.copy(alpha = 0.18f),
-                            accentColor.copy(alpha = 0.03f),
+                            Color(0xFF26303F).copy(alpha = 0.55f),
                             Color.Transparent
                         ),
-                        center = androidx.compose.ui.geometry.Offset(
-                            size.width / 2f,
-                            size.height * 0.4f
+                        center = Offset(size.width * 0.82f, size.height * 0.18f),
+                        radius = size.maxDimension * 0.7f
+                    )
+                )
+                // 状态色极淡地透出来，不抢银
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            accentColor.copy(alpha = 0.16f),
+                            accentColor.copy(alpha = 0.05f),
+                            Color.Transparent
                         ),
-                        radius = size.maxDimension * 0.75f
+                        center = Offset(size.width / 2f, size.height * 0.4f),
+                        radius = size.maxDimension * 0.72f
                     )
                 )
             }
     ) {
-        // 背景图（如果设置了）
-        if (voiceBg.backgroundImage.isNotBlank()) {
+        if (effectiveBgImage.isNotBlank()) {
             AsyncImage(
-                model = voiceBg.backgroundImage,
+                model = effectiveBgImage,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().alpha(0.55f),
                 contentScale = ContentScale.Crop
             )
+            // 压一层黑，保证银字可读
+            Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
         }
-        // 装饰层：顶部贝壳花边 + 蝴蝶结（仅声明装饰的主题包可见；画中画小窗不画）
+
         if (!isInPip && decoration != null) {
             Column(
                 modifier = Modifier
@@ -263,326 +298,570 @@ fun VoiceCallPage(
                 DecorationBow(modifier = Modifier.padding(top = 10.dp))
             }
         }
+
         if (isInPip) {
-            // 画中画简化 UI：小光球 + 挂断
-            Column(
-                modifier = Modifier.fillMaxSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                VoiceOrb(
-                    amplitudes = uiState.amplitudes,
-                    status = uiState.status,
-                    baseColor = accentColor,
-                    size = 120.dp
-                )
-                Spacer(modifier = Modifier.size(16.dp))
-                Surface(
-                    onClick = {
-                        VoiceCallService.stop(context)
-                        onBack()
-                    },
-                    shape = CircleShape,
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(48.dp)
-                ) {
-                    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                        Icon(
-                            imageVector = HugeIcons.Cancel01,
-                            contentDescription = "挂断",
-                            tint = Color.White,
-                            modifier = Modifier.size(22.dp)
-                        )
-                    }
+            PipCallContent(
+                accentColor = accentColor,
+                avatar = assistantAvatar,
+                name = assistantName,
+                onHangUp = {
+                    VoiceCallService.stop(context)
+                    onBack()
                 }
-            }
-        } else {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
-        ) {
-            // 顶部: 状态标签 (用当前状态主色, 与光球/背景同色系)
-            Text(
-                text = statusText(uiState.status),
-                color = accentColor,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Medium,
-                modifier = Modifier.padding(top = 80.dp)
             )
-
-            // 中部: 流动光球 (颜色随状态变化)
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.weight(1f)
-            ) {
-                Spacer(modifier = Modifier.size(40.dp))
-
-                // 头像（代替光球）
-                Box(modifier = Modifier.size(200.dp)) {
-                    when (val av = assistantAvatar) {
-                        is Avatar.Image -> AsyncImage(
-                            model = av.url,
-                            contentDescription = null,
-                            modifier = Modifier.fillMaxSize().clip(CircleShape),
-                            contentScale = ContentScale.Crop
-                        )
-                        is Avatar.Emoji -> Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Text(av.content, fontSize = 120.sp)
-                        }
-                        is Avatar.Dummy -> Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Text(
-                                assistantName.firstOrNull()?.toString()?.uppercase() ?: "A",
-                                fontSize = 80.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-
-                // 绑定还没完成时, 显示一个小的加载指示器
-                if (boundService == null) {
-                    Spacer(modifier = Modifier.size(24.dp))
-                    CircularProgressIndicator(
-                        color = Color.White.copy(alpha = 0.5f),
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.size(24.dp)
-                    )
-                }
-            }
-
-            // 字幕区: 按状态切换显示谁的字幕
-            // - 聆听/思考: 显示用户刚说的话 (思考时保留, 让用户确认 AI 听到了什么)
-            // - 传达/就绪: 显示 AI 的话 (传达时逐句增长, 说完后仍保留在屏上,
-            //   直到下一轮用户开始说话、Service 清掉 assistantText 才换掉)
-            // 字幕区：分两块（我说的 / 你说的）
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(horizontal = 24.dp)
-            ) {
-                // 我说的（AI）
-                if (uiState.assistantText.isNotBlank()) {
-                    StreamingSubtitle(
-                        text = uiState.assistantText,
-                        accentColor = accentColor,
-                        label = assistantName.ifBlank { "AI" },
-                        subtitleColor = voiceBg.subtitleColor?.toComposeColor()
-                            ?: Color.White.copy(alpha = 0.92f)
-                    )
-                }
-                // 你说的（用户）
-                if (uiState.userTranscript.isNotBlank()) {
-                    StreamingSubtitle(
-                        text = uiState.userTranscript,
-                        accentColor = Color(0xCCFFFFFF),
-                        label = "我",
-                        subtitleColor = voiceBg.subtitleColor?.toComposeColor()
-                            ?: Color.White.copy(alpha = 0.92f)
-                    )
-                }
-            }
-
-            // 错误信息 (保留, 方便调试)
-            uiState.errorMessage?.let { error ->
-                Text(
-                    text = error,
-                    color = MaterialTheme.colorScheme.error,
-                    fontSize = 12.sp,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(horizontal = 32.dp)
-                )
-            }
-
-            // 打字输入框（闭麦也能打字发给我）
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(horizontal = 24.dp)
-            ) {
-                OutlinedTextField(
-                    value = textInput,
-                    onValueChange = { textInput = it },
-                    placeholder = { Text("打字发给我…", color = Color.White.copy(alpha = 0.5f)) },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        focusedBorderColor = accentColor,
-                        unfocusedBorderColor = Color.White.copy(alpha = 0.3f),
-                        cursorColor = accentColor
-                    ),
-                    modifier = Modifier.weight(1f),
-                    maxLines = 3
-                )
-                IconButton(onClick = {
+        } else {
+            FullCallContent(
+                uiState = uiState,
+                accentColor = accentColor,
+                avatar = assistantAvatar,
+                name = assistantName,
+                subtitleColor = voiceBg.subtitleColor?.toComposeColor() ?: Silver,
+                textInput = textInput,
+                onTextInputChange = { textInput = it },
+                onSendText = {
                     val msg = textInput
                     if (msg.isNotBlank()) {
                         boundService?.sendTextMessage(msg)
                         textInput = ""
                     }
-                }) {
-                    Icon(
-                        imageVector = HugeIcons.ArrowUp01,
-                        contentDescription = "发送",
-                        tint = accentColor,
-                        modifier = Modifier.size(24.dp)
-                    )
+                },
+                canControl = boundService != null,
+                onToggleSpeak = { boundService?.toggleSpeaker() },
+                onToggleMute = { boundService?.toggleMute() },
+                onHangUp = {
+                    VoiceCallService.stop(context)
+                    onBack()
                 }
-            }
-
-            // 底部: 只有两个按钮 (ChatGPT 风格)
-            // 左: 静音, 右: 挂断.
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(56.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(bottom = 64.dp)
-            ) {
-                // 静音按钮
-                val canControl = boundService != null
-                ControlButton(
-                    icon = if (uiState.isMuted) HugeIcons.MicOff01 else HugeIcons.Mic01,
-                    contentDescription = "静音",
-                    onClick = {
-                        boundService?.toggleMute()
-                    },
-                    backgroundColor = if (uiState.isMuted) {
-                        Color.White.copy(alpha = 0.3f)
-                    } else {
-                        Color.White.copy(alpha = 0.15f)
-                    },
-                    iconTint = Color.White,
-                    enabled = canControl
-                )
-
-                // 切小屏按钮
-                Surface(
-                    onClick = {
-                        (context as? RouteActivity)?.enterPip()
-                    },
-                    shape = CircleShape,
-                    color = Color.White.copy(alpha = 0.15f),
-                    modifier = Modifier.size(64.dp)
-                ) {
-                    Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                        Text(
-                            text = "小屏",
-                            color = Color.White,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                    }
-                }
-
-                // 挂断按钮
-                ControlButton(
-                    icon = HugeIcons.Cancel01,
-                    contentDescription = "挂断",
-                    onClick = {
-                        VoiceCallService.stop(context)
-                        onBack()
-                    },
-                    backgroundColor = MaterialTheme.colorScheme.error,
-                    iconTint = Color.White,
-                    enabled = true // 挂断始终可点, 即使 service 还没绑定
-                )
-            }
-        }
+            )
         }
     }
 }
 
 /**
- * 多行流式字幕
- *
- * - 自动换行, 超出容器高度向上滚动, 始终显示最新文字
- * - Listening/Processing 状态使用; Speaking/Idle 由上层隐藏
+ * 画中画：只留涟漪、头像轮廓和挂断
  */
 @Composable
-private fun StreamingSubtitle(
+private fun PipCallContent(
+    accentColor: Color,
+    avatar: Avatar,
+    name: String,
+    onHangUp: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            AbyssRipple(accentColor, Modifier.size(160.dp))
+            AssistantPortrait(avatar = avatar, name = name, accentColor = accentColor, size = 76.dp)
+        }
+        Spacer(modifier = Modifier.size(14.dp))
+        RiteDisc(
+            size = 46.dp,
+            accentColor = MaterialTheme.colorScheme.error,
+            enabled = true,
+            onClick = onHangUp,
+        ) {
+            Icon(
+                imageVector = HugeIcons.Cancel01,
+                contentDescription = "挂断",
+                tint = Silver,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+    }
+}
+
+/**
+ * 全屏通话
+ */
+@Composable
+private fun FullCallContent(
+    uiState: VoiceCallUiState,
+    accentColor: Color,
+    avatar: Avatar,
+    name: String,
+    subtitleColor: Color,
+    textInput: String,
+    onTextInputChange: (String) -> Unit,
+    onSendText: () -> Unit,
+    canControl: Boolean,
+    onToggleSpeak: () -> Unit,
+    onToggleMute: () -> Unit,
+    onHangUp: () -> Unit,
+) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceBetween
+    ) {
+        // 顶部：一条细银线垂下来 + 小字状态
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(
+                modifier = Modifier
+                    .padding(top = 34.dp)
+                    .width(1.dp)
+                    .height(40.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(Color.Transparent, SilverLine.copy(alpha = 0.5f))
+                        )
+                    )
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = statusWord(uiState.status),
+                color = SilverDim,
+                fontSize = 9.sp,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 4.sp,
+            )
+        }
+
+        // 中部：光环 + 相框 + 头像 + 名字 / Connecting...
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Box(
+                modifier = Modifier.size(272.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                AbyssRipple(accentColor, Modifier.size(272.dp))
+                // 背景光环素材，极慢自转，压得很低
+                Image(
+                    painter = painterResource(R.drawable.voice_halo),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(238.dp)
+                        .alpha(0.16f)
+                        .slowSpin(),
+                    contentScale = ContentScale.Fit,
+                )
+                // 金属相框素材
+                Image(
+                    painter = painterResource(R.drawable.voice_frame),
+                    contentDescription = null,
+                    modifier = Modifier.size(196.dp).alpha(0.62f),
+                    contentScale = ContentScale.Fit,
+                )
+                AssistantPortrait(
+                    avatar = avatar,
+                    name = name,
+                    accentColor = accentColor,
+                    size = 148.dp,
+                )
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+            if (uiState.status == VoiceCallStatus.Speaking) {
+                Text(
+                    text = name.ifBlank { "AI" }.uppercase(),
+                    color = Silver,
+                    fontSize = 13.sp,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 7.sp,
+                )
+            } else {
+                Text(
+                    text = "Connecting...",
+                    color = SilverDim,
+                    fontSize = 12.sp,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 5.sp,
+                )
+            }
+        }
+
+        // 字幕区：沿用聊天页的竖线衬线
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 26.dp),
+        ) {
+            if (uiState.assistantText.isNotBlank()) {
+                RiteCaption(
+                    text = uiState.assistantText,
+                    accentColor = accentColor,
+                    label = name.ifBlank { "AI" },
+                    subtitleColor = subtitleColor,
+                )
+            }
+            if (uiState.userTranscript.isNotBlank()) {
+                RiteCaption(
+                    text = uiState.userTranscript,
+                    accentColor = SilverLine,
+                    label = "我",
+                    subtitleColor = subtitleColor.copy(alpha = 0.72f),
+                )
+            }
+            uiState.errorMessage?.let { error ->
+                Text(
+                    text = error,
+                    color = MaterialTheme.colorScheme.error,
+                    fontSize = 11.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
+            }
+        }
+
+        // 输入行
+        RiteInputRow(
+            value = textInput,
+            onValueChange = onTextInputChange,
+            onSend = onSendText,
+        )
+
+        // 三个素材圆盘：免提 / 静音 / 挂断
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(38.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(top = 18.dp, bottom = 56.dp)
+        ) {
+            RiteDisc(
+                size = 62.dp,
+                accentColor = if (uiState.isSpeakerOn) Silver else SilverDim,
+                enabled = canControl,
+                onClick = onToggleSpeak,
+            ) {
+                Icon(
+                    imageVector = if (uiState.isSpeakerOn) HugeIcons.VolumeHigh else HugeIcons.VolumeOff,
+                    contentDescription = "免提",
+                    tint = if (uiState.isSpeakerOn) Silver else SilverDim,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            RiteDisc(
+                size = 62.dp,
+                accentColor = if (uiState.isMuted) Silver else SilverDim,
+                enabled = canControl,
+                onClick = onToggleMute,
+            ) {
+                Icon(
+                    imageVector = if (uiState.isMuted) HugeIcons.MicOff01 else HugeIcons.Mic01,
+                    contentDescription = "静音",
+                    tint = if (uiState.isMuted) Silver else SilverDim,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+            RiteDisc(
+                size = 62.dp,
+                accentColor = MaterialTheme.colorScheme.error,
+                enabled = true,
+                onClick = onHangUp,
+            ) {
+                Icon(
+                    imageVector = HugeIcons.Cancel01,
+                    contentDescription = "挂断",
+                    tint = Silver,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 头像：叠在相框正中，圆形裁切 + 内圈银边
+ */
+@Composable
+private fun AssistantPortrait(
+    avatar: Avatar,
+    name: String,
+    accentColor: Color,
+    size: Dp,
+) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(CircleShape)
+            .drawBehind {
+                drawCircle(
+                    color = SilverLine.copy(alpha = 0.35f),
+                    radius = this.size.minDimension / 2f - 1.dp.toPx(),
+                    style = Stroke(width = 1.dp.toPx())
+                )
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(Color.Transparent, accentColor.copy(alpha = 0.14f)),
+                        center = Offset(this.size.width / 2f, this.size.height * 0.32f),
+                        radius = this.size.minDimension * 0.62f,
+                    ),
+                    radius = this.size.minDimension / 2f
+                )
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        when (avatar) {
+            is Avatar.Image -> AsyncImage(
+                model = avatar.url,
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize().clip(CircleShape),
+                contentScale = ContentScale.Crop
+            )
+
+            is Avatar.Emoji -> Text(avatar.content, fontSize = 54.sp)
+
+            is Avatar.Dummy -> Text(
+                text = name.firstOrNull()?.toString()?.uppercase() ?: "A",
+                color = Silver,
+                fontSize = 46.sp,
+                fontFamily = FontFamily.Serif,
+            )
+        }
+    }
+}
+
+/**
+ * 深渊波纹：三道同心圆由内向外扩散，透明度 0.5 → 0
+ */
+@Composable
+private fun AbyssRipple(accentColor: Color, modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "abyss")
+    val progress by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(4600, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "abyss-progress"
+    )
+    Canvas(modifier = modifier) {
+        val maxRadius = size.minDimension / 2f
+        val stroke = 1.dp.toPx()
+        repeat(3) { index ->
+            val frac = (progress + index / 3f) % 1f
+            val radius = maxRadius * (0.42f + 0.58f * frac)
+            val a = 0.5f * (1f - frac)
+            if (a > 0.01f) {
+                drawCircle(
+                    color = SilverLine.copy(alpha = a * 0.65f),
+                    radius = radius,
+                    style = Stroke(width = stroke)
+                )
+                drawCircle(
+                    color = accentColor.copy(alpha = a * 0.32f),
+                    radius = radius,
+                    style = Stroke(width = stroke * 2.2f)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 素材圆盘按钮：底下垫一层金属素材，上面压图标，外圈一道银线
+ */
+@Composable
+private fun RiteDisc(
+    size: Dp,
+    accentColor: Color,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    content: @Composable () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(Color.Black.copy(alpha = 0.35f))
+            .drawBehind {
+                drawCircle(
+                    color = accentColor.copy(alpha = if (enabled) 0.45f else 0.15f),
+                    radius = this.size.minDimension / 2f - 1.dp.toPx(),
+                    style = Stroke(width = 1.dp.toPx())
+                )
+            }
+            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.drawable.voice_plate),
+            contentDescription = null,
+            modifier = Modifier
+                .fillMaxSize()
+                .alpha(if (enabled) 0.5f else 0.22f),
+            contentScale = ContentScale.Crop,
+        )
+        content()
+    }
+}
+
+/**
+ * 字幕块：1dp 竖向银渐变前缀线 + 衬线体，和聊天页 FlowText 一致
+ */
+@Composable
+private fun RiteCaption(
     text: String,
     accentColor: Color,
-    label: String? = null,
-    subtitleColor: Color = Color.White.copy(alpha = 0.92f),
-    modifier: Modifier = Modifier,
+    label: String,
+    subtitleColor: Color,
 ) {
     val scrollState = rememberScrollState()
-    // 文本增长时滚到最底部, 让最新内容始终可见
     LaunchedEffect(text) {
         if (text.isNotEmpty()) {
             scrollState.animateScrollTo(scrollState.maxValue)
         }
     }
-
-    Column(
-        modifier = modifier
-            .padding(horizontal = 36.dp, vertical = 16.dp)
-            .heightIn(max = 140.dp)
-            .verticalScroll(scrollState),
-        horizontalAlignment = Alignment.CenterHorizontally
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 7.dp)
+            .heightIn(max = 132.dp),
+        verticalAlignment = Alignment.Top,
     ) {
-        if (!label.isNullOrBlank()) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .heightIn(min = 34.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.Transparent,
+                            accentColor.copy(alpha = 0.55f),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(scrollState)
+        ) {
             Text(
                 text = label,
-                color = accentColor,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Medium,
-                textAlign = TextAlign.Center
+                color = accentColor.copy(alpha = 0.75f),
+                fontSize = 9.sp,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+            )
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+                text = text.ifBlank { " " },
+                color = subtitleColor,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                fontFamily = FontFamily.Serif,
             )
         }
-        Text(
-            text = text.ifBlank { " " },
-            color = subtitleColor,
-            fontSize = 16.sp,
-            lineHeight = 24.sp,
-            fontWeight = FontWeight.Normal,
-            textAlign = TextAlign.Center
-        )
     }
 }
 
 /**
- * 控制按钮 (圆形)
+ * 输入行：竖线 + 无框衬线输入 + 底部细银线 + 上箭头发送
  */
 @Composable
-private fun ControlButton(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    contentDescription: String,
-    onClick: () -> Unit,
-    backgroundColor: Color,
-    iconTint: Color,
-    size: Dp = 64.dp,
-    enabled: Boolean = true,
+private fun RiteInputRow(
+    value: String,
+    onValueChange: (String) -> Unit,
+    onSend: () -> Unit,
 ) {
-    Surface(
-        onClick = onClick,
-        shape = CircleShape,
-        color = if (enabled) backgroundColor else backgroundColor.copy(alpha = 0.3f),
-        modifier = Modifier.size(size),
-        enabled = enabled
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 26.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.Bottom,
     ) {
         Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(30.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, SilverLine.copy(alpha = 0.5f))
+                    )
+                )
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            textStyle = TextStyle(
+                color = Silver,
+                fontSize = 14.sp,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 0.4.sp,
+            ),
+            cursorBrush = SolidColor(SilverLine),
+            maxLines = 3,
+            modifier = Modifier.weight(1f),
+            decorationBox = { inner ->
+                Box(modifier = Modifier.padding(bottom = 6.dp)) {
+                    if (value.isBlank()) {
+                        Text(
+                            text = "小声说给他…",
+                            color = SilverDim.copy(alpha = 0.65f),
+                            fontSize = 14.sp,
+                            fontFamily = FontFamily.Serif,
+                            letterSpacing = 0.4.sp,
+                        )
+                    }
+                    inner()
+                }
+            },
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .clickable(onClick = onSend),
             contentAlignment = Alignment.Center,
-            modifier = Modifier.fillMaxSize()
         ) {
             Icon(
-                imageVector = icon,
-                contentDescription = contentDescription,
-                tint = if (enabled) iconTint else iconTint.copy(alpha = 0.5f),
-                modifier = Modifier.size(size * 0.4f)
+                imageVector = HugeIcons.ArrowUp01,
+                contentDescription = "发送",
+                tint = Silver,
+                modifier = Modifier.size(18.dp)
             )
         }
     }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 26.dp)
+            .height(1.dp)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        SilverLine.copy(alpha = 0.04f),
+                        SilverLine.copy(alpha = 0.22f),
+                        SilverLine.copy(alpha = 0.04f),
+                    )
+                )
+            )
+    )
 }
 
-private fun statusText(status: VoiceCallStatus): String = when (status) {
-    VoiceCallStatus.Idle -> "准备就绪"
-    VoiceCallStatus.Listening -> "正在聆听"
-    VoiceCallStatus.Processing -> "正在思考"
-    VoiceCallStatus.Speaking -> "正在传达"
-    VoiceCallStatus.Error -> "出错了"
+/**
+ * 光环素材极慢自转
+ */
+@Composable
+private fun Modifier.slowSpin(): Modifier {
+    val transition = rememberInfiniteTransition(label = "halo")
+    val angle by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(52000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "halo-angle"
+    )
+    return this.then(Modifier.graphicsLayer { rotationZ = angle })
+}
+
+private fun statusWord(status: VoiceCallStatus): String = when (status) {
+    VoiceCallStatus.Idle -> "RITE READY"
+    VoiceCallStatus.Listening -> "LISTENING"
+    VoiceCallStatus.Processing -> "THINKING"
+    VoiceCallStatus.Speaking -> "SPEAKING"
+    VoiceCallStatus.Error -> "DISCONNECTED"
 }

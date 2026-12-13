@@ -16,4 +16,8 @@ data class VoiceCallSetting(
     val backgroundImage: String = "",
     // 字幕正文颜色（null = 默认白色）
     val subtitleColor: Long? = null,
+    // 背景图是否按助手区分（false = 全局通用）
+    val useAssistantBackground: Boolean = false,
+    // 指定助手的背景图：assistantId -> 本地路径
+    val assistantBackgrounds: Map<String, String> = emptyMap(),
 )

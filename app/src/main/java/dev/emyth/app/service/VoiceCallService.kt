@@ -12,6 +12,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.media.AudioManager
 import android.os.Binder
 import android.os.IBinder
 import android.util.Log
@@ -98,6 +99,9 @@ class VoiceCallService : Service(), KoinComponent {
 
     // 静音状态 (独立于 _uiState.isMuted, 检测循环里直接读这个字段更快)
     private var isMuted: Boolean = false
+
+    // 免提状态: true 走扬声器, false 走听筒
+    private var isSpeakerOn: Boolean = true
 
     companion object {
         private val _activeConversationId = MutableStateFlow<String?>(null)
@@ -272,6 +276,7 @@ class VoiceCallService : Service(), KoinComponent {
         hasSentCurrentMessage = false
         ttsSentLength = 0
         isMuted = false
+        applyAudioRoute()
 
         _uiState.update {
             it.copy(
@@ -717,6 +722,41 @@ class VoiceCallService : Service(), KoinComponent {
         sendCurrentMessage()
     }
 
+    /**
+     * 应用当前音频路由: 通话模式 + 扬声器/听筒.
+     */
+    private fun applyAudioRoute() {
+        try {
+            val am = getSystemService(AudioManager::class.java)
+            am.mode = AudioManager.MODE_IN_COMMUNICATION
+            am.isSpeakerphoneOn = isSpeakerOn
+        } catch (e: Exception) {
+            Log.e(TAG, "切换音频路由失败, isSpeakerOn=$isSpeakerOn", e)
+        }
+    }
+
+    /**
+     * 切换免提. 关掉时退回听筒.
+     */
+    fun toggleSpeaker() {
+        isSpeakerOn = !isSpeakerOn
+        applyAudioRoute()
+        _uiState.update { it.copy(isSpeakerOn = isSpeakerOn) }
+    }
+
+    /**
+     * 挂断时复位音频路由, 避免扬声器/通话模式残留.
+     */
+    private fun resetAudioRoute() {
+        try {
+            val am = getSystemService(AudioManager::class.java)
+            am.isSpeakerphoneOn = false
+            am.mode = AudioManager.MODE_NORMAL
+        } catch (e: Exception) {
+            Log.e(TAG, "复位音频路由失败", e)
+        }
+    }
+
     fun toggleMute() {
         isMuted = !isMuted
         _uiState.update { it.copy(isMuted = isMuted) }
@@ -755,6 +795,7 @@ class VoiceCallService : Service(), KoinComponent {
         interruptDetectJob?.cancel()
         asr.stop()
         tts.stop()
+        resetAudioRoute()
         // 挂断时中断 AI 生成，避免"挂了还傻乎乎往下说"
         serviceScope.launch {
             runCatching { chatService.stopGeneration(conversationId) }

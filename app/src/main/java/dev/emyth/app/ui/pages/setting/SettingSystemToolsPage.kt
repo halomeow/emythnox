@@ -241,6 +241,27 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
         }
     }
 
+    // 按助手区分时，正在为哪个助手选图（null = 尚未发起）
+    var pendingVoiceBgAssistantId by remember { mutableStateOf<String?>(null) }
+    val assistantVoiceBgLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        val targetId = pendingVoiceBgAssistantId
+        if (uri != null && targetId != null) {
+            val localUris = filesManager.createChatFilesByContents(listOf(uri))
+            localUris.firstOrNull()?.let { localUri ->
+                vm.updateSettings(
+                    settings.copy(
+                        voiceCallSetting = settings.voiceCallSetting.copy(
+                            assistantBackgrounds = settings.voiceCallSetting.assistantBackgrounds + (targetId to localUri.toString()),
+                        )
+                    )
+                )
+            }
+        }
+        pendingVoiceBgAssistantId = null
+    }
+
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     val locationPermissions = buildSet {
@@ -1605,6 +1626,54 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         }
                     },
                 )
+                item(
+                    headlineContent = { Text("按助手区分背景") },
+                    supportingContent = { Text("开启后，每个助手可以有自己的通话背景；未单独设置的助手回落到上面的全局背景") },
+                    trailingContent = {
+                        Switch(
+                            checked = settings.voiceCallSetting.useAssistantBackground,
+                            onCheckedChange = { on ->
+                                vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(useAssistantBackground = on)))
+                            }
+                        )
+                    }
+                )
+                if (settings.voiceCallSetting.useAssistantBackground) {
+                    settings.assistants.forEach { assistantItem ->
+                        item(
+                            headlineContent = { Text("背景 · ${assistantItem.name.ifBlank { "未命名助手" }}") },
+                            supportingContent = {
+                                Text(
+                                    settings.voiceCallSetting.assistantBackgrounds[assistantItem.id.toString()]
+                                        ?.takeIf { it.isNotBlank() }
+                                        ?: "未设置（使用全局背景）"
+                                )
+                            },
+                            trailingContent = {
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    TextButton(onClick = {
+                                        pendingVoiceBgAssistantId = assistantItem.id.toString()
+                                        assistantVoiceBgLauncher.launch("image/*")
+                                    }) { Text("选择图片") }
+                                    if (settings.voiceCallSetting.assistantBackgrounds[assistantItem.id.toString()]
+                                            ?.isNotBlank() == true
+                                    ) {
+                                        TextButton(onClick = {
+                                            vm.updateSettings(
+                                                settings.copy(
+                                                    voiceCallSetting = settings.voiceCallSetting.copy(
+                                                        assistantBackgrounds = settings.voiceCallSetting.assistantBackgrounds - assistantItem.id.toString(),
+                                                    )
+                                                )
+                                            )
+                                        ) { Text("清除") }
+                                    }
+                                }
+                            }
+                        )
+                    }
+                }
+
                 item(
                     headlineContent = { Text("字幕颜色") },
                     supportingContent = { Text("通话字幕文字的颜色") },
