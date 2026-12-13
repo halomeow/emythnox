@@ -37,6 +37,7 @@ import dev.emyth.app.ui.components.ui.permission.rememberPermissionState
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingDisplayNotificationPage(vm: SettingVM = koinViewModel()) {
@@ -91,7 +92,8 @@ fun SettingDisplayNotificationPage(vm: SettingVM = koinViewModel()) {
                                         permissionState.requestPermissions()
                                     }
                                     updateDisplaySetting(displaySetting.copy(enableNotificationOnMessageGeneration = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -104,7 +106,8 @@ fun SettingDisplayNotificationPage(vm: SettingVM = koinViewModel()) {
                                     checked = displaySetting.enableLiveUpdateNotification,
                                     onCheckedChange = {
                                         updateDisplaySetting(displaySetting.copy(enableLiveUpdateNotification = it))
-                                    }
+                                    },
+                                    colors = RiteCtl.switch(),
                                 )
                             },
                         )
@@ -126,7 +129,8 @@ fun SettingDisplayNotificationPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.ttsOnlyReadQuoted,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(ttsOnlyReadQuoted = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -138,7 +142,8 @@ fun SettingDisplayNotificationPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.autoPlayTTSAfterGeneration,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(autoPlayTTSAfterGeneration = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )

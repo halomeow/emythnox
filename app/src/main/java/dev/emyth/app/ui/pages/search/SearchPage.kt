@@ -66,6 +66,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SearchPage(vm: SearchVM = koinViewModel()) {
@@ -145,6 +146,7 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
                 keyboardActions = KeyboardActions(
                     onSearch = { vm.search() }
                 ),
+                colors = RiteCtl.outlined(),
             )
 
             Box(modifier = Modifier.weight(1f)) {

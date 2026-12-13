@@ -32,10 +32,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -104,6 +102,7 @@ import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun AssistantPromptPage(id: String) {
@@ -236,7 +235,8 @@ private fun AssistantPromptContent(
                                     allowConversationSystemPrompt = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -288,7 +288,8 @@ private fun AssistantPromptContent(
                             fontSize = 12.sp,
                             fontFamily = JetbrainsMono,
                             lineHeight = 16.sp
-                        )
+                        ),
+                        colors = RiteCtl.outlined(),
                     )
                 },
                 description = {
@@ -455,7 +456,8 @@ private fun AssistantPromptContent(
                                 )
                             },
                             modifier = Modifier.fillMaxWidth(),
-                            maxLines = 6
+                            maxLines = 6,
+                            colors = RiteCtl.outlined(),
                         )
                     }
                 }
@@ -592,7 +594,8 @@ private fun AssistantRegexCard(
                             )
                         )
                     },
-                    modifier = Modifier.padding(start = 8.dp)
+                    modifier = Modifier.padding(start = 8.dp),
+                    colors = RiteCtl.switch(),
                 )
                 IconButton(
                     onClick = {
@@ -624,7 +627,8 @@ private fun AssistantRegexCard(
                         )
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text(stringResource(R.string.assistant_page_regex_name)) }
+                    label = { Text(stringResource(R.string.assistant_page_regex_name)) },
+                    colors = RiteCtl.outlined(),
                 )
 
                 OutlinedTextField(
@@ -645,6 +649,7 @@ private fun AssistantRegexCard(
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.assistant_page_regex_find_regex)) },
                     placeholder = { Text("e.g., \\b\\w+@\\w+\\.\\w+\\b") },
+                    colors = RiteCtl.outlined(),
                 )
 
                 OutlinedTextField(
@@ -664,7 +669,8 @@ private fun AssistantRegexCard(
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.assistant_page_regex_replace_string)) },
-                    placeholder = { Text("e.g., [EMAIL]") }
+                    placeholder = { Text("e.g., [EMAIL]") },
+                    colors = RiteCtl.outlined(),
                 )
 
                 Column {

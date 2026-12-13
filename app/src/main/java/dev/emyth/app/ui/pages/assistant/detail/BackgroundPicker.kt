@@ -37,6 +37,7 @@ import dev.emyth.app.ui.components.ui.FormItem
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun BackgroundPicker(
@@ -191,7 +192,8 @@ fun BackgroundPicker(
                     label = { Text(stringResource(R.string.assistant_page_image_url)) },
                     modifier = Modifier.fillMaxWidth(),
                     placeholder = { Text("https://example.com/image.jpg") },
-                    singleLine = true
+                    singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {

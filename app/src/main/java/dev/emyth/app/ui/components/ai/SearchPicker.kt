@@ -66,6 +66,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SearchPickerButton(
@@ -201,7 +202,7 @@ private fun AppSearchSettings(
     settings: Settings,
     onUpdateSearchService: (Int) -> Unit
 ) {
-    Card {
+    RiteCard {
         Row(
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -238,7 +239,8 @@ private fun AppSearchSettings(
             }
             Switch(
                 checked = enableSearch,
-                onCheckedChange = onToggleSearch
+                onCheckedChange = onToggleSearch,
+                colors = RiteCtl.switch(),
             )
         }
     }
@@ -307,7 +309,7 @@ private fun AppSearchSettings(
 private fun BuiltInSearchSetting(model: Model) {
     val settingsStore = koinInject<SettingsStore>()
     val scope = rememberCoroutineScope()
-    Card {
+    RiteCard {
         Row(
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 12.dp)
@@ -348,7 +350,8 @@ private fun BuiltInSearchSetting(model: Model) {
                             )
                         )
                     }
-                }
+                },
+                colors = RiteCtl.switch(),
             )
         }
     }

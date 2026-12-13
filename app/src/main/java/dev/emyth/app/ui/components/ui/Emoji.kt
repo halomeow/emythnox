@@ -70,6 +70,7 @@ import dev.emyth.app.utils.Emoji
 import dev.emyth.app.utils.EmojiData
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Preview
 @Composable
@@ -122,7 +123,8 @@ fun EmojiPicker(
                             onSearch = { /* Handle search */ }
                         ),
                         singleLine = true,
-                        shape = RoundedCornerShape(50)
+                        shape = RoundedCornerShape(50),
+                        colors = RiteCtl.outlined(),
                     )
                 }
 

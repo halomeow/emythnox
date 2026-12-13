@@ -6,6 +6,12 @@
 
 package dev.emyth.app.ui.theme
 
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -155,6 +161,98 @@ val RiteTypography: Typography = Typography().let { base ->
 }
 
 /** 便捷：轻字重银字，用于说明、占位、次级标签 */
+/* ---------------------------------------------------------------------------
+ * 控件取色
+ *
+ * Material 的每个控件都自带一套默认色（蓝紫容器、大圆角、蓝描边）。全站的
+ * 文本域、开关、按钮、芯片、分段、滑杆统一从这里取色：底透明、描边压到极淡、
+ * 选中态用银不用蓝。调用点只多一个 colors 实参，语法不变。
+ * ------------------------------------------------------------------------- */
+
+object RiteCtl {
+
+    /** 填充式文本域：无指示线，极淡底 */
+    @Composable
+    fun field() = TextFieldDefaults.colors(
+        focusedContainerColor = Rite.Slate.copy(alpha = 0.55f),
+        unfocusedContainerColor = Rite.Slate.copy(alpha = 0.38f),
+        disabledContainerColor = Color.Transparent,
+        focusedIndicatorColor = Color.Transparent,
+        unfocusedIndicatorColor = Color.Transparent,
+        disabledIndicatorColor = Color.Transparent,
+        focusedTextColor = Rite.Silver,
+        unfocusedTextColor = Rite.Silver.copy(alpha = 0.86f),
+        focusedPlaceholderColor = Rite.SilverDim.copy(alpha = 0.34f),
+        unfocusedPlaceholderColor = Rite.SilverDim.copy(alpha = 0.30f),
+        focusedLabelColor = Rite.SilverDim,
+        unfocusedLabelColor = Rite.SilverDim.copy(alpha = 0.52f),
+        cursorColor = Rite.SilverLine,
+        errorCursorColor = Rite.Error,
+    )
+
+    /** 描边式文本域：去掉四边框，只留极淡底与光标 */
+    @Composable
+    fun outlined() = OutlinedTextFieldDefaults.colors(
+        focusedContainerColor = Color.Transparent,
+        unfocusedContainerColor = Color.Transparent,
+        focusedBorderColor = Rite.SilverLine.copy(alpha = 0.18f),
+        unfocusedBorderColor = Rite.Outline.copy(alpha = 0.55f),
+        disabledBorderColor = Color.Transparent,
+        focusedTextColor = Rite.Silver,
+        unfocusedTextColor = Rite.Silver.copy(alpha = 0.88f),
+        focusedPlaceholderColor = Rite.SilverDim.copy(alpha = 0.32f),
+        unfocusedPlaceholderColor = Rite.SilverDim.copy(alpha = 0.28f),
+        focusedLabelColor = Rite.SilverDim,
+        unfocusedLabelColor = Rite.SilverDim.copy(alpha = 0.50f),
+        cursorColor = Rite.SilverLine,
+    )
+
+    /** 开关：闭合是空心银线，打开是实心银条 */
+    @Composable
+    fun switch() = SwitchDefaults.colors(
+        checkedThumbColor = Rite.Void,
+        checkedTrackColor = Rite.Silver,
+        checkedBorderColor = Color.Transparent,
+        uncheckedThumbColor = Rite.SilverDim.copy(alpha = 0.78f),
+        uncheckedTrackColor = Color.Transparent,
+        uncheckedBorderColor = Rite.Outline,
+        disabledCheckedThumbColor = Rite.SilverDim,
+        disabledCheckedTrackColor = Rite.Etch,
+        disabledUncheckedThumbColor = Rite.Etch,
+        disabledUncheckedTrackColor = Color.Transparent,
+        disabledUncheckedBorderColor = Rite.Outline,
+    )
+
+    @Composable
+    fun checkbox() = CheckboxDefaults.colors(
+        checkedColor = Rite.Silver,
+        checkmarkColor = Rite.Void,
+        uncheckedColor = Rite.Outline,
+        disabledCheckedColor = Rite.Etch,
+        disabledUncheckedColor = Rite.Outline,
+    )
+
+    /** 芯片：直角银线标签，选中只是提亮 */
+    @Composable
+    fun chip() = FilterChipDefaults.filterChipColors(
+        containerColor = Color.Transparent,
+        labelColor = Rite.SilverDim.copy(alpha = 0.72f),
+        selectedContainerColor = Rite.Silver.copy(alpha = 0.10f),
+        selectedLabelColor = Rite.Silver,
+        iconColor = Rite.SilverDim.copy(alpha = 0.60f),
+        selectedLeadingIconColor = Rite.Silver,
+    )
+
+    @Composable
+    fun slider() = SliderDefaults.colors(
+        thumbColor = Rite.Silver,
+        activeTrackColor = Rite.SilverLine.copy(alpha = 0.62f),
+        inactiveTrackColor = Rite.Outline,
+        activeTickColor = Color.Transparent,
+        inactiveTickColor = Color.Transparent,
+    )
+}
+
 /* ---------------------------------------------------------------------------
  * 浮层形状与遮罩
  *

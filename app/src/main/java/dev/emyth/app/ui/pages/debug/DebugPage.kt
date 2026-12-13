@@ -68,6 +68,7 @@ import org.koin.androidx.compose.koinViewModel
 import kotlin.random.Random
 import kotlin.random.nextInt
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun DebugPage(vm: DebugVM = koinViewModel()) {
@@ -260,6 +261,7 @@ private fun MainPage(vm: DebugVM) {
                 label = { Text("launchCount (current: ${settings.launchCount})") },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
+                colors = RiteCtl.outlined(),
             )
             Button(onClick = {
                 launchCountInput.toIntOrNull()?.let {
@@ -283,6 +285,7 @@ private fun MainPage(vm: DebugVM) {
                 label = { Text("sponsorAlertDismissedAt (current: ${settings.sponsorAlertDismissedAt})") },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
+                colors = RiteCtl.outlined(),
             )
             Button(onClick = {
                 dismissedAtInput.toIntOrNull()?.let {
@@ -299,7 +302,8 @@ private fun MainPage(vm: DebugVM) {
         OutlinedTextField(
             value = markdown,
             onValueChange = { markdown = it },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }

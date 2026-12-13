@@ -96,6 +96,7 @@ import me.rerere.workspace.WorkspaceStorageArea
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun WorkspaceDetailPage(id: String) {
@@ -419,6 +420,7 @@ private fun RootfsInstallUrlDialog(
                         Text(stringResource(R.string.workspace_detail_install_url_empty))
                     }
                 },
+                colors = RiteCtl.outlined(),
             )
         }
     }
@@ -490,6 +492,7 @@ private fun ToolApprovalCard(
                         Switch(
                             checked = needsApproval,
                             onCheckedChange = { onChange(name, it) },
+                            colors = RiteCtl.switch(),
                         )
                     },
                 )

@@ -77,6 +77,7 @@ import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import dev.emyth.app.web.WebServerManager
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingWebPage() {
@@ -286,6 +287,7 @@ fun SettingWebPage() {
                                 },
                                 // 运行中不允许切换 需重启服务生效
                                 enabled = !serverState.isRunning,
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -303,6 +305,7 @@ fun SettingWebPage() {
                                     }
                                 },
                                 enabled = settings.webServerJwtEnabled || accessPasswordText.isNotBlank(),
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )

@@ -21,6 +21,7 @@ import me.rerere.asr.ASRProviderSetting
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.ui.FormItem
 import dev.emyth.app.ui.components.ui.OutlinedNumberInput
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ASRProviderConfigure(
@@ -46,7 +47,8 @@ fun ASRProviderConfigure(
                 },
                 onValueChange = {},
                 readOnly = true,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
         }
 
@@ -58,7 +60,8 @@ fun ASRProviderConfigure(
                 value = setting.name,
                 onValueChange = { onValueChange(setting.copyProvider(name = it)) },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text("OpenAI Realtime") }
+                placeholder = { Text("OpenAI Realtime") },
+                colors = RiteCtl.outlined(),
             )
         }
 
@@ -85,7 +88,8 @@ private fun OpenAIRealtimeASRConfiguration(
             value = setting.apiKey,
             onValueChange = { onValueChange(setting.copy(apiKey = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("sk-...") }
+            placeholder = { Text("sk-...") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -97,7 +101,8 @@ private fun OpenAIRealtimeASRConfiguration(
             value = setting.websocketUrl,
             onValueChange = { onValueChange(setting.copy(websocketUrl = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("wss://api.openai.com/v1/realtime?intent=transcription") }
+            placeholder = { Text("wss://api.openai.com/v1/realtime?intent=transcription") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -109,7 +114,8 @@ private fun OpenAIRealtimeASRConfiguration(
             value = setting.model,
             onValueChange = { onValueChange(setting.copy(model = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("gpt-4o-transcribe") }
+            placeholder = { Text("gpt-4o-transcribe") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -121,7 +127,8 @@ private fun OpenAIRealtimeASRConfiguration(
             value = setting.language,
             onValueChange = { onValueChange(setting.copy(language = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("auto") }
+            placeholder = { Text("auto") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -134,7 +141,8 @@ private fun OpenAIRealtimeASRConfiguration(
             onValueChange = { onValueChange(setting.copy(prompt = it)) },
             modifier = Modifier.fillMaxWidth(),
             minLines = 2,
-            placeholder = { Text("Optional") }
+            placeholder = { Text("Optional") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -200,7 +208,8 @@ private fun SiliconFlowASRConfiguration(
             value = setting.apiKey,
             onValueChange = { onValueChange(setting.copy(apiKey = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("sk-...") }
+            placeholder = { Text("sk-...") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -212,7 +221,8 @@ private fun SiliconFlowASRConfiguration(
             value = setting.baseUrl,
             onValueChange = { onValueChange(setting.copy(baseUrl = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("https://api.siliconflow.cn/v1/audio/transcriptions") }
+            placeholder = { Text("https://api.siliconflow.cn/v1/audio/transcriptions") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -224,7 +234,8 @@ private fun SiliconFlowASRConfiguration(
             value = setting.model,
             onValueChange = { onValueChange(setting.copy(model = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("FunAudioLLM/Spirit-tiny") }
+            placeholder = { Text("FunAudioLLM/Spirit-tiny") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -236,7 +247,8 @@ private fun SiliconFlowASRConfiguration(
             value = setting.language,
             onValueChange = { onValueChange(setting.copy(language = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("zh") }
+            placeholder = { Text("zh") },
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -254,7 +266,8 @@ private fun DeepSeekASRConfiguration(
             value = setting.apiKey,
             onValueChange = { onValueChange(setting.copy(apiKey = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("sk-...") }
+            placeholder = { Text("sk-...") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -266,7 +279,8 @@ private fun DeepSeekASRConfiguration(
             value = setting.baseUrl,
             onValueChange = { onValueChange(setting.copy(baseUrl = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("https://api.deepseek.com/v1/tools/asr") }
+            placeholder = { Text("https://api.deepseek.com/v1/tools/asr") },
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -284,7 +298,8 @@ private fun VolcengineASRConfiguration(
             value = setting.apiKey,
             onValueChange = { onValueChange(setting.copy(apiKey = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("your-api-key") }
+            placeholder = { Text("your-api-key") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -296,7 +311,8 @@ private fun VolcengineASRConfiguration(
             value = setting.websocketUrl,
             onValueChange = { onValueChange(setting.copy(websocketUrl = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("wss://openspeech.bytedance.com/api/v3/sauc/bigmodel") }
+            placeholder = { Text("wss://openspeech.bytedance.com/api/v3/sauc/bigmodel") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -308,7 +324,8 @@ private fun VolcengineASRConfiguration(
             value = setting.resourceId,
             onValueChange = { onValueChange(setting.copy(resourceId = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("volc.bigasr.sauc.duration") }
+            placeholder = { Text("volc.bigasr.sauc.duration") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -320,7 +337,8 @@ private fun VolcengineASRConfiguration(
             value = setting.language,
             onValueChange = { onValueChange(setting.copy(language = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("auto") }
+            placeholder = { Text("auto") },
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -338,7 +356,8 @@ private fun MiMoASRConfiguration(
             value = setting.apiKey,
             onValueChange = { onValueChange(setting.copy(apiKey = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("sk-... or tp-...") }
+            placeholder = { Text("sk-... or tp-...") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -350,7 +369,8 @@ private fun MiMoASRConfiguration(
             value = setting.baseUrl,
             onValueChange = { onValueChange(setting.copy(baseUrl = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("https://api.xiaomimimo.com/v1") }
+            placeholder = { Text("https://api.xiaomimimo.com/v1") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -362,7 +382,8 @@ private fun MiMoASRConfiguration(
             value = setting.model,
             onValueChange = { onValueChange(setting.copy(model = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("mimo-v2.5-asr") }
+            placeholder = { Text("mimo-v2.5-asr") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -374,7 +395,8 @@ private fun MiMoASRConfiguration(
             value = setting.language,
             onValueChange = { onValueChange(setting.copy(language = it)) },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("auto") }
+            placeholder = { Text("auto") },
+            colors = RiteCtl.outlined(),
         )
     }
 

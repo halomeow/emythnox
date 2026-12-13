@@ -31,6 +31,7 @@ import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.pages.backup.BackupVM
 import dev.emyth.app.utils.toLocalDateTime
 import java.time.Instant
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ReminderTab(vm: BackupVM) {
@@ -57,6 +58,7 @@ fun ReminderTab(vm: BackupVM) {
                     Switch(
                         checked = config.enabled,
                         onCheckedChange = { updateConfig(config.copy(enabled = it)) },
+                        colors = RiteCtl.switch(),
                     )
                 },
                 headlineContent = { Text(stringResource(R.string.backup_page_reminder_enable)) },

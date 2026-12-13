@@ -42,6 +42,7 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.data.service.ProactiveMessageService
 import dev.emyth.app.data.service.ProactiveMessageWorker
 import org.koin.compose.koinInject
+import dev.emyth.app.ui.theme.RiteCtl
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
@@ -119,7 +120,8 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                         vm.updateSettings(settings.copy(proactiveMessageSetting = newSetting))
                                         ProactiveMessageService.cancel(context)
                                     }
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         }
                     )
@@ -192,7 +194,8 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                         if (!enabled) {
                                             dev.emyth.app.data.service.FloatingBubbleService.dismiss(context)
                                         }
-                                    }
+                                    },
+                                    colors = RiteCtl.switch(),
                                 )
                             }
                         )
@@ -221,6 +224,7 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                 placeholder = { Text("30") },
                                 singleLine = true,
                                 modifier = Modifier.padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
                             )
                         },
                     )
@@ -244,6 +248,7 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                 placeholder = { Text("90") },
                                 singleLine = true,
                                 modifier = Modifier.padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
                             )
                         },
                     )
@@ -268,7 +273,8 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                         vm.updateSettings(settings.copy(proactiveMessageSetting = newSetting))
                                         dev.emyth.app.data.service.DeviceEventAiTriggerService.stop(context)
                                     }
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         }
                     )
@@ -294,6 +300,7 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                     placeholder = { Text("60") },
                                     singleLine = true,
                                     modifier = Modifier.padding(top = 8.dp),
+                                    colors = RiteCtl.outlined(),
                                 )
                                 Text("两次 AI 思考之间的最小间隔（秒）。防抖+限流，避免频繁触发浪费 token。最小10秒。")
                             },
@@ -319,6 +326,7 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                     placeholder = { Text("30") },
                                     singleLine = true,
                                     modifier = Modifier.padding(top = 8.dp),
+                                    colors = RiteCtl.outlined(),
                                 )
                                 Text("检测到切换应用/开关屏/回桌面等操作后，等待多少秒再让 AI 思考（期间的新操作会重新计时）。设多少就是精确多少秒，不是随机值。最小3秒。")
                             },
@@ -345,7 +353,8 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                         )
                                     )
                                 )
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -370,6 +379,7 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                 placeholder = { Text("60") },
                                 singleLine = true,
                                 modifier = Modifier.padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
                             )
                             Text("超过这个时长没来找我，我就主动弹来电。最小 1 分钟。")
                         },

@@ -54,6 +54,7 @@ import java.time.Duration
 import java.time.Instant
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
@@ -166,7 +167,8 @@ private fun WorkflowRow(
             )
         },
         trailingContent = {
-            Switch(checked = loaded.entity.enabled, onCheckedChange = onToggle)
+            Switch(checked = loaded.entity.enabled, onCheckedChange = onToggle,
+    colors = RiteCtl.switch(), )
         },
     )
     HorizontalDivider()

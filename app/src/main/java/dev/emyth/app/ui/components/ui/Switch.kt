@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.emyth.app.ui.theme.RiteCtl
 
 enum class SwitchSize {
     Small,
@@ -52,7 +53,8 @@ fun Switch(
     trackColor: Color = Rite.SilverBlueDeep,
     trackColorUnchecked: Color = Color.Transparent,
     thumbColor: Color = Rite.Silver,
-    thumbColorUnchecked: Color = Rite.SilverDim.copy(alpha = 0.45f)
+    thumbColorUnchecked: Color = Rite.SilverDim.copy(alpha = 0.45f),
+    colors = RiteCtl.switch(),
 ) {
     val dimensions = when (size) {
         SwitchSize.Small -> SwitchDimensions(
@@ -153,28 +155,32 @@ private fun SwitchPreview() {
         Switch(
             checked = checkedSmall,
             onCheckedChange = { checkedSmall = it },
-            size = SwitchSize.Small
+            size = SwitchSize.Small,
+            colors = RiteCtl.switch(),
         )
 
         Text("Medium (Default)", style = MaterialTheme.typography.labelMedium)
         Switch(
             checked = checkedMedium,
             onCheckedChange = { checkedMedium = it },
-            size = SwitchSize.Medium
+            size = SwitchSize.Medium,
+            colors = RiteCtl.switch(),
         )
 
         Text("Large", style = MaterialTheme.typography.labelMedium)
         Switch(
             checked = checkedLarge,
             onCheckedChange = { checkedLarge = it },
-            size = SwitchSize.Large
+            size = SwitchSize.Large,
+            colors = RiteCtl.switch(),
         )
 
         Text("Unchecked", style = MaterialTheme.typography.labelMedium)
         Switch(
             checked = unchecked,
             onCheckedChange = { unchecked = it },
-            size = SwitchSize.Medium
+            size = SwitchSize.Medium,
+            colors = RiteCtl.switch(),
         )
 
         Text("Disabled", style = MaterialTheme.typography.labelMedium)
@@ -182,7 +188,8 @@ private fun SwitchPreview() {
             checked = true,
             onCheckedChange = {},
             size = SwitchSize.Medium,
-            enabled = false
+            enabled = false,
+            colors = RiteCtl.switch(),
         )
     }
 }

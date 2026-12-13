@@ -65,6 +65,7 @@ import me.rerere.hugeicons.stroke.Tick01
 import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
@@ -144,6 +145,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                             Switch(
                                 checked = settings.dynamicColor,
                                 onCheckedChange = { vm.updateSettings(settings.copy(dynamicColor = it)) },
+                                colors = RiteCtl.switch(),
                             )
                         },
                         colors = CustomColors.listItemColors,
@@ -245,6 +247,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                                             valueRange = 0f..1f,
                                             steps = 19,
                                             modifier = Modifier.weight(1f),
+                                            colors = RiteCtl.slider(),
                                         )
                                         Text(
                                             text = "$backgroundPercent%",
@@ -283,7 +286,8 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                         trailingContent = {
                             Switch(
                                 checked = amoledDarkMode,
-                                onCheckedChange = { amoledDarkMode = it }
+                                onCheckedChange = { amoledDarkMode = it },
+                                colors = RiteCtl.switch(),
                             )
                         },
                         colors = CustomColors.listItemColors,
@@ -330,6 +334,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(interfaceRealtimeRendering = it))
                                 },
+                                colors = RiteCtl.switch(),
                             )
                         },
                         colors = CustomColors.listItemColors,
@@ -347,6 +352,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                                     onCheckedChange = {
                                         updateDisplaySetting(displaySetting.copy(chatBubbleRealtimeBlur = it))
                                     },
+                                    colors = RiteCtl.switch(),
                                 )
                             },
                             colors = CustomColors.listItemColors,
@@ -365,6 +371,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                                         },
                                         valueRange = 3f..20f,
                                         modifier = Modifier.weight(1f),
+                                        colors = RiteCtl.slider(),
                                     )
                                     Text("${displaySetting.interfaceBlurRadius.coerceIn(3f, 20f).roundToInt()} dp")
                                 }

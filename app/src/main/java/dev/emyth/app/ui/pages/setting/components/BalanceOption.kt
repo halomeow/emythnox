@@ -39,6 +39,7 @@ import me.rerere.common.http.isJsonExprValid
 import dev.emyth.app.R
 import dev.emyth.app.data.datastore.DEFAULT_PROVIDERS
 import dev.emyth.app.ui.theme.JetbrainsMono
+import dev.emyth.app.ui.theme.RiteCtl
 
 private val ApiPathRegex = Regex("""^/[^ \t\n\r]*$""")
 
@@ -94,7 +95,8 @@ fun SettingProviderBalanceOption(
                     onValueChange = { onEdit(balanceOption.copy(apiPath = it)) },
                     label = { Text(stringResource(R.string.setting_provider_page_balance_api_path)) },
                     isError = !balanceOption.apiPath.matches(ApiPathRegex),
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
                 )
                 OutlinedTextField(
                     value = balanceOption.resultPath,
@@ -102,7 +104,8 @@ fun SettingProviderBalanceOption(
                     label = { Text(stringResource(R.string.setting_provider_page_balance_json_key)) },
                     isError = !isJsonExprValid(balanceOption.resultPath),
                     modifier = Modifier.fillMaxWidth(),
-                    textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = JetbrainsMono)
+                    textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = JetbrainsMono),
+                    colors = RiteCtl.outlined(),
                 )
                 IconButton(
                     onClick = {

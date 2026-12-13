@@ -34,6 +34,7 @@ import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingDisplayTransparencyPage(vm: SettingVM = koinViewModel()) {
@@ -84,7 +85,8 @@ fun SettingDisplayTransparencyPage(vm: SettingVM = koinViewModel()) {
                                     },
                                     valueRange = 0f..100f,
                                     steps = 19,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    colors = RiteCtl.slider(),
                                 )
                                 Text(text = "${displaySetting.chatBubbleTransparency.toInt()}%")
                             }
@@ -105,7 +107,8 @@ fun SettingDisplayTransparencyPage(vm: SettingVM = koinViewModel()) {
                                     },
                                     valueRange = 0f..100f,
                                     steps = 19,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    colors = RiteCtl.slider(),
                                 )
                                 Text(text = "${displaySetting.thinkingChainTransparency.toInt()}%")
                             }
@@ -126,7 +129,8 @@ fun SettingDisplayTransparencyPage(vm: SettingVM = koinViewModel()) {
                                     },
                                     valueRange = 0f..1f,
                                     steps = 19,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    colors = RiteCtl.slider(),
                                 )
                                 Text(text = "${(displaySetting.drawerItemAlpha * 100).toInt()}%")
                             }

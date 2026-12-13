@@ -66,6 +66,7 @@ import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.compose.koinInject
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 /**
  * 微信 Bot 设置页.
@@ -325,7 +326,8 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                                         update(botSetting.copy(enabled = false))
                                         WeixinBotService.stop(context)
                                     }
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         }
                     )

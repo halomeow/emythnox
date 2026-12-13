@@ -51,6 +51,7 @@ import dev.emyth.app.data.wake.VoiceWakeStore
 import dev.emyth.app.ui.activity.VoiceWakeEnrollActivity
 import java.io.File
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 /** 语音唤醒设置页（独立入口，不在系统工具里）。 */
 @Composable
@@ -117,7 +118,8 @@ fun VoiceWakeSettingPage() {
                                 VoiceWakeStore.setEnabled(context, false)
                                 VoiceWakeService.stop(context)
                             }
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             }

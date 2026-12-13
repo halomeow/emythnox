@@ -29,6 +29,7 @@ import dev.emyth.app.R
 import dev.emyth.app.ui.components.ui.FormItem
 import dev.emyth.app.ui.components.ui.OutlinedNumberInput
 import me.rerere.tts.provider.TTSProviderSetting
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun TTSProviderConfigure(
@@ -72,7 +73,8 @@ fun TTSProviderConfigure(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                        .menuAnchor(MenuAnchorType.PrimaryNotEditable),
+                    colors = RiteCtl.outlined(),
                 )
                 ExposedDropdownMenu(
                     expanded = expanded,
@@ -171,7 +173,8 @@ fun TTSProviderConfigure(
                     onValueChange(setting.copyProvider(name = newName))
                 },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text(stringResource(R.string.setting_tts_page_name_placeholder)) }
+                placeholder = { Text(stringResource(R.string.setting_tts_page_name_placeholder)) },
+                colors = RiteCtl.outlined(),
             )
         }
 
@@ -208,6 +211,7 @@ private fun OpenAITTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.setting_tts_page_api_key_placeholder_openai)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -222,7 +226,8 @@ private fun OpenAITTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -237,7 +242,8 @@ private fun OpenAITTSConfiguration(
                 onValueChange(setting.copy(model = newModel))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_model_placeholder_openai)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_model_placeholder_openai)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -263,7 +269,8 @@ private fun OpenAITTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = voiceExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = voiceExpanded,
@@ -301,6 +308,7 @@ private fun MiMoTTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("mimo-xxx") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -315,7 +323,8 @@ private fun MiMoTTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("https://api.xiaomimimo.com/v1") }
+            placeholder = { Text("https://api.xiaomimimo.com/v1") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -330,7 +339,8 @@ private fun MiMoTTSConfiguration(
                 onValueChange(setting.copy(model = newModel))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("mimo-v2-tts") }
+            placeholder = { Text("mimo-v2-tts") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -345,7 +355,8 @@ private fun MiMoTTSConfiguration(
                 onValueChange(setting.copy(voice = newVoice))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("mimo_default") }
+            placeholder = { Text("mimo_default") },
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -366,6 +377,7 @@ private fun MiniMaxTTSConfiguration(
                 onValueChange(setting.copy(apiKey = newApiKey))
             },
             modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -380,7 +392,8 @@ private fun MiniMaxTTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -395,7 +408,8 @@ private fun MiniMaxTTSConfiguration(
                 onValueChange(setting.copy(model = newModel))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("speech-2.5-hd-preview") }
+            placeholder = { Text("speech-2.5-hd-preview") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -433,7 +447,8 @@ private fun MiniMaxTTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = voiceIdExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = voiceIdExpanded,
@@ -474,7 +489,8 @@ private fun MiniMaxTTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = emotionExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = emotionExpanded,
@@ -528,6 +544,7 @@ private fun GeminiTTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text(stringResource(R.string.setting_tts_page_api_key_placeholder_gemini)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -542,7 +559,8 @@ private fun GeminiTTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -557,7 +575,8 @@ private fun GeminiTTSConfiguration(
                 onValueChange(setting.copy(model = newModel))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_model_placeholder_gemini)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_model_placeholder_gemini)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -572,7 +591,8 @@ private fun GeminiTTSConfiguration(
                 onValueChange(setting.copy(voiceName = newVoiceName))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_voice_name_placeholder)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_voice_name_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -634,6 +654,7 @@ private fun QwenTTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("sk-xxx") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -648,7 +669,8 @@ private fun QwenTTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -663,7 +685,8 @@ private fun QwenTTSConfiguration(
                 onValueChange(setting.copy(model = newModel))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("qwen3-tts-flash") }
+            placeholder = { Text("qwen3-tts-flash") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -696,7 +719,8 @@ private fun QwenTTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = voiceExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = voiceExpanded,
@@ -737,7 +761,8 @@ private fun QwenTTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = languageExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = languageExpanded,
@@ -774,6 +799,7 @@ private fun GroqTTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("gsk_xxx") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -788,7 +814,8 @@ private fun GroqTTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -803,7 +830,8 @@ private fun GroqTTSConfiguration(
                 onValueChange(setting.copy(model = newModel))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("canopylabs/orpheus-v1-english") }
+            placeholder = { Text("canopylabs/orpheus-v1-english") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -829,7 +857,8 @@ private fun GroqTTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = voiceExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = voiceExpanded,
@@ -866,6 +895,7 @@ private fun XAITTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("xai-xxx") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -880,7 +910,8 @@ private fun XAITTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("https://api.x.ai/v1") }
+            placeholder = { Text("https://api.x.ai/v1") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -912,7 +943,8 @@ private fun XAITTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = voiceExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = voiceExpanded,
@@ -972,7 +1004,8 @@ private fun XAITTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = languageExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = languageExpanded,
@@ -1008,6 +1041,7 @@ private fun ElevenLabsTTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("sk_xxx") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -1021,7 +1055,8 @@ private fun ElevenLabsTTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("https://api.elevenlabs.io/v1") }
+            placeholder = { Text("https://api.elevenlabs.io/v1") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -1035,7 +1070,8 @@ private fun ElevenLabsTTSConfiguration(
                 onValueChange(setting.copy(voiceId = newVoiceId))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("21m00Tcm4TlvDq8ikWAM") }
+            placeholder = { Text("21m00Tcm4TlvDq8ikWAM") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -1060,7 +1096,8 @@ private fun ElevenLabsTTSConfiguration(
                     .menuAnchor(MenuAnchorType.PrimaryEditable),
                 trailingIcon = {
                     ExposedDropdownMenuDefaults.TrailingIcon(expanded = modelExpanded)
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = modelExpanded,
@@ -1130,6 +1167,7 @@ private fun DeepSeekTTSConfiguration(
             },
             modifier = Modifier.fillMaxWidth(),
             placeholder = { Text("sk-xxx") },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -1144,7 +1182,8 @@ private fun DeepSeekTTSConfiguration(
                 onValueChange(setting.copy(baseUrl = newBaseUrl))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) }
+            placeholder = { Text(stringResource(R.string.setting_tts_page_base_url_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -1171,7 +1210,8 @@ private fun DeepSeekTTSConfiguration(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                    .menuAnchor(MenuAnchorType.PrimaryNotEditable),
+                colors = RiteCtl.outlined(),
             )
             ExposedDropdownMenu(
                 expanded = voiceExpanded,

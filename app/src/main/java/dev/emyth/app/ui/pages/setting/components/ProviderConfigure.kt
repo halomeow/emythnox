@@ -42,6 +42,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlin.reflect.KClass
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ProviderConfigure(
@@ -285,6 +286,7 @@ private fun ColumnScope.ProviderConfigureOpenAI(
             Text(stringResource(id = R.string.setting_provider_page_name))
         },
         modifier = Modifier.fillMaxWidth(),
+        colors = RiteCtl.outlined(),
     )
 
     OutlinedTextField(
@@ -297,6 +299,7 @@ private fun ColumnScope.ProviderConfigureOpenAI(
         },
         modifier = Modifier.fillMaxWidth(),
         maxLines = 3,
+        colors = RiteCtl.outlined(),
     )
 
     OutlinedTextField(
@@ -308,7 +311,8 @@ private fun ColumnScope.ProviderConfigureOpenAI(
             Text(stringResource(id = R.string.setting_provider_page_api_base_url))
         },
         modifier = Modifier.fillMaxWidth(),
-        isError = provider.baseUrl.isNotBlank() && !provider.baseUrl.isValidBaseUrl()
+        isError = provider.baseUrl.isNotBlank() && !provider.baseUrl.isValidBaseUrl(),
+        colors = RiteCtl.outlined(),
     )
 
     if (!provider.useResponseApi) {
@@ -321,7 +325,8 @@ private fun ColumnScope.ProviderConfigureOpenAI(
                 Text(stringResource(id = R.string.setting_provider_page_api_path))
             },
             modifier = Modifier.fillMaxWidth(),
-            enabled = !provider.builtIn
+            enabled = !provider.builtIn,
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -375,6 +380,7 @@ private fun ColumnScope.ProviderConfigureClaude(
         },
         modifier = Modifier.fillMaxWidth(),
         maxLines = 3,
+        colors = RiteCtl.outlined(),
     )
 
     OutlinedTextField(
@@ -387,6 +393,7 @@ private fun ColumnScope.ProviderConfigureClaude(
         },
         modifier = Modifier.fillMaxWidth(),
         maxLines = 3,
+        colors = RiteCtl.outlined(),
     )
 
     OutlinedTextField(
@@ -398,7 +405,8 @@ private fun ColumnScope.ProviderConfigureClaude(
             Text(stringResource(id = R.string.setting_provider_page_api_base_url))
         },
         modifier = Modifier.fillMaxWidth(),
-        isError = provider.baseUrl.isNotBlank() && !provider.baseUrl.isValidBaseUrl()
+        isError = provider.baseUrl.isNotBlank() && !provider.baseUrl.isValidBaseUrl(),
+        colors = RiteCtl.outlined(),
     )
 
     Row(
@@ -514,7 +522,8 @@ private fun ColumnScope.ProviderConfigureGoogle(
         label = {
             Text(stringResource(id = R.string.setting_provider_page_name))
         },
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.fillMaxWidth(),
+        colors = RiteCtl.outlined(),
     )
 
     Row(
@@ -540,6 +549,7 @@ private fun ColumnScope.ProviderConfigureGoogle(
             },
             modifier = Modifier.fillMaxWidth(),
             maxLines = 3,
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -560,7 +570,8 @@ private fun ColumnScope.ProviderConfigureGoogle(
                 {
                     Text("The base URL usually ends with `/v1beta`")
                 }
-            } else null
+            } else null,
+            colors = RiteCtl.outlined(),
         )
     } else {
         Row(
@@ -593,7 +604,8 @@ private fun ColumnScope.ProviderConfigureGoogle(
                 label = {
                     Text(stringResource(id = R.string.setting_provider_page_service_account_email))
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
             OutlinedTextField(
                 value = provider.privateKey,
@@ -607,6 +619,7 @@ private fun ColumnScope.ProviderConfigureGoogle(
                 maxLines = 6,
                 minLines = 3,
                 textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = JetbrainsMono),
+                colors = RiteCtl.outlined(),
             )
             OutlinedTextField(
                 value = provider.location,
@@ -617,7 +630,8 @@ private fun ColumnScope.ProviderConfigureGoogle(
                     // https://cloud.google.com/vertex-ai/generative-ai/docs/learn/locations#available-regions
                     Text(stringResource(id = R.string.setting_provider_page_location))
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
             OutlinedTextField(
                 value = provider.projectId,
@@ -627,7 +641,8 @@ private fun ColumnScope.ProviderConfigureGoogle(
                 label = {
                     Text(stringResource(id = R.string.setting_provider_page_project_id))
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
         }
     }

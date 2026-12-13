@@ -120,6 +120,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.math.abs
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 private val Silver = Color(0xFFEDE7F0)
 private val SilverDim = Color(0xFFA69EAC)
@@ -430,6 +431,7 @@ fun MusicPage() {
                     value = renameText,
                     onValueChange = { renameText = it },
                     singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {
@@ -490,6 +492,7 @@ fun MusicPage() {
                     value = renamePlaylistText,
                     onValueChange = { renamePlaylistText = it },
                     singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {

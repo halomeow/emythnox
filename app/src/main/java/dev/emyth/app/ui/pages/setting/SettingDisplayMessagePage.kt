@@ -54,6 +54,7 @@ import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
@@ -117,7 +118,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showUserAvatar,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showUserAvatar = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -129,7 +131,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showAssistantBubble,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showAssistantBubble = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -141,7 +144,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showModelIcon,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showModelIcon = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -153,7 +157,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showModelName,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showModelName = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -165,7 +170,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showDateBelowName,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showDateBelowName = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -177,7 +183,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showTokenUsage,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showTokenUsage = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -189,7 +196,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showThinkingContent,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showThinkingContent = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -201,7 +209,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showHumanThoughtInput,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showHumanThoughtInput = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -213,7 +222,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.autoCloseThinking,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(autoCloseThinking = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -225,7 +235,8 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.enableLatexRendering,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(enableLatexRendering = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -286,7 +297,8 @@ colors = SegmentedButtonDefaults.colors(
                                         },
                                         valueRange = 0.5f..2f,
                                         steps = 11,
-                                        modifier = Modifier.weight(1f)
+                                        modifier = Modifier.weight(1f),
+                                        colors = RiteCtl.slider(),
                                     )
                                     Text(text = "${(displaySetting.fontSizeRatio * 100).toInt()}%")
                                 }
@@ -321,7 +333,8 @@ colors = SegmentedButtonDefaults.colors(
                                     },
                                     valueRange = 0.5f..2.0f,
                                     steps = 5,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    colors = RiteCtl.slider(),
                                 )
                                 Text(text = "${(displaySetting.thinkingFontSizeRatio * 100).toInt()}%")
                             }

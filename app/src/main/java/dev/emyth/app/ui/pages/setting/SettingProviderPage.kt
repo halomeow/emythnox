@@ -97,6 +97,7 @@ import kotlinx.coroutines.launch
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
@@ -202,6 +203,7 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                 },
                 singleLine = true,
                 shape = CircleShape,
+                colors = RiteCtl.outlined(),
             )
 
 

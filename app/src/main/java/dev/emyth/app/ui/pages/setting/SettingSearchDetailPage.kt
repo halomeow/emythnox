@@ -75,6 +75,7 @@ import me.rerere.search.SearchServiceOptions
 import org.koin.androidx.compose.koinViewModel
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingSearchDetailPage(
@@ -277,7 +278,8 @@ private fun SearchTestSection(
                     onValueChange = { query = it },
                     modifier = Modifier.weight(1f),
                     placeholder = { Text(stringResource(R.string.setting_page_search_test_query_hint)) },
-                    singleLine = true
+                    singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
 
                 IconButton(
@@ -377,7 +379,8 @@ internal fun TavilyOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -428,7 +431,8 @@ internal fun ExaOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -448,7 +452,8 @@ internal fun ZhipuOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -468,7 +473,8 @@ internal fun SearXNGOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(url = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -482,7 +488,8 @@ internal fun SearXNGOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(engines = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -496,7 +503,8 @@ internal fun SearXNGOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(language = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -510,7 +518,8 @@ internal fun SearXNGOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(username = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -524,7 +533,8 @@ internal fun SearXNGOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(password = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -544,7 +554,8 @@ internal fun SearchLinkUpOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -595,7 +606,8 @@ internal fun BraveOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -615,7 +627,8 @@ internal fun MetasoOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -635,7 +648,8 @@ internal fun OllamaOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -655,7 +669,8 @@ internal fun PerplexityOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -670,7 +685,8 @@ internal fun PerplexityOptions(
                 onUpdateOptions(options.copy(maxTokens = value.toIntOrNull()))
             },
             modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -685,7 +701,8 @@ internal fun PerplexityOptions(
                 onUpdateOptions(options.copy(maxTokensPerPage = value.toIntOrNull()))
             },
             modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -705,7 +722,8 @@ internal fun FirecrawlOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -725,7 +743,8 @@ internal fun JinaOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -742,7 +761,8 @@ internal fun JinaOptions(
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
                 Text("https://s.jina.ai/")
-            }
+            },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -759,7 +779,8 @@ internal fun JinaOptions(
             modifier = Modifier.fillMaxWidth(),
             placeholder = {
                 Text("https://r.jina.ai/")
-            }
+            },
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -779,7 +800,8 @@ internal fun BochaOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -795,7 +817,8 @@ internal fun BochaOptions(
                 checked = options.summary,
                 onCheckedChange = { checked ->
                     onUpdateOptions(options.copy(summary = checked))
-                }
+                },
+                colors = RiteCtl.switch(),
             )
         }
     )
@@ -816,7 +839,8 @@ internal fun RikkaHubOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -867,7 +891,8 @@ internal fun TinyfishOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -887,7 +912,8 @@ internal fun GrokOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(apiKey = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -901,7 +927,8 @@ internal fun GrokOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(model = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -915,7 +942,8 @@ internal fun GrokOptions(
             onValueChange = {
                 onUpdateOptions(options.copy(customUrl = it))
             },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -930,7 +958,8 @@ internal fun GrokOptions(
                 onUpdateOptions(options.copy(systemPrompt = it))
             },
             minLines = 3,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }
@@ -951,7 +980,8 @@ internal fun CustomJsOptions(
                 onUpdateOptions(options.copy(name = it))
             },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text(stringResource(R.string.search_detail_custom_search_placeholder)) }
+            placeholder = { Text(stringResource(R.string.search_detail_custom_search_placeholder)) },
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -978,6 +1008,7 @@ internal fun CustomJsOptions(
                 themePalette = themeCodePalette(darkMode),
             ),
             textStyle = MaterialTheme.typography.bodySmall.merge(fontFamily = JetbrainsMono),
+            colors = RiteCtl.outlined(),
         )
     }
 
@@ -1011,6 +1042,7 @@ internal fun CustomJsOptions(
                 themePalette = themeCodePalette(darkMode),
             ),
             textStyle = MaterialTheme.typography.bodySmall.merge(fontFamily = JetbrainsMono),
+            colors = RiteCtl.outlined(),
         )
     }
 }

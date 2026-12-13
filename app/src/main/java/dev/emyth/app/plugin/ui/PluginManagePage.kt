@@ -34,7 +34,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -80,6 +79,7 @@ import dev.emyth.app.ui.components.ui.RiskConfirmDialog
 import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 private const val TAG = "PluginManagePage"
 
@@ -547,7 +547,8 @@ internal fun PluginCard(
             Switch(
                 checked = plugin.isEnabled,
                 onCheckedChange = onToggle,
-                modifier = Modifier.padding(horizontal = 8.dp)
+                modifier = Modifier.padding(horizontal = 8.dp),
+                colors = RiteCtl.switch(),
             )
             IconButton(onClick = { showDeleteConfirm = true }) {
                 Icon(
@@ -594,7 +595,8 @@ private fun CreateFolderDialog(
                 label = { Text("文件夹名称") },
                 placeholder = { Text("输入文件夹名称") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
         },
         confirmButton = {
@@ -628,7 +630,8 @@ private fun RenameFolderDialog(
                 onValueChange = { folderName = it },
                 label = { Text("文件夹名称") },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
         },
         confirmButton = {

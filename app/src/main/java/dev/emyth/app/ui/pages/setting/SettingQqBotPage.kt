@@ -48,6 +48,7 @@ import dev.emyth.app.ui.components.ui.RiskConfirmDialog
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 /**
  * QQ Bot 设置页.
@@ -186,7 +187,8 @@ fun SettingQqBotPage(vm: SettingVM = koinViewModel()) {
                                         update(botSetting.copy(enabled = false))
                                         QqBotService.stop(context)
                                     }
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         }
                     )

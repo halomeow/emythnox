@@ -47,6 +47,7 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.theme.CustomColors
 import org.koin.androidx.compose.koinViewModel
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RiteCtl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -109,6 +110,7 @@ fun MiniAppEditPage(
                     Icon(HugeIcons.Rocket01, contentDescription = null)
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                colors = RiteCtl.outlined(),
             )
 
             OutlinedTextField(
@@ -122,6 +124,7 @@ fun MiniAppEditPage(
                     keyboardType = KeyboardType.Uri,
                     imeAction = ImeAction.Next,
                 ),
+                colors = RiteCtl.outlined(),
             )
 
             OutlinedTextField(
@@ -135,6 +138,7 @@ fun MiniAppEditPage(
                     keyboardType = KeyboardType.Uri,
                     imeAction = ImeAction.Next,
                 ),
+                colors = RiteCtl.outlined(),
             )
 
             OutlinedTextField(
@@ -145,6 +149,7 @@ fun MiniAppEditPage(
                 placeholder = { Text("一句话描述这个 Mini App") },
                 minLines = 2,
                 maxLines = 4,
+                colors = RiteCtl.outlined(),
             )
 
             Button(

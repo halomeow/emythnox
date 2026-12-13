@@ -84,6 +84,7 @@ import org.koin.core.parameter.parametersOf
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun AssistantLocalToolPage(id: String) {
@@ -178,7 +179,8 @@ private fun AssistantLocalToolContent(
                 trailingContent = {
                     Switch(
                         checked = assistant.localTools.contains(LocalToolOption.JavascriptEngine),
-                        onCheckedChange = { toggleLocalTool(LocalToolOption.JavascriptEngine, it) }
+                        onCheckedChange = { toggleLocalTool(LocalToolOption.JavascriptEngine, it) },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -192,7 +194,8 @@ private fun AssistantLocalToolContent(
                 trailingContent = {
                     Switch(
                         checked = assistant.localTools.contains(LocalToolOption.TimeInfo),
-                        onCheckedChange = { toggleLocalTool(LocalToolOption.TimeInfo, it) }
+                        onCheckedChange = { toggleLocalTool(LocalToolOption.TimeInfo, it) },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -206,7 +209,8 @@ private fun AssistantLocalToolContent(
                 trailingContent = {
                     Switch(
                         checked = assistant.localTools.contains(LocalToolOption.Clipboard),
-                        onCheckedChange = { toggleLocalTool(LocalToolOption.Clipboard, it) }
+                        onCheckedChange = { toggleLocalTool(LocalToolOption.Clipboard, it) },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -220,7 +224,8 @@ private fun AssistantLocalToolContent(
                 trailingContent = {
                     Switch(
                         checked = assistant.localTools.contains(LocalToolOption.Tts),
-                        onCheckedChange = { toggleLocalTool(LocalToolOption.Tts, it) }
+                        onCheckedChange = { toggleLocalTool(LocalToolOption.Tts, it) },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -230,7 +235,8 @@ private fun AssistantLocalToolContent(
                 trailingContent = {
                     Switch(
                         checked = assistant.localTools.contains(LocalToolOption.RequestVoiceCall),
-                        onCheckedChange = { toggleLocalTool(LocalToolOption.RequestVoiceCall, it) }
+                        onCheckedChange = { toggleLocalTool(LocalToolOption.RequestVoiceCall, it) },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -244,7 +250,8 @@ private fun AssistantLocalToolContent(
                 trailingContent = {
                     Switch(
                         checked = assistant.localTools.contains(LocalToolOption.AskUser),
-                        onCheckedChange = { toggleLocalTool(LocalToolOption.AskUser, it) }
+                        onCheckedChange = { toggleLocalTool(LocalToolOption.AskUser, it) },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -254,7 +261,8 @@ private fun AssistantLocalToolContent(
                 trailingContent = {
                     Switch(
                         checked = assistant.localTools.contains(LocalToolOption.Calendar),
-                        onCheckedChange = { toggleLocalTool(LocalToolOption.Calendar, it) }
+                        onCheckedChange = { toggleLocalTool(LocalToolOption.Calendar, it) },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -271,7 +279,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.AllowSkipReply
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools, allowSkipReply = it))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -288,7 +297,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.Workflows
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -305,7 +315,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.ScreenAutomation
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -322,7 +333,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.Ssh
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -339,7 +351,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.Configure
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -356,7 +369,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.MessageRecall
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -373,7 +387,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.MessageQuote
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -417,7 +432,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.LocalFiles
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -436,7 +452,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.LocalMusic
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -474,7 +491,8 @@ private fun AssistantLocalToolContent(
                                 assistant.localTools - LocalToolOption.GenerateImage
                             }
                             onUpdate(assistant.copy(localTools = newLocalTools))
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -541,6 +559,7 @@ private fun ReferenceSlotSheet(
                     placeholder = { Text("槽位名，如：三视图") },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
+                    colors = RiteCtl.outlined(),
                 )
                 Button(onClick = { imagePickerLauncher.launch("image/*") }, enabled = slotName.isNotBlank()) {
                     Text("选图")

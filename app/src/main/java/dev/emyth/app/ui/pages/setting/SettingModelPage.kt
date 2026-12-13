@@ -42,7 +42,6 @@ import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
@@ -80,6 +79,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingModelPage(vm: SettingVM = koinViewModel()) {
@@ -239,6 +239,7 @@ private fun DefaultTranslationModelSetting(
                         },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 10,
+                        colors = RiteCtl.outlined(),
                     )
                     TextButton(
                         onClick = {
@@ -343,7 +344,8 @@ private fun DefaultSuggestionModelSetting(
                             )
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        maxLines = 8
+                        maxLines = 8,
+                        colors = RiteCtl.outlined(),
                     )
                     TextButton(
                         onClick = {
@@ -447,7 +449,8 @@ private fun DefaultTitleModelSetting(
                             )
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        maxLines = 8
+                        maxLines = 8,
+                        colors = RiteCtl.outlined(),
                     )
                     TextButton(
                         onClick = {
@@ -593,6 +596,7 @@ private fun DefaultOcrModelSetting(
                         },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 10,
+                        colors = RiteCtl.outlined(),
                     )
                     TextButton(
                         onClick = {
@@ -697,6 +701,7 @@ private fun DefaultCompressModelSetting(
                         },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 10,
+                        colors = RiteCtl.outlined(),
                     )
                     TextButton(
                         onClick = {

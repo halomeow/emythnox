@@ -70,6 +70,7 @@ import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SkillsPage() {
@@ -319,6 +320,7 @@ private fun AddSkillDialog(
                 maxLines = 14,
                 textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                 modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
         },
         confirmButton = {
@@ -365,6 +367,7 @@ private fun ImportSkillDialog(
                     enabled = !loading,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
                 )
                 if (loading) {
                     Row(

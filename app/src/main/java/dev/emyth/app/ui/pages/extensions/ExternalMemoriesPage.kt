@@ -64,6 +64,7 @@ import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
@@ -309,6 +310,7 @@ private fun ExternalMemoryEditDialog(
                         label = { Text("名称") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
                     )
                 }
                 item {
@@ -318,6 +320,7 @@ private fun ExternalMemoryEditDialog(
                         label = { Text("Supabase URL") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
                     )
                 }
                 item {
@@ -327,6 +330,7 @@ private fun ExternalMemoryEditDialog(
                         label = { Text("Supabase Key") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
                     )
                 }
                 item {
@@ -336,6 +340,7 @@ private fun ExternalMemoryEditDialog(
                         label = { Text("消息表名") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
                     )
                 }
                 item {
@@ -345,6 +350,7 @@ private fun ExternalMemoryEditDialog(
                         label = { Text("摘要表名") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
                     )
                 }
                 item {
@@ -356,7 +362,8 @@ private fun ExternalMemoryEditDialog(
                         Text("自动保存消息")
                         Switch(
                             checked = autoSaveMessages,
-                            onCheckedChange = { autoSaveMessages = it }
+                            onCheckedChange = { autoSaveMessages = it },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 }
@@ -369,7 +376,8 @@ private fun ExternalMemoryEditDialog(
                         Text("Supabase 端生成日记摘要")
                         Switch(
                             checked = autoSaveDiarySummary,
-                            onCheckedChange = { autoSaveDiarySummary = it }
+                            onCheckedChange = { autoSaveDiarySummary = it },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 }
@@ -380,6 +388,7 @@ private fun ExternalMemoryEditDialog(
                         label = { Text("召回条数") },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
                     )
                 }
                 item {

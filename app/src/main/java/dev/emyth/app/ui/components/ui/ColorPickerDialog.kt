@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastCoerceIn
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 private const val TAG = "ColorPickerDialog"
 private const val MEMORY_PREFS = "color_picker_memory"
@@ -144,7 +145,8 @@ fun ColorPickerDialog(
                     },
                     label = { Text("HEX (#RRGGBB 或 #AARRGGBB)") },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
                 )
                 Row(
                     Modifier.fillMaxWidth(),

@@ -35,6 +35,7 @@ import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,7 +78,8 @@ fun SecuritySettingPage(vm: SettingVM = koinViewModel()) {
                             checked = settings.forceConfirmToolCalls && !settings.autoApproveAllTools,
                             onCheckedChange = { enabled ->
                                 vm.updateSettings(settings.copy(forceConfirmToolCalls = enabled, autoApproveAllTools = false))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -96,7 +98,8 @@ fun SecuritySettingPage(vm: SettingVM = koinViewModel()) {
                             checked = settings.autoApproveAllTools,
                             onCheckedChange = { enabled ->
                                 vm.updateSettings(settings.copy(autoApproveAllTools = enabled, forceConfirmToolCalls = !enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -115,7 +118,8 @@ fun SecuritySettingPage(vm: SettingVM = koinViewModel()) {
                             checked = settings.workflowHeadlessBlockSensitive && !settings.autoApproveAllTools,
                             onCheckedChange = { enabled ->
                                 vm.updateSettings(settings.copy(workflowHeadlessBlockSensitive = enabled, autoApproveAllTools = false))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )

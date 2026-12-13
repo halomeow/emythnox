@@ -89,6 +89,7 @@ import java.util.Date
 import java.util.Locale
 import dev.emyth.app.data.db.entity.MemoryEntryEntity
 import dev.emyth.app.data.db.entity.MemoryTagEntity
+import dev.emyth.app.ui.theme.RiteCtl
 
 private val MemoryShape = RoundedCornerShape(2.dp)
 
@@ -271,6 +272,7 @@ fun MemoryBankPage(
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
                     ),
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {
@@ -327,6 +329,7 @@ fun MemoryBankPage(
                             color = Rite.Silver,
                             fontFamily = FontFamily.Serif,
                         ),
+                        colors = RiteCtl.outlined(),
                     )
                 }
             },

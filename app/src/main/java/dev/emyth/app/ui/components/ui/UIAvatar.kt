@@ -60,6 +60,7 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.rememberAvatarShape
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun TextAvatar(
@@ -282,7 +283,8 @@ fun UIAvatar(
                     onValueChange = { urlInput = it },
                     label = { Text(stringResource(id = R.string.avatar_url_hint)) },
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
+                    singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {

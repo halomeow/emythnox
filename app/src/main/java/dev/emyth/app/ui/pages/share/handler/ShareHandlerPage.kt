@@ -42,6 +42,7 @@ import dev.emyth.app.utils.navigateToChatPage
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun ShareHandlerPage(text: String, image: String?) {
@@ -70,7 +71,7 @@ fun ShareHandlerPage(text: String, image: String?) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item {
-                Card {
+                RiteCard {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()

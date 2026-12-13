@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import dev.emyth.app.data.ai.AILogging
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun DeveloperPage(vm: DeveloperVM = koinViewModel()) {
@@ -93,7 +94,7 @@ fun LoggingPaging(vm: DeveloperVM) {
         items(logs) { log ->
             when (log) {
                 is AILogging.Generation -> {
-                    Card {
+                    RiteCard {
                         Column(
                             modifier = Modifier.fillMaxSize(),
                             verticalArrangement = Arrangement.spacedBy(8.dp)

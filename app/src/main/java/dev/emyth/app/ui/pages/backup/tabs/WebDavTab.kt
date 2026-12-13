@@ -76,6 +76,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun WebDavTab(
@@ -138,7 +139,8 @@ fun WebDavTab(
                             value = webDavConfig.url,
                             onValueChange = { updateWebDavConfig(webDavConfig.copy(url = it.trim())) },
                             placeholder = { Text("https://example.com/dav") },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -155,7 +157,8 @@ fun WebDavTab(
                                     )
                                 )
                             },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -178,7 +181,8 @@ fun WebDavTab(
                                     Icon(imageVector = image, contentDescription = null)
                                 }
                             },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -189,7 +193,8 @@ fun WebDavTab(
                             modifier = Modifier.fillMaxWidth(),
                             value = webDavConfig.path,
                             onValueChange = { updateWebDavConfig(webDavConfig.copy(path = it.trim())) },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )

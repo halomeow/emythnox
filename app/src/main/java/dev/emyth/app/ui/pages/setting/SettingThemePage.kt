@@ -68,6 +68,7 @@ import org.koin.androidx.compose.koinViewModel
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 private val themeJson = Json {
     ignoreUnknownKeys = true
@@ -204,7 +205,8 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                         onValueChange = { editingTheme = theme.copy(name = it) },
                         label = { Text("主题名称") },
                         singleLine = true,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
                     )
                     Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically,) {
                         Text("主色", Modifier.weight(1f))
@@ -278,7 +280,8 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("粘贴主题JSON（从导出的剪贴板内容粘贴）：")
-                    OutlinedTextField(value = jsonText, onValueChange = { jsonText = it }, modifier = Modifier.fillMaxWidth(), minLines = 3, maxLines = 6)
+                    OutlinedTextField(value = jsonText, onValueChange = { jsonText = it }, modifier = Modifier.fillMaxWidth(), minLines = 3, maxLines = 6,
+    colors = RiteCtl.outlined(), )
                 }
             },
             confirmButton = {

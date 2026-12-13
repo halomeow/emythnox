@@ -63,6 +63,7 @@ import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
 import dev.emyth.app.data.model.Tag as DataTag
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
  
 @Composable
 fun AssistantBasicPage(id: String) {
@@ -171,7 +172,8 @@ internal fun AssistantBasicContent(
                             )
                         )
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
                 )
             }
  
@@ -238,7 +240,8 @@ internal fun AssistantBasicContent(
                                     useAssistantAvatar = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -262,7 +265,8 @@ internal fun AssistantBasicContent(
                                     splitBubbleByLine = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -284,7 +288,8 @@ internal fun AssistantBasicContent(
                                     splitUserBubbleByLine = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -338,7 +343,8 @@ internal fun AssistantBasicContent(
                                     temperature = if (enabled) 1.0f else null
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             ) {
@@ -365,7 +371,8 @@ internal fun AssistantBasicContent(
                         isError = temperatureValue == null || temperatureValue !in 0f..2f,
                         supportingText = {
                             Text("0 - 2")
-                        }
+                        },
+                        colors = RiteCtl.outlined(),
                     )
                 }
             }
@@ -391,7 +398,8 @@ internal fun AssistantBasicContent(
                                     topP = if (enabled) 1.0f else null
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             ) {
@@ -418,7 +426,8 @@ internal fun AssistantBasicContent(
                         isError = topPValue == null || topPValue !in 0f..1f,
                         supportingText = {
                             Text("0 - 1")
-                        }
+                        },
+                        colors = RiteCtl.outlined(),
                     )
                 }
             }
@@ -445,7 +454,8 @@ internal fun AssistantBasicContent(
                     },
                     valueRange = 0f..512f,
                     steps = 0,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.slider(),
                 )
  
                 Text(
@@ -475,7 +485,8 @@ internal fun AssistantBasicContent(
                                     streamOutput = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -527,7 +538,8 @@ internal fun AssistantBasicContent(
                         } else {
                             Text(stringResource(R.string.assistant_page_max_tokens_no_token_limit))
                         }
-                    }
+                    },
+                    colors = RiteCtl.outlined(),
                 )
             }
         }
@@ -571,7 +583,8 @@ internal fun AssistantBasicContent(
                         },
                         valueRange = 0f..1f,
                         steps = 19,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.slider(),
                     )
                     Text(
                         text = stringResource(

@@ -145,6 +145,7 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ChatDrawerContent(
@@ -513,7 +514,8 @@ fun ChatDrawerContent(
                     onValueChange = onUpdate,
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    placeholder = { Text(stringResource(R.string.chat_page_nickname_placeholder)) }
+                    placeholder = { Text(stringResource(R.string.chat_page_nickname_placeholder)) },
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {
@@ -656,7 +658,8 @@ fun ChatDrawerContent(
                     onValueChange = { name = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    placeholder = { Text(stringResource(R.string.chat_page_folder_name)) }
+                    placeholder = { Text(stringResource(R.string.chat_page_folder_name)) },
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {
@@ -690,6 +693,7 @@ fun ChatDrawerContent(
                     onValueChange = { name = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {
@@ -723,6 +727,7 @@ fun ChatDrawerContent(
                     onValueChange = { title = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {

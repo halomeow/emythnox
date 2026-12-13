@@ -66,6 +66,7 @@ import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SkillDetailPage(skillName: String) {
@@ -318,6 +319,7 @@ private fun EditFileDialog(
                 maxLines = 20,
                 textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                 modifier = Modifier.fillMaxWidth(),
+                colors = RiteCtl.outlined(),
             )
         },
         confirmButton = {
@@ -361,6 +363,7 @@ private fun AddFileDialog(
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                     textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                     modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
                 )
                 OutlinedTextField(
                     value = content,
@@ -370,6 +373,7 @@ private fun AddFileDialog(
                     maxLines = 14,
                     textStyle = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                     modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
                 )
             }
         },

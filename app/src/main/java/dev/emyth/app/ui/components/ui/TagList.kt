@@ -44,6 +44,7 @@ import dev.emyth.app.data.model.Tag
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun TagsInput(
@@ -166,7 +167,8 @@ fun TagsInput(
                     placeholder = { Text(stringResource(R.string.tag_input_dialog_placeholder)) },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    isError = showError
+                    isError = showError,
+                    colors = RiteCtl.outlined(),
                 )
 
                 // 显示错误信息

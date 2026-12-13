@@ -61,6 +61,7 @@ import org.koin.androidx.compose.koinViewModel
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun QuickMessagesPage(vm: QuickMessagesVM = koinViewModel()) {
@@ -288,6 +289,7 @@ private fun EditQuickMessageDialog(
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.assistant_page_quick_message_title)) },
                     singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
                 OutlinedTextField(
                     value = quickMessageContent,
@@ -296,6 +298,7 @@ private fun EditQuickMessageDialog(
                     label = { Text(stringResource(R.string.assistant_page_quick_message_content)) },
                     minLines = 4,
                     maxLines = 8,
+                    colors = RiteCtl.outlined(),
                 )
             }
         },

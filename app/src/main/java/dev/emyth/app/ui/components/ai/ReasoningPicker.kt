@@ -54,6 +54,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 private val levels = ReasoningLevel.entries
 private val levelCount = levels.size
@@ -207,7 +208,8 @@ fun ReasoningPicker(
                             drawStopIndicator = null,
                             thumbTrackGapSize = 0.dp,
                         )
-                    }
+                    },
+                    colors = RiteCtl.slider(),
                 )
 
                 ReasoningScale(

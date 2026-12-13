@@ -37,6 +37,7 @@ import dev.emyth.app.data.files.SkillMetadata
 import dev.emyth.app.data.model.Lorebook
 import dev.emyth.app.data.model.PromptInjection
 import dev.emyth.app.data.model.QuickMessage
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ModeInjectionsContent(
@@ -58,7 +59,8 @@ fun ModeInjectionsContent(
                 trailingContent = {
                     Switch(
                         checked = selectedIds.contains(injection.id),
-                        onCheckedChange = { checked -> onToggle(injection.id, checked) }
+                        onCheckedChange = { checked -> onToggle(injection.id, checked) },
+                        colors = RiteCtl.switch(),
                     )
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -101,7 +103,8 @@ fun LorebooksContent(
                 trailingContent = {
                     Switch(
                         checked = selectedIds.contains(lorebook.id),
-                        onCheckedChange = { checked -> onToggle(lorebook.id, checked) }
+                        onCheckedChange = { checked -> onToggle(lorebook.id, checked) },
+                        colors = RiteCtl.switch(),
                     )
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -142,7 +145,8 @@ fun SkillsContent(
                 trailingContent = {
                     Switch(
                         checked = enabledSkills.contains(skill.name),
-                        onCheckedChange = { checked -> onToggle(skill.name, checked) }
+                        onCheckedChange = { checked -> onToggle(skill.name, checked) },
+                        colors = RiteCtl.switch(),
                     )
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -186,7 +190,8 @@ fun QuickMessagesContent(
                 trailingContent = {
                     Switch(
                         checked = selectedIds.contains(quickMessage.id),
-                        onCheckedChange = { checked -> onToggle(quickMessage.id, checked) }
+                        onCheckedChange = { checked -> onToggle(quickMessage.id, checked) },
+                        colors = RiteCtl.switch(),
                     )
                 },
                 colors = ListItemDefaults.colors(containerColor = Color.Transparent),

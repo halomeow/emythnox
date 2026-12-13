@@ -190,7 +190,7 @@ internal fun EditedFilesList(
                 )
                 RiteCard(
                     onClick = {
-                        val p = selectedPath ?: return@Card
+                        val p = selectedPath ?: return@RiteCard
                         exportLauncher.launch(p.substringAfterLast('/'))
                     },
                     shape = MaterialTheme.shapes.medium,
@@ -215,7 +215,7 @@ internal fun EditedFilesList(
                 }
                 RiteCard(
                     onClick = {
-                        val p = selectedPath ?: return@Card
+                        val p = selectedPath ?: return@RiteCard
                         selectedPath = null
                         scope.launch {
                             runCatching {

@@ -34,6 +34,7 @@ import dev.emyth.app.ui.hooks.rememberSharedPreferenceBoolean
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingDisplayGeneralPage(vm: SettingVM = koinViewModel()) {
@@ -80,7 +81,8 @@ fun SettingDisplayGeneralPage(vm: SettingVM = koinViewModel()) {
                         trailingContent = {
                             Switch(
                                 checked = createNewConversationOnStart,
-                                onCheckedChange = { createNewConversationOnStart = it }
+                                onCheckedChange = { createNewConversationOnStart = it },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -92,7 +94,8 @@ fun SettingDisplayGeneralPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showUpdates,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showUpdates = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )

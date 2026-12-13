@@ -76,6 +76,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 /**
  * 插件详情页面
@@ -270,7 +271,8 @@ private fun FolderSelector(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable { expanded = true }
+                .clickable { expanded = true },
+            colors = RiteCtl.outlined(),
         )
         DropdownMenu(
             expanded = expanded,
@@ -399,7 +401,8 @@ private fun StringConfigField(
         singleLine = true,
         visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        colors = RiteCtl.outlined(),
     )
 }
 
@@ -424,7 +427,8 @@ private fun BooleanConfigField(
                 Text(text = field.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Switch(checked = checked, onCheckedChange = { checked = it; onValueChange(JsonPrimitive(it)) })
+        Switch(checked = checked, onCheckedChange = { checked = it; onValueChange(JsonPrimitive(it)) },
+    colors = RiteCtl.switch(), )
     }
 }
 
@@ -451,7 +455,8 @@ private fun SelectConfigField(
             onValueChange = { },
             readOnly = true,
             supportingText = { Text("可用选项: $optionsText") },
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
+            colors = RiteCtl.outlined(),
         )
     }
 }

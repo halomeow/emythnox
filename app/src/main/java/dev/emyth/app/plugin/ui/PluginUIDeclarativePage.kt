@@ -102,6 +102,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
  
 private const val TAG = "PluginUIDeclarative"
  
@@ -602,7 +603,8 @@ private fun RenderSearchBar(component: PluginUIComponent, searchQuery: String, o
         placeholder = { Text(placeholder) },
         leadingIcon = { Icon(HugeIcons.Search01, contentDescription = null) },
         singleLine = true,
-        shape = RoundedCornerShape(24.dp)
+        shape = RoundedCornerShape(24.dp),
+        colors = RiteCtl.outlined(),
     )
 }
  
@@ -623,9 +625,11 @@ private fun RenderFilterBar(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        FilterChip(selected = filterValue == "all", onClick = { onFilterChange("all") }, label = { Text(allLabel) })
+        FilterChip(selected = filterValue == "all", onClick = { onFilterChange("all") }, label = { Text(allLabel) },
+    colors = RiteCtl.chip(), )
         categories.forEach { cat ->
-            FilterChip(selected = filterValue == cat, onClick = { onFilterChange(cat) }, label = { Text(cat) })
+            FilterChip(selected = filterValue == cat, onClick = { onFilterChange(cat) }, label = { Text(cat) },
+    colors = RiteCtl.chip(), )
         }
     }
 }
@@ -927,7 +931,8 @@ private fun DialogFormSheet(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(if (required) "$label *" else label, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-                            Switch(checked = checked, onCheckedChange = { checked = it; onFormValueChange(name, it.toString()) })
+                            Switch(checked = checked, onCheckedChange = { checked = it; onFormValueChange(name, it.toString()) },
+    colors = RiteCtl.switch(), )
                         }
                     }
                     "select" -> {
@@ -937,7 +942,8 @@ private fun DialogFormSheet(
                             label = { Text(if (required) "$label *" else label) },
                             placeholder = placeholder?.let { { Text(it) } },
                             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            readOnly = true, singleLine = true
+                            readOnly = true, singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     }
                     "image" -> {
@@ -985,7 +991,8 @@ private fun DialogFormSheet(
                             placeholder = placeholder?.let { { Text(it) } },
                             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     }
                     else -> {
@@ -998,7 +1005,8 @@ private fun DialogFormSheet(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                             minLines = if (multiline) 3 else 1,
                             maxLines = if (multiline) 6 else 1,
-                            singleLine = !multiline
+                            singleLine = !multiline,
+                            colors = RiteCtl.outlined(),
                         )
                     }
                 }

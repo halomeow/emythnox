@@ -108,6 +108,7 @@ import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import dev.emyth.app.Screen
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
@@ -357,7 +358,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             checked = settings.allowAssistantDelete,
                             onCheckedChange = { enabled ->
                                 vm.updateSettings(settings.copy(allowAssistantDelete = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -383,7 +385,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 } else {
                                     KeepAliveService.stop(context)
                                 }
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -424,7 +427,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     locationPermissionState.requestPermissions()
                                 }
                                 updateSystemToolsSetting(systemToolsSetting.copy(locationAccess = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -470,7 +474,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.notificationAccess,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(notificationAccess = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(notificationAccess = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -514,7 +519,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.appUsageAccess,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(appUsageAccess = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(appUsageAccess = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -553,7 +559,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onCheckedChange = { enabled ->
                                 if (enabled && !locationPermissionState.allPermissionsGranted) locationPermissionState.requestPermissions()
                                 updateSystemToolsSetting(systemToolsSetting.copy(locationExploreEnabled = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -569,7 +576,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 },
                                 placeholder = { Text("1000") },
                                 singleLine = true,
-                                modifier = Modifier.padding(top = 8.dp)
+                                modifier = Modifier.padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
                             )
                         }
                     )
@@ -596,7 +604,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 updateSystemToolsSetting(newSetting)
                                 if (enabled) dev.emyth.app.data.service.SupabaseSyncService.triggerNow(context)
                                 else dev.emyth.app.data.service.SupabaseSyncService.cancel(context)
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -632,7 +641,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                         Intent(context, dev.emyth.app.data.service.DeviceEventTrackingService::class.java)
                                     )
                                 }
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -653,7 +663,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 } else {
                                     IslandService.stop(context)
                                 }
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -768,7 +779,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onCheckedChange = { enabled ->
                                 if (enabled && !cameraPermissionState.allPermissionsGranted) cameraPermissionState.requestPermissions()
                                 updateSystemToolsSetting(systemToolsSetting.copy(cameraAccess = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -798,7 +810,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.gadgetbridgeEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(gadgetbridgeEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(gadgetbridgeEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -871,7 +884,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.alarmEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(alarmEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(alarmEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -897,7 +911,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.timerEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(timerEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(timerEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -924,7 +939,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.batteryEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(batteryEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(batteryEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -951,7 +967,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.musicEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(musicEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(musicEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1010,7 +1027,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     smsPermissionState.requestPermissions()
                                 }
                                 updateSystemToolsSetting(systemToolsSetting.copy(smsEnabled = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1042,7 +1060,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.automationGlowEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(automationGlowEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(automationGlowEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1067,7 +1086,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.screenCaptureEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(screenCaptureEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(screenCaptureEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1085,7 +1105,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.torchEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(torchEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(torchEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1103,7 +1124,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.toastEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(toastEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(toastEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1121,7 +1143,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.vibrateEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(vibrateEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(vibrateEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1139,7 +1162,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.brightnessEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(brightnessEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(brightnessEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1177,7 +1201,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.volumeEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(volumeEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(volumeEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1217,7 +1242,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onCheckedChange = { enabled ->
                                 if (enabled && !locationPermissionState.allPermissionsGranted) locationPermissionState.requestPermissions()
                                 updateSystemToolsSetting(systemToolsSetting.copy(wifiInfoEnabled = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1247,7 +1273,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onCheckedChange = { enabled ->
                                 if (enabled && !phoneStatePermissionState.allPermissionsGranted) phoneStatePermissionState.requestPermissions()
                                 updateSystemToolsSetting(systemToolsSetting.copy(telephonyInfoEnabled = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1274,7 +1301,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.shareEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(shareEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(shareEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1292,7 +1320,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.setWallpaperEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(setWallpaperEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(setWallpaperEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1310,7 +1339,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.wakeScreenEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(wakeScreenEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(wakeScreenEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1328,7 +1358,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.scanMediaEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(scanMediaEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(scanMediaEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1349,7 +1380,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onCheckedChange = { enabled ->
                                 if (enabled && !notificationPermissionState.allPermissionsGranted) notificationPermissionState.requestPermissions()
                                 updateSystemToolsSetting(systemToolsSetting.copy(postNotificationEnabled = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1376,7 +1408,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.storageInfoEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(storageInfoEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(storageInfoEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1394,7 +1427,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.appSwitchEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(appSwitchEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(appSwitchEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1412,7 +1446,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.appLockEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(appLockEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(appLockEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1443,7 +1478,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.fingerprintEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(fingerprintEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(fingerprintEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1467,7 +1503,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.lockChatEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(lockChatEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(lockChatEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1504,7 +1541,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.taskEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(taskEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(taskEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1581,7 +1619,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     trailingContent = {
                         Switch(
                             checked = systemToolsSetting.wakeEnabled,
-                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(wakeEnabled = enabled)) }
+                            onCheckedChange = { enabled -> updateSystemToolsSetting(systemToolsSetting.copy(wakeEnabled = enabled)) },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
@@ -1633,7 +1672,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             checked = settings.voiceCallSetting.useAssistantBackground,
                             onCheckedChange = { on ->
                                 vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(useAssistantBackground = on)))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )

@@ -37,6 +37,7 @@ import kotlinx.coroutines.Job
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.ui.RabbitLoadingIndicator
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun CompressContextDialog(
@@ -146,6 +147,7 @@ fun CompressContextDialog(
                         },
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 4,
+                        colors = RiteCtl.outlined(),
                     )
 
                     Row(

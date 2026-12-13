@@ -56,6 +56,7 @@ import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
@@ -221,7 +222,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                         updateDisplaySetting(displaySetting.copy(bubbleCornerRadius = it))
                                     },
                                     valueRange = 0f..32f,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    colors = RiteCtl.slider(),
                                 )
                                 Text(text = "${displaySetting.bubbleCornerRadius.toInt()}")
                             }
@@ -239,7 +241,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                             bubbleCornerStyle = if (it) BubbleCornerStyle.ASYMMETRIC else BubbleCornerStyle.SYMMETRIC
                                         )
                                     )
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -273,7 +276,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                     value = displaySetting.avatarSize,
                                     onValueChange = { updateDisplaySetting(displaySetting.copy(avatarSize = it)) },
                                     valueRange = 24f..64f,
-                                    modifier = Modifier.weight(1f)
+                                    modifier = Modifier.weight(1f),
+                                    colors = RiteCtl.slider(),
                                 )
                                 Text("${displaySetting.avatarSize.toInt()} dp")
                             }
@@ -350,7 +354,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                             value = displaySetting.userAvatarFrameOffsetX,
                                             onValueChange = { updateDisplaySetting(displaySetting.copy(userAvatarFrameOffsetX = it)) },
                                             valueRange = -100f..100f,
-                                            modifier = Modifier.weight(1f)
+                                            modifier = Modifier.weight(1f),
+                                            colors = RiteCtl.slider(),
                                         )
                                         Text("${displaySetting.userAvatarFrameOffsetX.toInt()}")
                                     }
@@ -365,7 +370,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                             value = displaySetting.userAvatarFrameOffsetY,
                                             onValueChange = { updateDisplaySetting(displaySetting.copy(userAvatarFrameOffsetY = it)) },
                                             valueRange = -100f..100f,
-                                            modifier = Modifier.weight(1f)
+                                            modifier = Modifier.weight(1f),
+                                            colors = RiteCtl.slider(),
                                         )
                                         Text("${displaySetting.userAvatarFrameOffsetY.toInt()}")
                                     }
@@ -380,7 +386,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                             value = displaySetting.userAvatarFrameScale,
                                             onValueChange = { updateDisplaySetting(displaySetting.copy(userAvatarFrameScale = it)) },
                                             valueRange = 0.5f..2f,
-                                            modifier = Modifier.weight(1f)
+                                            modifier = Modifier.weight(1f),
+                                            colors = RiteCtl.slider(),
                                         )
                                         Text("${(displaySetting.userAvatarFrameScale * 100).toInt()}%")
                                     }
@@ -460,7 +467,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                             value = displaySetting.aiAvatarFrameOffsetX,
                                             onValueChange = { updateDisplaySetting(displaySetting.copy(aiAvatarFrameOffsetX = it)) },
                                             valueRange = -100f..100f,
-                                            modifier = Modifier.weight(1f)
+                                            modifier = Modifier.weight(1f),
+                                            colors = RiteCtl.slider(),
                                         )
                                         Text("${displaySetting.aiAvatarFrameOffsetX.toInt()}")
                                     }
@@ -475,7 +483,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                             value = displaySetting.aiAvatarFrameOffsetY,
                                             onValueChange = { updateDisplaySetting(displaySetting.copy(aiAvatarFrameOffsetY = it)) },
                                             valueRange = -100f..100f,
-                                            modifier = Modifier.weight(1f)
+                                            modifier = Modifier.weight(1f),
+                                            colors = RiteCtl.slider(),
                                         )
                                         Text("${displaySetting.aiAvatarFrameOffsetY.toInt()}")
                                     }
@@ -490,7 +499,8 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                             value = displaySetting.aiAvatarFrameScale,
                                             onValueChange = { updateDisplaySetting(displaySetting.copy(aiAvatarFrameScale = it)) },
                                             valueRange = 0.5f..2f,
-                                            modifier = Modifier.weight(1f)
+                                            modifier = Modifier.weight(1f),
+                                            colors = RiteCtl.slider(),
                                         )
                                         Text("${(displaySetting.aiAvatarFrameScale * 100).toInt()}%")
                                     }

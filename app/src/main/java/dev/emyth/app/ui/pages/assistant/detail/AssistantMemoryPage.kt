@@ -73,6 +73,7 @@ import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun AssistantMemoryPage(id: String) {
@@ -221,7 +222,8 @@ private fun AssistantMemoryContent(
                                     enableMemory = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -242,7 +244,8 @@ private fun AssistantMemoryContent(
                                 )
                             )
                         },
-                        enabled = assistant.enableMemory
+                        enabled = assistant.enableMemory,
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -262,7 +265,8 @@ private fun AssistantMemoryContent(
                                     enableRecentChatsReference = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )
@@ -282,7 +286,8 @@ private fun AssistantMemoryContent(
                                     enableTimeReminder = it
                                 )
                             )
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             )

@@ -121,6 +121,7 @@ import org.koin.compose.koinInject
 import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 private const val CHAT_BACKGROUND_MAX_DIM = 1440
 
@@ -821,6 +822,7 @@ private fun TopBar(
                     onValueChange = onUpdate,
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {

@@ -118,6 +118,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ChatExportSheet(
@@ -204,7 +205,8 @@ fun ChatExportSheet(
                                     checked = imageExportOptions.expandReasoning,
                                     onCheckedChange = {
                                         imageExportOptions = imageExportOptions.copy(expandReasoning = it)
-                                    }
+                                    },
+                                    colors = RiteCtl.switch(),
                                 )
                             }
                         )

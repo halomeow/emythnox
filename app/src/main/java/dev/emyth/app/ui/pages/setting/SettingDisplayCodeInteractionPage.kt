@@ -37,6 +37,7 @@ import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
@@ -81,7 +82,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.codeBlockAutoWrap,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(codeBlockAutoWrap = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -93,7 +95,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.codeBlockAutoCollapse,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(codeBlockAutoCollapse = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -105,7 +108,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showLineNumbers,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showLineNumbers = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -126,7 +130,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.sendOnEnter,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(sendOnEnter = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -138,7 +143,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.showMessageJumper,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(showMessageJumper = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -151,7 +157,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                     checked = displaySetting.messageJumperOnLeft,
                                     onCheckedChange = {
                                         updateDisplaySetting(displaySetting.copy(messageJumperOnLeft = it))
-                                    }
+                                    },
+                                    colors = RiteCtl.switch(),
                                 )
                             },
                         )
@@ -164,7 +171,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.enableAutoScroll,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(enableAutoScroll = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -178,7 +186,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.useAppIconStyleLoadingIndicator,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(useAppIconStyleLoadingIndicator = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -190,7 +199,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.enableBlurEffect,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(enableBlurEffect = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -202,7 +212,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.enableMessageGenerationHapticEffect,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(enableMessageGenerationHapticEffect = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -214,7 +225,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.skipCropImage,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(skipCropImage = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -226,7 +238,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.pasteLongTextAsFile,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(pasteLongTextAsFile = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -246,7 +259,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                         },
                                         valueRange = 100f..10000f,
                                         steps = 98,
-                                        modifier = Modifier.weight(1f)
+                                        modifier = Modifier.weight(1f),
+                                        colors = RiteCtl.slider(),
                                     )
                                     Text(text = "${displaySetting.pasteLongTextThreshold}")
                                 }
@@ -261,7 +275,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                 checked = displaySetting.enableVolumeKeyScroll,
                                 onCheckedChange = {
                                     updateDisplaySetting(displaySetting.copy(enableVolumeKeyScroll = it))
-                                }
+                                },
+                                colors = RiteCtl.switch(),
                             )
                         },
                     )
@@ -281,7 +296,8 @@ fun SettingDisplayCodeInteractionPage(vm: SettingVM = koinViewModel()) {
                                         },
                                         valueRange = 0.25f..1.0f,
                                         steps = 2,
-                                        modifier = Modifier.weight(1f)
+                                        modifier = Modifier.weight(1f),
+                                        colors = RiteCtl.slider(),
                                     )
                                     Text(text = "${(displaySetting.volumeKeyScrollRatio * 100).toInt()}%")
                                 }

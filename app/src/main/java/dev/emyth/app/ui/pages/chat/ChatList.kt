@@ -131,6 +131,7 @@ import dev.emyth.app.ui.hooks.ImeLazyListAutoScroller
 import dev.emyth.app.utils.plus
 import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.theme.RiteCtl
 
 private const val TAG = "ChatList"
 private const val LoadingIndicatorKey = "LoadingIndicator"
@@ -812,6 +813,7 @@ private fun ChatListPreview(
             singleLine = true,
             shape = CircleShape,
             maxLines = 1,
+            colors = RiteCtl.outlined(),
         )
 
         // 消息预览

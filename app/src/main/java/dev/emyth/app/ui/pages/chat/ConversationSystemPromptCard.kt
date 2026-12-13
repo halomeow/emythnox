@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Setting07
 import dev.emyth.app.R
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ConversationSystemPromptButton(
@@ -79,6 +80,7 @@ fun ConversationSystemPromptButton(
                     label = { Text(stringResource(R.string.chat_page_conversation_system_prompt_hint)) },
                     minLines = 3,
                     maxLines = 8,
+                    colors = RiteCtl.outlined(),
                 )
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),

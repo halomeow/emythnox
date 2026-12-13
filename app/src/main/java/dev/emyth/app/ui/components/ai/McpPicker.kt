@@ -62,6 +62,8 @@ import org.koin.compose.koinInject
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun McpPickerButton(
@@ -298,7 +300,7 @@ fun McpPicker(
     ) {
         items(servers.fastFilter { it.commonOptions.enable }) { server ->
             val status by mcpManager.getStatus(server).collectAsStateWithLifecycle(McpStatus.Idle)
-            Card {
+            RiteCard {
                 Row(
                     modifier = Modifier
                         .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -378,7 +380,8 @@ fun McpPicker(
                                     )
                                 )
                             }
-                        }
+                        },
+                        colors = RiteCtl.switch(),
                     )
                 }
             }

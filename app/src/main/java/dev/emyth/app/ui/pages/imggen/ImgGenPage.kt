@@ -126,6 +126,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun ImageGenPage(
@@ -405,6 +406,7 @@ private fun InputBar(
             maxLines = 5,
             shape = MaterialTheme.shapes.large,
             textStyle = MaterialTheme.typography.bodySmall,
+            colors = RiteCtl.outlined(),
         )
 
         if (showSlotSheet) {
@@ -536,6 +538,7 @@ private fun ReferenceSlotSheet(
                     placeholder = { Text("槽位名，如：我的三视图") },
                     singleLine = true,
                     modifier = Modifier.weight(1f),
+                    colors = RiteCtl.outlined(),
                 )
                 Surface(
                     onClick = {

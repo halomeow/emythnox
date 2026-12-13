@@ -149,6 +149,8 @@ import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.RiteCard
 
 private object ToolNames {
     const val MEMORY = "memory_tool"
@@ -932,7 +934,7 @@ private fun ScrapeWebPreview(content: JsonElement) {
                     color = Rite.Silver.copy(alpha = 0.8f),
                     modifier = Modifier.fillMaxWidth()
                 )
-                Card {
+                RiteCard {
                     MarkdownBlock(
                         content = urlObject["content"]?.jsonPrimitive?.content ?: "",
                         modifier = Modifier
@@ -1220,6 +1222,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                         singleLine = false,
                                         minLines = 1,
                                         maxLines = 3,
+                                        colors = RiteCtl.outlined(),
                                     )
                                 }
                             }
@@ -1417,7 +1420,8 @@ private fun ToolDenyReasonDialog(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = false,
                 minLines = 2,
-                maxLines = 4
+                maxLines = 4,
+                colors = RiteCtl.outlined(),
             )
         },
         confirmButton = {

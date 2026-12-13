@@ -118,6 +118,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingMcpPage(vm: SettingVM = koinViewModel()) {
@@ -529,7 +530,8 @@ private fun McpCommonOptionsConfigure(
                                 )
                             }
                         )
-                    }
+                    },
+                    colors = RiteCtl.switch(),
                 )
             }
         }
@@ -562,7 +564,8 @@ private fun McpCommonOptionsConfigure(
                 },
                 label = { Text(stringResource(R.string.setting_mcp_page_name)) },
                 modifier = Modifier.fillMaxWidth(),
-                placeholder = { Text(stringResource(R.string.setting_mcp_page_name_placeholder)) }
+                placeholder = { Text(stringResource(R.string.setting_mcp_page_name_placeholder)) },
+                colors = RiteCtl.outlined(),
             )
         }
 
@@ -672,7 +675,8 @@ colors = SegmentedButtonDefaults.colors(
                             is McpServerConfig.StreamableHTTPServer -> stringResource(R.string.setting_mcp_page_streamable_http_url_placeholder)
                         }
                     )
-                }
+                },
+                colors = RiteCtl.outlined(),
             )
         }
 
@@ -721,7 +725,8 @@ colors = SegmentedButtonDefaults.colors(
                                 },
                                 label = { Text(stringResource(R.string.setting_mcp_page_header_name)) },
                                 modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text(stringResource(R.string.setting_mcp_page_header_name_placeholder)) }
+                                placeholder = { Text(stringResource(R.string.setting_mcp_page_header_name_placeholder)) },
+                                colors = RiteCtl.outlined(),
                             )
                             Spacer(Modifier.height(8.dp))
                             OutlinedTextField(
@@ -745,7 +750,8 @@ colors = SegmentedButtonDefaults.colors(
                                 },
                                 label = { Text(stringResource(R.string.setting_mcp_page_header_value)) },
                                 modifier = Modifier.fillMaxWidth(),
-                                placeholder = { Text(stringResource(R.string.setting_mcp_page_header_value_placeholder)) }
+                                placeholder = { Text(stringResource(R.string.setting_mcp_page_header_value_placeholder)) },
+                                colors = RiteCtl.outlined(),
                             )
                         }
                         IconButton(onClick = {
@@ -899,7 +905,8 @@ private fun McpToolCard(
                     Switch(
                         checked = tool.needsApproval,
                         onCheckedChange = onNeedsApprovalChange,
-                        size = SwitchSize.Small
+                        size = SwitchSize.Small,
+                        colors = RiteCtl.switch(),
                     )
                 }
                 // 启用开关
@@ -914,7 +921,8 @@ private fun McpToolCard(
                     Switch(
                         checked = tool.enable,
                         onCheckedChange = onEnableChange,
-                        size = SwitchSize.Small
+                        size = SwitchSize.Small,
+                        colors = RiteCtl.switch(),
                     )
                 }
                 // 展开/收起按钮
@@ -1025,7 +1033,8 @@ private fun McpImportModal(
                     .weight(1f),
                 placeholder = { Text("{ \"mcpServers\": { ... } }") },
                 isError = errorMessage != null,
-                supportingText = errorMessage?.let { msg -> { Text(msg, color = MaterialTheme.colorScheme.error) } }
+                supportingText = errorMessage?.let { msg -> { Text(msg, color = MaterialTheme.colorScheme.error) } },
+                colors = RiteCtl.outlined(),
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),

@@ -27,6 +27,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun FormItem(
@@ -83,7 +84,8 @@ private fun FormItemPreview() {
         content = {
             OutlinedTextField(
                 value = "",
-                onValueChange = {}
+                onValueChange = {},
+                colors = RiteCtl.outlined(),
             )
         },
         description = {
@@ -92,7 +94,8 @@ private fun FormItemPreview() {
         tail = {
             Switch(
                 checked = true,
-                onCheckedChange = {}
+                onCheckedChange = {},
+                colors = RiteCtl.switch(),
             )
         },
         modifier = Modifier.padding(4.dp),

@@ -43,6 +43,7 @@ import dev.emyth.app.ui.components.richtext.HighlightCodeVisualTransformation
 import dev.emyth.app.ui.theme.JetbrainsMono
 import dev.emyth.app.ui.theme.LocalDarkMode
 import dev.emyth.app.ui.theme.themeCodePalette
+import dev.emyth.app.ui.theme.RiteCtl
 
 private val jsonLenient = Json {
     ignoreUnknownKeys = true
@@ -79,7 +80,8 @@ fun CustomHeaders(headers: List<CustomHeader>, onUpdate: (List<CustomHeader>) ->
                                     onUpdate(updatedHeaders)
                                 },
                                 label = { Text(stringResource(R.string.assistant_page_header_name)) },
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = RiteCtl.outlined(),
                             )
                             OutlinedTextField(
                                 value = headerValue,
@@ -91,7 +93,8 @@ fun CustomHeaders(headers: List<CustomHeader>, onUpdate: (List<CustomHeader>) ->
                                     onUpdate(updatedHeaders)
                                 },
                                 label = { Text(stringResource(R.string.assistant_page_header_value)) },
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = RiteCtl.outlined(),
                             )
                         }
                     },
@@ -160,7 +163,8 @@ fun CustomBodies(customBodies: List<CustomBody>, onUpdate: (List<CustomBody>) ->
                                     onUpdate(updatedBodies)
                                 },
                                 label = { Text(stringResource(R.string.assistant_page_body_key)) },
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = RiteCtl.outlined(),
                             )
                             OutlinedTextField(
                                 value = bodyValueString,
@@ -198,6 +202,7 @@ fun CustomBodies(customBodies: List<CustomBody>, onUpdate: (List<CustomBody>) ->
                                     themePalette = themeCodePalette(LocalDarkMode.current),
                                 ),
                                 textStyle = LocalTextStyle.current.merge(fontFamily = JetbrainsMono),
+                                colors = RiteCtl.outlined(),
                             )
                         }
                     },

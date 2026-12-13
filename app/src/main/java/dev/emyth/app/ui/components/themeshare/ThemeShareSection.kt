@@ -30,6 +30,7 @@ import dev.emyth.app.data.themeshare.ThemeShareRepository
 import kotlinx.coroutines.launch
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 /** 主题分享：导出分享码 + 导入分享码。 */
 @Composable
@@ -100,6 +101,7 @@ fun ThemeShareSection(modifier: Modifier = Modifier) {
                     onValueChange = { importCode = it },
                     label = { Text("粘贴分享码") },
                     modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
                 )
             },
             confirmButton = {

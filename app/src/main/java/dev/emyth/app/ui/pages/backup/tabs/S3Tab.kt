@@ -77,6 +77,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun S3Tab(
@@ -139,7 +140,8 @@ fun S3Tab(
                             value = s3Config.endpoint,
                             onValueChange = { updateS3Config(s3Config.copy(endpoint = it.trim())) },
                             placeholder = { Text("https://s3.amazonaws.com") },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -150,7 +152,8 @@ fun S3Tab(
                             modifier = Modifier.fillMaxWidth(),
                             value = s3Config.accessKeyId,
                             onValueChange = { updateS3Config(s3Config.copy(accessKeyId = it.trim())) },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -173,7 +176,8 @@ fun S3Tab(
                                     Icon(imageVector = image, contentDescription = null)
                                 }
                             },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -185,7 +189,8 @@ fun S3Tab(
                             value = s3Config.bucket,
                             onValueChange = { updateS3Config(s3Config.copy(bucket = it.trim())) },
                             placeholder = { Text("my-bucket") },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -197,7 +202,8 @@ fun S3Tab(
                             value = s3Config.region,
                             onValueChange = { updateS3Config(s3Config.copy(region = it.trim())) },
                             placeholder = { Text("auto") },
-                            singleLine = true
+                            singleLine = true,
+                            colors = RiteCtl.outlined(),
                         )
                     },
                 )
@@ -217,7 +223,8 @@ fun S3Tab(
                             checked = s3Config.pathStyle,
                             onCheckedChange = { enabled ->
                                 updateS3Config(s3Config.copy(pathStyle = enabled))
-                            }
+                            },
+                            colors = RiteCtl.switch(),
                         )
                     }
                 )
