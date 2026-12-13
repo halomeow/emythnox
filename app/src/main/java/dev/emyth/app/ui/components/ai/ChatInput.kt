@@ -66,6 +66,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -513,7 +515,7 @@ fun ChatInput(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RiteShape)
-                    .riteHairline(RiteShape)
+                    .riteHairline()
                     .then(
                         if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
                             state = hazeState,
@@ -750,7 +752,7 @@ fun ChatInput(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RiteShape)
-                            .riteHairline(RiteShape)
+                            .riteHairline()
                             .then(
                                 if (settings.displaySetting.enableBlurEffect) Modifier.hazeEffect(
                                     state = hazeState,
@@ -792,17 +794,20 @@ fun ChatInput(
 private val RiteShape = RoundedCornerShape(2.dp)
 
 /** 四边一圈极细银线，上浓下淡，像一块压进石板的银箔 */
-private fun Modifier.riteHairline(shape: androidx.compose.ui.graphics.Shape): Modifier =
-    this.border(
-        width = 0.8.dp,
-        brush = Brush.verticalGradient(
-            listOf(
-                Rite.SilverLine.copy(alpha = 0.42f),
-                Rite.SilverLine.copy(alpha = 0.14f),
-            )
+private fun Modifier.riteHairline(): Modifier = drawBehind {
+    // 只落顶缘一道收笔银线，四边不闭合
+    val y = 0.6.dp.toPx()
+    drawLine(
+        brush = Brush.horizontalGradient(
+            0f to Rite.SilverLine.copy(alpha = 0.40f),
+            0.55f to Rite.SilverLine.copy(alpha = 0.10f),
+            1f to Color.Transparent,
         ),
-        shape = shape,
+        start = Offset(0f, y),
+        end = Offset(size.width, y),
+        strokeWidth = 0.8.dp.toPx(),
     )
+}
 
 /** 左端一道竖向银线：编辑中、引用条共用的记号 */
 @Composable
@@ -866,7 +871,7 @@ private fun TextInputRow(
                 color = Color.Transparent,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .riteHairline(RiteShape),
+                    .riteHairline(),
             ) {
                 Box {
                     RiteAccentBar(Modifier.align(Alignment.CenterStart))
@@ -900,7 +905,7 @@ private fun TextInputRow(
                     ?: Rite.Slate.copy(alpha = 0.8f),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .riteHairline(RiteShape),
+                    .riteHairline(),
             ) {
                 Box {
                     RiteAccentBar(Modifier.align(Alignment.CenterStart))
