@@ -1,0 +1,562 @@
+/*
+ * Emyth
+ * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
+ * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
+ */
+
+package dev.emyth.app.ui.components.rite
+
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.R
+import dev.emyth.app.ui.theme.Rite
+
+/* ---------------------------------------------------------------------------
+ * 圣仪装饰语法
+ *
+ * 这一层是全站的「陈列语法」，页面不再直接写 Card / OutlinedCard。
+ * 四种容器：
+ *   Slot     陈列位 —— 左缘竖银线 + 顶部小标签，右/下全开，不做闭合框
+ *   Paper    衬纸   —— 烧边纸铺底，不是圆角矩形
+ *   Plate    铜牌   —— 章节标题专用，四角铆钉，全页最多两处
+ *   Etched   蚀刻行 —— 列表行，左端编号/蚀刻件，右端短银线收尾
+ * ------------------------------------------------------------------------- */
+
+/** 一串银点，用来当极细的分隔，不用实线 */
+@Composable
+fun BeadRule(
+    modifier: Modifier = Modifier,
+    color: Color = Rite.SilverLine,
+    alpha: Float = 0.20f,
+) {
+    BoxWithConstraints(modifier = modifier.height(3.dp)) {
+        val n = (maxWidth.value / 7f).toInt().coerceIn(2, 90)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            repeat(n) {
+                Box(
+                    Modifier
+                        .size(1.4.dp)
+                        .background(color.copy(alpha = alpha), RoundedCornerShape(percent = 50))
+                )
+            }
+        }
+    }
+}
+
+/** 竖直银线：上端渐隐，中段亮，下端渐隐。所有页首/陈列位的前缀都用它 */
+@Composable
+fun VertRule(
+    height: Dp,
+    modifier: Modifier = Modifier,
+    color: Color = Rite.SilverLine,
+    peak: Float = 0.55f,
+) {
+    Box(
+        modifier
+            .width(1.dp)
+            .height(height)
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color.Transparent,
+                        color.copy(alpha = peak * 0.35f),
+                        color.copy(alpha = peak),
+                        color.copy(alpha = peak * 0.35f),
+                        Color.Transparent,
+                    )
+                )
+            )
+    )
+}
+
+/** 横线：左实右虚，收笔 */
+@Composable
+fun TailRule(modifier: Modifier = Modifier, color: Color = Rite.SilverLine, alpha: Float = 0.28f) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .height(1.dp)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(color.copy(alpha = alpha), color.copy(alpha = alpha * 0.25f), Color.Transparent)
+                )
+            )
+    )
+}
+
+/**
+ * 断线框：三段不闭合的银线，代替闭合描边矩形。
+ * 上边缺右、下边缺左、右边只留中段——像被裁过的版面。
+ */
+@Composable
+fun BrokenBorder(
+    modifier: Modifier = Modifier,
+    color: Color = Rite.SilverLine,
+    alpha: Float = 0.24f,
+    inset: Dp = 6.dp,
+) {
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val w = maxWidth
+        val h = maxHeight
+        val a = color.copy(alpha = alpha)
+        Box(
+            Modifier
+                .offset(inset, inset)
+                .width(w * 0.62f)
+                .height(1.dp)
+                .background(Brush.horizontalGradient(listOf(a, a.copy(alpha = 0f))))
+        )
+        Box(
+            Modifier
+                .offset(inset, h - inset)
+                .width(w * 0.38f)
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color.Transparent, a)
+                    )
+                )
+                .align(Alignment.BottomStart)
+        )
+        Box(
+            Modifier
+                .offset(x = w - inset, y = h * 0.30f)
+                .width(1.dp)
+                .height(h * 0.26f)
+                .background(Brush.verticalGradient(listOf(a, a.copy(alpha = 0f))))
+                .align(Alignment.TopEnd)
+        )
+        Box(
+            Modifier
+                .offset(x = w - inset, y = h * 0.62f)
+                .width(1.dp)
+                .height(h * 0.20f)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, a)))
+                .align(Alignment.TopEnd)
+        )
+    }
+}
+
+/**
+ * 陈列位：全站的列表条目/区块本体。
+ * 左缘一道竖银线（或一枚蚀刻件），可选右端收尾短线，四周不闭合。
+ */
+@Composable
+fun Slot(
+    modifier: Modifier = Modifier,
+    marker: (@Composable () -> Unit)? = null,
+    markerWidth: Dp = 10.dp,
+    trailing: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Row(
+        modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Box(
+            Modifier
+                .width(markerWidth)
+                .align(Alignment.Top),
+        ) {
+            if (marker != null) {
+                marker()
+            } else {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    VertRule(height = 22.dp, modifier = Modifier.padding(top = 2.dp))
+                }
+            }
+        }
+        Spacer(Modifier.width(11.dp))
+        Column(Modifier.weight(1f), content = content)
+        if (trailing != null) {
+            Spacer(Modifier.width(10.dp))
+            Box(Modifier.align(Alignment.CenterVertically)) { trailing() }
+        }
+    }
+}
+
+/** 章节标题：一行银线 + 中文大字 + 花体小注（可选） */
+@Composable
+fun SectionMark(
+    title: String,
+    latin: String? = null,
+    modifier: Modifier = Modifier,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    Row(modifier.fillMaxWidth().padding(bottom = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier
+                .width(13.dp)
+                .height(1.dp)
+                .background(Rite.SilverLine.copy(alpha = 0.45f))
+        )
+        Spacer(Modifier.width(9.dp))
+        Column {
+            Text(
+                text = title,
+                color = Rite.SilverDim,
+                fontFamily = FontFamily.Serif,
+                fontSize = 12.sp,
+                letterSpacing = 3.sp,
+            )
+            if (latin != null) {
+                Text(
+                    text = latin,
+                    color = Rite.SilverDim.copy(alpha = 0.42f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 7.5.sp,
+                    letterSpacing = 2.2.sp,
+                )
+            }
+        }
+        if (trailing != null) {
+            Spacer(Modifier.weight(1f))
+            trailing()
+        }
+    }
+}
+
+/** 页首：垂银 + 中文主标 + 英文花注，全站统一 */
+@Composable
+fun RiteHeader(
+    title: String,
+    latin: String? = null,
+    modifier: Modifier = Modifier,
+    titleSize: Int = 20,
+) {
+    Column(
+        modifier.fillMaxWidth().padding(top = 10.dp, bottom = 18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier
+                .width(1.dp)
+                .height(26.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.55f))
+                    )
+                )
+        )
+        Spacer(Modifier.height(9.dp))
+        Text(
+            text = title,
+            color = Rite.Silver,
+            fontFamily = FontFamily.Serif,
+            fontSize = titleSize.sp,
+            letterSpacing = 8.sp,
+            textAlign = TextAlign.Center,
+        )
+        if (latin != null) {
+            Spacer(Modifier.height(5.dp))
+            Text(
+                text = latin,
+                color = Rite.SilverDim.copy(alpha = 0.45f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 8.sp,
+                letterSpacing = 3.sp,
+            )
+        }
+    }
+}
+
+/** 衬纸：烧边纸铺底（真的图，不是圆角矩形） */
+@Composable
+fun PaperSheet(
+    modifier: Modifier = Modifier,
+    alpha: Float = 0.09f,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Box(modifier) {
+        Image(
+            painter = painterResource(R.drawable.rite_paper_torn),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            modifier = Modifier
+                .matchParentSize()
+                .alpha(alpha),
+        )
+        Column(Modifier.padding(15.dp), content = content)
+    }
+}
+
+/** 铜牌（银牌）：章节整块石面，四角铆钉 */
+@Composable
+fun Plate(
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .border(0.8.dp, Rite.Outline, RoundedCornerShape(1.dp))
+            .background(Rite.Panel)
+    ) {
+        BrokenBorder(color = Rite.SilverLine, alpha = 0.20f, inset = 5.dp)
+        // 四角铆钉
+        listOf(
+            Alignment.TopStart, Alignment.TopEnd, Alignment.BottomStart, Alignment.BottomEnd
+        ).forEach { a ->
+            Box(
+                Modifier
+                    .align(a)
+                    .padding(4.dp)
+                    .size(2.4.dp)
+                    .background(Rite.SilverLine.copy(alpha = 0.42f), RoundedCornerShape(percent = 50))
+            )
+        }
+        Column(Modifier.padding(15.dp), content = content)
+    }
+}
+
+/** 蚀刻行：列表行。号码用衬线，右端一条收尾短线 */
+@Composable
+fun EtchedRow(
+    modifier: Modifier = Modifier,
+    index: String? = null,
+    icon: Int? = null,
+    title: String,
+    subtitle: String? = null,
+    latin: String? = null,
+    onClick: (() -> Unit)? = null,
+    danger: Boolean = false,
+    trailing: (@Composable () -> Unit)? = null,
+) {
+    Row(
+        modifier
+            .fillMaxWidth()
+            .then(
+                if (onClick != null) Modifier.clip(RoundedCornerShape(1.dp))
+                    .background(Color.Transparent) else Modifier
+            )
+            .then(
+                if (onClick != null) Modifier.clickableNoRipple(onClick) else Modifier
+            )
+            .padding(start = 12.dp, end = 10.dp, top = 11.dp, bottom = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.width(18.dp), contentAlignment = Alignment.Center) {
+            when {
+                icon != null -> Image(
+                    painter = painterResource(icon),
+                    contentDescription = null,
+                    modifier = Modifier.size(17.dp).alpha(if (danger) 0.9f else 0.72f),
+                    contentScale = ContentScale.Fit,
+                )
+
+                index != null -> Text(
+                    text = index,
+                    color = Rite.SilverDim.copy(alpha = 0.55f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.sp,
+                    letterSpacing = 1.sp,
+                )
+            }
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                color = if (danger) Rite.Error else Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 0.5.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    color = Rite.SilverDim.copy(alpha = 0.62f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 11.5.sp,
+                    lineHeight = 17.sp,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (latin != null) {
+                Text(
+                    text = latin,
+                    color = Rite.SilverDim.copy(alpha = 0.30f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 8.sp,
+                    letterSpacing = 1.6.sp,
+                )
+            }
+        }
+        if (trailing != null) {
+            Spacer(Modifier.width(8.dp))
+            trailing()
+        } else {
+            Spacer(Modifier.width(8.dp))
+            Box(
+                Modifier
+                    .width(11.dp)
+                    .height(1.dp)
+                    .background(Rite.SilverLine.copy(alpha = 0.28f))
+            )
+        }
+    }
+}
+
+/** 序号铭文：Ⅰ Ⅱ Ⅲ 这类罗马数字，用于设置分区 */
+fun Roman(n: Int): String = when (n) {
+    1 -> "Ⅰ"; 2 -> "Ⅱ"; 3 -> "Ⅲ"; 4 -> "Ⅳ"; 5 -> "Ⅴ"
+    6 -> "Ⅵ"; 7 -> "Ⅶ"; 8 -> "Ⅷ"; 9 -> "Ⅸ"; 10 -> "Ⅹ"
+    else -> n.toString()
+}
+
+/** 呼吸的蚀刻件：极慢明暗，不位移，不喧宾 */
+@Composable
+fun BreathingOrnament(
+    drawable: Int,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    base: Float = 0.12f,
+    swing: Float = 0.10f,
+    period: Int = 5200,
+    rotate: Float = 0f,
+) {
+    val t = rememberInfiniteTransition(label = "orn")
+    val a by t.animateFloat(
+        initialValue = base,
+        targetValue = base + swing,
+        animationSpec = infiniteRepeatable(tween(period, easing = LinearEasing), RepeatMode.Reverse),
+        label = "orn-alpha",
+    )
+    Image(
+        painter = painterResource(drawable),
+        contentDescription = null,
+        contentScale = ContentScale.Fit,
+        modifier = modifier.size(size).alpha(a).rotate(rotate),
+    )
+}
+
+/** 无涟漪点击：圣仪不用 Material 的水波纹 */
+fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = composed {
+    val source = remember { MutableInteractionSource() }
+    this.clickable(interactionSource = source, indication = null, onClick = onClick)
+}
+
+/** 银线小键：取消/次要按钮 */
+@Composable
+fun GhostKey(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier
+            .clip(RoundedCornerShape(1.dp))
+            .border(0.8.dp, Rite.Outline, RoundedCornerShape(1.dp))
+            .clickableNoRipple(onClick)
+            .padding(horizontal = 14.dp, vertical = 9.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            color = Rite.SilverDim,
+            fontFamily = FontFamily.Serif,
+            fontSize = 12.sp,
+            letterSpacing = 2.sp,
+        )
+    }
+}
+
+/** 实心银键：确认 */
+@Composable
+fun SolidKey(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    danger: Boolean = false,
+) {
+    val accent = if (danger) Rite.Error else Rite.Silver
+    Box(
+        modifier
+            .clip(RoundedCornerShape(1.dp))
+            .background(accent)
+            .clickableNoRipple(onClick)
+            .padding(horizontal = 16.dp, vertical = 9.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = text,
+            color = Rite.Void,
+            fontFamily = FontFamily.Serif,
+            fontSize = 12.sp,
+            letterSpacing = 2.sp,
+            fontWeight = FontWeight.Medium,
+        )
+    }
+}
+
+/** 页底：一行花体小字 + 藏品编号，给页面收尾 */
+@Composable
+fun Colophon(latin: String, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().padding(top = 30.dp, bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        BeadRule(Modifier.widthIn(max = 120.dp), alpha = 0.18f)
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = latin,
+            color = Rite.SilverDim.copy(alpha = 0.26f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 8.5.sp,
+            letterSpacing = 2.6.sp,
+        )
+    }
+}

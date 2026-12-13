@@ -24,43 +24,49 @@ import androidx.compose.ui.unit.sp
  */
 object Rite {
     /** 最深底：全屏背景 */
-    val Void = Color(0xFF06070A)
+    val Void = Color(0xFF050506)
 
     /** 主底：页面底 */
-    val Ink = Color(0xFF0A0B0E)
+    val Ink = Color(0xFF0A0A0B)
 
     /** 抬一档的表面：列表、输入容器 */
-    val Slate = Color(0xFF101319)
+    val Slate = Color(0xFF101011)
 
     /** 再抬一档：卡片、面板 */
-    val Panel = Color(0xFF15181F)
+    val Panel = Color(0xFF151517)
 
     /** 浮起：弹窗、对话框 */
-    val Float = Color(0xFF1A1E26)
+    val Float = Color(0xFF1A1A1D)
 
     /** 银白：主文字、强调图标 */
-    val Silver = Color(0xFFE8ECF4)
+    val Silver = Color(0xFFF2F2F4)
 
     /** 暗银：次要文字 */
-    val SilverDim = Color(0xFF9AA3B4)
+    val SilverDim = Color(0xFF9C9DA2)
 
     /** 银线：分割线、描边 */
-    val SilverLine = Color(0xFFCBD3E2)
+    val SilverLine = Color(0xFFD4D5DA)
 
-    /** 银蓝：主色、状态、微光 */
-    val SilverBlue = Color(0xFF8FA6C4)
+    /** 锡：主色、状态、微光（中性银，不含蓝） */
+    val SilverBlue = Color(0xFFABB0B8)
 
-    /** 极暗的银蓝，用于径向光晕 */
-    val SilverBlueDeep = Color(0xFF26303F)
+    /** 极暗的灰，用于径向光晕 */
+    val SilverBlueDeep = Color(0xFF242528)
 
     /** 描边灰：极细边界 */
-    val Outline = Color(0xFF2A303C)
+    val Outline = Color(0xFF2B2B2F)
 
     /** 错误色：压掉饱和度，避免整屏偏红 */
-    val Error = Color(0xFFB4595F)
+    val Error = Color(0xFFB4645F)
 
     /** 错误底色：暗红石板，替代 Material 的亮红 errorContainer */
-    val ErrorWash = Color(0xFF2A1417)
+    val ErrorWash = Color(0xFF2A1416)
+
+    /** 纸：羊皮/衬纸底色，比 Panel 暖一档极淡 */
+    val Parchment = Color(0xFF17171A)
+
+    /** 蚀刻线的暗档：画在深底上的细刻痕 */
+    val Etch = Color(0xFF3A3A3F)
 }
 
 /**
