@@ -275,6 +275,7 @@ private fun ColumnScope.ProviderConfigureOpenAI(
             onCheckedChange = {
                 onEdit(provider.copy(enabled = it))
             }
+            colors = RiteCtl.checkbox(),
         )
     }
 
@@ -348,6 +349,7 @@ private fun ColumnScope.ProviderConfigureOpenAI(
                     )
                 }
             }
+            colors = RiteCtl.checkbox(),
         )
     }
 }
@@ -368,6 +370,7 @@ private fun ColumnScope.ProviderConfigureClaude(
             onCheckedChange = {
                 onEdit(provider.copy(enabled = it))
             }
+            colors = RiteCtl.checkbox(),
         )
     }
 
@@ -422,6 +425,7 @@ private fun ColumnScope.ProviderConfigureClaude(
             onCheckedChange = {
                 onEdit(provider.copy(promptCaching = it))
             }
+            colors = RiteCtl.checkbox(),
         )
     }
 
@@ -512,6 +516,7 @@ private fun ColumnScope.ProviderConfigureGoogle(
             onCheckedChange = {
                 onEdit(provider.copy(enabled = it))
             }
+            colors = RiteCtl.checkbox(),
         )
     }
 
@@ -536,6 +541,7 @@ private fun ColumnScope.ProviderConfigureGoogle(
             onCheckedChange = {
                 onEdit(provider.copy(vertexAI = it))
             }
+            colors = RiteCtl.checkbox(),
         )
     }
 
@@ -587,6 +593,7 @@ private fun ColumnScope.ProviderConfigureGoogle(
                 onCheckedChange = {
                     onEdit(provider.copy(useServiceAccount = it))
                 }
+                colors = RiteCtl.checkbox(),
             )
         }
 

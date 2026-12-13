@@ -69,7 +69,6 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import kotlin.uuid.Uuid
 import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
@@ -77,6 +76,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.EmptyMark
 
 @Composable
 fun AssistantMemoryPage(id: String) {
@@ -105,7 +105,7 @@ fun AssistantMemoryPage(id: String) {
                 navigationIcon = {
                     BackButton()
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         modifier = Modifier,
@@ -173,7 +173,8 @@ private fun AssistantMemoryContent(
                         Text(stringResource(R.string.assistant_page_manage_memory_title))
                     },
                     minLines = 2,
-                    maxLines = 8
+                    maxLines = 8,
+                    colors = RiteCtl.field(),
                 )
             },
             confirmButton = {
@@ -435,10 +436,10 @@ private fun ExternalMemoryPickerDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 if (externalMemories.isEmpty()) {
-                    Text(
-                        text = "暂无可用的外置记忆库，请先在扩展管理中创建。",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    EmptyMark(
+                        latin = "NIHIL",
+                        text = "暂无可用的外置记忆库",
+                        hint = "请先在扩展管理中创建",
                     )
                 } else {
                     externalMemories.forEach { memory ->
@@ -455,6 +456,7 @@ private fun ExternalMemoryPickerDialog(
                                         currentSelection - memory.id
                                     }
                                 }
+                                colors = RiteCtl.checkbox(),
                             )
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(

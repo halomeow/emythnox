@@ -53,7 +53,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.adaptive.currentWindowDpSize
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
@@ -125,6 +124,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.CustomColors
 
 private const val CHAT_BACKGROUND_MAX_DIM = 1440
 
@@ -732,7 +732,7 @@ private fun TopBar(
 
     Box {
     TopAppBar(
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+        colors = CustomColors.topBarColors,
         navigationIcon = {
             if (!bigScreen) {
                 IconButton(

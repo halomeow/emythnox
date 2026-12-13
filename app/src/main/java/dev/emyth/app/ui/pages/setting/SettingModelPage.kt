@@ -73,7 +73,6 @@ import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
 import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
@@ -104,7 +103,7 @@ fun SettingModelPage(vm: SettingVM = koinViewModel()) {
                 navigationIcon = {
                     BackButton()
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         modifier = Modifier,

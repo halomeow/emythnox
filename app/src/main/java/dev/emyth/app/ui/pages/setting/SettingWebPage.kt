@@ -182,7 +182,7 @@ fun SettingWebPage() {
                     )
                 },
                 navigationIcon = { BackButton() },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         floatingActionButton = {

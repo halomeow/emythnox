@@ -220,7 +220,7 @@ fun ChatDrawerContent(
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp),
         drawerContainerColor = Color(0xFF08090C),
-        drawerShape = RoundedCornerShape(topEnd = 2.dp, bottomEnd = 2.dp),
+        drawerShape = RoundedCornerShape(topEnd = 1.dp, bottomEnd = 1.dp),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             // 幕布：两张半透明素材从中间向两侧拉开，底下压一层素黑

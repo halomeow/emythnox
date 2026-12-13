@@ -86,6 +86,7 @@ fun SettingProviderBalanceOption(
             Checkbox(
                 checked = balanceOption.enabled,
                 onCheckedChange = { onEdit(balanceOption.copy(enabled = it)) }
+                colors = RiteCtl.checkbox(),
             )
         }
         AnimatedVisibility(visible = expand) {

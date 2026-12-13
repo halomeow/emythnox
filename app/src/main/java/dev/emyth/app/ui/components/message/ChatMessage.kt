@@ -1093,9 +1093,9 @@ private fun BubbleSurface(
     }
     val shape = when (cornerStyle) {
         BubbleCornerStyle.ASYMMETRIC -> if (isUser) {
-            RoundedCornerShape(1.dp, 1.dp, 3.dp, 1.dp)
+            RoundedCornerShape(1.dp)
         } else {
-            RoundedCornerShape(3.dp, 1.dp, 1.dp, 1.dp)
+            RoundedCornerShape(1.dp)
         }
         BubbleCornerStyle.SYMMETRIC -> RoundedCornerShape(1.dp)
     }

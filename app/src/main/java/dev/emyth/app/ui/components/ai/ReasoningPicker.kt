@@ -264,7 +264,7 @@ private fun ReasoningScale(
                             modifier = Modifier
                                 .width(if (selected) 20.dp else 16.dp)
                                 .height(if (selected) 6.dp else 4.dp)
-                                .clip(RoundedCornerShape(999.dp))
+                                .clip(RoundedCornerShape(1.dp))
                                 .background(tickColor)
                         )
                         Text(

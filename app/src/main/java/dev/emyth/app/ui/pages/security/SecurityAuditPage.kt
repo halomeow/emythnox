@@ -56,6 +56,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.EmptyMark
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -126,17 +127,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Icon(
-                    imageVector = HugeIcons.Shield02,
-                    contentDescription = null,
-                    modifier = Modifier.padding(bottom = 16.dp),
-                    tint = MaterialTheme.colorScheme.outline
-                )
-                Text(
-                    text = "暂无安全审计日志",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.outline
-                )
+                EmptyMark(latin = "SILENTIUM", text = "暂无安全审计日志")
             }
         } else {
             LazyColumn(

@@ -74,6 +74,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.CustomColors
 
 private val LocalCardColor = staticCompositionLocalOf { Color.White }
 
@@ -589,7 +590,8 @@ private fun ChainOfThoughtPreview() {
                 TopAppBar(
                     title = {
                         Text("Chain of thought")
-                    }
+                    },
+                    colors = CustomColors.topBarColors,
                 )
             }
         ) { innerPadding ->

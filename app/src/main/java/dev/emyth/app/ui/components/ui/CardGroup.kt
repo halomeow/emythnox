@@ -52,7 +52,7 @@ import dev.emyth.app.ui.theme.Rite
 
 // 神圣优雅版：放弃 20dp 的大圆角卡片，收成一块几乎直角的石板，
 // 行与行之间不再靠圆角分隔，而是一条极淡的银线。
-private val CardGroupCorner = 2.dp
+private val CardGroupCorner = 1.dp
 private val CardGroupItemSpacing = 0.dp
 private val CardGroupInnerCorner = 0.dp
 

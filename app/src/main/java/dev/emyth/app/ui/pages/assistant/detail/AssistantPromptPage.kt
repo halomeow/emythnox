@@ -57,7 +57,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -134,7 +133,7 @@ fun AssistantPromptPage(id: String) {
                 navigationIcon = {
                     BackButton()
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         modifier = Modifier,
@@ -715,6 +714,7 @@ private fun AssistantRegexCard(
                                             )
                                         )
                                     }
+                                    colors = RiteCtl.checkbox(),
                                 )
                                 Text(
                                     text = scope.name.lowercase().replaceFirstChar { it.uppercase() },
@@ -744,6 +744,7 @@ private fun AssistantRegexCard(
                                 )
                             )
                         }
+                        colors = RiteCtl.checkbox(),
                     )
                     Text(
                         text = stringResource(R.string.assistant_page_regex_visual_only),

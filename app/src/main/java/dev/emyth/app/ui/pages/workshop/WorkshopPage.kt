@@ -53,7 +53,6 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -201,7 +200,7 @@ fun WorkshopPage() {
         drawerContent = {
             ModalDrawerSheet(
                 drawerContainerColor = Color(0xFF08090C),
-                drawerShape = RoundedCornerShape(topEnd = 2.dp, bottomEnd = 2.dp),
+                drawerShape = RoundedCornerShape(topEnd = 1.dp, bottomEnd = 1.dp),
             ) {
                 // 单册头：一线垂银 + 计数 + 新建
                 Row(
@@ -327,7 +326,7 @@ fun WorkshopPage() {
                         RiteSquareKey(icon = HugeIcons.Delete01, onClick = { vm.cleanup() })
                         Spacer(Modifier.width(6.dp))
                     },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                    colors = CustomColors.topBarColors,
                 )
             },
             bottomBar = {

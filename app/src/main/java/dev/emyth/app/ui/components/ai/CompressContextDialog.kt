@@ -152,6 +152,7 @@ fun CompressContextDialog(
                         Checkbox(
                             checked = saveToMemory,
                             onCheckedChange = { saveToMemory = it },
+                            colors = RiteCtl.checkbox(),
                         )
                         Text(
                             text = "把压缩摘要写入记忆库",

@@ -70,6 +70,7 @@ import java.util.Locale
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 
 @Composable
@@ -115,7 +116,8 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
                         type = ModelType.CHAT,
                         onlyIcon = true,
                     )
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         },
         bottomBar = {

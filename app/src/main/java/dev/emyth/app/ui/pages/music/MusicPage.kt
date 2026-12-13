@@ -60,7 +60,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -253,7 +252,7 @@ fun MusicPage() {
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         }
     ) { padding ->
@@ -973,7 +972,7 @@ private fun SideKey(onClick: () -> Unit, content: @Composable () -> Unit) {
     Box(
         modifier = Modifier
             .size(44.dp)
-            .clip(RoundedCornerShape(percent = 50))
+            .clip(RoundedCornerShape(1.dp))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -1036,7 +1035,7 @@ private fun PlaylistStrip(
             color = SilverDim,
             fontSize = 15.sp,
             modifier = Modifier
-                .clip(RoundedCornerShape(percent = 50))
+                .clip(RoundedCornerShape(1.dp))
                 .clickable { onCreate() }
                 .padding(horizontal = 8.dp, vertical = 2.dp),
         )
@@ -1272,7 +1271,7 @@ private fun BowBack(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .size(44.dp)
-            .clip(RoundedCornerShape(percent = 50))
+            .clip(RoundedCornerShape(1.dp))
             .clickable { nav.popBackStack() },
         contentAlignment = Alignment.Center,
     ) {

@@ -139,12 +139,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(
-                                RoundedCornerShape(
-                                    topStart = 20.dp,
-                                    topEnd = 20.dp,
-                                    bottomStart = 4.dp,
-                                    bottomEnd = 4.dp
-                                )
+                                RoundedCornerShape(1.dp)
                             ),
                         headlineContent = { Text(stringResource(R.string.setting_page_dynamic_color)) },
                         supportingContent = { Text(stringResource(R.string.setting_page_dynamic_color_desc)) },
@@ -281,12 +276,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(
-                                RoundedCornerShape(
-                                    topStart = 4.dp,
-                                    topEnd = 4.dp,
-                                    bottomStart = 20.dp,
-                                    bottomEnd = 20.dp
-                                )
+                                RoundedCornerShape(1.dp)
                             ),
                         headlineContent = { Text(stringResource(R.string.setting_display_page_amoled_dark_mode_title)) },
                         supportingContent = { Text(stringResource(R.string.setting_display_page_amoled_dark_mode_desc)) },

@@ -154,7 +154,7 @@ fun PromptPage(vm: PromptVM = koinViewModel()) {
                         text = stringResource(R.string.prompt_page_title),
                     )
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         bottomBar = {

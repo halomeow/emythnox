@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun DeveloperPage(vm: DeveloperVM = koinViewModel()) {
@@ -53,7 +54,8 @@ fun DeveloperPage(vm: DeveloperVM = koinViewModel()) {
                         text = "Developer Page",
                         maxLines = 1,
                     )
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         },
         bottomBar = {

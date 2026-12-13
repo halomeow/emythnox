@@ -46,11 +46,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import dev.emyth.app.R
 import dev.emyth.app.ui.theme.CustomColors
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 private enum class LegalTab(
     val titleRes: Int,
@@ -94,7 +94,7 @@ fun DisclaimerPage(
                     )
                 },
                 scrollBehavior = scrollBehavior,
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -183,6 +183,7 @@ private fun DisclaimerBottomBar(
             Checkbox(
                 checked = accepted,
                 onCheckedChange = onAcceptedChange,
+                colors = RiteCtl.checkbox(),
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(

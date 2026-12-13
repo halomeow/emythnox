@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
@@ -136,7 +137,8 @@ fun PluginDetailPage(
                             contentDescription = "返回"
                         )
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         }
     ) { padding ->

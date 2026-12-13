@@ -72,6 +72,7 @@ import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.CustomColors
 
 @Preview
 @Composable
@@ -359,7 +360,8 @@ fun EmojiPickerPage(
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = onBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         }
     ) { padding ->

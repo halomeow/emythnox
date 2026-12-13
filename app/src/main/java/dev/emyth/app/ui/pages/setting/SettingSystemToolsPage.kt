@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
@@ -31,10 +30,8 @@ import androidx.compose.material3.Switch
 import me.rerere.hugeicons.stroke.Notification02
 import dev.emyth.app.data.service.IslandService
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -111,6 +108,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.Colophon
 
 @Composable
 fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
@@ -298,13 +297,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "系统工具"
-                ) },
+                title = { Text("系统工具") },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
             )
@@ -321,7 +314,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 安全提示
             item {
-                CardGroup(
+                    CardGroup(
                     title = {
                         Text(
                             text = stringResource(R.string.system_tools_security_warning_title),
@@ -360,14 +353,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 后台保活
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "后台保活"
-                ) },
+                CardGroup(
+                title = { Text("后台保活") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -418,9 +405,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 通知权限未授予") },
                         supportingContent = { Text("开启保活需要通知权限以显示常驻通知") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { notificationPermissionState.requestPermissions() }) {
-                                Text("授权")
-                            }
+                            GhostKey(text = "授权", onClick = { notificationPermissionState.requestPermissions() })
                         }
                     )
                 }
@@ -430,14 +415,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 位置服务
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "位置服务"
-                ) },
+                CardGroup(
+                title = { Text("位置服务") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -464,7 +443,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 位置权限未授予") },
                         supportingContent = { Text("点击授权按钮授予位置权限") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { locationPermissionState.requestPermissions() }) { Text("授权") }
+                            GhostKey(text = "授权", onClick = { locationPermissionState.requestPermissions() })
                         }
                     )
                 }
@@ -478,8 +457,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 placeholder = { Text("请输入高德Web服务API Key") },
                                 modifier = Modifier.fillMaxSize(),
                                 singleLine = true,
-                                shape = MaterialTheme.shapes.small,
-                                colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent)
+                                shape = RoundedCornerShape(1.dp),
+                                colors = RiteCtl.field()
                             )
                         }
                     )
@@ -490,14 +469,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 通知服务
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "通知服务"
-                ) },
+                CardGroup(
+                title = { Text("通知服务") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -528,9 +501,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 Settings.Secure.getString(context.contentResolver, "enabled_notification_listeners")?.contains(cn.flattenToString()) == true
                             } catch (_: Exception) { false }
                             if (!enabled) {
-                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "去设置", onClick = {
                                     try { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (_: Exception) {}
-                                }) { Text("去设置") }
+                                })
                             }
                         }
                     )
@@ -541,14 +514,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // App使用统计
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "应用使用统计"
-                ) },
+                CardGroup(
+                title = { Text("应用使用统计") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -571,9 +538,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         },
                         trailingContent = {
                             if (!SystemTools.hasAppUsagePermission(context)) {
-                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "去设置", onClick = {
                                     try { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) } catch (_: Exception) {}
-                                }) { Text("去设置") }
+                                })
                             }
                         }
                     )
@@ -584,14 +551,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 探索周边
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "探索周边"
-                ) },
+                CardGroup(
+                title = { Text("探索周边") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -633,14 +594,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // Supabase 数据同步
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "Supabase 数据同步"
-                ) },
+                CardGroup(
+                title = { Text("Supabase 数据同步") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -773,8 +728,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onValueChange = { url -> updateSystemToolsSetting(systemToolsSetting.copy(supabaseUrl = url)) },
                             placeholder = { Text("https://xxxx.supabase.co") },
                             modifier = Modifier.fillMaxSize(), singleLine = true,
-                            shape = MaterialTheme.shapes.small,
-                            colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent)
+                            shape = RoundedCornerShape(1.dp),
+                            colors = RiteCtl.field()
                         )
                     }
                 )
@@ -786,8 +741,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onValueChange = { key -> updateSystemToolsSetting(systemToolsSetting.copy(supabaseApiKey = key)) },
                             placeholder = { Text("eyJhbGciOiJIUzI1NiIs...") },
                             modifier = Modifier.fillMaxSize(), singleLine = true,
-                            shape = MaterialTheme.shapes.small,
-                            colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent)
+                            shape = RoundedCornerShape(1.dp),
+                            colors = RiteCtl.field()
                         )
                     }
                 )
@@ -799,8 +754,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             onValueChange = { name -> updateSystemToolsSetting(systemToolsSetting.copy(supabaseTableName = name)) },
                             placeholder = { Text("device_data") },
                             modifier = Modifier.fillMaxSize(), singleLine = true,
-                            shape = MaterialTheme.shapes.small,
-                            colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent)
+                            shape = RoundedCornerShape(1.dp),
+                            colors = RiteCtl.field()
                         )
                     }
                 )
@@ -816,14 +771,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 相机/拍照服务
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "相机/拍照服务"
-                ) },
+                CardGroup(
+                title = { Text("相机/拍照服务") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -846,7 +795,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 相机权限未授予") },
                         supportingContent = { Text("点击授权按钮授予相机权限") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { cameraPermissionState.requestPermissions() }) { Text("授权") }
+                            GhostKey(text = "授权", onClick = { cameraPermissionState.requestPermissions() })
                         }
                     )
                 }
@@ -856,14 +805,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // Gadgetbridge 健康数据
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "Gadgetbridge 健康数据"
-                ) },
+                CardGroup(
+                title = { Text("Gadgetbridge 健康数据") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -887,8 +830,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 onValueChange = { path -> updateSystemToolsSetting(systemToolsSetting.copy(gadgetbridgeDbPath = path)) },
                                 placeholder = { Text("/sdcard/Download/手环/Gadgetbridge.db（留空使用默认路径）") },
                                 modifier = Modifier.fillMaxSize(), singleLine = true,
-                                shape = MaterialTheme.shapes.small,
-                                colors = TextFieldDefaults.colors(focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent)
+                                shape = RoundedCornerShape(1.dp),
+                                colors = RiteCtl.field()
                             )
                         }
                     )
@@ -902,7 +845,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             headlineContent = { Text("⚠ 存储权限未授予") },
                             supportingContent = { Text("需要存储权限才能读取 Gadgetbridge 导出的数据库文件") },
                             trailingContent = {
-                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "授权", onClick = {
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                                         try {
                                             val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
@@ -912,7 +855,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                             try { context.startActivity(Intent(Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) } catch (_: Exception) {}
                                         }
                                     }
-                                }) { Text("授权") }
+                                })
                             }
                         )
                     }
@@ -936,14 +879,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 设置闹钟
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "设置闹钟"
-                ) },
+                CardGroup(
+                title = { Text("设置闹钟") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -969,14 +906,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 设定定时器
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "设定定时器"
-                ) },
+                CardGroup(
+                title = { Text("设定定时器") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -1003,14 +934,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 电量信息
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "电量信息"
-                ) },
+                CardGroup(
+                title = { Text("电量信息") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -1037,14 +962,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 音乐控制
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "音乐控制"
-                ) },
+                CardGroup(
+                title = { Text("音乐控制") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -1081,9 +1000,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                 )?.contains(cn.flattenToString()) == true
                             } catch (_: Exception) { false }
                             if (!enabled) {
-                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "去设置", onClick = {
                                     try { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } catch (_: Exception) {}
-                                }) { Text("去设置") }
+                                })
                             }
                         }
                     )
@@ -1098,14 +1017,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 短信读取
             item {
-            CardGroup(
-                title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "短信读取"
-                ) },
+                CardGroup(
+                title = { Text("短信读取") },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
                 item(
@@ -1130,7 +1043,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 短信读取权限未授予") },
                         supportingContent = { Text("点击授权按钮授予短信读取权限") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { smsPermissionState.requestPermissions() }) { Text("授权") }
+                            GhostKey(text = "授权", onClick = { smsPermissionState.requestPermissions() })
                         }
                     )
                 }
@@ -1146,13 +1059,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 光圈（AI 操控手机时亮一圈光）
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "操控光圈"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("操控光圈") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("操控时亮光圈") },
                     supportingContent = { Text("AI 操控手机（点击/滑动/读屏）时，屏幕边缘亮一圈光表示正在操控") },
@@ -1168,7 +1075,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     item(
                         headlineContent = { Text("光圈颜色") },
                         trailingContent = {
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showGlowColorPicker = true }) { Text("自定义") }
+                            GhostKey(text = "自定义", onClick = { showGlowColorPicker = true })
                         }
                     )
                 }
@@ -1178,13 +1085,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 看屏（MediaProjection 录屏 + 视觉模型，看见做了无障碍屏蔽的界面）
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "看屏"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("看屏") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("启用看屏工具") },
                     supportingContent = { Text("用录屏 + 视觉模型「看见」任何做了无障碍屏蔽的界面（微信、游戏等）。首次使用需授权录屏，Android 14+ 会有录屏指示器") },
@@ -1202,13 +1103,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 手电筒
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "手电筒"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("手电筒") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Flashlight, contentDescription = null) },
                     headlineContent = { Text("启用手电筒工具") },
@@ -1227,13 +1122,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // Toast提示
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "Toast提示"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("Toast提示") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Megaphone01, contentDescription = null) },
                     headlineContent = { Text("启用Toast工具") },
@@ -1252,13 +1141,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 震动
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "震动"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("震动") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用震动工具") },
@@ -1277,13 +1160,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 屏幕亮度
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "屏幕亮度"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("屏幕亮度") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Sun02, contentDescription = null) },
                     headlineContent = { Text("启用亮度工具") },
@@ -1304,14 +1181,14 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         },
                         trailingContent = {
                             if (!android.provider.Settings.System.canWrite(context)) {
-                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "去设置", onClick = {
                                     try {
                                         val intent = Intent(android.provider.Settings.ACTION_MANAGE_WRITE_SETTINGS)
                                         intent.data = android.net.Uri.parse("package:${context.packageName}")
                                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                                         context.startActivity(intent)
                                     } catch (_: Exception) {}
-                                }) { Text("去设置") }
+                                })
                             }
                         }
                     )
@@ -1322,13 +1199,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 音量控制
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "音量控制"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("音量控制") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Speaker01, contentDescription = null) },
                     headlineContent = { Text("启用音量工具") },
@@ -1353,9 +1224,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             val nm = context.getSystemService(android.app.NotificationManager::class.java)
                             val granted = try { nm?.isNotificationPolicyAccessGranted == true } catch (_: Exception) { false }
                             if (!granted) {
-                                FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "去设置", onClick = {
                                     try { context.startActivity(Intent(android.provider.Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) } catch (_: Exception) {}
-                                }) { Text("去设置") }
+                                })
                             }
                         }
                     )
@@ -1366,13 +1237,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // WiFi信息
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "WiFi信息"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("WiFi信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartphoneWifi, contentDescription = null) },
                     headlineContent = { Text("启用WiFi信息工具") },
@@ -1393,7 +1258,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 位置权限未授予") },
                         supportingContent = { Text("读取WiFi信息需要位置权限") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { locationPermissionState.requestPermissions() }) { Text("授权") }
+                            GhostKey(text = "授权", onClick = { locationPermissionState.requestPermissions() })
                         }
                     )
                 }
@@ -1403,13 +1268,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 电话信息
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "电话信息"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("电话信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用电话信息工具") },
@@ -1430,7 +1289,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 电话状态权限未授予") },
                         supportingContent = { Text("点击授权按钮授予电话状态读取权限") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { phoneStatePermissionState.requestPermissions() }) { Text("授权") }
+                            GhostKey(text = "授权", onClick = { phoneStatePermissionState.requestPermissions() })
                         }
                     )
                 }
@@ -1440,13 +1299,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 分享
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "分享"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("分享") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Share05, contentDescription = null) },
                     headlineContent = { Text("启用分享工具") },
@@ -1465,13 +1318,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 设置壁纸
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "设置壁纸"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("设置壁纸") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Image02, contentDescription = null) },
                     headlineContent = { Text("启用壁纸工具") },
@@ -1490,13 +1337,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 唤醒屏幕
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "唤醒屏幕"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("唤醒屏幕") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.FullScreen, contentDescription = null) },
                     headlineContent = { Text("启用唤醒屏幕工具") },
@@ -1515,13 +1356,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 媒体扫描
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "媒体扫描"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("媒体扫描") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Scan, contentDescription = null) },
                     headlineContent = { Text("启用媒体扫描工具") },
@@ -1540,13 +1375,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 发送通知
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "发送通知"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("发送通知") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Notification02, contentDescription = null) },
                     headlineContent = { Text("启用发送通知工具") },
@@ -1567,7 +1396,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 通知权限未授予") },
                         supportingContent = { Text("发送通知需要通知权限") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = { notificationPermissionState.requestPermissions() }) { Text("授权") }
+                            GhostKey(text = "授权", onClick = { notificationPermissionState.requestPermissions() })
                         }
                     )
                 }
@@ -1577,13 +1406,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 存储信息
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "存储信息"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("存储信息") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.HardDrive, contentDescription = null) },
                     headlineContent = { Text("启用存储信息工具") },
@@ -1602,13 +1425,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 应用切换
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "应用切换"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("应用切换") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用应用切换工具") },
@@ -1627,13 +1444,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // App 锁定
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "App 锁定"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("App 锁定") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
                     headlineContent = { Text("启用 App 锁定工具") },
@@ -1653,9 +1464,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("⚠ 无障碍服务未启用") },
                         supportingContent = { Text("App 锁定依赖无障碍服务检测前台应用切换，请在系统设置中开启Emyth的无障碍权限") },
                         trailingContent = {
-                            FilledTonalButton(shape = RoundedCornerShape(1.dp), onClick = {
+                            GhostKey(text = "去设置", onClick = {
                                 try { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) } catch (_: Exception) {}
-                            }) { Text("去设置") }
+                            })
                         }
                     )
                 }
@@ -1665,13 +1476,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 指纹验证
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "指纹验证"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("指纹验证") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.FingerPrint, contentDescription = null) },
                     headlineContent = { Text("启用指纹验证工具") },
@@ -1696,13 +1501,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 锁对话
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "锁对话"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("锁对话") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Lock, contentDescription = null) },
                     headlineContent = { Text("启用锁对话工具") },
@@ -1726,11 +1525,11 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showLockColorPicker = true }) { Text("自定义") }
+                            GhostKey(text = "自定义", onClick = { showLockColorPicker = true })
                             if (settings.lockChatSetting.lockBackgroundColor != null) {
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "重置", onClick = {
                                     vm.updateSettings(settings.copy(lockChatSetting = settings.lockChatSetting.copy(lockBackgroundColor = null)))
-                                }) { Text("重置") }
+                                })
                             }
                         }
                     },
@@ -1740,13 +1539,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 任务弹窗
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "任务弹窗"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("任务弹窗") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.CheckList, contentDescription = null) },
                     headlineContent = { Text("启用任务弹窗工具") },
@@ -1770,11 +1563,11 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showTaskBgColorPicker = true }) { Text("自定义") }
+                            GhostKey(text = "自定义", onClick = { showTaskBgColorPicker = true })
                             if (settings.taskSetting.backgroundColor != null) {
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "重置", onClick = {
                                     vm.updateSettings(settings.copy(taskSetting = settings.taskSetting.copy(backgroundColor = null)))
-                                }) { Text("重置") }
+                                })
                             }
                         }
                     },
@@ -1790,11 +1583,11 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showTaskBtnColorPicker = true }) { Text("自定义") }
+                            GhostKey(text = "自定义", onClick = { showTaskBtnColorPicker = true })
                             if (settings.taskSetting.buttonColor != null) {
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "重置", onClick = {
                                     vm.updateSettings(settings.copy(taskSetting = settings.taskSetting.copy(buttonColor = null)))
-                                }) { Text("重置") }
+                                })
                             }
                         }
                     },
@@ -1810,11 +1603,11 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showTaskCdColorPicker = true }) { Text("自定义") }
+                            GhostKey(text = "自定义", onClick = { showTaskCdColorPicker = true })
                             if (settings.taskSetting.countdownColor != null) {
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "重置", onClick = {
                                     vm.updateSettings(settings.copy(taskSetting = settings.taskSetting.copy(countdownColor = null)))
-                                }) { Text("重置") }
+                                })
                             }
                         }
                     },
@@ -1824,13 +1617,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 自主唤醒
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "自主唤醒"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("自主唤醒") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.AlarmClock, contentDescription = null) },
                     headlineContent = { Text("启用自主唤醒工具") },
@@ -1848,13 +1635,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
 
             // 通话背景
             item {
-            CardGroup(title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    text = "通话背景"
-                ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                CardGroup(title = { Text("通话背景") }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("背景颜色") },
                     supportingContent = { Text("语音通话界面的背景色") },
@@ -1866,11 +1647,11 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showVoiceBgColorPicker = true }) { Text("自定义") }
+                            GhostKey(text = "自定义", onClick = { showVoiceBgColorPicker = true })
                             if (settings.voiceCallSetting.backgroundColor != null) {
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "重置", onClick = {
                                     vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(backgroundColor = null)))
-                                }) { Text("重置") }
+                                })
                             }
                         }
                     },
@@ -1880,11 +1661,11 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     supportingContent = { Text("上传一张图片作为通话背景") },
                     trailingContent = {
                         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { voiceBgImageLauncher.launch("image/*") }) { Text("选择图片") }
+                            GhostKey(text = "选择图片", onClick = { voiceBgImageLauncher.launch("image/*") })
                             if (settings.voiceCallSetting.backgroundImage.isNotBlank()) {
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "清除", onClick = {
                                     vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(backgroundImage = "")))
-                                }) { Text("清除") }
+                                })
                             }
                         }
                     },
@@ -1917,13 +1698,13 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                             },
                             trailingContent = {
                                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                    GhostKey(text = "选择图片", onClick = {
                                         pendingVoiceBgAssistantId = assistantItem.id.toString()
                                         assistantVoiceBgLauncher.launch("image/*")
-                                    }) { Text("选择图片") }
+                                    })
                                     val myBg = settings.voiceCallSetting.assistantBackgrounds[assistantItem.id.toString()]
                                     if (myBg != null && myBg.isNotBlank()) {
-                                        TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                        GhostKey(text = "清除", onClick = {
                                             vm.updateSettings(
                                                 settings.copy(
                                                     voiceCallSetting = settings.voiceCallSetting.copy(
@@ -1931,7 +1712,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                                     )
                                                 )
                                             )
-                                        }) { Text("清除") }
+                                        })
                                     }
                                 }
                             },
@@ -1950,11 +1731,11 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                     RoundedCornerShape(1.dp)
                                 )
                             )
-                            TextButton(shape = RoundedCornerShape(1.dp), onClick = { showSubtitleColorPicker = true }) { Text("自定义") }
+                            GhostKey(text = "自定义", onClick = { showSubtitleColorPicker = true })
                             if (settings.voiceCallSetting.subtitleColor != null) {
-                                TextButton(shape = RoundedCornerShape(1.dp), onClick = {
+                                GhostKey(text = "重置", onClick = {
                                     vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(subtitleColor = null)))
-                                }) { Text("重置") }
+                                })
                             }
                         }
                     },
@@ -1962,7 +1743,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             }
             }
 
-
+            item { Colophon("SYSTEMA TOOLIORUM") }
         }
 
         PermissionManager(permissionState = locationPermissionState)

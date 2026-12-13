@@ -214,7 +214,7 @@ private fun AudioLevelDots(
                 modifier = Modifier
                     .width(barWidth)
                     .height(barHeight)
-                    .clip(RoundedCornerShape(barWidth / 2))
+                    .clip(RoundedCornerShape(1.dp))
                     .background(color)
             )
         }

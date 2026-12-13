@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun HistoryPage(vm: HistoryVM = koinViewModel()) {
@@ -112,7 +113,8 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
                     ) {
                         Icon(HugeIcons.Delete01, contentDescription = stringResource(R.string.history_page_delete_all))
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         },
         snackbarHost = {

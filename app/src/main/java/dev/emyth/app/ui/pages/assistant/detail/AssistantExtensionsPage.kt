@@ -70,7 +70,7 @@ fun AssistantExtensionsPage(id: String) {
             )
         },
                 navigationIcon = { BackButton() },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         modifier = Modifier,

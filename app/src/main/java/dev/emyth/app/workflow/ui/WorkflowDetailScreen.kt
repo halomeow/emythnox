@@ -53,6 +53,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.components.rite.EmptyMark
 
 @Composable
 fun WorkflowDetailScreen(
@@ -230,7 +231,7 @@ fun WorkflowDetailScreen(
             item {
                 SectionHeader("运行历史")
                 if (history.isEmpty()) {
-                    Text("暂无运行记录")
+                    EmptyMark(latin = "NONDUM ACTUM", text = "暂无运行记录")
                 } else {
                     val nowMs by rememberTickingNowMs()
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -265,7 +266,7 @@ private fun ActionRow(index: Int, action: WorkflowAction) {
             .fillMaxWidth()
             .background(
                 Rite.Slate,
-                RoundedCornerShape(8.dp),
+                RoundedCornerShape(1.dp),
             )
             .padding(8.dp),
     ) {

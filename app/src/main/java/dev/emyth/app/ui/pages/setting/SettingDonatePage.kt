@@ -50,7 +50,6 @@ import dev.emyth.app.utils.onSuccess
 import dev.emyth.app.utils.openUrl
 import org.koin.compose.koinInject
 import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
@@ -74,7 +73,7 @@ fun SettingDonatePage() {
                 navigationIcon = {
                     BackButton()
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         modifier = Modifier,

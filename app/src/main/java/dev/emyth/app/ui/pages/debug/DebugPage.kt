@@ -70,6 +70,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun DebugPage(vm: DebugVM = koinViewModel()) {
@@ -89,7 +90,8 @@ fun DebugPage(vm: DebugVM = koinViewModel()) {
                 },
                 navigationIcon = {
                     BackButton()
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         }
     ) { contentPadding ->

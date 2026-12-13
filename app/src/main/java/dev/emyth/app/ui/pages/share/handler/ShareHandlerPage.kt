@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun ShareHandlerPage(text: String, image: String?) {
@@ -62,7 +63,8 @@ fun ShareHandlerPage(text: String, image: String?) {
                         fontSize = 18.sp,
                         text = stringResource(R.string.share_handler_page_title),
                     )
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         }
     ) {

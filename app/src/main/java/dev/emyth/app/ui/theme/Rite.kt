@@ -234,6 +234,15 @@ object RiteCtl {
     )
 
     /** 芯片：直角银线标签，选中只是提亮 */
+    /** 单选：同 checkbox，选中是实心银点压黑心 */
+    @Composable
+    fun radio() = androidx.compose.material3.RadioButtonDefaults.colors(
+        selectedColor = Rite.Silver,
+        unselectedColor = Rite.Outline,
+        disabledSelectedColor = Rite.Etch,
+        disabledUnselectedColor = Rite.Outline,
+    )
+
     @Composable
     fun chip() = FilterChipDefaults.filterChipColors(
         containerColor = Color.Transparent,

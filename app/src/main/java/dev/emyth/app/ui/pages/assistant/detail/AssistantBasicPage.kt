@@ -60,7 +60,6 @@ import kotlin.math.roundToInt
 import kotlin.uuid.Uuid
 import dev.emyth.app.data.model.Tag as DataTag
 import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteCard
@@ -95,7 +94,7 @@ fun AssistantBasicPage(id: String) {
                 navigationIcon = {
                     BackButton()
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         },
         modifier = Modifier,

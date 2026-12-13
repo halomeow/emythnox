@@ -95,7 +95,7 @@ fun BeadRule(
                 Box(
                     Modifier
                         .size(1.4.dp)
-                        .background(color.copy(alpha = alpha), RoundedCornerShape(percent = 50))
+                        .background(color.copy(alpha = alpha))
                 )
             }
         }
@@ -361,7 +361,7 @@ fun Plate(
                     .align(a)
                     .padding(4.dp)
                     .size(2.4.dp)
-                    .background(Rite.SilverLine.copy(alpha = 0.42f), RoundedCornerShape(percent = 50))
+                    .background(Rite.SilverLine.copy(alpha = 0.42f))
             )
         }
         Column(Modifier.padding(15.dp), content = content)
@@ -751,4 +751,65 @@ fun Modifier.riteEdgeLine(
         end = Offset(size.width, y),
         strokeWidth = width.toPx(),
     )
+}
+
+/**
+ * 空态记号
+ *
+ * 不要再放一个 48dp 的灰色 Material 图标。空的地方就让它空着，
+ * 只留一道从左渐隐到右的银线、一行小字、一行花体拉丁——
+ * 像陈列柜空了一个格子，牌子上写着「此位待藏」。
+ */
+@Composable
+fun EmptyMark(
+    latin: String,
+    text: String,
+    modifier: Modifier = Modifier,
+    hint: String? = null,
+) {
+    Column(
+        modifier
+            .fillMaxWidth()
+            .padding(horizontal = 40.dp, vertical = 56.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            Modifier
+                .width(54.dp)
+                .height(0.8.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.34f), Color.Transparent)
+                    )
+                )
+        )
+        Spacer(Modifier.height(16.dp))
+        Text(
+            text = latin,
+            color = Rite.SilverDim.copy(alpha = 0.30f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 8.5.sp,
+            letterSpacing = 3.4.sp,
+        )
+        Spacer(Modifier.height(9.dp))
+        Text(
+            text = text,
+            color = Rite.SilverDim.copy(alpha = 0.62f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 12.5.sp,
+            letterSpacing = 1.6.sp,
+            textAlign = TextAlign.Center,
+        )
+        if (hint != null) {
+            Spacer(Modifier.height(7.dp))
+            Text(
+                text = hint,
+                color = Rite.SilverDim.copy(alpha = 0.34f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 10.sp,
+                letterSpacing = 1.1.sp,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
 }

@@ -25,6 +25,7 @@ import org.koin.core.parameter.parametersOf
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun AssistantMcpPage(id: String) {
@@ -50,7 +51,8 @@ fun AssistantMcpPage(id: String) {
                 },
                 navigationIcon = {
                     BackButton()
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         }
     ) { innerPadding ->

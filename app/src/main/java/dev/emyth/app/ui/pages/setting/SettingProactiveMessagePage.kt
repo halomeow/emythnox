@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.CustomColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -106,6 +107,7 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                     text = "主动消息"
                 ) },
                 navigationIcon = { BackButton() },
+                colors = CustomColors.topBarColors,
             )
         }
     ) { padding ->

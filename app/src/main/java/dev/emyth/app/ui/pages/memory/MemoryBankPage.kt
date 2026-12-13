@@ -36,7 +36,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -104,6 +103,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Sparkles
+import dev.emyth.app.ui.theme.CustomColors
 
 private val MemoryShape = RoundedCornerShape(1.dp)
 
@@ -160,7 +160,7 @@ fun MemoryBankPage(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                colors = CustomColors.topBarColors,
             )
         }
     ) { padding ->

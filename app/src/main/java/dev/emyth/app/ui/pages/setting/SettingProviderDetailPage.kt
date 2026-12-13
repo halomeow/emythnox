@@ -148,6 +148,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
@@ -205,7 +206,8 @@ fun SettingProviderDetailPage(id: Uuid, vm: SettingVM = koinViewModel()) {
                     ) {
                         Icon(HugeIcons.Share01, null)
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         },
         bottomBar = {

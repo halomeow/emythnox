@@ -125,6 +125,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun ImageGenPage(
@@ -171,7 +172,8 @@ fun ImageGenPage(
                             contentDescription = "New session"
                         )
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         },
         bottomBar = {

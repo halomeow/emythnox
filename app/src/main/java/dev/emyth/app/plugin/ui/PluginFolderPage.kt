@@ -20,7 +20,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -40,6 +39,8 @@ import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.PlusSign
 import org.koin.androidx.compose.koinViewModel
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.components.rite.EmptyMark
 
 /**
  * 文件夹内插件列表页
@@ -95,7 +96,8 @@ fun PluginFolderPage(
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         },
         floatingActionButton = {
@@ -115,16 +117,10 @@ fun PluginFolderPage(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text(
+                    EmptyMark(
+                        latin = "VACANT",
                         text = "此文件夹暂无插件",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = "点击右下角导入插件到此文件夹",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 8.dp)
+                        hint = "点击右下角导入插件到此文件夹",
                     )
                 }
             } else {

@@ -1106,7 +1106,7 @@ private fun FullScreenEditor(
             Surface(
                 modifier = Modifier
                     .widthIn(max = 800.dp),
-                shape = RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp),
+                shape = RoundedCornerShape(topStart = 1.dp, topEnd = 1.dp),
                 color = Rite.Ink,
             ) {
                 Column(

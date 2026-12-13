@@ -95,6 +95,7 @@ import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.RiteCtl
 
 @Composable
 fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
@@ -752,6 +753,7 @@ private fun TTSProviderItem(
                 RadioButton(
                     selected = isSelected,
                     onClick = onSelect
+                    colors = RiteCtl.radio(),
                 )
 
                 dragHandle()
@@ -895,6 +897,7 @@ private fun ASRProviderItem(
                 RadioButton(
                     selected = isSelected,
                     onClick = onSelect
+                    colors = RiteCtl.radio(),
                 )
 
                 dragHandle()

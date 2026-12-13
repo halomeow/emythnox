@@ -29,7 +29,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -59,6 +58,7 @@ import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.CustomColors
 
 @Composable
 fun WorkspaceTerminalPage(id: String) {
@@ -81,11 +81,7 @@ fun WorkspaceTerminalPage(id: String) {
                     )
                 },
                 navigationIcon = { BackButton() },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Black,
-                    titleContentColor = Color.White,
-                    navigationIconContentColor = Color.White,
-                ),
+                colors = CustomColors.topBarColors,
             )
         },
         // 终端使用纯黑背景；Emyth 的 RikkahubTheme 不支持 colorMode 参数，这里直接用 Surface 强制深色

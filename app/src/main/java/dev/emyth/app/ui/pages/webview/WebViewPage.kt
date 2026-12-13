@@ -50,6 +50,7 @@ import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -145,7 +146,8 @@ fun WebViewPage(url: String, content: String) {
                             )
                         }
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         }
     ) {

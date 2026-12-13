@@ -82,7 +82,9 @@ import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.CustomColors
 import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.components.rite.EmptyMark
 
 private const val TAG = "PluginManagePage"
 
@@ -249,7 +251,8 @@ fun PluginManagePage(
                             Icon(imageVector = HugeIcons.Reload, contentDescription = "刷新")
                         }
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         },
         floatingActionButton = {
@@ -463,12 +466,7 @@ private fun PluginFolderContent(
                         containerColor = Rite.Slate
                     )
                 ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text("暂无未分组插件")
-                    }
+                    EmptyMark(latin = "UNSORTED", text = "暂无未分组插件")
                 }
             }
         }

@@ -29,7 +29,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -105,6 +104,7 @@ import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
+import dev.emyth.app.ui.theme.CustomColors
 
 private const val TAG = "PluginUIDeclarative"
  
@@ -141,7 +141,8 @@ fun PluginUIDeclarativePage(
                         IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                             Icon(HugeIcons.ArrowLeft01, contentDescription = "Back")
                         }
-                    }
+                    },
+                    colors = CustomColors.topBarColors,
                 )
             }
         ) {
@@ -407,7 +408,8 @@ fun PluginUIDeclarativePage(
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = onNavigateBack) {
                         Icon(HugeIcons.ArrowLeft01, contentDescription = "返回")
                     }
-                }
+                },
+                colors = CustomColors.topBarColors,
             )
         }
     ) { padding ->
@@ -629,7 +631,7 @@ private fun RenderSearchBar(component: PluginUIComponent, searchQuery: String, o
         placeholder = { Text(placeholder) },
         leadingIcon = { Icon(HugeIcons.Search01, contentDescription = null) },
         singleLine = true,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(1.dp),
         colors = RiteCtl.outlined(),
     )
 }
@@ -754,7 +756,7 @@ private fun CardGridItem(
                     val tag = tagField?.let { item[it]?.jsonPrimitive?.contentOrNull }
                     if (tag != null) {
                         Spacer(modifier = Modifier.height(2.dp))
-                        Surface(color = Rite.Panel, shape = RoundedCornerShape(8.dp)) {
+                        Surface(color = Rite.Panel, shape = RoundedCornerShape(1.dp)) {
                             Text(text = tag, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp), style = MaterialTheme.typography.labelSmall, color = Rite.Silver)
                         }
                     }
@@ -765,7 +767,7 @@ private fun CardGridItem(
                 IconButton(
                     shape = RoundedCornerShape(1.dp),
                     onClick = { onDelete(key) },
-                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(28.dp).clip(CircleShape).background(Rite.ErrorWash)
+                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(28.dp).clip(RoundedCornerShape(1.dp)).background(Rite.ErrorWash)
                 ) {
                     Icon(HugeIcons.Delete02, contentDescription = "删除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
                 }
@@ -808,7 +810,7 @@ private fun RenderCardList(
                         val tag = tagField?.let { item[it]?.jsonPrimitive?.contentOrNull }
                         if (tag != null) {
                             Spacer(modifier = Modifier.height(2.dp))
-                            Surface(color = Rite.Panel, shape = RoundedCornerShape(8.dp)) {
+                            Surface(color = Rite.Panel, shape = RoundedCornerShape(1.dp)) {
                                 Text(text = tag, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp), style = MaterialTheme.typography.labelSmall)
                             }
                         }
