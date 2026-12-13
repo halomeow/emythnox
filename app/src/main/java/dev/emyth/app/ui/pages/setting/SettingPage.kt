@@ -27,7 +27,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -46,7 +45,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -91,7 +89,11 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.Navigator
 import dev.emyth.app.ui.hooks.rememberColorMode
 import dev.emyth.app.ui.theme.ColorMode
-import dev.emyth.app.ui.theme.CustomColors
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.rotate
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -109,7 +111,7 @@ import dev.emyth.app.ui.components.rite.RiteCard
 
 @Composable
 fun SettingPage(vm: SettingVM = koinViewModel()) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
     val navController = LocalNavController.current
     val settings by vm.settings.collectAsStateWithLifecycle()
     val filesManager: FilesManager = koinInject()
@@ -144,33 +146,35 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
     Scaffold(
         topBar = {
-            LargeFlexibleTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
-                        color = Rite.Silver,
+                        color = Rite.SilverDim,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 3.sp,
-                        fontSize = 18.sp,
+                        letterSpacing = 4.sp,
+                        fontSize = 12.sp,
                         text = stringResource(R.string.settings),
                     )
                 },
                 navigationIcon = {
                     BackButton()
                 },
-                scrollBehavior = scrollBehavior,
                 actions = {
                 },
-                colors = CustomColors.topBarColors
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        containerColor = CustomColors.topBarColors.containerColor
+        containerColor = Rite.Void
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = innerPadding + PaddingValues(8.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = innerPadding + PaddingValues(bottom = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            item("settingHeader") {
+                MachinePlaque()
+            }
+
             item("settingSearch") {
                 SettingSearchBar(navController)
             }
@@ -599,5 +603,82 @@ private fun SettingSearchBar(navController: Navigator) {
                 }
             }
         }
+    }
+}
+
+/**
+ * 设置页的题签：一张压在暗墙上的小铜牌。
+ * 一垂银 + 「机　枢」+ 花体注，两侧各探一枚蚀刻枝叶，中间留白当呼吸。
+ */
+@Composable
+private fun MachinePlaque() {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 2.dp, bottom = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(24.dp)
+                .background(
+                    androidx.compose.ui.graphics.Brush.verticalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.52f))
+                    )
+                )
+        )
+        Spacer(Modifier.height(9.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Image(
+                painter = painterResource(R.drawable.rite_leaf_branch),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .width(38.dp)
+                    .alpha(0.16f)
+                    .rotate(-14f),
+            )
+            Spacer(Modifier.width(12.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = "机　枢",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 19.sp,
+                    letterSpacing = 8.sp,
+                )
+                Spacer(Modifier.height(5.dp))
+                Text(
+                    text = "THE WORKS",
+                    color = Rite.SilverDim.copy(alpha = 0.42f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 8.sp,
+                    letterSpacing = 3.2.sp,
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            Image(
+                painter = painterResource(R.drawable.rite_leaf_branch),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .width(38.dp)
+                    .alpha(0.16f)
+                    .rotate(194f),
+            )
+        }
+        Spacer(Modifier.height(11.dp))
+        // 双线：一浓一淡，中间断口
+        Box(
+            modifier = Modifier
+                .width(96.dp)
+                .height(0.8.dp)
+                .background(
+                    androidx.compose.ui.graphics.Brush.horizontalGradient(
+                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.34f), Color.Transparent)
+                    )
+                )
+        )
     }
 }
