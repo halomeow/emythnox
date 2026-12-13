@@ -107,6 +107,7 @@ import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.Settings03
 import me.rerere.hugeicons.stroke.Puzzle
 import me.rerere.hugeicons.stroke.Sparkles
+import me.rerere.hugeicons.stroke.Tools
 import me.rerere.hugeicons.stroke.TransactionHistory
 import me.rerere.hugeicons.stroke.Zap
 import dev.emyth.app.R
@@ -205,7 +206,6 @@ fun ChatDrawerContent(
     var folderToDelete by remember { mutableStateOf<Folder?>(null) }
 
     // Menu popup 状态
-    var showMenuPopup by remember { mutableStateOf(false) }
 
     // 只有声明了装饰层的主题包才画侧栏花边和珍珠点；普通主题包 decoration 为 null，零影响
     val decoration = rememberActiveDecoration()
@@ -429,56 +429,17 @@ fun ChatDrawerContent(
                     },
                 )
 
-                Box {
-                    DrawerAction(
-                        icon = {
-                            Icon(HugeIcons.Sparkles, "Menu")
-                        },
-                        label = {
-                            Text(stringResource(R.string.menu))
-                        },
-                        onClick = {
-                            showMenuPopup = true
-                        },
-                    )
-                    DropdownMenu(
-                        expanded = showMenuPopup,
-                        onDismissRequest = { showMenuPopup = false }
-                    ) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.chat_page_menu_ai_translator)) },
-                            leadingIcon = { Icon(HugeIcons.LanguageCircle, null) },
-                            onClick = {
-                                showMenuPopup = false
-                                navController.navigate(Screen.Translator)
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.chat_page_menu_image_generation)) },
-                            leadingIcon = { Icon(HugeIcons.Image02, null) },
-                            onClick = {
-                                showMenuPopup = false
-                                navController.navigate(Screen.ImageGen)
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("健康数据") },
-                            leadingIcon = { Icon(HugeIcons.Zap, null) },
-                            onClick = {
-                                showMenuPopup = false
-                                navController.navigate(Screen.Health)
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("Mini Apps") },
-                            leadingIcon = { Icon(HugeIcons.Rocket01, null) },
-                            onClick = {
-                                showMenuPopup = false
-                                navController.navigate(Screen.MiniAppManager)
-                            }
-                        )
-                    }
-                }
+                DrawerAction(
+                    icon = {
+                        Icon(HugeIcons.Tools, null)
+                    },
+                    label = {
+                        Text("工坊")
+                    },
+                    onClick = {
+                        navController.navigate(Screen.Workspaces)
+                    },
+                )
 
                 DrawerAction(
                     icon = {
