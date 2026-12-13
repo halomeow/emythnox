@@ -54,6 +54,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Alert01
 import me.rerere.hugeicons.stroke.Pulse01
@@ -317,7 +318,7 @@ private fun NoticePane(
         Row(
             modifier = Modifier
                 .clip(SlabShape)
-                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.4f), SlabShape)
+                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.4f))
                 .clickable(onClick = onAction)
                 .padding(horizontal = 18.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -426,7 +427,7 @@ private fun RiteSlab(
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.72f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape),
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f)),
     ) {
         Box(
             modifier = Modifier

@@ -48,6 +48,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Database02
@@ -439,7 +440,7 @@ private fun ArchiveHeader(total: Int, today: Int, onWrite: () -> Unit) {
             Box(
                 modifier = Modifier
                     .clip(MemoryShape)
-                    .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.28f), MemoryShape)
+                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.28f))
                     .clickable(onClick = onWrite)
                     .padding(horizontal = 14.dp, vertical = 7.dp),
             ) {

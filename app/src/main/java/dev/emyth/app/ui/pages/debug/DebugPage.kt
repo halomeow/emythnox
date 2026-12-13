@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dokar.sonner.ToastType
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlinx.coroutines.launch
 import me.rerere.common.android.Logging
 import dev.emyth.app.data.model.Avatar
@@ -379,7 +380,7 @@ private fun ColorTokenItem(name: String, color: Color) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)
             .clip(shape)
             .padding(8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -391,7 +392,7 @@ private fun ColorTokenItem(name: String, color: Color) {
                 .weight(1f)
                 .clip(RoundedCornerShape(4.dp))
                 .background(color)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(4.dp))
+                .riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)
         )
         Column(modifier = Modifier.weight(2f)) {
             Text(name, style = MaterialTheme.typography.bodyMedium)

@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.assistant
 
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Copy01
 import me.rerere.hugeicons.stroke.Add01
@@ -603,7 +604,7 @@ private fun CompanionSlab(
         modifier = modifier
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.78f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
             .clickable(onClick = onEdit)
             .padding(top = 12.dp, bottom = 12.dp, end = 2.dp),
         verticalAlignment = Alignment.CenterVertically,

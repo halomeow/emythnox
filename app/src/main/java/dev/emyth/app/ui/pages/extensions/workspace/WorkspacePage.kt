@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Delete01
@@ -204,7 +205,7 @@ fun WorkspacePage() {
                         Box(
                             modifier = Modifier
                                 .clip(SlabShape)
-                                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.30f), SlabShape)
+                                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.30f))
                                 .clickable { showAddDialog = true }
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                         ) {
@@ -451,7 +452,7 @@ private fun AtelierSlab(
                     )
                 )
             )
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.18f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.18f))
             .clickable(onClick = onClick)
             .padding(vertical = 16.dp),
     ) {
@@ -510,7 +511,7 @@ private fun WorkspaceSlab(
                 .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.72f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
             .clickable(onClick = onClick)
             .padding(start = 0.dp, top = 12.dp, bottom = 12.dp, end = 2.dp),
             verticalAlignment = Alignment.CenterVertically,

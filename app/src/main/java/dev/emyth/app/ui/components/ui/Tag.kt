@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import dev.emyth.app.ui.theme.extendColors
 import androidx.compose.foundation.border
 import androidx.compose.ui.text.font.FontFamily
@@ -69,7 +70,7 @@ fun Tag(
             modifier = modifier
                 .clip(TagShape)
                 .background(background)
-                .border(0.6.dp, accent.copy(alpha = 0.22f), TagShape)
+                .riteEdgeLine(accent.copy(alpha = 0.22f))
                 .let {
                     if (onClick != null) {
                         it.clickable { onClick() }

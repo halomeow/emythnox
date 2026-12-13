@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.File01
 import me.rerere.hugeicons.stroke.Share01
@@ -102,7 +103,7 @@ private fun ExportRow(
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.75f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.15f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.15f))
             .clickable(onClick = onClick)
             .padding(14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),

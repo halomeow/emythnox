@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Image02
 import me.rerere.hugeicons.stroke.Delete01
@@ -349,7 +350,7 @@ private fun FileTile(
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.72f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.12f), SlabShape),
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.12f)),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
                 if (file.mimeType.startsWith("image/")) {
@@ -384,7 +385,7 @@ private fun FileTile(
                     .padding(6.dp)
                     .clip(SlabShape)
                     .background(Color.Black.copy(alpha = 0.42f))
-                    .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.18f), SlabShape)
+                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.18f))
                     .clickable(onClick = onDelete)
                     .padding(5.dp),
                 ) {

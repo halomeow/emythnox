@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AlertCircle
 import dev.emyth.app.R
@@ -89,7 +90,7 @@ internal fun PermissionRationaleDialog(
                 .padding(horizontal = 18.dp)
                 .clip(SlabShape)
                 .background(Rite.Float)
-                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.22f), SlabShape),
+                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.22f)),
         ) {
             // 顶缘一线银
             Box(
@@ -244,7 +245,7 @@ private fun PermissionItem(
         modifier = modifier
             .clip(SlabShape)
             .background(Rite.Panel.copy(alpha = 0.6f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.10f), SlabShape),
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.10f)),
     ) {
         Box(
             modifier = Modifier
@@ -318,7 +319,7 @@ private fun RiteSeal(text: String, color: Color) {
         modifier = Modifier
             .clip(SlabShape)
             .background(color.copy(alpha = 0.10f))
-            .border(0.6.dp, color.copy(alpha = 0.45f), SlabShape)
+            .riteEdgeLine(color.copy(alpha = 0.45f))
             .padding(horizontal = 5.dp, vertical = 1.dp)
     ) {
         Text(

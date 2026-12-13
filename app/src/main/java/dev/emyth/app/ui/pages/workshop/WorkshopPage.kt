@@ -75,6 +75,7 @@ import dev.emyth.app.data.db.entity.WorkshopMessageEntity
 import dev.emyth.app.data.db.entity.WorkshopSessionEntity
 import dev.emyth.app.data.workshop.WorkshopPromptPack
 import dev.emyth.app.ui.components.nav.BackButton
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import me.rerere.hugeicons.HugeIcons
@@ -888,7 +889,7 @@ private fun FileArea(
                     .fillMaxWidth()
                     .clip(SlabShape)
                     .background(Rite.Slate.copy(alpha = 0.66f))
-                    .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.12f), SlabShape)
+                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.12f))
                     .padding(start = 0.dp, end = 6.dp, top = 10.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -1014,7 +1015,7 @@ private fun InputBar(
                         Row(
                             modifier = Modifier
                                 .clip(SlabShape)
-                                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.18f), SlabShape)
+                                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.18f))
                                 .background(Rite.Slate.copy(alpha = 0.8f)),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {

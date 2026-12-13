@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.extensions
 
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Book01
 import me.rerere.hugeicons.stroke.ArrowDown01
@@ -386,7 +387,7 @@ private fun ModeInjectionCard(
                 Box(
                     modifier = Modifier
                         .clip(SlabShape)
-                        .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.28f), SlabShape)
+                        .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.28f))
                         .clickable {
                     scope.launch {
                         onDelete()
@@ -859,7 +860,7 @@ private fun LorebookCard(
                 Box(
                     modifier = Modifier
                         .clip(SlabShape)
-                        .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.28f), SlabShape)
+                        .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.28f))
                         .clickable {
                     scope.launch {
                         onDelete()

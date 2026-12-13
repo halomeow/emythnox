@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dokar.sonner.ToastType
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
 import me.rerere.hugeicons.stroke.Download01
@@ -244,7 +245,7 @@ fun UpdateCard(vm: ChatVM) {
                                 .fillMaxWidth()
                                 .clip(SlabShape)
                                 .background(Rite.Slate.copy(alpha = 0.7f))
-                                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
+                                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
                                 .clickable { downloadHandler(downloadItem) }
                                 .padding(start = 0.dp, end = 13.dp, top = 11.dp, bottom = 11.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -316,7 +317,7 @@ private fun NoticeSlab(
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Float.copy(alpha = 0.92f))
-            .border(0.8.dp, accent.copy(alpha = 0.32f), SlabShape)
+            .riteEdgeLine(accent.copy(alpha = 0.32f))
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
     ) {
         Box(

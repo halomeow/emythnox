@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.stats
 
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ChartColumn
 import me.rerere.hugeicons.stroke.Cpu
@@ -262,7 +263,7 @@ private fun HeatmapSlab(conversationsPerDay: Map<LocalDate, Int>) {
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.74f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.14f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.14f))
             .padding(horizontal = 14.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -517,7 +518,7 @@ private fun StatSlab(
         modifier = modifier
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.70f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
             .padding(start = 0.dp, end = 14.dp, top = 13.dp, bottom = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -347,7 +348,7 @@ fun Plate(
     Box(
         modifier
             .fillMaxWidth()
-            .border(0.8.dp, Rite.Outline, RoundedCornerShape(1.dp))
+            .riteEdgeLine(Rite.Outline)
             .background(Rite.Panel)
     ) {
         BrokenBorder(color = Rite.SilverLine, alpha = 0.20f, inset = 5.dp)
@@ -507,7 +508,7 @@ fun GhostKey(
     Box(
         modifier
             .clip(RoundedCornerShape(1.dp))
-            .border(0.8.dp, Rite.Outline, RoundedCornerShape(1.dp))
+            .riteEdgeLine(Rite.Outline)
             .clickableNoRipple(onClick)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         contentAlignment = Alignment.Center,
@@ -722,5 +723,26 @@ fun RiteSection(
         onClick = onClick,
         contentPadding = 14.dp,
         content = content,
+    )
+}
+
+/**
+ * 只落顶缘一道收笔银线，用来替代四边闭合的 `.border(...)`：
+ * 边缘像纸被裁开，而不是被框住。
+ */
+fun Modifier.riteEdgeLine(
+    color: Color,
+    width: Dp = 0.8.dp,
+): Modifier = drawBehind {
+    val y = width.toPx() / 2f
+    drawLine(
+        brush = Brush.horizontalGradient(
+            0f to color,
+            0.62f to color.copy(alpha = color.alpha * 0.25f),
+            1f to Color.Transparent,
+        ),
+        start = Offset(0f, y),
+        end = Offset(size.width, y),
+        strokeWidth = width.toPx(),
     )
 }

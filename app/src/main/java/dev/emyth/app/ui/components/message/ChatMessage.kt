@@ -77,6 +77,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlin.math.max
 import dev.emyth.app.ui.theme.LocalDarkMode
 import dev.emyth.app.ui.theme.LocalMaterialMode
@@ -1125,7 +1126,7 @@ private fun BubbleSurface(
                 .animateContentSize()
                 .clip(shape)
                 .then(bubbleClickModifier)
-                .border(1.dp, glassBorderColor, shape)
+                .riteEdgeLine(glassBorderColor)
         ) {
             if (finalLiveBubbleBlurEnabled) {
                 Box(
@@ -1172,7 +1173,7 @@ private fun BubbleSurface(
             modifier = Modifier
                 .animateContentSize()
                 .then(bubbleClickModifier)
-                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.14f), shape),
+                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.14f)),
             shape = shape,
             color = color.copy(alpha = effectiveAlpha),
         ) {

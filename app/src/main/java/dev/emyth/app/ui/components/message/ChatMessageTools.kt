@@ -71,6 +71,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEach
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -803,7 +804,7 @@ private fun SearchWebPreview(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(2.dp))
                         .background(Rite.Slate.copy(alpha = 0.8f))
-                        .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f), RoundedCornerShape(2.dp))
+                        .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.16f))
                 ) {
                     MarkdownBlock(
                         content = answer,
@@ -832,7 +833,7 @@ private fun SearchWebPreview(
                             .fillMaxWidth()
                         .clip(RoundedCornerShape(2.dp))
                         .background(Rite.Slate.copy(alpha = 0.70f))
-                        .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.12f), RoundedCornerShape(2.dp))
+                        .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.12f))
                         .clickable { context.openUrl(url) },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

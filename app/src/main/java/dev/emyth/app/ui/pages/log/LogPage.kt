@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.log
 
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Delete01
 import androidx.compose.foundation.clickable
@@ -109,7 +110,7 @@ fun LogPage() {
                         modifier = Modifier
                             .size(34.dp)
                             .clip(SlabShape)
-                            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f), SlabShape)
+                            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.26f))
                             .clickable {
                             Logging.clear()
                             logs = Logging.getRecentLogs()
@@ -288,7 +289,7 @@ private fun RequestLogSlab(log: LogEntry.RequestLog, onClick: () -> Unit) {
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.72f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
             .clickable(onClick = onClick)
             .padding(start = 0.dp, end = 13.dp, top = 11.dp, bottom = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -530,7 +531,7 @@ private fun TextLogSlab(log: LogEntry.TextLog) {
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.62f))
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.10f), SlabShape)
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.10f))
             .padding(start = 0.dp, end = 13.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

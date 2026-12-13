@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Lock
@@ -196,7 +197,7 @@ private fun AppIconWithBadge(appIcon: Drawable?, contentDescription: String) {
                 .offset(x = 4.dp, y = 4.dp)
                 .size(28.dp)
                 .background(MaterialTheme.colorScheme.primary, CircleShape)
-                .border(3.dp, MaterialTheme.colorScheme.background, CircleShape),
+                .riteEdgeLine(MaterialTheme.colorScheme.background),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

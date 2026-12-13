@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
@@ -91,7 +92,7 @@ fun ErrorCardsDisplay(
                     Row(
                     modifier = Modifier
                         .clip(SlabShape)
-                        .border(0.8.dp, Rite.Error.copy(alpha = 0.4f), SlabShape)
+                        .riteEdgeLine(Rite.Error.copy(alpha = 0.4f))
                         .background(Rite.Error.copy(alpha = 0.10f))
                         .clickable(onClick = onClearAllErrors)
                         .padding(horizontal = 10.dp, vertical = 5.dp),
@@ -147,7 +148,7 @@ fun ErrorCard(
                 .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Float)
-            .border(0.8.dp, Rite.Error.copy(alpha = 0.42f), SlabShape),
+            .riteEdgeLine(Rite.Error.copy(alpha = 0.42f)),
             verticalAlignment = Alignment.CenterVertically,
         ) {
         // 左缘一线暗红

@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.favorite
 
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Delete01
 import androidx.compose.foundation.background
@@ -341,7 +342,7 @@ private fun SwipeableSeal(
                     .fillMaxSize()
                     .clip(SealShape)
                     .background(Rite.ErrorWash.copy(alpha = 0.9f))
-                    .border(0.8.dp, Rite.Error.copy(alpha = 0.30f), SealShape),
+                    .riteEdgeLine(Rite.Error.copy(alpha = 0.30f)),
                 contentAlignment = Alignment.CenterEnd,
             ) {
                 Row(

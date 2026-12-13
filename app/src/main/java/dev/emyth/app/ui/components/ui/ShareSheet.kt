@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Share03
@@ -132,7 +133,7 @@ fun ShareSheet(
                     Box(
                         modifier = Modifier
                             .size(34.dp)
-                            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.6f), RoundedCornerShape(2.dp))
+                            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.6f))
                             .clickable {
                             val intent = Intent(Intent.ACTION_SEND)
                             intent.type = "text/plain"
@@ -161,7 +162,7 @@ fun ShareSheet(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(2.dp))
-                        .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.35f), RoundedCornerShape(2.dp))
+                        .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.35f))
                         .background(Rite.Ink)
                         .padding(10.dp)
                 ) {

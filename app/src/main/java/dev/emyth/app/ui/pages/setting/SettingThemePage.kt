@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlinx.serialization.json.Json
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.ColorPickerDialog
@@ -147,7 +148,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                 ) {
                     PresetThemes.forEach { preset ->
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.clickable { vm.updateSettings(settings.copy(themeId = preset.id)) }) {
-                            Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(preset.standardLight.primary).then(if (settings.themeId == preset.id) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CircleShape) else Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)))
+                            Box(modifier = Modifier.size(30.dp).clip(RoundedCornerShape(1.dp)).background(preset.standardLight.primary).then(if (settings.themeId == preset.id) Modifier.riteEdgeLine(MaterialTheme.colorScheme.primary) else Modifier.riteEdgeLine(MaterialTheme.colorScheme.outlineVariant)))
                             Spacer(Modifier.height(4.dp))
                             Text(text = preset.id, style = MaterialTheme.typography.labelSmall, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                         }
@@ -165,22 +166,22 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     )
                 }
                 item {
-                    Surface(shape = RoundedCornerShape(8.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
+                    Surface(shape = RoundedCornerShape(1.dp), color = Rite.Slate.copy(alpha = 0.62f)) {
                         Column {
                             settings.customThemes.forEachIndexed { index, custom ->
                                 if (index > 0) { HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant) }
                                 val lightScheme = remember(custom.id, custom.primaryColorArgb, custom.secondaryColorArgb, custom.tertiaryColorArgb) { custom.generateColorScheme(dark = false) }
                                 Row(modifier = Modifier.fillMaxWidth().clickable { vm.updateSettings(settings.copy(themeId = custom.id)) }.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Box {
-                                        Box(Modifier.offset(x = 0.dp).size(20.dp).clip(CircleShape).background(lightScheme.primary).border(1.dp, MaterialTheme.colorScheme.surface, CircleShape))
-                                        Box(Modifier.offset(x = 13.dp).size(20.dp).clip(CircleShape).background(lightScheme.secondary).border(1.dp, MaterialTheme.colorScheme.surface, CircleShape))
-                                        Box(Modifier.offset(x = 26.dp).size(20.dp).clip(CircleShape).background(lightScheme.tertiary).border(1.dp, MaterialTheme.colorScheme.surface, CircleShape))
+                                        Box(Modifier.offset(x = 0.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.primary).riteEdgeLine(Rite.SilverLine.copy(alpha = 0.4f)))
+                                        Box(Modifier.offset(x = 10.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.secondary).riteEdgeLine(Rite.SilverLine.copy(alpha = 0.4f)))
+                                        Box(Modifier.offset(x = 20.dp).size(16.dp).clip(RoundedCornerShape(1.dp)).background(lightScheme.tertiary).riteEdgeLine(Rite.SilverLine.copy(alpha = 0.4f)))
                                     }
-                                    Spacer(Modifier.width(52.dp))
+                                    Spacer(Modifier.width(44.dp))
                                     Text(custom.name, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                                     if (settings.themeId == custom.id) {
-                                        Surface(shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)) {
-                                            Text("当前", style = MaterialTheme.typography.labelSmall, fontSize = 11.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                                        Surface(shape = RoundedCornerShape(1.dp), color = Rite.SilverBlueDeep) {
+                                            Text("当前", style = MaterialTheme.typography.labelSmall, fontSize = 10.sp, letterSpacing = 1.5.sp, color = Rite.Silver, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                                         }
                                         Spacer(Modifier.width(8.dp))
                                     }
@@ -229,14 +230,14 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     }
                     Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically,) {
                         Text("二级色", Modifier.weight(1f))
-                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(8.dp)).background(theme.secondaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp)).clickable { showSecondaryPicker = true })
+                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.secondaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).riteEdgeLine(MaterialTheme.colorScheme.outline).clickable { showSecondaryPicker = true })
                         if (theme.secondaryColorArgb != null) {
                             TextButton(onClick = { editingTheme = theme.copy(secondaryColorArgb = null) }) { Text("重置") }
                         }
                     }
                     Row(modifier=Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp),verticalAlignment=Alignment.CenterVertically,) {
                         Text("三级色", Modifier.weight(1f))
-                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(8.dp)).background(theme.tertiaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp)).clickable { showTertiaryPicker = true })
+                        Box(Modifier.size(36.dp).clip(RoundedCornerShape(1.dp)).background(theme.tertiaryColorArgb?.toComposeColor() ?: Color.Gray.copy(alpha = 0.3f)).riteEdgeLine(MaterialTheme.colorScheme.outline).clickable { showTertiaryPicker = true })
                         if (theme.tertiaryColorArgb != null) {
                             TextButton(onClick = { editingTheme = theme.copy(tertiaryColorArgb = null) }) { Text("重置") }
                         }

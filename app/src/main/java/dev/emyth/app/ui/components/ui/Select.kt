@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastForEach
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowUp01
@@ -62,7 +63,7 @@ fun <T> Select(
                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                 .clip(SlabShape)
                 .background(Rite.Slate.copy(alpha = 0.80f))
-                .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.22f), SlabShape)
+                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.22f))
         ) {
             Row(
                 modifier = Modifier

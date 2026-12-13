@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import com.dokar.sonner.ToastType
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -178,7 +179,7 @@ fun TextArea(
                     .fillMaxWidth()
                     .clip(SlabShape)
                     .background(Rite.Slate.copy(alpha = 0.85f))
-                    .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f), SlabShape)
+                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.16f))
                     .padding(12.dp)
             ) {
             OutlinedTextField(

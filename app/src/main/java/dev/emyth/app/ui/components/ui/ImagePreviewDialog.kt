@@ -28,6 +28,7 @@ import coil3.compose.rememberAsyncImagePainter
 import com.dokar.sonner.ToastType
 import com.jvziyaoyao.scale.image.pager.ImagePager
 import com.jvziyaoyao.scale.zoomable.pager.rememberZoomablePagerState
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Download01
@@ -93,7 +94,7 @@ fun ImagePreviewDialog(
                     .zIndex(1f)
                     .padding(bottom = 34.dp)
                     .graphicsLayer { alpha = breathe }
-                    .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.5f), RoundedCornerShape(2.dp))
+                    .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.5f))
                     .background(Rite.Ink.copy(alpha = 0.72f), RoundedCornerShape(2.dp))
                     .padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
