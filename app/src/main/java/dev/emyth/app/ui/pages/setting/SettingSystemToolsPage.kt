@@ -1641,7 +1641,9 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                 if (settings.voiceCallSetting.useAssistantBackground) {
                     settings.assistants.forEach { assistantItem ->
                         item(
-                            headlineContent = { Text("背景 · ${assistantItem.name.ifBlank { "未命名助手" }}") },
+                            headlineContent = {
+                                Text("背景 · " + assistantItem.name.ifBlank { "未命名助手" })
+                            },
                             supportingContent = {
                                 Text(
                                     settings.voiceCallSetting.assistantBackgrounds[assistantItem.id.toString()]
@@ -1655,9 +1657,8 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                         pendingVoiceBgAssistantId = assistantItem.id.toString()
                                         assistantVoiceBgLauncher.launch("image/*")
                                     }) { Text("选择图片") }
-                                    if (settings.voiceCallSetting.assistantBackgrounds[assistantItem.id.toString()]
-                                            ?.isNotBlank() == true
-                                    ) {
+                                    val myBg = settings.voiceCallSetting.assistantBackgrounds[assistantItem.id.toString()]
+                                    if (myBg != null && myBg.isNotBlank()) {
                                         TextButton(onClick = {
                                             vm.updateSettings(
                                                 settings.copy(
@@ -1666,10 +1667,10 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                                                     )
                                                 )
                                             )
-                                        ) { Text("清除") }
+                                        }) { Text("清除") }
                                     }
                                 }
-                            }
+                            },
                         )
                     }
                 }
