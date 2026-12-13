@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -88,7 +90,13 @@ fun SettingSearchPage(vm: SettingVM = koinViewModel()) {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(stringResource(R.string.setting_page_search_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.setting_page_search_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()
@@ -212,7 +220,13 @@ private fun AddProviderDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(stringResource(R.string.setting_page_search_add_provider))
+            Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
+                text = stringResource(R.string.setting_page_search_add_provider),
+            )
         },
         text = {
             LazyColumn(

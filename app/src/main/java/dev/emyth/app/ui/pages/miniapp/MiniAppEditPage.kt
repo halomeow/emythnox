@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.miniapp
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -83,7 +85,7 @@ fun MiniAppEditPage(
                         }
                     }
                 },
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         containerColor = CustomColors.topBarColors.containerColor,

@@ -5,6 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.debug
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -74,7 +77,13 @@ fun DebugPage(vm: DebugVM = koinViewModel()) {
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Debug Mode")
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = "Debug Mode",
+                    )
                 },
                 navigationIcon = {
                     BackButton()

@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.history;
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -79,7 +81,13 @@ fun HistoryPage(vm: HistoryVM = koinViewModel()) {
         topBar = {
             TopAppBar(
                 title = {
-                    Text(stringResource(R.string.history_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.history_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()

@@ -5,6 +5,10 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Code
@@ -80,13 +84,19 @@ fun SettingAboutPage() {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(stringResource(R.string.about_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.about_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()
                 },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),

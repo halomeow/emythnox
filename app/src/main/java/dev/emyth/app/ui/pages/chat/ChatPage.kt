@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.chat
+import androidx.compose.ui.text.font.FontFamily
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -805,7 +806,13 @@ private fun TopBar(
                 titleState.dismiss()
             },
             title = {
-                Text(stringResource(R.string.chat_page_edit_title))
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = stringResource(R.string.chat_page_edit_title),
+                )
             },
             text = {
                 OutlinedTextField(

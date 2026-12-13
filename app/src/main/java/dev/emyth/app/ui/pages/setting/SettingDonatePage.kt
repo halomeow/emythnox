@@ -5,6 +5,10 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,13 +62,19 @@ fun SettingDonatePage() {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(text = stringResource(R.string.donate_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.donate_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()
                 },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),

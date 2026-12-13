@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -172,7 +174,7 @@ fun SettingWebPage() {
                 title = { Text(stringResource(R.string.setting_page_web_server)) },
                 navigationIcon = { BackButton() },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         floatingActionButton = {

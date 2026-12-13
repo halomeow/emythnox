@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -98,7 +100,13 @@ fun SettingSearchDetailPage(
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(options.displayName)
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = options.displayName,
+                    )
                 },
                 navigationIcon = {
                     BackButton()

@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.disclaimer
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -81,7 +82,7 @@ fun DisclaimerPage(
             TopAppBar(
                 title = { Text(stringResource(R.string.disclaimer_page_title)) },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),

@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.extensions.workspace
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.BorderStroke
 import dev.emyth.app.ui.theme.Rite
@@ -167,7 +169,7 @@ fun WorkspaceDetailPage(id: String) {
                     }
                 },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         bottomBar = {

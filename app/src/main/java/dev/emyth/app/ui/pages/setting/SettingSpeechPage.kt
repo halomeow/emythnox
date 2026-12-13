@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -102,7 +104,13 @@ fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(text = stringResource(R.string.speech_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.speech_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()

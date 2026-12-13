@@ -5,6 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.share.handler
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -51,7 +54,13 @@ fun ShareHandlerPage(text: String, image: String?) {
         topBar = {
             TopAppBar(
                 title = {
-                    Text(stringResource(R.string.share_handler_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.share_handler_page_title),
+                    )
                 }
             )
         }

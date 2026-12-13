@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.extensions
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
@@ -84,7 +85,7 @@ fun SkillDetailPage(skillName: String) {
                 title = { Text(skillName) },
                 navigationIcon = { BackButton() },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         floatingActionButton = {

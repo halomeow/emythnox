@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.disclaimer
+import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -39,7 +40,7 @@ fun LegalPage(
                 title = { Text(stringResource(titleRes)) },
                 navigationIcon = { BackButton() },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),

@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.imggen
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -148,7 +150,13 @@ fun ImageGenPage(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(stringResource(R.string.imggen_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.imggen_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()

@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.search
+import androidx.compose.ui.graphics.Color
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -116,7 +117,7 @@ fun SearchPage(vm: SearchVM = koinViewModel()) {
                     }
                 },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),

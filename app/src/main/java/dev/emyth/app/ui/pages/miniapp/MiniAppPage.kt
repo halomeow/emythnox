@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.miniapp
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
@@ -162,7 +164,7 @@ fun MiniAppPage(
                         Icon(HugeIcons.Cancel01, contentDescription = "关闭")
                     }
                 },
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         containerColor = CustomColors.topBarColors.containerColor,

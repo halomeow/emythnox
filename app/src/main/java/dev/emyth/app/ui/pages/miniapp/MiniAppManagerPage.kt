@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.miniapp
+import androidx.compose.ui.graphics.Color
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -79,7 +80,7 @@ fun MiniAppManagerPage(vm: MiniAppViewModel = koinViewModel()) {
                 title = { Text("Mini Apps") },
                 navigationIcon = { BackButton() },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         floatingActionButton = {

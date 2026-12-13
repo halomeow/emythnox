@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Package01
@@ -349,7 +351,13 @@ private fun SettingProviderConfigPage(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = {
-                Text(stringResource(R.string.confirm_delete))
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = stringResource(R.string.confirm_delete),
+                )
             },
             text = {
                 Text(stringResource(R.string.setting_provider_page_delete_dialog_text))

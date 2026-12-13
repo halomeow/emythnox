@@ -5,6 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.translator
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import android.content.ClipData
 import me.rerere.hugeicons.HugeIcons
@@ -90,7 +93,13 @@ fun TranslatorPage(vm: TranslatorVM = koinViewModel()) {
         topBar = {
             TopAppBar(
                 title = {
-                    Text(stringResource(R.string.translator_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.translator_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()

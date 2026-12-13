@@ -126,7 +126,13 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(text = stringResource(R.string.setting_provider_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.setting_provider_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()
@@ -480,7 +486,13 @@ private fun AddButton(onAdd: (ProviderSetting) -> Unit) {
                 dialogState.dismiss()
             },
             title = {
-                Text(stringResource(R.string.setting_provider_page_add_provider))
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = stringResource(R.string.setting_provider_page_add_provider),
+                )
             },
             text = {
                 dialogState.currentState?.let {

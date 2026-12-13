@@ -5,6 +5,7 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
@@ -85,13 +86,19 @@ fun SettingModelPage(vm: SettingVM = koinViewModel()) {
         topBar = {
             LargeFlexibleTopAppBar(
                 title = {
-                    Text(stringResource(R.string.setting_model_page_title))
+                    Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.setting_model_page_title),
+                    )
                 },
                 navigationIcon = {
                     BackButton()
                 },
                 scrollBehavior = scrollBehavior,
-                colors = CustomColors.topBarColors,
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -351,7 +358,13 @@ private fun DefaultTitleModelSetting(
     var showModal by remember { mutableStateOf(false) }
     ModelFeatureCard(
         title = {
-            Text(stringResource(R.string.setting_model_page_title_model), maxLines = 1)
+            Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
+                text = stringResource(R.string.setting_model_page_title_model), maxLines = 1,
+            )
         },
         description = {
             Text(stringResource(R.string.setting_model_page_title_model_desc))
@@ -447,7 +460,13 @@ private fun DefaultChatModelSetting(
             Icon(HugeIcons.Message01, null)
         },
         title = {
-            Text(stringResource(R.string.setting_model_page_chat_model), maxLines = 1)
+            Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
+                text = stringResource(R.string.setting_model_page_chat_model), maxLines = 1,
+            )
         },
         description = {
             Text(stringResource(R.string.setting_model_page_chat_model_desc))
