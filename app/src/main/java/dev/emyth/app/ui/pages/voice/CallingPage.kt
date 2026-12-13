@@ -33,14 +33,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Cancel01
 
-private val ColorCalling = Color(0xFFFDAE4F) // 呼叫中主色: 琥珀
-private val ColorBgCalling = Color(0xFF241A0B) // 暖深褐底
+private val ColorCalling = Color(0xFFE8ECF4) // 呼叫中主色: 银
+private val ColorBgCalling = Color(0xFF0A0B0E) // 冷黑底
 
 /**
  * 呼叫中界面（用户主动呼叫我，等待 AI 自主决定接/拒）。
@@ -78,15 +79,32 @@ fun CallingPage(
             .background(ColorBgCalling)
             .drawBehind {
                 drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(ColorBgCalling, Color(0xFF12141A), Color(0xFF08080A))
+                    )
+                )
+                drawRect(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            accentColor.copy(alpha = 0.4f),
-                            accentColor.copy(alpha = 0.15f),
+                            Color(0xFF26303F).copy(alpha = 0.55f),
+                            Color.Transparent
+                        ),
+                        center = androidx.compose.ui.geometry.Offset(
+                            size.width * 0.82f,
+                            size.height * 0.18f
+                        ),
+                        radius = size.maxDimension * 0.7f
+                    )
+                )
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            accentColor.copy(alpha = 0.14f),
                             Color.Transparent
                         ),
                         center = androidx.compose.ui.geometry.Offset(
                             size.width / 2f,
-                            size.height * 0.38f
+                            size.height * 0.4f
                         ),
                         radius = size.maxDimension * 0.7f
                     )
@@ -104,17 +122,19 @@ fun CallingPage(
                 modifier = Modifier.padding(top = 90.dp)
             ) {
                 Text(
-                    text = "正在呼叫…",
-                    color = accentColor,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium
+                    text = "CALLING...",
+                    color = Color(0xFF9AA3B4),
+                    fontSize = 10.sp,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 5.sp,
                 )
                 Spacer(modifier = Modifier.size(12.dp))
                 Text(
-                    text = assistantName.ifBlank { "AI 助手" },
-                    color = Color.White,
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Medium
+                    text = assistantName.ifBlank { "AI 助手" }.uppercase(),
+                    color = Color(0xFFE8ECF4),
+                    fontSize = 18.sp,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 7.sp,
                 )
             }
 
