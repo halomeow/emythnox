@@ -1015,7 +1015,7 @@ private fun RiteEntryRow(
 
 /** 点击 + 水波纹都不带，只保留轻触反馈 */
 private fun Modifier.riteClickableRow(onClick: () -> Unit): Modifier =
-    this.then(androidx.compose.foundation.clickable(onClick = onClick))
+    this.clickable(onClick = onClick)
 
 private fun silverAlpha(a: Float): Color = Rite.Silver.copy(alpha = a.coerceIn(0f, 1f))
 @Composable

@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -101,9 +102,11 @@ import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.theme.CustomColors
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.AlarmClock
 import me.rerere.hugeicons.stroke.MusicNote01
 import me.rerere.hugeicons.stroke.Pause
 import me.rerere.hugeicons.stroke.Play
@@ -152,6 +155,11 @@ fun MusicPage() {
     var renamingPlaylist by remember { mutableStateOf<Playlist?>(null) }
     var renamePlaylistText by remember { mutableStateOf("") }
     var pendingDeletePlaylist by remember { mutableStateOf<Playlist?>(null) }
+    // 定时停播：null 表示没开；开到点直接 pause
+    var sleepEndsAt by remember { mutableStateOf<Long?>(null) }
+    var sleepLeftSec by remember { mutableStateOf(0) }
+    // 下次点开定时键会切到哪一档（15 -> 30 -> 60 -> 关）
+    var sleepStep by remember { mutableStateOf(0) }
 
     // 进页面把库读出来
     suspend fun reload() {
@@ -162,6 +170,27 @@ fun MusicPage() {
     }
 
     LaunchedEffect(Unit) { reload() }
+
+    // 定时停播倒计时：到点就暂停，并把状态清回关闭
+    LaunchedEffect(sleepEndsAt) {
+        val end = sleepEndsAt
+        if (end == null) {
+            sleepLeftSec = 0
+            return@LaunchedEffect
+        }
+        while (true) {
+            val left = ((end - System.currentTimeMillis()) / 1000L).toInt()
+            if (left <= 0) {
+                player.pause()
+                sleepEndsAt = null
+                sleepStep = 0
+                sleepLeftSec = 0
+                break
+            }
+            sleepLeftSec = left
+            delay(1000)
+        }
+    }
     LaunchedEffect(state.playlistId) { reload() }
 
     val permissionLauncher = rememberLauncherForActivityResult(
@@ -305,6 +334,30 @@ fun MusicPage() {
                     onMode = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         player.cycleMode()
+                    },
+                    sleepLeftSec = sleepLeftSec,
+                    sleepActive = sleepEndsAt != null,
+                    onSleep = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        // 15 / 30 / 60 / 关 依次轮转
+                        when (sleepStep) {
+                            0 -> {
+                                sleepEndsAt = System.currentTimeMillis() + 15 * 60_000L
+                                sleepStep = 1
+                            }
+                            1 -> {
+                                sleepEndsAt = System.currentTimeMillis() + 30 * 60_000L
+                                sleepStep = 2
+                            }
+                            2 -> {
+                                sleepEndsAt = System.currentTimeMillis() + 60 * 60_000L
+                                sleepStep = 3
+                            }
+                            else -> {
+                                sleepEndsAt = null
+                                sleepStep = 0
+                            }
+                        }
                     },
                 )
 
@@ -727,6 +780,9 @@ private fun TransportRow(
     onToggle: () -> Unit,
     onNext: () -> Unit,
     onMode: () -> Unit,
+    sleepLeftSec: Int,
+    sleepActive: Boolean,
+    onSleep: () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -786,12 +842,7 @@ private fun TransportRow(
                     style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.8.dp.toPx()),
                 )
             }
-            Icon(
-                imageVector = if (isPlaying) HugeIcons.Pause else HugeIcons.Play,
-                contentDescription = if (isPlaying) "暂停" else "播放",
-                tint = Silver,
-                modifier = Modifier.size(24.dp),
-            )
+            PlayButterfly(isPlaying = isPlaying)
         }
         SideKey(onClick = onNext) {
             Icon(
@@ -801,8 +852,86 @@ private fun TransportRow(
                 modifier = Modifier.size(20.dp),
             )
         }
-        // 占位，跟左边的模式键对称
-        Box(modifier = Modifier.size(44.dp))
+        // 定时停播：点一下在 15 / 30 / 60 / 关 之间轮转，开着时键下方挂剩余时间
+        SideKey(onClick = onSleep) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(
+                    imageVector = HugeIcons.AlarmClock,
+                    contentDescription = if (sleepActive) "定时停播（剩余 $sleepLeftSec 秒）" else "定时停播",
+                    tint = if (sleepActive) Silver.copy(alpha = 0.92f) else SilverDim.copy(alpha = 0.55f),
+                    modifier = Modifier.size(18.dp),
+                )
+                if (sleepActive) {
+                    Text(
+                        text = if (sleepLeftSec >= 60) "${(sleepLeftSec + 59) / 60}′" else "${sleepLeftSec}″",
+                        color = Silver.copy(alpha = 0.8f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 7.sp,
+                        letterSpacing = 0.4.sp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 中央的播放/暂停键：一只蝶。
+ *
+ * 播放时是展翅的白蛾（[R.drawable.music_spread]），暂停时收成合翅的白蝶
+ * （[R.drawable.music_fold]）。两张图之间用 alpha 做交叠，播放时蝶身还会
+ * 轻轻地一收一放，停住之后完全静止，不给页面添乱。
+ */
+@Composable
+private fun PlayButterfly(isPlaying: Boolean) {
+    val mix by animateFloatAsState(
+        targetValue = if (isPlaying) 1f else 0f,
+        animationSpec = tween(420, easing = FastOutSlowInEasing),
+        label = "play-butterfly-mix",
+    )
+    val transition = rememberInfiniteTransition(label = "play-butterfly")
+    val breathe by transition.animateFloat(
+        initialValue = 0.94f,
+        targetValue = 1.06f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1400, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "play-butterfly-breathe",
+    )
+    val flutter = if (isPlaying) breathe else 1f
+
+    Box(
+        modifier = Modifier.size(34.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        // 收翅：暂停态
+        Image(
+            painter = painterResource(R.drawable.music_fold),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    alpha = 1f - mix
+                    scaleX = 1f - 0.12f * mix
+                    rotationZ = 8f * mix
+                },
+        )
+        // 展翅：播放态
+        Image(
+            painter = painterResource(R.drawable.music_spread),
+            contentDescription = if (isPlaying) "暂停" else "播放",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    alpha = mix
+                    scaleX = mix * flutter
+                    scaleY = flutter
+                    rotationZ = -6f * (1f - mix)
+                },
+        )
     }
 }
 
@@ -923,46 +1052,72 @@ private fun SongList(
                         translationY = if (dragging) dragOffset else 0f
                         alpha = if (dragging) 0.85f else 1f
                     }
-                    .pointerInput(songs.size) {
-                        detectVerticalDragGestures(
-                            onDragStart = {
-                                draggingIndex = index
-                                dragOffset = 0f
-                            },
-                            onDragEnd = {
-                                val rowH = 48.dp.toPx()
-                                val shift = (dragOffset / rowH).toInt()
-                                val target = (index + shift).coerceIn(0, songs.size - 1)
-                                if (target != index) onMove(index, target)
-                                draggingIndex = -1
-                                dragOffset = 0f
-                            },
-                            onDragCancel = {
-                                draggingIndex = -1
-                                dragOffset = 0f
-                            },
-                        ) { _, delta ->
-                            dragOffset += delta
-                        }
-                    }
-                    .combinedClickable(
-                        onClick = { onPlay(song) },
-                        onLongClick = { onLongPress(song) },
-                    ),
+                .combinedClickable(
+                    onClick = { onPlay(song) },
+                    onLongClick = { onLongPress(song) },
+                ),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                // 正在播的一首：左侧一颗亮珍珠
+                // 拖动手柄：只有最左这一小片能拖，其余区域留给上下滑列表
                 Box(
-                    modifier = Modifier.width(14.dp),
+                    modifier = Modifier
+                        .width(24.dp)
+                        .fillMaxHeight()
+                        .pointerInput(songs.size, index) {
+                            detectVerticalDragGestures(
+                                onDragStart = {
+                                    draggingIndex = index
+                                    dragOffset = 0f
+                                },
+                                onDragEnd = {
+                                    val rowH = 48.dp.toPx()
+                                    val shift = (dragOffset / rowH).toInt()
+                                    val target = (index + shift).coerceIn(0, songs.size - 1)
+                                    if (target != index) onMove(index, target)
+                                    draggingIndex = -1
+                                    dragOffset = 0f
+                                },
+                                onDragCancel = {
+                                    draggingIndex = -1
+                                    dragOffset = 0f
+                                },
+                            ) { _, delta ->
+                                dragOffset += delta
+                            }
+                        },
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (active) {
+                    if (dragging) {
+                        // 正在拖：一道竖直银线，告诉手指抓住的是这一行
+                        Box(
+                            modifier = Modifier
+                                .width(1.dp)
+                                .height(22.dp)
+                                .background(Silver.copy(alpha = 0.7f)),
+                        )
+                    } else if (active) {
+                        // 正在播的一首：一颗亮珍珠
                         Box(
                             modifier = Modifier
                                 .size(if (isPlaying) 5.dp else 4.dp)
                                 .clip(RoundedCornerShape(percent = 50))
                                 .background(Silver.copy(alpha = if (isPlaying) 0.95f else 0.55f)),
                         )
+                    } else {
+                        // 其余行给两点极淡的抓位，够看出这里能拖，又不抢眼
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            repeat(2) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(2.dp)
+                                        .clip(RoundedCornerShape(percent = 50))
+                                        .background(SilverDim.copy(alpha = 0.35f)),
+                                )
+                            }
+                        }
                     }
                 }
                 Text(
@@ -975,6 +1130,8 @@ private fun SongList(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
+                // 行尾留一小片空白，让手指点在行尾时仍然能拖动整列
+                Box(modifier = Modifier.width(8.dp))
             }
             // 分隔：一条极淡的银线
             Box(
