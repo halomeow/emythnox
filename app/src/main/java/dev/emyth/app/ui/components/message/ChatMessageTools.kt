@@ -11,6 +11,7 @@ import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.activity.result.contract.ActivityResultContracts
@@ -62,6 +63,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
@@ -131,6 +134,7 @@ import dev.emyth.app.ui.components.ui.Favicon
 import dev.emyth.app.ui.components.ui.FaviconRow
 import dev.emyth.app.ui.components.ui.FormItem
 import dev.emyth.app.ui.context.LocalTTSState
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.hooks.CustomTtsState
 import dev.emyth.app.ui.modifier.shimmer
 import me.rerere.tts.model.PlaybackStatus
@@ -681,6 +685,24 @@ private fun ToolCallPreviewSheet(
     ModalBottomSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         onDismissRequest = onDismissRequest,
+        containerColor = Rite.Float,
+        contentColor = Rite.Silver,
+        shape = RoundedCornerShape(2.dp),
+        dragHandle = {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 14.dp, bottom = 2.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .width(56.dp)
+                        .height(1.dp)
+                        .background(Rite.SilverLine.copy(alpha = 0.45f))
+                )
+            }
+        },
         content = {
             when {
                 // workspace_write_file / workspace_edit_file 即使未执行 (content == null)
@@ -759,22 +781,35 @@ private fun SearchWebPreview(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item {
-            Text(stringResource(R.string.chat_message_tool_search_prefix, query))
+            Text(
+                text = stringResource(R.string.chat_message_tool_search_prefix, query),
+                color = Rite.SilverDim.copy(alpha = 0.7f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 11.sp,
+                letterSpacing = 1.sp,
+            )
         }
 
         if (answer != null) {
             item {
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
-                    )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(Rite.Slate.copy(alpha = 0.8f))
+                        .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f), RoundedCornerShape(2.dp))
                 ) {
                     MarkdownBlock(
                         content = answer,
                         modifier = Modifier
-                            .padding(16.dp)
+                            .padding(14.dp)
                             .fillMaxWidth(),
-                        style = MaterialTheme.typography.bodySmall
+                        style = TextStyle(
+                            color = Rite.SilverDim,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 11.5.sp,
+                            lineHeight = 19.sp,
+                        )
                     )
                 }
             }
@@ -786,36 +821,65 @@ private fun SearchWebPreview(
                 val title = item.getStringContent("title") ?: return@items
                 val text = item.getStringContent("text") ?: return@items
 
-                Card(
-                    onClick = { context.openUrl(url) },
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(Rite.Slate.copy(alpha = 0.70f))
+                        .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.12f), RoundedCornerShape(2.dp))
+                        .clickable { context.openUrl(url) },
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .height(52.dp)
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(
+                                        Color.Transparent,
+                                        Rite.SilverLine.copy(alpha = 0.4f),
+                                        Color.Transparent,
+                                    )
+                                )
+                            )
+                    )
                     Row(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp, horizontal = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            .weight(1f)
+                            .padding(vertical = 9.dp, horizontal = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Favicon(
                             url = url,
                             modifier = Modifier.size(24.dp)
                         )
-                        Column {
-                            Text(text = title, maxLines = 1)
+                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text(
+                                text = title,
+                                maxLines = 1,
+                                color = Rite.Silver,
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 12.sp,
+                                letterSpacing = 0.6.sp,
+                            )
                             Text(
                                 text = text,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
-                                style = MaterialTheme.typography.bodySmall
+                                color = Rite.SilverDim.copy(alpha = 0.6f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 10.sp,
+                                lineHeight = 16.sp,
                             )
                             Text(
                                 text = url,
                                 maxLines = 1,
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                color = Rite.SilverDim.copy(alpha = 0.32f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 8.5.sp,
+                                letterSpacing = 0.8.sp,
                             )
                         }
                     }
@@ -902,7 +966,10 @@ private fun GenericToolPreview(
         ) {
             Text(
                 text = stringResource(R.string.chat_message_tool_call_title),
-                style = MaterialTheme.typography.headlineSmall,
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 16.sp,
+                letterSpacing = 2.5.sp,
                 textAlign = TextAlign.Center
             )
 
@@ -1428,7 +1495,10 @@ private fun WorkspaceFileContentPreview(path: String?, code: String?) {
     ) {
         Text(
             text = path ?: stringResource(R.string.tool_ui_file),
-            style = MaterialTheme.typography.titleMedium,
+            color = Rite.Silver,
+            fontFamily = FontFamily.Serif,
+            fontSize = 13.sp,
+            letterSpacing = 1.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.fillMaxWidth(),
@@ -1483,7 +1553,10 @@ private fun WorkspaceEditFilePreview(
         ) {
             Text(
                 text = path ?: toolName,
-                style = MaterialTheme.typography.titleMedium,
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 13.sp,
+                letterSpacing = 1.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
@@ -1526,8 +1599,8 @@ private fun WorkspaceShellSummary(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(MaterialTheme.shapes.small)
-                    .background(MaterialTheme.colorScheme.surfaceContainer)
+                    .clip(RoundedCornerShape(2.dp))
+                    .background(Rite.Slate)
                     .padding(horizontal = 8.dp, vertical = 6.dp)
                     .shimmer(isLoading = loading),
             ) {
@@ -1569,7 +1642,10 @@ private fun WorkspaceShellPreview(
         ) {
             Text(
                 text = stringResource(R.string.tool_ui_shell_default),
-                style = MaterialTheme.typography.titleMedium,
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 13.sp,
+                letterSpacing = 1.2.sp,
                 modifier = Modifier.weight(1f),
             )
             WorkspaceShellExitStatus(content, MaterialTheme.typography.labelMedium)
@@ -1580,7 +1656,13 @@ private fun WorkspaceShellPreview(
             modifier = Modifier.fillMaxWidth(),
         )
         if (stdout.isNotEmpty()) {
-            Text(text = "stdout", style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = "stdout",
+                color = Rite.SilverDim.copy(alpha = 0.55f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+                letterSpacing = 1.6.sp,
+            )
             HighlightCodeBlock(
                 code = stdout,
                 language = "plaintext",
@@ -1590,8 +1672,10 @@ private fun WorkspaceShellPreview(
         if (stderr.isNotEmpty()) {
             Text(
                 text = "stderr",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.error,
+                color = Rite.Error.copy(alpha = 0.85f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+                letterSpacing = 1.6.sp,
             )
             HighlightCodeBlock(
                 code = stderr,
