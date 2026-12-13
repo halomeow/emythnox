@@ -541,8 +541,8 @@ private fun ModeInjectionEditSheet(
                 )
 
                 Text(
-                    text = ing.prompt_page_injection_position),
-                                        color = Rite.SilverDim.copy(alpha = 0.6f),
+                    text = stringResource(R.string.prompt_page_injection_position),
+                    color = Rite.SilverDim.copy(alpha = 0.6f),
                     fontFamily = FontFamily.Serif,
                     fontSize = 9.5.sp,
                     letterSpacing = 2.sp,
@@ -567,8 +567,8 @@ private fun ModeInjectionEditSheet(
                 AnimatedVisibility(visible = injection.position.usesStandaloneMessage()) {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         Text(
-                            text = pt_page_injection_role),
-                                                        color = Rite.SilverDim.copy(alpha = 0.6f),
+                            text = stringResource(R.string.prompt_page_injection_role),
+                            color = Rite.SilverDim.copy(alpha = 0.6f),
                             fontFamily = FontFamily.Serif,
                             fontSize = 9.5.sp,
                             letterSpacing = 2.sp,
@@ -1218,8 +1218,8 @@ private fun RegexInjectionEditDialog(
                 )
 
                 Text(
-                    text = ing.prompt_page_injection_position),
-                                        color = Rite.SilverDim.copy(alpha = 0.6f),
+                    text = stringResource(R.string.prompt_page_injection_position),
+                    color = Rite.SilverDim.copy(alpha = 0.6f),
                     fontFamily = FontFamily.Serif,
                     fontSize = 9.5.sp,
                     letterSpacing = 2.sp,
@@ -1339,8 +1339,8 @@ private fun RegexInjectionEditDialog(
                 AnimatedVisibility(visible = entry.position.usesStandaloneMessage()) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
-                            text = pt_page_injection_role),
-                                                        color = Rite.SilverDim.copy(alpha = 0.6f),
+                            text = stringResource(R.string.prompt_page_injection_role),
+                            color = Rite.SilverDim.copy(alpha = 0.6f),
                             fontFamily = FontFamily.Serif,
                             fontSize = 9.5.sp,
                             letterSpacing = 2.sp,

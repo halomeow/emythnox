@@ -10,6 +10,7 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -17,9 +18,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -27,6 +34,7 @@ import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -130,7 +138,10 @@ fun TextArea(
             ) {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.labelLarge
+                    color = Rite.SilverDim.copy(alpha = 0.62f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.sp,
+                    letterSpacing = 1.8.sp,
                 )
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End),
@@ -162,20 +173,50 @@ fun TextArea(
             }
 
             // Multi-line text input
-            OutlinedTextField(
-                state = state,
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth(),
-                placeholder = if (placeholder.isNotEmpty()) {
-                    { Text(placeholder) }
-                } else null,
-                lineLimits = TextFieldLineLimits.MultiLine(
-                    minHeightInLines = minLines,
-                    maxHeightInLines = maxLines
-                ),
-                enabled = enabled,
-                readOnly = readOnly
-            )
+                    .fillMaxWidth()
+                    .clip(SlabShape)
+                    .background(Rite.Slate.copy(alpha = 0.85f))
+                    .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f), SlabShape)
+                    .padding(12.dp)
+            ) {
+                OutlinedTextField(
+                    state = state,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = if (placeholder.isNotEmpty()) {
+                        {
+                            Text(
+                                text = placeholder,
+                                color = Rite.SilverDim.copy(alpha = 0.35f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 12.5.sp,
+                            )
+                        }
+                    } else null,
+                    lineLimits = TextFieldLineLimits.MultiLine(
+                        minHeightInLines = minLines,
+                        maxHeightInLines = maxLines
+                    ),
+                    enabled = enabled,
+                    readOnly = readOnly,
+                    shape = SlabShape,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        cursorColor = Rite.SilverBlue,
+                        focusedTextColor = Rite.Silver,
+                        unfocusedTextColor = Rite.Silver.copy(alpha = 0.9f),
+                    ),
+                    textStyle = androidx.compose.ui.text.TextStyle(
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 13.sp,
+                        lineHeight = 21.sp,
+                    ),
+                )
+            }
         }
     }
 
@@ -215,7 +256,9 @@ private fun FullScreenTextEditor(
                 modifier = Modifier
                     .widthIn(max = 800.dp)
                     .fillMaxHeight(0.9f),
-                shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+                shape = SlabShape,
+                color = Rite.Float,
+                contentColor = Rite.Silver,
             ) {
                 Column(
                     modifier = Modifier
@@ -231,7 +274,12 @@ private fun FullScreenTextEditor(
                                 onDismiss()
                             }
                         ) {
-                            Text(stringResource(R.string.text_area_save))
+                            Text(
+                                text = stringResource(R.string.text_area_save),
+                                color = Rite.Silver,
+                                fontFamily = FontFamily.Serif,
+                                letterSpacing = 1.4.sp,
+                            )
                         }
                     }
                     TextField(
@@ -240,17 +288,39 @@ private fun FullScreenTextEditor(
                         modifier = Modifier
                             .imePadding()
                             .fillMaxSize(),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = SlabShape,
                         placeholder = if (placeholder.isNotEmpty()) {
-                            { Text(placeholder) }
+                            {
+                                Text(
+                                    text = placeholder,
+                                    color = Rite.SilverDim.copy(alpha = 0.35f),
+                                    fontFamily = FontFamily.Serif,
+                                    fontSize = 13.sp,
+                                )
+                            }
                         } else if (label.isNotEmpty()) {
-                            { Text(label) }
+                            {
+                                Text(
+                                    text = label,
+                                    color = Rite.SilverDim.copy(alpha = 0.35f),
+                                    fontFamily = FontFamily.Serif,
+                                    fontSize = 13.sp,
+                                )
+                            }
                         } else null,
                         colors = TextFieldDefaults.colors().copy(
                             unfocusedIndicatorColor = Color.Transparent,
                             focusedIndicatorColor = Color.Transparent,
                             focusedContainerColor = Color.Transparent,
                             unfocusedContainerColor = Color.Transparent,
+                            cursorColor = Rite.SilverBlue,
+                            focusedTextColor = Rite.Silver,
+                            unfocusedTextColor = Rite.Silver,
+                        ),
+                        textStyle = androidx.compose.ui.text.TextStyle(
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 13.sp,
+                            lineHeight = 22.sp,
                         ),
                     )
                 }
@@ -258,3 +328,5 @@ private fun FullScreenTextEditor(
         }
     }
 }
+
+private val SlabShape = RoundedCornerShape(2.dp)
