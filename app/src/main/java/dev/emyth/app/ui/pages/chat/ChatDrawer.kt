@@ -40,7 +40,6 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -147,6 +146,8 @@ import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.theme.RiteScrim
 import dev.emyth.app.ui.theme.RiteSheetShape
 import me.rerere.hugeicons.stroke.Tools
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.SolidKey
 
 @Composable
 fun ChatDrawerContent(
@@ -520,22 +521,17 @@ fun ChatDrawerContent(
                 )
             },
             confirmButton = {
-                TextButton(
-                    onClick = {
-                        nicknameEditState.confirm()
-                    }
-                ) {
-                    Text(stringResource(R.string.chat_page_save))
-                }
+                SolidKey(
+                    text = stringResource(R.string.chat_page_save),
+                    onClick = { nicknameEditState.confirm() },
+                    enabled = nickname.isNotBlank(),
+                )
             },
             dismissButton = {
-                TextButton(
-                    onClick = {
-                        nicknameEditState.dismiss()
-                    }
-                ) {
-                    Text(stringResource(R.string.chat_page_cancel))
-                }
+                GhostKey(
+                    text = stringResource(R.string.chat_page_cancel),
+                    onClick = { nicknameEditState.dismiss() },
+                )
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -672,18 +668,20 @@ fun ChatDrawerContent(
                 )
             },
             confirmButton = {
-                TextButton(
+                SolidKey(
+                    text = stringResource(R.string.chat_page_save),
                     onClick = {
                         drawerVm.createFolder(name)
                         showCreateFolderDialog = false
                     },
-                    enabled = name.isNotBlank()
-                ) { Text(stringResource(R.string.chat_page_save)) }
+                    enabled = name.isNotBlank(),
+                )
             },
             dismissButton = {
-                TextButton(onClick = { showCreateFolderDialog = false }) {
-                    Text(stringResource(R.string.chat_page_cancel))
-                }
+                GhostKey(
+                    text = stringResource(R.string.chat_page_cancel),
+                    onClick = { showCreateFolderDialog = false },
+                )
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -714,18 +712,20 @@ fun ChatDrawerContent(
                 )
             },
             confirmButton = {
-                TextButton(
+                SolidKey(
+                    text = stringResource(R.string.chat_page_save),
                     onClick = {
                         drawerVm.renameFolder(folder.id, name)
                         folderToRename = null
                     },
-                    enabled = name.isNotBlank()
-                ) { Text(stringResource(R.string.chat_page_save)) }
+                    enabled = name.isNotBlank(),
+                )
             },
             dismissButton = {
-                TextButton(onClick = { folderToRename = null }) {
-                    Text(stringResource(R.string.chat_page_cancel))
-                }
+                GhostKey(
+                    text = stringResource(R.string.chat_page_cancel),
+                    onClick = { folderToRename = null },
+                )
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -756,18 +756,20 @@ fun ChatDrawerContent(
                 )
             },
             confirmButton = {
-                TextButton(
+                SolidKey(
+                    text = stringResource(R.string.chat_page_save),
                     onClick = {
                         drawerVm.renameConversation(conversation, title)
                         conversationToRename = null
                     },
-                    enabled = title.isNotBlank()
-                ) { Text(stringResource(R.string.chat_page_save)) }
+                    enabled = title.isNotBlank(),
+                )
             },
             dismissButton = {
-                TextButton(onClick = { conversationToRename = null }) {
-                    Text(stringResource(R.string.chat_page_cancel))
-                }
+                GhostKey(
+                    text = stringResource(R.string.chat_page_cancel),
+                    onClick = { conversationToRename = null },
+                )
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,
@@ -789,7 +791,8 @@ fun ChatDrawerContent(
             },
             text = { Text(stringResource(R.string.chat_page_delete_folder_confirm, folder.name)) },
             confirmButton = {
-                TextButton(
+                SolidKey(
+                    text = stringResource(R.string.chat_page_delete),
                     onClick = {
                         if (drawerVm.deleteFolder(folder.id)) {
                             folderToDelete = null
@@ -797,13 +800,15 @@ fun ChatDrawerContent(
                         } else {
                             toaster.show(context.getString(R.string.chat_page_delete_folder_generating), type = ToastType.Warning)
                         }
-                    }
-                ) { Text(stringResource(R.string.chat_page_delete)) }
+                    },
+                    danger = true,
+                )
             },
             dismissButton = {
-                TextButton(onClick = { folderToDelete = null }) {
-                    Text(stringResource(R.string.chat_page_cancel))
-                }
+                GhostKey(
+                    text = stringResource(R.string.chat_page_cancel),
+                    onClick = { folderToDelete = null },
+                )
             },
             shape = RitePanelShape,
             containerColor = Rite.Panel,

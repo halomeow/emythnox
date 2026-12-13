@@ -504,18 +504,19 @@ fun GhostKey(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
     Box(
         modifier
             .clip(RoundedCornerShape(1.dp))
-            .riteEdgeLine(Rite.Outline)
-            .clickableNoRipple(onClick)
+            .riteEdgeLine(if (enabled) Rite.Outline else Rite.Outline.copy(alpha = 0.45f))
+            .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
             .padding(horizontal = 14.dp, vertical = 9.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
-            color = Rite.SilverDim,
+            color = if (enabled) Rite.SilverDim else Rite.SilverDim.copy(alpha = 0.34f),
             fontFamily = FontFamily.Serif,
             fontSize = 12.sp,
             letterSpacing = 2.sp,
@@ -530,19 +531,24 @@ fun SolidKey(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     danger: Boolean = false,
+    enabled: Boolean = true,
 ) {
-    val accent = if (danger) Rite.Error else Rite.Silver
+    val accent = when {
+        !enabled -> Rite.Outline
+        danger -> Rite.Error
+        else -> Rite.Silver
+    }
     Box(
         modifier
             .clip(RoundedCornerShape(1.dp))
             .background(accent)
-            .clickableNoRipple(onClick)
+            .then(if (enabled) Modifier.clickableNoRipple(onClick) else Modifier)
             .padding(horizontal = 16.dp, vertical = 9.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = text,
-            color = Rite.Void,
+            color = if (enabled) Rite.Void else Rite.SilverDim.copy(alpha = 0.55f),
             fontFamily = FontFamily.Serif,
             fontSize = 12.sp,
             letterSpacing = 2.sp,
