@@ -6,9 +6,7 @@
 
 package dev.emyth.app.ui.pages.chat
 import androidx.compose.ui.text.font.FontFamily
-
 import dev.emyth.app.ui.theme.Rite
-
 import android.net.Uri
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -776,7 +774,7 @@ private fun TopBar(
                             maxLines = 1,
                             color = Rite.SilverDim.copy(alpha = 0.42f),
                             fontFamily = FontFamily.Serif,
-                            fontSize = 8.sp,
+                                fontSize = 8.sp,
                             letterSpacing = 1.4.sp,
                         )
                     }

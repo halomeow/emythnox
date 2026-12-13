@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
@@ -359,8 +360,8 @@ fun ChatMessageActionsSheet(
                 icon = HugeIcons.TextSelection,
                 label = stringResource(R.string.select_and_copy),
             ) {
-                onDismissRequest()
-                onSelectAndCopy()
+                    onDismissRequest()
+                    onSelectAndCopy()
             }
 
             val hasTextContent = message.parts.filterIsInstance<UIMessagePart.Text>()
@@ -371,8 +372,8 @@ fun ChatMessageActionsSheet(
                     icon = HugeIcons.WebDesign01,
                     label = stringResource(R.string.render_with_webview),
                 ) {
-                    onDismissRequest()
-                    onWebViewPreview()
+                        onDismissRequest()
+                        onWebViewPreview()
                 }
             }
 
@@ -380,8 +381,8 @@ fun ChatMessageActionsSheet(
                 icon = HugeIcons.Edit01,
                 label = stringResource(R.string.edit),
             ) {
-                onDismissRequest()
-                onEdit()
+                    onDismissRequest()
+                    onEdit()
             }
 
             ActionRow(
@@ -395,7 +396,7 @@ fun ChatMessageActionsSheet(
             ActionRow(
                 icon = HugeIcons.GitFork,
                 label = stringResource(R.string.create_fork),
-            ) {
+                ) {
                 onDismissRequest()
                 onFork()
             }
@@ -438,7 +439,7 @@ fun ChatMessageActionsSheet(
                     icon = HugeIcons.Eraser,
                     label = "撤回",
                 ) {
-                    onDismissRequest()
+                        onDismissRequest()
                     onRecall()
                 }
             }
@@ -456,7 +457,7 @@ fun ChatMessageActionsSheet(
                 label = stringResource(R.string.delete),
                 danger = true,
             ) {
-                onDismissRequest()
+                        onDismissRequest()
                 onDelete()
             }
 
@@ -465,22 +466,22 @@ fun ChatMessageActionsSheet(
                     .fillMaxWidth()
                     .padding(top = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
-            ) {
+                ) {
                 Box(
                     Modifier
                         .width(1.dp)
                         .height(18.dp)
                         .background(Rite.SilverDim.copy(alpha = 0.3f))
-                )
+                        )
                 Spacer(Modifier.width(10.dp))
                 Column {
-                    Text(
+                        Text(
                         text = message.createdAt.toJavaLocalDateTime().toLocalString(),
                         fontFamily = FontFamily.Serif,
                         fontSize = 10.sp,
                         letterSpacing = 1.4.sp,
                         color = Rite.SilverDim.copy(alpha = 0.7f),
-                    )
+                        )
                     if (model != null) {
                         Text(
                             text = model.displayName,
@@ -489,9 +490,9 @@ fun ChatMessageActionsSheet(
                             letterSpacing = 0.8.sp,
                             color = Rite.SilverDim.copy(alpha = 0.45f),
                         )
-                    }
                 }
             }
         }
     }
+}
 }

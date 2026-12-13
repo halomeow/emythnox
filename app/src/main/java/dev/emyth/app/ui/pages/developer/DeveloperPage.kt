@@ -5,10 +5,10 @@
  */
 
 package dev.emyth.app.ui.pages.developer
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.FileScript
 import androidx.compose.foundation.layout.Arrangement

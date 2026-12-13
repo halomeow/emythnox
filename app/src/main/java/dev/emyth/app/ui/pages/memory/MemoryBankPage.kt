@@ -42,12 +42,18 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -66,6 +72,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
@@ -75,12 +82,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.R
+import dev.emyth.app.data.db.entity.MemoryBankEntity
+import dev.emyth.app.data.service.MemoryBankService
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.Rite
 import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.ArrowLeft01
 import me.rerere.hugeicons.stroke.Cancel01
+import me.rerere.hugeicons.stroke.Database02
+import me.rerere.hugeicons.stroke.DatabaseSync
 import me.rerere.hugeicons.stroke.Delete02
 import me.rerere.hugeicons.stroke.PencilEdit01
+import me.rerere.hugeicons.stroke.Refresh01
 import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.Sparkles
 import org.koin.androidx.compose.koinViewModel
@@ -171,7 +184,7 @@ fun MemoryBankPage(
                             writing = true
                         },
                     )
-                }
+            }
 
                 item("search") {
                     ArchiveSearchBar(
@@ -180,15 +193,15 @@ fun MemoryBankPage(
                     )
                 }
 
-                if (assistantIds.isNotEmpty()) {
+            if (assistantIds.isNotEmpty()) {
                     item("assistant") {
                         AssistantRail(
                             selected = selectedAssistantId,
                             ids = assistantIds,
                             onSelect = { vm.setSelectedAssistantId(it) },
-                        )
-                    }
+                    )
                 }
+            }
 
                 if (entries.isEmpty() && !loading) {
                     item("empty") {
@@ -246,8 +259,8 @@ fun MemoryBankPage(
                     Text("留着", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },
-        )
-    }
+                )
+            }
 
     editing?.let { entry ->
         AlertDialog(
@@ -346,9 +359,9 @@ fun MemoryBankPage(
                     Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },
-        )
-    }
-}
+                    )
+                }
+            }
 
 /** 星海底：一道极暗的银蓝径向光 + 一层细密的点，像远处的星 */
 @Composable
@@ -430,14 +443,14 @@ private fun ArchiveHeader(total: Int, today: Int, onWrite: () -> Unit) {
                     .clickable(onClick = onWrite)
                     .padding(horizontal = 14.dp, vertical = 7.dp),
             ) {
-                Text(
+                        Text(
                     text = "手记",
                     color = Rite.SilverDim.copy(alpha = 0.85f),
                     fontFamily = FontFamily.Serif,
                     fontSize = 10.sp,
                     letterSpacing = 2.sp,
-                )
-            }
+                        )
+                    }
         }
         Spacer(Modifier.height(6.dp))
         Box(
@@ -453,20 +466,20 @@ private fun ArchiveHeader(total: Int, today: Int, onWrite: () -> Unit) {
                         )
                     )
                 )
-        )
-    }
-}
+                        )
+                    }
+                }
 
 @Composable
 private fun ArchiveStat(value: String, label: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
+                        Text(
             text = value,
             color = Rite.Silver,
             fontFamily = FontFamily.Serif,
             fontSize = 19.sp,
             letterSpacing = 1.sp,
-        )
+                        )
         Spacer(Modifier.height(2.dp))
         Text(
             text = label,
@@ -474,9 +487,9 @@ private fun ArchiveStat(value: String, label: String) {
             fontFamily = FontFamily.Serif,
             fontSize = 9.sp,
             letterSpacing = 1.8.sp,
-        )
-    }
-}
+                        )
+                    }
+                }
 
 @Composable
 private fun ArchiveDivider() {
@@ -501,8 +514,8 @@ private fun ArchiveDivider() {
 private fun ArchiveSearchBar(value: String, onValueChange: (String) -> Unit) {
     Box(modifier = Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
                 .padding(horizontal = 2.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -548,9 +561,9 @@ private fun ArchiveSearchBar(value: String, onValueChange: (String) -> Unit) {
                     modifier = Modifier
                         .size(14.dp)
                         .clickable { onValueChange("") },
-                )
-            }
-        }
+                        )
+                    }
+                }
         Box(
             modifier = Modifier
                 .align(Alignment.BottomStart)
@@ -565,8 +578,8 @@ private fun ArchiveSearchBar(value: String, onValueChange: (String) -> Unit) {
                         )
                     )
                 )
-        )
-    }
+                    )
+                }
 }
 
 /** 助手筛选：一排极简的银字，选中的那条下面压一道线 */
@@ -603,7 +616,7 @@ private fun AssistantChip(label: String, active: Boolean, onClick: () -> Unit) {
         modifier = Modifier.clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
+                        Text(
             text = label,
             color = if (active) Rite.Silver else Rite.SilverDim.copy(alpha = 0.55f),
             fontFamily = FontFamily.Serif,
@@ -637,8 +650,8 @@ private fun MemoryArchiveCard(
     val headline = entry.summary.ifBlank { entry.detail.take(40) }
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
+                            modifier = Modifier
+                                .fillMaxWidth()
             .clip(MemoryShape)
             .drawBehind {
                 // 左缘一道银线，越往下越淡
@@ -735,12 +748,12 @@ private fun MemoryArchiveCard(
                         modifier = Modifier
                             .size(15.dp)
                             .clickable(onClick = onForget),
-                    )
+                        )
+                    }
                 }
             }
         }
     }
-}
 
 /** 银蓝小水晶：一颗菱形，缓慢呼吸 */
 @Composable
@@ -766,7 +779,7 @@ private fun CrystalMark(active: Boolean) {
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale
-            }
+                }
     ) {
         val cx = size.width / 2f
         val cy = size.height / 2f
@@ -777,7 +790,7 @@ private fun CrystalMark(active: Boolean) {
             lineTo(cx, cy + r)
             lineTo(cx - r * 0.62f, cy)
             close()
-        }
+                }
         drawPath(
             path = path,
             brush = Brush.verticalGradient(
@@ -827,6 +840,6 @@ private fun EmptyArchive(searched: Boolean) {
             fontFamily = FontFamily.Serif,
             fontSize = 10.sp,
             letterSpacing = 1.4.sp,
-        )
+            )
+        }
     }
-}

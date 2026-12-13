@@ -40,9 +40,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -66,6 +72,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -347,11 +354,11 @@ private fun PipCallContent(
     name: String,
     onHangUp: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
         Box(contentAlignment = Alignment.Center) {
             AbyssRipple(accentColor, Modifier.size(160.dp))
             AssistantPortrait(avatar = avatar, name = name, accentColor = accentColor, size = 76.dp)
@@ -362,16 +369,16 @@ private fun PipCallContent(
             accentColor = SilverLine,
             enabled = true,
             onClick = onHangUp,
-        ) {
-            Icon(
-                imageVector = HugeIcons.Cancel01,
-                contentDescription = "挂断",
+                ) {
+                        Icon(
+                            imageVector = HugeIcons.Cancel01,
+                            contentDescription = "挂断",
                 tint = Silver,
                 modifier = Modifier.size(18.dp)
-            )
-        }
-    }
-}
+                        )
+                    }
+                }
+            }
 
 /**
  * 全屏通话
@@ -391,11 +398,11 @@ private fun FullCallContent(
     onToggleMute: () -> Unit,
     onHangUp: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.SpaceBetween
-    ) {
+        Column(
+            modifier = Modifier.fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
         // 顶部：一条细银线垂下来 + 小字状态
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
@@ -420,11 +427,11 @@ private fun FullCallContent(
         }
 
         // 中部：光环 + 相框 + 头像 + 名字 / Connecting...
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.Center,
-        ) {
+            ) {
             Box(
                 modifier = Modifier.size(272.dp),
                 contentAlignment = Alignment.Center,
@@ -433,13 +440,13 @@ private fun FullCallContent(
                 // 背景光环素材，极慢自转，压得很低
                 Image(
                     painter = painterResource(R.drawable.voice_halo),
-                    contentDescription = null,
+                            contentDescription = null,
                     modifier = Modifier
                         .size(238.dp)
                         .alpha(0.16f)
                         .slowSpin(),
                     contentScale = ContentScale.Fit,
-                )
+                        )
                 // 金属相框素材
                 Image(
                     painter = painterResource(R.drawable.voice_frame),
@@ -452,8 +459,8 @@ private fun FullCallContent(
                     name = name,
                     accentColor = accentColor,
                     size = 148.dp,
-                )
-            }
+                            )
+                        }
 
             Spacer(modifier = Modifier.height(20.dp))
             if (uiState.status == VoiceCallStatus.Speaking) {
@@ -471,30 +478,30 @@ private fun FullCallContent(
                     fontSize = 12.sp,
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 5.sp,
-                )
+                    )
+                }
             }
-        }
 
         // 字幕区：沿用聊天页的竖线衬线
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 26.dp),
-        ) {
-            if (uiState.assistantText.isNotBlank()) {
+            ) {
+                if (uiState.assistantText.isNotBlank()) {
                 RiteCaption(
-                    text = uiState.assistantText,
-                    accentColor = accentColor,
+                        text = uiState.assistantText,
+                        accentColor = accentColor,
                     label = name.ifBlank { "AI" },
                     subtitleColor = subtitleColor,
-                )
-            }
-            if (uiState.userTranscript.isNotBlank()) {
+                    )
+                }
+                if (uiState.userTranscript.isNotBlank()) {
                 RiteCaption(
-                    text = uiState.userTranscript,
+                        text = uiState.userTranscript,
                     accentColor = SilverLine,
-                    label = "我",
+                        label = "我",
                     subtitleColor = subtitleColor.copy(alpha = 0.72f),
                 )
             }
@@ -506,9 +513,9 @@ private fun FullCallContent(
                     fontFamily = FontFamily.Serif,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                )
+                    )
+                }
             }
-        }
 
         // 输入行
         RiteInputRow(
@@ -542,13 +549,13 @@ private fun FullCallContent(
                 enabled = canControl,
                 onClick = onToggleMute,
             ) {
-                Icon(
+                    Icon(
                     imageVector = if (uiState.isMuted) HugeIcons.MicOff01 else HugeIcons.Mic01,
                     contentDescription = "静音",
                     tint = if (uiState.isMuted) Silver else SilverDim,
                     modifier = Modifier.size(20.dp)
-                )
-            }
+                    )
+                }
             // 挂断不再是红色实心：跟另两个盘一样是银线圆盘，只是外圈更亮一档
             RiteDisc(
                 size = 62.dp,
@@ -562,7 +569,7 @@ private fun FullCallContent(
                     tint = Silver,
                     modifier = Modifier.size(20.dp)
                 )
-            }
+        }
         }
     }
 }
@@ -740,11 +747,11 @@ private fun RiteCaption(
                 )
         )
         Spacer(modifier = Modifier.width(10.dp))
-        Column(
+    Column(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(scrollState)
-        ) {
+    ) {
             Text(
                 text = label,
                 color = accentColor.copy(alpha = 0.75f),
@@ -753,9 +760,9 @@ private fun RiteCaption(
                 letterSpacing = 3.sp,
             )
             Spacer(modifier = Modifier.height(3.dp))
-            Text(
-                text = text.ifBlank { " " },
-                color = subtitleColor,
+        Text(
+            text = text.ifBlank { " " },
+            color = subtitleColor,
                 fontSize = 14.sp,
                 lineHeight = 22.sp,
                 fontFamily = FontFamily.Serif,
@@ -812,7 +819,7 @@ private fun RiteInputRow(
                             fontFamily = FontFamily.Serif,
                             letterSpacing = 0.4.sp,
                         )
-                    }
+}
                     inner()
                 }
             },

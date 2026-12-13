@@ -37,11 +37,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,7 +67,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -77,7 +84,9 @@ import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.LocalToaster
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.utils.plus
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.Delete01
@@ -140,8 +149,8 @@ fun WorkspacePage() {
                         letterSpacing = 3.sp,
                         fontSize = 18.sp,
                         text = "工坊",
-                    )
-                },
+            )
+        },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
@@ -154,11 +163,11 @@ fun WorkspacePage() {
         ) {
             AtelierBackdrop()
 
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
+        ) {
                 item("header") { AtelierHeader() }
 
                 item("craft-title") { SectionRule("匠　作", "CRAFT") }
@@ -200,35 +209,35 @@ fun WorkspacePage() {
                                 .padding(horizontal = 10.dp, vertical = 6.dp),
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
+                        Icon(
                                     imageVector = HugeIcons.Add01,
-                                    contentDescription = null,
+                            contentDescription = null,
                                     tint = Rite.SilverDim.copy(alpha = 0.85f),
                                     modifier = Modifier.size(12.dp),
-                                )
+                        )
                                 Spacer(Modifier.width(5.dp))
-                                Text(
+                        Text(
                                     text = "新建",
                                     color = Rite.SilverDim.copy(alpha = 0.85f),
                                     fontFamily = FontFamily.Serif,
                                     fontSize = 10.sp,
                                     letterSpacing = 2.sp,
-                                )
-                            }
-                        }
+                        )
                     }
+                }
+            }
                 }
 
                 if (workspaces.isEmpty()) {
                     item("empty") { EmptyChamber() }
                 }
 
-                items(workspaces, key = { it.id }) { workspace ->
+            items(workspaces, key = { it.id }) { workspace ->
                     WorkspaceSlab(
-                        workspace = workspace,
-                        onClick = { navController.navigate(Screen.WorkspaceDetail(workspace.id)) },
-                        onDelete = { deleteTarget = workspace },
-                    )
+                    workspace = workspace,
+                    onClick = { navController.navigate(Screen.WorkspaceDetail(workspace.id)) },
+                    onDelete = { deleteTarget = workspace },
+                )
                 }
 
                 item("tail") { Spacer(Modifier.height(24.dp)) }
@@ -496,16 +505,16 @@ private fun WorkspaceSlab(
     val status = runCatching { WorkspaceShellStatus.valueOf(workspace.shellStatus) }
         .getOrDefault(WorkspaceShellStatus.DISABLED)
 
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.72f))
             .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.13f), SlabShape)
             .clickable(onClick = onClick)
             .padding(start = 0.dp, top = 12.dp, bottom = 12.dp, end = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
         // 左缘竖银线：账册的行标
         Box(
             modifier = Modifier
@@ -522,48 +531,48 @@ private fun WorkspaceSlab(
                 )
         )
         Spacer(Modifier.width(12.dp))
-        Icon(
-            imageVector = HugeIcons.Folder01,
-            contentDescription = null,
+            Icon(
+                imageVector = HugeIcons.Folder01,
+                contentDescription = null,
             tint = Rite.SilverDim.copy(alpha = 0.75f),
             modifier = Modifier.size(15.dp),
-        )
-        Column(
-            modifier = Modifier
-                .weight(1f)
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
                 .padding(start = 10.dp),
-        ) {
-            Text(
-                text = workspace.name,
+            ) {
+                Text(
+                    text = workspace.name,
                 color = Rite.Silver,
                 fontFamily = FontFamily.Serif,
                 fontSize = 13.5.sp,
                 letterSpacing = 0.8.sp,
-            )
+                )
             Spacer(Modifier.height(3.dp))
-            Text(
-                text = stringResource(workspaceStatusLabel(status)),
+                Text(
+                    text = stringResource(workspaceStatusLabel(status)),
                 color = Rite.SilverDim.copy(alpha = 0.45f),
                 fontFamily = FontFamily.Serif,
                 fontSize = 9.5.sp,
                 letterSpacing = 1.2.sp,
-            )
-        }
-        Box {
-            IconButton(onClick = { menuExpanded = true }) {
-                Icon(
-                    imageVector = HugeIcons.MoreVertical,
-                    contentDescription = null,
-                    tint = Rite.SilverDim.copy(alpha = 0.6f),
-                    modifier = Modifier.size(16.dp),
                 )
             }
-            DropdownMenu(
-                expanded = menuExpanded,
-                onDismissRequest = { menuExpanded = false },
+            Box {
+                IconButton(onClick = { menuExpanded = true }) {
+                    Icon(
+                        imageVector = HugeIcons.MoreVertical,
+                        contentDescription = null,
+                    tint = Rite.SilverDim.copy(alpha = 0.6f),
+                    modifier = Modifier.size(16.dp),
+                    )
+                }
+                DropdownMenu(
+                    expanded = menuExpanded,
+                    onDismissRequest = { menuExpanded = false },
                 containerColor = Rite.Float,
-            ) {
-                DropdownMenuItem(
+                ) {
+                    DropdownMenuItem(
                     text = {
                         Text(
                             stringResource(R.string.delete),
@@ -571,22 +580,22 @@ private fun WorkspaceSlab(
                             fontFamily = FontFamily.Serif,
                         )
                     },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = HugeIcons.Delete01,
-                            contentDescription = null,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = HugeIcons.Delete01,
+                                contentDescription = null,
                             tint = Rite.Error,
-                        )
-                    },
-                    onClick = {
-                        menuExpanded = false
-                        onDelete()
-                    },
-                )
+                            )
+                        },
+                        onClick = {
+                            menuExpanded = false
+                            onDelete()
+                        },
+                    )
+                }
             }
         }
     }
-}
 
 /** 空工房：一段银线 + 两行灰字 */
 @Composable
@@ -658,9 +667,9 @@ private fun AddWorkspaceDialog(
                 Spacer(Modifier.height(14.dp))
                 Column {
                     BasicTextField(
-                        value = name,
-                        onValueChange = { name = it },
-                        singleLine = true,
+                value = name,
+                onValueChange = { name = it },
+                singleLine = true,
                         textStyle = androidx.compose.ui.text.TextStyle(
                             color = Rite.Silver,
                             fontFamily = FontFamily.Serif,
@@ -668,8 +677,8 @@ private fun AddWorkspaceDialog(
                             letterSpacing = 1.sp,
                         ),
                         cursorBrush = SolidColor(Rite.SilverBlue),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                modifier = Modifier.fillMaxWidth(),
                         decorationBox = { inner ->
                             Box {
                                 if (name.isEmpty()) {
@@ -679,7 +688,7 @@ private fun AddWorkspaceDialog(
                                         fontFamily = FontFamily.Serif,
                                         fontSize = 14.sp,
                                         letterSpacing = 1.sp,
-                                    )
+            )
                                 }
                                 inner()
                             }

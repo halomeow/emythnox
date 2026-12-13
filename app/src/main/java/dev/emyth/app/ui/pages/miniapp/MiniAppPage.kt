@@ -10,7 +10,6 @@ import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent

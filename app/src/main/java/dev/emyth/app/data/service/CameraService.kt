@@ -448,6 +448,6 @@ class CameraService(private val context: Context) {
      */
     fun hasCameraPermission(): Boolean {
         return context.checkSelfPermission(android.Manifest.permission.CAMERA) ==
-                android.content.pm.PackageManager.PERMISSION_GRANTED
+import android.content.pm.PackageManager.PERMISSION_GRANTED
     }
 }

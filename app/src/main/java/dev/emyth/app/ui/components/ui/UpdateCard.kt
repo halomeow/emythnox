@@ -28,9 +28,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -114,9 +119,9 @@ fun UpdateCard(vm: ChatVM) {
             NoticeSlab(
                 accent = Rite.SilverBlue,
                 onClick = { showDetail = true },
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(
@@ -147,13 +152,13 @@ fun UpdateCard(vm: ChatVM) {
                             .clickable { dismissed = true },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = HugeIcons.Cancel01,
-                            contentDescription = stringResource(R.string.update_card_close),
+                            Icon(
+                                imageVector = HugeIcons.Cancel01,
+                                contentDescription = stringResource(R.string.update_card_close),
                             tint = Rite.SilverDim.copy(alpha = 0.6f),
                             modifier = Modifier.size(13.dp),
-                        )
-                    }
+                            )
+                        }
                 }
             }
         }
@@ -201,21 +206,21 @@ fun UpdateCard(vm: ChatVM) {
                         )
                         Spacer(Modifier.width(10.dp))
                         Column {
-                            Text(
-                                text = info.version,
+                    Text(
+                        text = info.version,
                                 color = Rite.Silver,
                                 fontFamily = FontFamily.Serif,
                                 fontSize = 18.sp,
                                 letterSpacing = 2.sp,
-                            )
+                    )
                             Spacer(Modifier.height(3.dp))
-                            Text(
-                                text = Instant.parse(info.publishedAt).toJavaInstant().toLocalDateTime(),
+                    Text(
+                        text = Instant.parse(info.publishedAt).toJavaInstant().toLocalDateTime(),
                                 color = Rite.SilverDim.copy(alpha = 0.45f),
                                 fontFamily = FontFamily.Serif,
                                 fontSize = 9.5.sp,
                                 letterSpacing = 1.2.sp,
-                            )
+                    )
                         }
                     }
 
@@ -230,7 +235,7 @@ fun UpdateCard(vm: ChatVM) {
                             fontFamily = FontFamily.Serif,
                             fontSize = 11.5.sp,
                             lineHeight = 19.sp,
-                        )
+                    )
                     )
 
                     info.downloads.fastForEach { downloadItem ->
@@ -267,30 +272,30 @@ fun UpdateCard(vm: ChatVM) {
                             )
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = downloadItem.name,
+                                    Text(
+                                        text = downloadItem.name,
                                     color = Rite.Silver,
                                     fontFamily = FontFamily.Serif,
                                     fontSize = 11.5.sp,
                                     letterSpacing = 0.6.sp,
-                                )
+                                    )
                                 Spacer(Modifier.height(2.dp))
-                                Text(
+                                    Text(
                                     text = downloadItem.size,
                                     color = Rite.SilverDim.copy(alpha = 0.42f),
                                     fontFamily = FontFamily.Serif,
                                     fontSize = 9.5.sp,
                                     letterSpacing = 1.sp,
-                                )
-                            }
+                                    )
+                                }
                         }
                     }
                     Spacer(Modifier.height(4.dp))
+                        }
+                    }
                 }
             }
         }
-    }
-}
 
 /** 纸条：左缘一线呼吸的色带 + 银线框 */
 @Composable
@@ -334,6 +339,6 @@ private fun NoticeSlab(
                 .padding(start = 12.dp, end = 10.dp, top = 11.dp, bottom = 11.dp),
         ) {
             content()
-        }
     }
+}
 }

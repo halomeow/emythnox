@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.TextButton
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -65,8 +66,8 @@ fun AssistantExtensionsPage(id: String) {
                         fontFamily = FontFamily.Serif,
                         fontSize = 14.sp,
                         letterSpacing = 2.5.sp,
-                    )
-                },
+            )
+        },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )

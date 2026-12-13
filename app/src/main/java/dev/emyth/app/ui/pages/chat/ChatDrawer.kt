@@ -28,6 +28,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DrawerDefaults
 import androidx.compose.material3.DropdownMenu
@@ -435,17 +436,17 @@ fun ChatDrawerContent(
                     },
                 )
 
-                DrawerAction(
-                    icon = {
+                    DrawerAction(
+                        icon = {
                         Icon(HugeIcons.Tools, null)
-                    },
-                    label = {
+                        },
+                        label = {
                         Text("工坊")
-                    },
-                    onClick = {
+                        },
+                        onClick = {
                         navController.navigate(Screen.Workspaces)
-                    },
-                )
+                        },
+                    )
 
                 DrawerAction(
                     icon = {
@@ -918,22 +919,22 @@ private fun CurtainVeil() {
                             translationX = dir * pull * size.width * 0.62f
                             alpha = 0.22f * (1f - pull * 0.45f)
                         },
-                ) {
+) {
                     Image(
                         painter = painterResource(
                             if (index == 0) R.drawable.home_bg_damask else R.drawable.home_bg_collage
                         ),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier
+            modifier = Modifier
                             .fillMaxSize()
                             .graphicsLayer {
                                 scaleX = if (index == 0) 1f else -1f
                                 translationY = breathe * 10f
                             },
-                    )
-                }
+                )
             }
+        }
         }
 
         // 帘缝中垂下的两条细银线，拉开后仍在，暗示这是一道帘
@@ -947,7 +948,7 @@ private fun CurtainVeil() {
                             Color(0xFFCBD3E2).copy(alpha = 0.16f),
                             Color(0xFFCBD3E2).copy(alpha = 0.06f),
                             Color.Transparent,
-                        )
+                )
                     ),
                     start = Offset(x, 0f),
                     end = Offset(x, size.height),
@@ -1061,14 +1062,14 @@ private fun DrawerAction(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Box(
-                    modifier = Modifier
+        ) {
+            Box(
+                modifier = Modifier
                         .size(18.dp),
                     contentAlignment = Alignment.Center,
-                ) {
+            ) {
                     CompositionLocalProvider(LocalContentColor provides Rite.Silver.copy(alpha = 0.72f)) {
-                        icon()
+                icon()
                     }
                 }
                 Box(

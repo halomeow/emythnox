@@ -150,7 +150,7 @@ class HealthVM(
             // Android 10 及以下，检查 READ_EXTERNAL_STORAGE
             androidx.core.content.ContextCompat.checkSelfPermission(
                 getApplication(),
-                android.Manifest.permission.READ_EXTERNAL_STORAGE
+import android.Manifest.permission.READ_EXTERNAL_STORAGE
             ) == android.content.pm.PackageManager.PERMISSION_GRANTED
         }
     }

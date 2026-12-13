@@ -6,8 +6,8 @@
 
 package dev.emyth.app.workflow.ui
 
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -84,7 +84,7 @@ fun WorkflowDetailScreen(
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "工作流"
+                    text = "工作流"
                 ) },
                     navigationIcon = { BackButton() },
                     colors = CustomColors.topBarColors,
@@ -111,7 +111,7 @@ fun WorkflowDetailScreen(
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "删除工作流"
+                    text = "删除工作流"
                 ) },
             text = { Text("确定删除「${currentLoaded.entity.name}」及其全部运行历史？") },
             confirmButton = {
@@ -134,11 +134,11 @@ fun WorkflowDetailScreen(
         topBar = {
             TopAppBar(
                 title = { Text(
+                    text = currentLoaded.entity.name,
                     color = Rite.Silver,
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    currentLoaded.entity.name
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors,

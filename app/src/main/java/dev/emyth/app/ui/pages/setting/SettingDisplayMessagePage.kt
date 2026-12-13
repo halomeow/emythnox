@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -96,7 +97,7 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "消息显示"
+                    text = "消息显示"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -366,7 +367,7 @@ colors = SegmentedButtonDefaults.colors(
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "自定义字体"
+                    text = "自定义字体"
                 ) },
                 ) {
                     item(

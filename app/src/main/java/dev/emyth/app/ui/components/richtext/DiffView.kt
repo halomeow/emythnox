@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.components.richtext
 
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column

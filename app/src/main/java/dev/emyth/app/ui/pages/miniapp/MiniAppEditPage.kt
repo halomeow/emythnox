@@ -5,8 +5,6 @@
  */
 
 package dev.emyth.app.ui.pages.miniapp
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.ui.graphics.Color
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,8 +22,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,19 +33,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.Delete01
-import me.rerere.hugeicons.stroke.Rocket01
 import dev.emyth.app.R
 import dev.emyth.app.data.model.MiniApp
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.RikkaConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.theme.CustomColors
-import org.koin.androidx.compose.koinViewModel
-import kotlin.uuid.Uuid
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.Rite
+import kotlin.uuid.Uuid
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.Delete01
+import me.rerere.hugeicons.stroke.Rocket01
+import org.koin.androidx.compose.koinViewModel
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

@@ -9,7 +9,6 @@
 package dev.emyth.app.ui.components.table
 
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

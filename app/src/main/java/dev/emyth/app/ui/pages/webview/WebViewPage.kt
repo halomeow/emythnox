@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.pages.webview
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.unit.sp
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowRight01
 import me.rerere.hugeicons.stroke.Bug01

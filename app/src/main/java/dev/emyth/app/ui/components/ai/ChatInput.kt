@@ -747,7 +747,7 @@ fun ChatInput(
                 }
                 if (expand == ExpandState.Files) {
                     Surface(
-                    modifier = Modifier
+                        modifier = Modifier
                             .fillMaxWidth()
                             .clip(RiteShape)
                             .riteHairline(RiteShape)
@@ -837,7 +837,7 @@ private fun ActionIconButton(
             CompositionLocalProvider(
                 LocalContentColor provides Rite.SilverDim
             ) {
-                content()
+            content()
             }
         }
     }
@@ -889,8 +889,8 @@ private fun TextInputRow(
                         modifier = Modifier.clickable { state.clearInput() }
                     )
                 }
-                }
             }
+        }
         }
 
         if (state.quoteText != null) {

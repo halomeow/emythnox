@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -73,7 +74,7 @@ fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "工作流如何运作"
+                    text = "工作流如何运作"
                 ) },
             text = {
                 Text(
@@ -98,7 +99,7 @@ fun WorkflowsScreen(vm: WorkflowsViewModel = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "工作流"
+                    text = "工作流"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors,

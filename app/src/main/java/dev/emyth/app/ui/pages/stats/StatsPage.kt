@@ -36,8 +36,12 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -52,6 +56,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -62,7 +67,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.DotLoading
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.utils.plus
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
@@ -98,18 +105,18 @@ fun StatsPage(vm: StatsVM = koinViewModel()) {
                         letterSpacing = 3.sp,
                         fontSize = 18.sp,
                         text = stringResource(R.string.stats_page_title),
-                    )
-                },
+            )
+        },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
     ) { padding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding),
-        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+            ) {
             StatsBackdrop()
 
             if (stats.isLoading) {
@@ -118,13 +125,13 @@ fun StatsPage(vm: StatsVM = koinViewModel()) {
                     contentAlignment = Alignment.Center,
                 ) {
                     DotLoading(size = 7.dp, color = Rite.SilverBlue)
-                }
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 28.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
+            ) {
                     item("header") { StatsHeader() }
                     item("heatmap") { HeatmapSlab(stats.conversationsPerDay) }
                     item("grid") { StatsGrid(stats) }
@@ -250,15 +257,15 @@ private fun StatsHeader() {
 /** 热力图：一页星图，越密越亮 */
 @Composable
 private fun HeatmapSlab(conversationsPerDay: Map<LocalDate, Int>) {
-    Column(
+        Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Slate.copy(alpha = 0.74f))
             .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.14f), SlabShape)
             .padding(horizontal = 14.dp, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(
                 modifier = Modifier
@@ -276,32 +283,32 @@ private fun HeatmapSlab(conversationsPerDay: Map<LocalDate, Int>) {
             )
         }
 
-        ChatHeatmap(conversationsPerDay = conversationsPerDay)
+            ChatHeatmap(conversationsPerDay = conversationsPerDay)
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.End),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.stats_page_heatmap_less),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.stats_page_heatmap_less),
                 color = Rite.SilverDim.copy(alpha = 0.4f),
                 fontFamily = FontFamily.Serif,
                 fontSize = 8.sp,
                 letterSpacing = 0.8.sp,
-            )
+                )
             Spacer(Modifier.width(3.dp))
-            listOf(0f, 0.25f, 0.5f, 0.75f, 1f).forEach { alpha ->
+                listOf(0f, 0.25f, 0.5f, 0.75f, 1f).forEach { alpha ->
                 HeatmapCell(alpha = alpha, sizeDp = 9)
-            }
+                }
             Spacer(Modifier.width(3.dp))
-            Text(
-                text = stringResource(R.string.stats_page_heatmap_more),
+                Text(
+                    text = stringResource(R.string.stats_page_heatmap_more),
                 color = Rite.SilverDim.copy(alpha = 0.4f),
                 fontFamily = FontFamily.Serif,
                 fontSize = 8.sp,
                 letterSpacing = 0.8.sp,
-            )
+                )
         }
     }
 }
@@ -544,12 +551,12 @@ private fun StatSlab(
                 letterSpacing = 1.2.sp,
             )
         }
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
             tint = Rite.SilverBlue.copy(alpha = 0.7f),
             modifier = Modifier.size(15.dp),
-        )
+            )
     }
 }
 

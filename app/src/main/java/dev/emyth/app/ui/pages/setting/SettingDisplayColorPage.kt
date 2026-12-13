@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -150,7 +150,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "颜色自定义"
+                    text = "颜色自定义"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -172,7 +172,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "颜色自定义"
+                    text = "颜色自定义"
                 ) },
                 ) {
                     item(

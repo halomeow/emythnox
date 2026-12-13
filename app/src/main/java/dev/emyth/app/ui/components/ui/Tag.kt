@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import dev.emyth.app.ui.theme.extendColors
 
 private val TagShape = RoundedCornerShape(2.dp)
 

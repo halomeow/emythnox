@@ -5,10 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.voice
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.ui.graphics.Color
-
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -78,7 +77,7 @@ fun VoiceFavoritePage() {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "语音收藏"
+                    text = "语音收藏"
                 ) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )

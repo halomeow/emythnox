@@ -220,7 +220,7 @@ class IslandService : Service() {
 
         // 文字
         val tv = TextView(this).apply {
-            text = ""
+            ""
             setTextColor(Color.WHITE)
             textSize = 13f
             gravity = Gravity.CENTER_VERTICAL

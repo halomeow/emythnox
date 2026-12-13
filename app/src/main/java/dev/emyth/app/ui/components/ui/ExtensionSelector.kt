@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.SecondaryScrollableTabRow
+import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,6 +31,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
@@ -95,11 +98,11 @@ fun ExtensionSelector(
                 val ink = animateColorAsState(
                     targetValue = if (selected) Rite.Silver else Rite.SilverDim.copy(alpha = 0.55f),
                     label = "extTabInk$index"
-                )
+            )
                 val ruleWidth = animateDpAsState(
                     targetValue = if (selected) 18.dp else 0.dp,
                     label = "extTabRule$index"
-                )
+            )
                 Column(
                     modifier = Modifier
                         .clickable { scope.launch { pagerState.animateScrollToPage(index) } }
@@ -113,7 +116,7 @@ fun ExtensionSelector(
                         fontSize = 12.sp,
                         fontFamily = FontFamily.Serif,
                         letterSpacing = 1.sp
-                    )
+            )
                     Row(
                         modifier = Modifier.height(1.dp).width(18.dp),
                         horizontalArrangement = Arrangement.Center

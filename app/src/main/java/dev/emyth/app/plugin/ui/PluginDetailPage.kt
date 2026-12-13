@@ -6,8 +6,8 @@
 
 package dev.emyth.app.plugin.ui
 
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

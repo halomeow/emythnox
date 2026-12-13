@@ -5,8 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.extensions
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.ui.graphics.Color
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -290,12 +290,12 @@ private fun EditQuickMessageDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    title
-                ) },
+            text = title,
+            color = Rite.Silver,
+            fontFamily = FontFamily.Serif,
+            letterSpacing = 2.5.sp,
+            fontSize = 14.sp,
+        ) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 OutlinedTextField(

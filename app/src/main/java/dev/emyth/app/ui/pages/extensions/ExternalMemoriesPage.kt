@@ -5,8 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.extensions
+import androidx.compose.material3.Card
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.ui.graphics.Color
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -84,7 +85,7 @@ fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "进阶记忆"
+                    text = "进阶记忆"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

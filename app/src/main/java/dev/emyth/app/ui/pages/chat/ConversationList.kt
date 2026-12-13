@@ -138,7 +138,7 @@ fun ColumnScope.ConversationList(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 12.dp, vertical = 20.dp)
-                )
+                    )
             }
         }
 
@@ -231,22 +231,22 @@ private fun PinnedHeader(
             .padding(horizontal = 12.dp, vertical = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                imageVector = HugeIcons.Pin,
-                contentDescription = null,
+        Icon(
+            imageVector = HugeIcons.Pin,
+            contentDescription = null,
                 modifier = Modifier.size(11.dp),
                 tint = Rite.SilverDim.copy(alpha = 0.62f)
-            )
+        )
             Spacer(Modifier.size(7.dp))
-            Text(
-                text = stringResource(R.string.pinned_chats),
+        Text(
+            text = stringResource(R.string.pinned_chats),
                 style = MaterialTheme.typography.labelMedium,
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Normal,
                 letterSpacing = 3.sp,
                 color = Rite.SilverDim.copy(alpha = 0.62f)
-            )
-        }
+        )
+    }
         SilverSeparator(
             modifier = Modifier
                 .fillMaxWidth()
@@ -323,8 +323,6 @@ private fun ConversationItem(
                 fontFamily = FontFamily.Serif,
                 letterSpacing = 1.6.sp,
                 fontSize = 13.sp,
-                // 银质感：选中是亮银，未选是压暗的银灰，不再读出 Material 的灰
-                color = if (selected) Rite.Silver else Rite.SilverDim.copy(alpha = 0.86f),
                 fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
             )
             Spacer(Modifier.weight(1f))

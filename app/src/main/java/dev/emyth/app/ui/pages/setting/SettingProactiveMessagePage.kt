@@ -20,8 +20,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -35,16 +33,21 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.R
+import dev.emyth.app.data.service.ProactiveMessageService
+import dev.emyth.app.data.service.ProactiveMessageWorker
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.components.ui.RiskConfirmDialog
 import dev.emyth.app.ui.context.LocalNavController
-import dev.emyth.app.data.service.ProactiveMessageService
-import dev.emyth.app.data.service.ProactiveMessageWorker
-import org.koin.compose.koinInject
 import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.Rite
+import org.koin.compose.koinInject
+
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
@@ -100,7 +103,7 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "主动消息"
+                    text = "主动消息"
                 ) },
                 navigationIcon = { BackButton() },
             )

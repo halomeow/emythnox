@@ -6,6 +6,16 @@
 
 package dev.emyth.app.ui.pages.extensions
 
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FloatingToolbarDefaults.ScreenOffset
+import androidx.compose.material3.HorizontalFloatingToolbar
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import dev.emyth.app.ui.theme.CustomColors
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Book01
 import me.rerere.hugeicons.stroke.ArrowDown01
@@ -153,7 +163,7 @@ fun PromptPage(vm: PromptVM = koinViewModel()) {
                 first = stringResource(R.string.prompt_page_mode_injection_tab),
                 second = stringResource(R.string.prompt_page_lorebook_tab),
                 onSelect = { page -> scope.launch { pagerState.animateScrollToPage(page) } },
-            )
+                )
         },
         containerColor = Rite.Void,
     ) { innerPadding ->
@@ -166,7 +176,7 @@ fun PromptPage(vm: PromptVM = koinViewModel()) {
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier.fillMaxSize()
-            ) { page ->
+        ) { page ->
             when (page) {
                 0 -> ModeInjectionTab(
                     modeInjections = settings.modeInjections,
@@ -178,7 +188,7 @@ fun PromptPage(vm: PromptVM = koinViewModel()) {
                     onUpdate = { vm.updateSettings(settings.copy(lorebooks = it)) }
                 )
             }
-        }
+            }
         }
     }
 }
@@ -308,12 +318,12 @@ private fun ModeInjectionTab(
                     tint = Rite.SilverDim.copy(alpha = 0.8f),
                     modifier = Modifier.size(14.dp),
                 )
-            }
+                }
             Spacer(Modifier.size(8.dp))
             RiteKey(
                 onClick = { editState.open(PromptInjection.ModeInjection()) },
                 filled = true,
-            ) {
+        ) {
                 Icon(
                     imageVector = HugeIcons.Add01,
                     contentDescription = null,
@@ -378,10 +388,10 @@ private fun ModeInjectionCard(
                         .clip(SlabShape)
                         .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.28f), SlabShape)
                         .clickable {
-                            scope.launch {
-                                onDelete()
-                                swipeState.reset()
-                            }
+                    scope.launch {
+                        onDelete()
+                        swipeState.reset()
+                    }
                         }
                         .padding(8.dp),
                 ) {
@@ -782,12 +792,12 @@ private fun LorebookTab(
                     tint = Rite.SilverDim.copy(alpha = 0.8f),
                     modifier = Modifier.size(14.dp),
                 )
-            }
+                }
             Spacer(Modifier.size(8.dp))
             RiteKey(
                 onClick = { editState.open(Lorebook()) },
                 filled = true,
-            ) {
+        ) {
                 Icon(
                     imageVector = HugeIcons.Add01,
                     contentDescription = null,
@@ -852,10 +862,10 @@ private fun LorebookCard(
                         .clip(SlabShape)
                         .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.28f), SlabShape)
                         .clickable {
-                            scope.launch {
-                                onDelete()
-                                swipeState.reset()
-                            }
+                    scope.launch {
+                        onDelete()
+                        swipeState.reset()
+                    }
                         }
                         .padding(8.dp),
                 ) {

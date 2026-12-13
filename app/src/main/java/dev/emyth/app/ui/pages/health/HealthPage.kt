@@ -34,9 +34,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -56,6 +64,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -72,7 +81,9 @@ import dev.emyth.app.data.gadgetbridge.SleepSummary
 import dev.emyth.app.data.gadgetbridge.StepsRange
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.DotLoading
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.utils.plus
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -120,8 +131,8 @@ fun HealthPage(vm: HealthVM = koinViewModel()) {
                         letterSpacing = 3.sp,
                         fontSize = 18.sp,
                         text = "脉　息",
-                    )
-                },
+            )
+        },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
@@ -133,27 +144,27 @@ fun HealthPage(vm: HealthVM = koinViewModel()) {
                 .padding(padding),
         ) {
             HealthBackdrop()
-            when {
-                state.isLoading -> {
-                    Box(
+        when {
+            state.isLoading -> {
+                Box(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center,
                     ) { DotLoading(size = 7.dp, color = Rite.SilverBlue) }
-                }
+            }
 
-                !vm.hasManageStoragePermission() -> {
+            !vm.hasManageStoragePermission() -> {
                     NoticePane(
                         icon = HugeIcons.Alert01,
                         title = "需要存储权限读取脉案",
                         body = "用于读取手环导出的数据库文件。",
                         actionText = "授予权限",
                         onAction = {
-                            vm.requestStoragePermissionIntent()?.let { permissionLauncher.launch(it) }
+                        vm.requestStoragePermissionIntent()?.let { permissionLauncher.launch(it) }
                         },
-                    )
-                }
+                )
+            }
 
-                !state.dbFileExists -> {
+            !state.dbFileExists -> {
                     NoticePane(
                         icon = HugeIcons.Alert01,
                         title = "未找到手环数据库",
@@ -161,28 +172,28 @@ fun HealthPage(vm: HealthVM = koinViewModel()) {
                         hint = state.error,
                         actionText = "再看一次",
                         onAction = { vm.checkAndLoad() },
-                    )
-                }
+                )
+            }
 
-                state.error != null -> {
+            state.error != null -> {
                     NoticePane(
                         icon = HugeIcons.Alert01,
                         title = "脉案打不开",
                         body = state.error!!,
                         actionText = "再试一次",
                         onAction = { vm.checkAndLoad() },
-                    )
-                }
+                )
+            }
 
-                else -> {
-                    HealthContent(
-                        state = state,
-                        onStepsRangeChange = { vm.setStepsRange(it) },
-                    )
-                }
+            else -> {
+                HealthContent(
+                    state = state,
+                    onStepsRangeChange = { vm.setStepsRange(it) },
+                )
             }
         }
     }
+}
 }
 
 /* --------------------------------------------------------------------------- */
@@ -196,7 +207,7 @@ private fun HealthBackdrop() {
                 .background(
                     Brush.verticalGradient(
                         listOf(Color(0xFF0B0C10), Rite.Void, Color(0xFF07080A))
-                    )
+            )
                 )
         )
         val transition = rememberInfiniteTransition(label = "health")
@@ -249,13 +260,13 @@ private fun NoticePane(
     onAction: () -> Unit,
     hint: String? = null,
 ) {
-    Column(
+        Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 34.dp),
         verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
         Box(
             modifier = Modifier
                 .width(1.dp)
@@ -267,30 +278,30 @@ private fun NoticePane(
                 )
         )
         Spacer(Modifier.height(16.dp))
-        Icon(
+            Icon(
             imageVector = icon,
-            contentDescription = null,
+                contentDescription = null,
             modifier = Modifier.size(24.dp),
             tint = Rite.SilverDim.copy(alpha = 0.7f),
-        )
+            )
         Spacer(Modifier.height(14.dp))
-        Text(
+            Text(
             text = title,
             color = Rite.Silver,
             fontFamily = FontFamily.Serif,
             fontSize = 13.5.sp,
             letterSpacing = 2.sp,
-            textAlign = TextAlign.Center,
-        )
+                textAlign = TextAlign.Center,
+            )
         Spacer(Modifier.height(8.dp))
-        Text(
+            Text(
             text = body,
             color = Rite.SilverDim.copy(alpha = 0.55f),
             fontFamily = FontFamily.Serif,
             fontSize = 11.sp,
             lineHeight = 18.sp,
-            textAlign = TextAlign.Center,
-        )
+                textAlign = TextAlign.Center,
+            )
         if (hint != null) {
             Spacer(Modifier.height(10.dp))
             Text(
@@ -300,7 +311,7 @@ private fun NoticePane(
                 fontSize = 10.sp,
                 lineHeight = 16.sp,
                 textAlign = TextAlign.Center,
-            )
+                    )
         }
         Spacer(Modifier.height(20.dp))
         Row(
@@ -310,14 +321,14 @@ private fun NoticePane(
                 .clickable(onClick = onAction)
                 .padding(horizontal = 18.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
+                ) {
+                    Text(
                 text = actionText,
                 color = Rite.Silver,
                 fontFamily = FontFamily.Serif,
                 fontSize = 12.sp,
                 letterSpacing = 2.sp,
-            )
+                    )
         }
     }
 }
@@ -410,7 +421,7 @@ private fun RiteSlab(
     modifier: Modifier = Modifier,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit,
 ) {
-    Row(
+        Row(
         modifier = modifier
             .fillMaxWidth()
             .clip(SlabShape)
@@ -576,7 +587,7 @@ private fun TodaySlab(steps: Int, calories: Int?, spo2: Int?, stress: Int?) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
+) {
             OverviewItem(label = "步数", value = steps.toString(), icon = HugeIcons.Zap)
             OverviewItem(label = "卡路里", value = calories?.toString() ?: "--", icon = HugeIcons.Zap)
             OverviewItem(label = "血氧", value = if (spo2 != null) "$spo2%" else "--", icon = HugeIcons.Pulse01)
@@ -590,7 +601,7 @@ private fun OverviewItem(icon: ImageVector, label: String, value: String) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
+) {
         Icon(
             imageVector = icon,
             contentDescription = null,
@@ -622,10 +633,10 @@ private fun StepsSlab(
     onRangeChange: (StepsRange) -> Unit,
 ) {
     RiteSlab {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
             SlabTitle("步数", "STEPS", HugeIcons.Zap)
             Spacer(Modifier.weight(1f))
             RangeKey(
@@ -639,11 +650,11 @@ private fun StepsSlab(
                 selected = range == StepsRange.THIRTY_DAYS,
                 onClick = { onRangeChange(StepsRange.THIRTY_DAYS) },
             )
-        }
+                }
         Spacer(Modifier.height(14.dp))
-        if (summaries.isEmpty()) {
+            if (summaries.isEmpty()) {
             EmptyRow("暂无数据")
-        } else {
+            } else {
             StepsBarChart(
                 summaries = summaries,
                 modifier = Modifier
@@ -667,7 +678,7 @@ private fun RangeKey(label: String, selected: Boolean, onClick: () -> Unit) {
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 4.dp),
-    ) {
+) {
         Text(
             text = label,
             color = if (selected) Rite.Silver else Rite.SilverDim.copy(alpha = 0.5f),
@@ -750,12 +761,12 @@ private fun StepsBarChart(summaries: List<DailySummary>, modifier: Modifier = Mo
 
             // 日期只在柱子稀疏时标，避免糊成一片
             if (summaries.size <= 10) {
-                val dateText = summary.date.format(dateFormatter)
+            val dateText = summary.date.format(dateFormatter)
                 val layout = textMeasurer.measure(
-                    dateText,
+                dateText,
                     style = TextStyle(color = labelColor, fontSize = with(density) { 8.5.dp.toSp() }),
-                )
-                drawText(
+            )
+            drawText(
                     layout,
                     topLeft = Offset(x + barWidth / 2 - layout.size.width / 2, baseY + 5f),
                 )
@@ -770,19 +781,19 @@ private fun HeartRateSlab(summaries: List<DailySummary>) {
     RiteSlab {
         SlabTitle("心率趋势", "近七日 · PULSE", HugeIcons.Pulse01)
         Spacer(Modifier.height(12.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
             LegendItem(color = RiteHigh, label = "最高")
             LegendItem(color = RiteMid, label = "平均")
             LegendItem(color = RiteLow, label = "最低")
-        }
+            }
         Spacer(Modifier.height(12.dp))
-        val hasData = summaries.any { it.hrMax != null || it.hrAvg != null || it.hrMin != null }
-        if (!hasData) {
+            val hasData = summaries.any { it.hrMax != null || it.hrAvg != null || it.hrMin != null }
+            if (!hasData) {
             EmptyRow("暂无数据")
-        } else {
+            } else {
             HeartRateChart(
                 summaries = summaries,
                 modifier = Modifier
@@ -853,7 +864,7 @@ private fun HeartRateChart(summaries: List<DailySummary>, modifier: Modifier = M
             val path = Path().apply {
                 moveTo(points.first().x, points.first().y)
                 for (i in 1 until points.size) lineTo(points[i].x, points[i].y)
-            }
+                }
             drawPath(path, color, style = Stroke(width = width, cap = StrokeCap.Round))
             points.forEach { point ->
                 drawCircle(Rite.Void, radius = 3.2f, center = point)
@@ -866,13 +877,13 @@ private fun HeartRateChart(summaries: List<DailySummary>, modifier: Modifier = M
         drawSeries(summaries.map { it.hrMax }, RiteHigh, 2f)
 
         if (summaries.size <= 10) {
-            summaries.forEachIndexed { index, summary ->
+        summaries.forEachIndexed { index, summary ->
                 val layout = textMeasurer.measure(
                     summary.date.format(dateFormatter),
                     style = TextStyle(color = labelColor, fontSize = with(density) { 8.5.dp.toSp() }),
-                )
-                val x = if (summaries.size > 1) index * stepX else chartWidth / 2f
-                drawText(
+            )
+            val x = if (summaries.size > 1) index * stepX else chartWidth / 2f
+            drawText(
                     layout,
                     topLeft = Offset(x - layout.size.width / 2, chartHeight + 5f),
                 )
@@ -1056,13 +1067,13 @@ private fun RingGauge(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(3.dp),
         ) {
-            Text(
+                Text(
                 text = if (value != null) "$value$unit" else "--",
                 color = if (value != null) Rite.Silver else Rite.SilverDim.copy(alpha = 0.4f),
                 fontFamily = FontFamily.Serif,
                 fontSize = 19.sp,
                 letterSpacing = 0.6.sp,
-            )
+                )
             Text(
                 text = label,
                 color = Rite.SilverDim.copy(alpha = 0.42f),

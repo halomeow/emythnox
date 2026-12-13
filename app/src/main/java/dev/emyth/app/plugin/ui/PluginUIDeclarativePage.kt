@@ -5,9 +5,9 @@
  */
 
 package dev.emyth.app.plugin.ui
-
-import dev.emyth.app.ui.theme.Rite
  
+import androidx.compose.material3.Card
+import dev.emyth.app.ui.theme.Rite
 import android.net.Uri
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult

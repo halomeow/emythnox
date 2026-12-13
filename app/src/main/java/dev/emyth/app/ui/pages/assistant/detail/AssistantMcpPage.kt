@@ -8,7 +8,6 @@ package dev.emyth.app.ui.pages.assistant.detail
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold

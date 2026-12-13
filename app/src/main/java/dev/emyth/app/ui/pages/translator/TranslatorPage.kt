@@ -8,7 +8,6 @@ package dev.emyth.app.ui.pages.translator
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-
 import android.content.ClipData
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Clipboard

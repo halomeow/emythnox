@@ -6,8 +6,9 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import androidx.compose.material3.Card
+import androidx.compose.material3.OutlinedCard
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri

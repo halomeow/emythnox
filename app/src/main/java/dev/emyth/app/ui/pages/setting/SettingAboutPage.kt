@@ -5,11 +5,11 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Code
 import me.rerere.hugeicons.stroke.Earth

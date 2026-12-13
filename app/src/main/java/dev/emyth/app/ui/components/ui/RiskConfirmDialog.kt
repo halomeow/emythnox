@@ -68,8 +68,8 @@ fun RiskConfirmDialog(
                     text = dismissText,
                     color = Rite.SilverDim,
                     fontFamily = FontFamily.Serif,
-                )
-            }
+    )
+}
         },
     )
 }

@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.activity
 
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable

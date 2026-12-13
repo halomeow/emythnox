@@ -6,8 +6,8 @@
 
 package dev.emyth.app.plugin.ui
 
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Intent
 import android.net.Uri
 import android.os.Build

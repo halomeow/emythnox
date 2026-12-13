@@ -5,11 +5,10 @@
  */
 
 package dev.emyth.app.ui.pages.imggen
+import androidx.compose.material3.Card
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts

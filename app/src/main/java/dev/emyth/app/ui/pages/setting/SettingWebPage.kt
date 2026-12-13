@@ -5,14 +5,12 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Intent
 import android.os.Build
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.View
 import me.rerere.hugeicons.stroke.ViewOff

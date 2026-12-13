@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.components.ai
 
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource

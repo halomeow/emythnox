@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.components.message
 
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing

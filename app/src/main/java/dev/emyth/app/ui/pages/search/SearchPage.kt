@@ -5,10 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.search
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.ui.graphics.Color
-
 import dev.emyth.app.ui.theme.Rite
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Refresh01
 import androidx.compose.foundation.layout.Arrangement

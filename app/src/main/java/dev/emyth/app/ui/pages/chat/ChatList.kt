@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.pages.chat
 
 import dev.emyth.app.ui.theme.Rite
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tick01
 import me.rerere.hugeicons.stroke.ArrowDown01
@@ -73,6 +72,9 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -892,18 +894,28 @@ private fun ChatSuggestionsRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         items(conversation.chatSuggestions) { suggestion ->
-            Box(
+            // 一行衬线字，前头一小段银线，四边不闭合——像页边批注
+            Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(50))
-                    .clickable {
-                        onClickSuggestion(suggestion)
-                    }
-                    .background(MaterialTheme.colorScheme.surfaceColorAtElevation(2.dp))
-                    .padding(vertical = 4.dp, horizontal = 8.dp),
+                    .clickable { onClickSuggestion(suggestion) }
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
+            Box(
+                    Modifier
+                        .width(9.dp)
+                        .height(0.8.dp)
+                        .background(Rite.SilverLine.copy(alpha = 0.34f))
+                )
+                Spacer(Modifier.width(6.dp))
                 Text(
                     text = suggestion,
-                    style = MaterialTheme.typography.bodySmall
+                    color = Rite.SilverDim.copy(alpha = 0.78f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 11.5.sp,
+                    letterSpacing = 0.8.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -927,88 +939,63 @@ private fun BoxScope.MessageJumper(
             targetOffsetX = { if (onLeft) -it * 2 else it * 2 },
         )
     ) {
-        Column(
-            modifier = Modifier.padding(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+        // 一根竖银轴，四枚箭头挂在上面。按下只提亮，不给圆底也不给浮起。
+        Box(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            contentAlignment = Alignment.Center,
         ) {
-            Surface(
-                onClick = {
-                    scope.launch {
-                        state.scrollToItem(0)
-                    }
-                },
-                shape = CircleShape,
-                tonalElevation = 4.dp,
-                color = MaterialTheme.colorScheme.surfaceColorAtElevation(
-                    4.dp
-                ).copy(alpha = 0.65f)
-            ) {
-                Icon(
-                    imageVector = HugeIcons.ArrowUpDouble,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(4.dp)
-                )
-            }
-            Surface(
-                onClick = {
-                    scope.launch {
-                        state.animateScrollToItem(
-                            (state.firstVisibleItemIndex - 1).fastCoerceAtLeast(
-                                0
+            Box(
+                Modifier
+                    .width(1.dp)
+                    .fillMaxHeight()
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.Transparent,
+                                Rite.SilverLine.copy(alpha = 0.22f),
+                                Rite.SilverLine.copy(alpha = 0.22f),
+                                Color.Transparent,
                             )
                         )
-                    }
-                },
-                shape = CircleShape,
-                tonalElevation = 4.dp,
-                color = MaterialTheme.colorScheme.surfaceColorAtElevation(
-                    4.dp
-                ).copy(alpha = 0.65f)
-            ) {
-                Icon(
-                    imageVector = HugeIcons.ArrowUp01,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(4.dp)
+                    )
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(13.dp)) {
+                JumperGlyph(HugeIcons.ArrowUpDouble) {
+                    scope.launch { state.scrollToItem(0) }
+                }
+                JumperGlyph(HugeIcons.ArrowUp01) {
+                    scope.launch {
+                        state.animateScrollToItem(
+                            (state.firstVisibleItemIndex - 1).fastCoerceAtLeast(0)
                 )
             }
-            Surface(
-                onClick = {
-                    scope.launch {
-                        state.animateScrollToItem(state.firstVisibleItemIndex + 1)
                     }
-                },
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceColorAtElevation(
-                    4.dp
-                ).copy(alpha = 0.65f)
-            ) {
-                Icon(
-                    imageVector = HugeIcons.ArrowDown01,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(4.dp)
-                )
+                JumperGlyph(HugeIcons.ArrowDown01) {
+                    scope.launch { state.animateScrollToItem(state.firstVisibleItemIndex + 1) }
             }
-            Surface(
-                onClick = {
-                    scope.launch {
-                        state.scrollToItem(state.layoutInfo.totalItemsCount - 1)
-                    }
-                },
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surfaceColorAtElevation(
-                    4.dp
-                ).copy(alpha = 0.65f),
-            ) {
-                Icon(
-                    imageVector = HugeIcons.ArrowDownDouble,
-                    contentDescription = stringResource(R.string.chat_page_scroll_to_bottom),
-                    modifier = Modifier
-                        .padding(4.dp)
-                )
+                JumperGlyph(HugeIcons.ArrowDownDouble) {
+                    scope.launch { state.scrollToItem(state.layoutInfo.totalItemsCount - 1) }
             }
         }
+    }
+}
+}
+
+@Composable
+private fun JumperGlyph(icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(28.dp)
+            .clip(RoundedCornerShape(1.dp))
+            .background(Rite.Void.copy(alpha = 0.72f))
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = Rite.SilverDim.copy(alpha = 0.78f),
+            modifier = Modifier.size(15.dp),
+        )
     }
 }

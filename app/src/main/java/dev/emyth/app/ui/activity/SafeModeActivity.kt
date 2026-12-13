@@ -7,9 +7,8 @@
 package dev.emyth.app.ui.activity
 
 import androidx.compose.foundation.BorderStroke
-
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context

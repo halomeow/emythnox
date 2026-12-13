@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.activity
 
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings

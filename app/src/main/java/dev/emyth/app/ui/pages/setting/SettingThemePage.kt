@@ -33,6 +33,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -96,7 +97,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "自定义主题管理"
+                    text = "自定义主题管理"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -295,7 +296,7 @@ fun SettingThemePage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "导入主题"
+                    text = "导入主题"
                 ) },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

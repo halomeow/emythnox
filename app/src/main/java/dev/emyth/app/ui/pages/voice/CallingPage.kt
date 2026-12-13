@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.pages.voice
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -29,6 +30,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,6 +49,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.R
@@ -148,11 +152,11 @@ fun CallingPage(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
-            ) {
-                Box(
-                    modifier = Modifier.size(272.dp),
-                    contentAlignment = Alignment.Center,
                 ) {
+                    Box(
+                    modifier = Modifier.size(272.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                     CallingRipple(Modifier.size(272.dp))
                     Image(
                         painter = painterResource(R.drawable.voice_halo),
@@ -199,13 +203,13 @@ fun CallingPage(
                         modifier = Modifier.fillMaxSize().alpha(0.5f),
                         contentScale = ContentScale.Crop,
                     )
-                    Icon(
-                        imageVector = HugeIcons.Cancel01,
-                        contentDescription = "取消呼叫",
+                        Icon(
+                            imageVector = HugeIcons.Cancel01,
+                            contentDescription = "取消呼叫",
                         tint = Silver,
                         modifier = Modifier.size(24.dp)
-                    )
-                }
+                        )
+                    }
                 Spacer(modifier = Modifier.size(14.dp))
                 Text(
                     text = "取消",

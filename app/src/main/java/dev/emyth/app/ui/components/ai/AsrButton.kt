@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.components.ai
 
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState

@@ -5,9 +5,11 @@
  */
 
 package dev.emyth.app.ui.pages.assistant.detail
+import androidx.compose.material3.Card
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowDown01
 import me.rerere.hugeicons.stroke.ArrowUp01

@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -110,7 +111,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "主题外观"
+                    text = "主题外观"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -471,7 +472,7 @@ private fun ThemePackList(
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "删除主题包"
+                    text = "删除主题包"
                 ) },
             text = { Text("确定删除「${pack.name.ifBlank { pack.shortId() }}」吗？") },
             confirmButton = {

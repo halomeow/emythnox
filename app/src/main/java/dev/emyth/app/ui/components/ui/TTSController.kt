@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.components.ui
 
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

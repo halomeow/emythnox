@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.components.ui
 
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size

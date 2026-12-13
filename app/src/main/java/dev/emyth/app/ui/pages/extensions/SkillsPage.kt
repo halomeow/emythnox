@@ -5,8 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.extensions
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.ui.graphics.Color
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

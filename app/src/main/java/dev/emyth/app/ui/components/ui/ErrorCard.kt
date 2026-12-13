@@ -24,6 +24,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -85,7 +88,7 @@ fun ErrorCardsDisplay(
             horizontalAlignment = Alignment.End,
         ) {
             if (errors.size > 1) {
-                Row(
+                    Row(
                     modifier = Modifier
                         .clip(SlabShape)
                         .border(0.8.dp, Rite.Error.copy(alpha = 0.4f), SlabShape)
@@ -93,23 +96,23 @@ fun ErrorCardsDisplay(
                         .clickable(onClick = onClearAllErrors)
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Icon(
-                        imageVector = HugeIcons.Delete01,
-                        contentDescription = null,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = HugeIcons.Delete01,
+                            contentDescription = null,
                         modifier = Modifier.size(12.dp),
                         tint = Rite.Error.copy(alpha = 0.9f),
-                    )
-                    Text(
-                        text = stringResource(R.string.chat_page_clear_all_errors),
+                        )
+                        Text(
+                            text = stringResource(R.string.chat_page_clear_all_errors),
                         color = Rite.Error.copy(alpha = 0.9f),
                         fontFamily = FontFamily.Serif,
                         fontSize = 9.5.sp,
                         letterSpacing = 1.2.sp,
-                    )
+                        )
+                    }
                 }
-            }
 
             errors.forEach { error ->
                 ErrorCard(
@@ -139,14 +142,14 @@ fun ErrorCard(
         onDismiss()
     }
 
-    Row(
+        Row(
         modifier = modifier
-            .fillMaxWidth()
+                .fillMaxWidth()
             .clip(SlabShape)
             .background(Rite.Float)
             .border(0.8.dp, Rite.Error.copy(alpha = 0.42f), SlabShape),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
         // 左缘一线暗红
         Box(
             modifier = Modifier
@@ -161,59 +164,59 @@ fun ErrorCard(
                     )
                 )
         )
-        Column(
+            Column(
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 12.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
             verticalArrangement = Arrangement.spacedBy(3.dp),
-        ) {
-            if (error.title != null) {
-                Text(
-                    text = error.title,
+            ) {
+                if (error.title != null) {
+                    Text(
+                        text = error.title,
                     color = Rite.Silver,
                     fontFamily = FontFamily.Serif,
                     fontSize = 11.sp,
                     letterSpacing = 1.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            Text(
-                text = error.error.message ?: "Unknown error",
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                Text(
+                    text = error.error.message ?: "Unknown error",
                 color = Rite.SilverDim.copy(alpha = 0.72f),
                 fontFamily = FontFamily.Serif,
                 fontSize = 10.sp,
                 lineHeight = 16.sp,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (error.solution == ChatErrorSolution.CheckTitleModelSettings) {
-                Text(
-                    text = buildAnnotatedString {
-                        withLink(
-                            LinkAnnotation.Clickable(
-                                tag = "check_title_model_settings",
-                                styles = TextLinkStyles(
-                                    style = SpanStyle(
-                                        color = linkColor,
-                                        textDecoration = TextDecoration.Underline,
-                                    )
-                                ),
-                                linkInteractionListener = {
-                                    navController.navigate(Screen.SettingModels)
-                                },
-                            )
-                        ) {
-                            append(checkTitleModelSettings)
-                        }
-                    },
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (error.solution == ChatErrorSolution.CheckTitleModelSettings) {
+                    Text(
+                        text = buildAnnotatedString {
+                            withLink(
+                                LinkAnnotation.Clickable(
+                                    tag = "check_title_model_settings",
+                                    styles = TextLinkStyles(
+                                        style = SpanStyle(
+                                            color = linkColor,
+                                            textDecoration = TextDecoration.Underline,
+                                        )
+                                    ),
+                                    linkInteractionListener = {
+                                        navController.navigate(Screen.SettingModels)
+                                    },
+                                )
+                            ) {
+                                append(checkTitleModelSettings)
+                            }
+                        },
                     color = Rite.SilverDim,
                     fontFamily = FontFamily.Serif,
                     fontSize = 10.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
-        }
         Box(
             modifier = Modifier
                 .size(30.dp)
@@ -230,26 +233,26 @@ fun ErrorCard(
                     }
                 },
             contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = HugeIcons.Copy01,
-                contentDescription = "Copy error message",
+            ) {
+                Icon(
+                    imageVector = HugeIcons.Copy01,
+                    contentDescription = "Copy error message",
                 tint = Rite.SilverDim.copy(alpha = 0.6f),
                 modifier = Modifier.size(13.dp),
-            )
-        }
+                )
+            }
         Box(
             modifier = Modifier
                 .size(30.dp)
                 .clickable(onClick = onDismiss),
             contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                imageVector = HugeIcons.Cancel01,
-                contentDescription = stringResource(R.string.chat_page_dismiss_error),
+            ) {
+                Icon(
+                    imageVector = HugeIcons.Cancel01,
+                    contentDescription = stringResource(R.string.chat_page_dismiss_error),
                 tint = Rite.SilverDim.copy(alpha = 0.6f),
                 modifier = Modifier.size(13.dp),
-            )
+                )
+            }
         }
     }
-}

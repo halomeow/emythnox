@@ -9,6 +9,7 @@ package dev.emyth.app.ui.pages.setting
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,10 +27,17 @@ import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -47,6 +55,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -60,6 +69,7 @@ import dev.emyth.app.data.files.FileFolders
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.context.LocalToaster
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
@@ -165,8 +175,8 @@ fun SettingFilesPage(
                         letterSpacing = 3.sp,
                         fontSize = 18.sp,
                         text = stringResource(R.string.setting_files_page_title),
-                    )
-                },
+            )
+        },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
@@ -275,8 +285,8 @@ private fun FilesHeader(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            folders.forEach { folder ->
+    ) {
+        folders.forEach { folder ->
                 val selected = selectedFolder == folder
                 Box(
                     modifier = Modifier
@@ -299,8 +309,8 @@ private fun FilesHeader(
                         fontFamily = FontFamily.Serif,
                         fontSize = 10.sp,
                         letterSpacing = 1.4.sp,
-                    )
-                }
+            )
+        }
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -342,30 +352,30 @@ private fun FileTile(
             .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.12f), SlabShape),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
-            if (file.mimeType.startsWith("image/")) {
-                AsyncImage(
-                    model = fileOnDisk,
-                    contentDescription = file.displayName,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(4f / 3f),
+                if (file.mimeType.startsWith("image/")) {
+                    AsyncImage(
+                        model = fileOnDisk,
+                        contentDescription = file.displayName,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(4f / 3f),
                     contentScale = ContentScale.Crop,
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(4f / 3f),
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(4f / 3f),
                     contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        imageVector = HugeIcons.Image02,
-                        contentDescription = null,
+                    ) {
+                        Icon(
+                            imageVector = HugeIcons.Image02,
+                            contentDescription = null,
                         tint = Rite.SilverDim.copy(alpha = 0.45f),
                         modifier = Modifier.size(24.dp),
-                    )
+                        )
+                    }
                 }
-            }
 
             // 右上角删除：一枚小方钤，不做圆形 IconButton
             Box(
@@ -377,30 +387,30 @@ private fun FileTile(
                     .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.18f), SlabShape)
                     .clickable(onClick = onDelete)
                     .padding(5.dp),
-            ) {
-                Icon(
+                ) {
+                    Icon(
                     imageVector = HugeIcons.Delete01,
                     contentDescription = stringResource(R.string.setting_files_page_delete_content_description),
                     tint = Rite.SilverDim.copy(alpha = 0.85f),
                     modifier = Modifier.size(12.dp),
-                )
+                    )
+                }
             }
-        }
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
                 .padding(horizontal = 10.dp, vertical = 9.dp)
-        ) {
-            Text(
-                text = file.displayName,
+            ) {
+                Text(
+                    text = file.displayName,
                 color = Rite.Silver.copy(alpha = 0.92f),
                 fontFamily = FontFamily.Serif,
                 fontSize = 12.sp,
                 letterSpacing = 0.4.sp,
-                maxLines = 2,
+                    maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-            )
+                )
             Spacer(Modifier.height(3.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

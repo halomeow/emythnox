@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -37,11 +38,21 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -61,6 +72,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -79,13 +91,18 @@ import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.data.model.Assistant
 import dev.emyth.app.data.model.AssistantMemory
 import dev.emyth.app.ui.components.nav.BackButton
+import dev.emyth.app.ui.components.ui.FormItem
+import dev.emyth.app.ui.components.ui.Tag
+import dev.emyth.app.ui.components.ui.TagType
 import dev.emyth.app.ui.components.ui.UIAvatar
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.EditState
 import dev.emyth.app.ui.hooks.EditStateContent
 import dev.emyth.app.ui.hooks.heroAnimation
 import dev.emyth.app.ui.hooks.useEditState
+import dev.emyth.app.ui.modifier.onClick
 import dev.emyth.app.ui.pages.assistant.detail.AssistantImporter
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
@@ -169,30 +186,30 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
             Column(modifier = Modifier.fillMaxSize()) {
                 CompanionHeader()
 
-                val lazyListState = rememberLazyListState()
-                val isFiltering = selectedTagIds.isNotEmpty() || searchQuery.isNotBlank()
-                val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
-                    if (!isFiltering) {
-                        val newAssistants = settings.assistants.toMutableList().apply {
-                            add(to.index, removeAt(from.index))
-                        }
-                        vm.updateSettings(settings.copy(assistants = newAssistants))
+            val lazyListState = rememberLazyListState()
+            val isFiltering = selectedTagIds.isNotEmpty() || searchQuery.isNotBlank()
+            val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
+                if (!isFiltering) {
+                    val newAssistants = settings.assistants.toMutableList().apply {
+                        add(to.index, removeAt(from.index))
                     }
+                    vm.updateSettings(settings.copy(assistants = newAssistants))
                 }
-                val haptic = LocalHapticFeedback.current
+            }
+            val haptic = LocalHapticFeedback.current
 
                 CompanionSearch(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
                     modifier = Modifier.padding(horizontal = 18.dp),
-                )
+            )
 
                 if (settings.assistantTags.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
                     CompanionTags(
-                        settings = settings,
-                        vm = vm,
-                        selectedTagIds = selectedTagIds,
+                settings = settings,
+                vm = vm,
+                selectedTagIds = selectedTagIds,
                         onUpdateSelectedTagIds = { selectedTagIds = it },
                     )
                 }
@@ -212,60 +229,60 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
                             fontFamily = FontFamily.Serif,
                             fontSize = 12.sp,
                             letterSpacing = 1.2.sp,
-                        )
+            )
                     }
                 } else {
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .imePadding(),
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .imePadding(),
                         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 2.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                        state = lazyListState,
-                    ) {
-                        lazyItems(filteredAssistants, key = { assistant -> assistant.id }) { assistant ->
-                            ReorderableItem(
-                                state = reorderableState,
-                                key = assistant.id,
-                            ) { isDragging ->
-                                val memories by vm.getMemories(assistant).collectAsStateWithLifecycle(
-                                    initialValue = emptyList(),
-                                )
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                state = lazyListState,
+            ) {
+                lazyItems(filteredAssistants, key = { assistant -> assistant.id }) { assistant ->
+                    ReorderableItem(
+                        state = reorderableState,
+                        key = assistant.id,
+                    ) { isDragging ->
+                        val memories by vm.getMemories(assistant).collectAsStateWithLifecycle(
+                            initialValue = emptyList(),
+                        )
                                 CompanionSlab(
-                                    assistant = assistant,
-                                    settings = settings,
-                                    memories = memories,
-                                    onEdit = {
+                            assistant = assistant,
+                            settings = settings,
+                            memories = memories,
+                            onEdit = {
                                         navController.navigate(
                                             Screen.AssistantDetail(id = assistant.id.toString())
                                         )
-                                    },
+                            },
                                     onShowActions = { actionSheetAssistant = assistant },
-                                    modifier = Modifier
+                            modifier = Modifier
                                         .scale(if (isDragging) 0.96f else 1f)
-                                        .fillMaxWidth()
-                                        .animateItem()
-                                        .then(
-                                            if (!isFiltering) {
-                                                Modifier.longPressDraggableHandle(
-                                                    onDragStarted = {
+                                .fillMaxWidth()
+                                .animateItem()
+                                .then(
+                                    if (!isFiltering) {
+                                        Modifier.longPressDraggableHandle(
+                                            onDragStarted = {
                                                         haptic.performHapticFeedback(
                                                             HapticFeedbackType.GestureThresholdActivate
                                                         )
-                                                    },
-                                                    onDragStopped = {
+                                            },
+                                            onDragStopped = {
                                                         haptic.performHapticFeedback(
                                                             HapticFeedbackType.GestureEnd
                                                         )
                                                     },
-                                                )
-                                            } else {
-                                                Modifier
-                                            }
                                         )
+                                    } else {
+                                        Modifier
+                                    }
                                 )
-                            }
-                        }
+                        )
+                    }
+                }
                         item("tail") { Spacer(Modifier.height(24.dp)) }
                     }
                 }
@@ -514,21 +531,21 @@ private fun CompanionTags(
     onUpdateSelectedTagIds: (Set<Uuid>) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
-    val tagsListState = rememberLazyListState()
-    val tagsReorderableState = rememberReorderableLazyListState(tagsListState) { from, to ->
-        val newTags = settings.assistantTags.toMutableList().apply {
-            add(to.index, removeAt(from.index))
+        val tagsListState = rememberLazyListState()
+        val tagsReorderableState = rememberReorderableLazyListState(tagsListState) { from, to ->
+            val newTags = settings.assistantTags.toMutableList().apply {
+                add(to.index, removeAt(from.index))
+            }
+            vm.updateSettings(settings.copy(assistantTags = newTags))
         }
-        vm.updateSettings(settings.copy(assistantTags = newTags))
-    }
 
-    LazyRow(
+        LazyRow(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         contentPadding = PaddingValues(horizontal = 18.dp),
         modifier = Modifier.fillMaxWidth(),
         state = tagsListState,
-    ) {
-        lazyItems(items = settings.assistantTags, key = { tag -> tag.id }) { tag ->
+        ) {
+            lazyItems(items = settings.assistantTags, key = { tag -> tag.id }) { tag ->
             ReorderableItem(state = tagsReorderableState, key = tag.id) { isDragging ->
                 val selected = tag.id in selectedTagIds
                 Box(
@@ -545,18 +562,18 @@ private fun CompanionTags(
                             SlabShape,
                         )
                         .clickable {
-                            onUpdateSelectedTagIds(
+                                onUpdateSelectedTagIds(
                                 if (selected) selectedTagIds - tag.id else selectedTagIds + tag.id
                             )
-                        }
-                        .longPressDraggableHandle(
-                            onDragStarted = {
-                                haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
-                            },
-                            onDragStopped = {
-                                haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                            },
-                        )
+                                    }
+                                .longPressDraggableHandle(
+                                    onDragStarted = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                                    },
+                                    onDragStopped = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.GestureEnd)
+                                    },
+                                )
                         .padding(horizontal = 10.dp, vertical = 5.dp),
                 ) {
                     Text(
@@ -565,12 +582,12 @@ private fun CompanionTags(
                         fontFamily = FontFamily.Serif,
                         fontSize = 10.sp,
                         letterSpacing = 1.4.sp,
-                    )
+                        )
+                    }
                 }
             }
         }
     }
-}
 
 /** 一个伴生：直角石板 + 左缘竖银线 + 头像 + 名字 + 记忆数 + 标签 */
 @Composable
@@ -754,8 +771,8 @@ private fun AssistantCreationSheet(
                                     Color.Transparent,
                                     Rite.SilverLine.copy(alpha = 0.28f),
                                     Color.Transparent,
+                                    )
                                 )
-                            )
                         )
                 )
 
@@ -808,16 +825,16 @@ private fun AssistantCreationSheet(
                                     )
                                 )
                             )
-                    )
-                }
+                        )
+                    }
 
-                AssistantImporter(
-                    onUpdate = {
-                        update(it)
-                        state.confirm()
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                    AssistantImporter(
+                        onUpdate = {
+                            update(it)
+                            state.confirm()
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -877,7 +894,7 @@ private fun CompanionActionSheet(
                         .width(28.dp)
                         .height(0.8.dp)
                         .background(Rite.SilverLine.copy(alpha = 0.35f))
-                )
+        )
             }
         },
     ) {
@@ -886,18 +903,18 @@ private fun CompanionActionSheet(
                 .fillMaxWidth()
                 .padding(horizontal = 22.dp)
                 .padding(bottom = 30.dp),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
                     .padding(vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-            ) {
-                UIAvatar(
+        ) {
+            UIAvatar(
                     name = displayName,
-                    value = assistant.avatar,
+                value = assistant.avatar,
                     modifier = Modifier.size(36.dp),
-                )
+            )
                 Spacer(Modifier.width(12.dp))
                 Text(
                     text = displayName,
@@ -906,7 +923,7 @@ private fun CompanionActionSheet(
                     fontSize = 14.sp,
                     letterSpacing = 1.sp,
                 )
-            }
+                    }
 
             SilverRule()
 
@@ -915,7 +932,7 @@ private fun CompanionActionSheet(
                 caption = "CLONE",
                 tint = Rite.Silver,
                 onClick = { onCopy() },
-            ) {
+                            ) {
                 Icon(
                     imageVector = HugeIcons.Copy01,
                     contentDescription = null,
@@ -937,9 +954,9 @@ private fun CompanionActionSheet(
                         contentDescription = null,
                         tint = Rite.Error,
                         modifier = Modifier.size(16.dp),
-                    )
-                }
-            }
+                                )
+                            }
+                        }
             SilverRule()
         }
     }

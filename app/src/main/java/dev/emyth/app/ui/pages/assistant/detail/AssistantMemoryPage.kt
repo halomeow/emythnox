@@ -5,11 +5,12 @@
  */
 
 package dev.emyth.app.ui.pages.assistant.detail
+import androidx.compose.material3.Card
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.PencilEdit01
 import me.rerere.hugeicons.stroke.Add01
@@ -422,7 +423,7 @@ private fun ExternalMemoryPickerDialog(
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "选择外置记忆库"
+                    text = "选择外置记忆库"
                 ) },
         text = {
             Column(

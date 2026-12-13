@@ -6,7 +6,6 @@
 
 package dev.emyth.app.ui.pages.disclaimer
 import androidx.compose.ui.graphics.Color
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize

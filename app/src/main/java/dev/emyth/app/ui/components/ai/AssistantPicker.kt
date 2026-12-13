@@ -7,9 +7,8 @@
 package dev.emyth.app.ui.components.ai
 
 import androidx.compose.foundation.BorderStroke
-
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues

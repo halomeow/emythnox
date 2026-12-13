@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -126,19 +127,19 @@ fun <T> ChainOfThought(
     ) {
         // 不再用 Card：思考链跟正文一样直接浮在背景上，
         // 折叠时左侧那条虚线会自己缓慢流动，展开时高度平滑过渡。
-        Column(
+            Column(
             modifier = modifier
                 .fillMaxWidth()
-                .animateContentSize(
-                    animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
+                    .animateContentSize(
+                        animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
                 )
                 .padding(vertical = 2.dp),
-        ) {
-            val visibleSteps = if (expanded || !canCollapse) {
-                steps
-            } else {
-                steps.takeLast(collapsedVisibleCount)
-            }
+            ) {
+                val visibleSteps = if (expanded || !canCollapse) {
+                    steps
+                } else {
+                    steps.takeLast(collapsedVisibleCount)
+                }
 
             // 折叠态：一条会流动的虚线；展开态：换成静态的细实线
             FlowDashedRule(
@@ -148,72 +149,72 @@ fun <T> ChainOfThought(
                     .fillMaxWidth(),
             )
 
-            // 显示展开/折叠按钮（统一在顶部）
-            if (canCollapse) {
-                Row(
-                    modifier = Modifier
-                        .then(
-                            if (shouldFillCollapseControlWidth) {
-                                Modifier.fillMaxWidth()
-                            } else {
-                                Modifier
-                            }
-                        )
+                // 显示展开/折叠按钮（统一在顶部）
+                if (canCollapse) {
+                    Row(
+                        modifier = Modifier
+                            .then(
+                                if (shouldFillCollapseControlWidth) {
+                                    Modifier.fillMaxWidth()
+                                } else {
+                                    Modifier
+                                }
+                            )
                         .clip(RoundedCornerShape(2.dp))
-                        .clickable { expanded = !expanded }
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        modifier = Modifier.width(24.dp),
-                        contentAlignment = Alignment.Center,
+                            .clickable { expanded = !expanded }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        Box(
+                            modifier = Modifier.width(24.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
                         ButterflyMark(
                             thinking = thinking,
                             expanded = expanded,
                             modifier = Modifier.size(15.dp),
-                        )
-                    }
-
-                    Text(
-                        modifier = Modifier.padding(start = 8.dp),
-                        text = if (expanded) {
-                            stringResource(R.string.chain_of_thought_collapse)
-                        } else {
-                            stringResource(
-                                R.string.chain_of_thought_show_more_steps,
-                                steps.size - collapsedVisibleCount
                             )
-                        },
+                        }
+
+                        Text(
+                            modifier = Modifier.padding(start = 8.dp),
+                            text = if (expanded) {
+                                stringResource(R.string.chain_of_thought_collapse)
+                            } else {
+                                stringResource(
+                                    R.string.chain_of_thought_show_more_steps,
+                                    steps.size - collapsedVisibleCount
+                                )
+                            },
                         style = MaterialTheme.typography.labelSmall,
                         fontFamily = FontFamily.Serif,
                         letterSpacing = 1.6.sp,
                         color = Rite.SilverDim.copy(alpha = 0.8f),
-                    )
+                        )
+                    }
                 }
-            }
 
             val lineColor = Rite.SilverLine.copy(alpha = 0.32f)
-            val scope = remember { ChainOfThoughtScopeImpl() }
-            Box(
-                modifier = Modifier.drawBehind {
-                    val x = 12.dp.toPx()
-                    val offsetPx = 18.dp.toPx()
-                    drawLine(
-                        color = lineColor,
-                        start = Offset(x, offsetPx),
-                        end = Offset(x, size.height - offsetPx),
-                        strokeWidth = 1.dp.toPx()
-                    )
-                }
-            ) {
-                Column {
-                    visibleSteps.fastForEach { step ->
-                        scope.content(step)
+                val scope = remember { ChainOfThoughtScopeImpl() }
+                Box(
+                    modifier = Modifier.drawBehind {
+                        val x = 12.dp.toPx()
+                        val offsetPx = 18.dp.toPx()
+                        drawLine(
+                            color = lineColor,
+                            start = Offset(x, offsetPx),
+                            end = Offset(x, size.height - offsetPx),
+                            strokeWidth = 1.dp.toPx()
+                        )
+                    }
+                ) {
+                    Column {
+                        visibleSteps.fastForEach { step ->
+                            scope.content(step)
+                        }
                     }
                 }
             }
-        }
     }
 }
 

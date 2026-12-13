@@ -714,7 +714,7 @@ fun PluginWebViewPage(
                                             WindowManager.LayoutParams.TYPE_PHONE,
                                         WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
                                                 WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-                                        android.graphics.PixelFormat.TRANSLUCENT
+import android.graphics.PixelFormat.TRANSLUCENT
                                     )
                                     params.gravity = Gravity.CENTER
                                     params.softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE

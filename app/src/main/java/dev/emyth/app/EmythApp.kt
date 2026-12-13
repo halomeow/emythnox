@@ -334,7 +334,7 @@ class EmythApp : Application() {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                         ContextCompat.checkSelfPermission(
                             this@EmythApp,
-                            android.Manifest.permission.POST_NOTIFICATIONS
+import android.Manifest.permission.POST_NOTIFICATIONS
                         ) != PackageManager.PERMISSION_GRANTED
                     ) {
                         Log.w(TAG, "startWebServerIfEnabled: notification permission not granted, skipping")
@@ -344,7 +344,7 @@ class EmythApp : Application() {
                         !settings.webServerLocalhostOnly &&
                         ContextCompat.checkSelfPermission(
                             this@EmythApp,
-                            android.Manifest.permission.ACCESS_LOCAL_NETWORK
+import android.Manifest.permission.ACCESS_LOCAL_NETWORK
                         ) != PackageManager.PERMISSION_GRANTED
                     ) {
                         Log.w(TAG, "startWebServerIfEnabled: local network permission not granted, skipping")

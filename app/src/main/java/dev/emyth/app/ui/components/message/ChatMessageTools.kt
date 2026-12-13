@@ -7,7 +7,6 @@
 package dev.emyth.app.ui.components.message
 
 import androidx.compose.foundation.BorderStroke
-
 import android.util.Log
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -39,6 +38,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
@@ -827,9 +827,9 @@ private fun SearchWebPreview(
                 val title = item.getStringContent("title") ?: return@items
                 val text = item.getStringContent("text") ?: return@items
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
                         .clip(RoundedCornerShape(2.dp))
                         .background(Rite.Slate.copy(alpha = 0.70f))
                         .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.12f), RoundedCornerShape(2.dp))

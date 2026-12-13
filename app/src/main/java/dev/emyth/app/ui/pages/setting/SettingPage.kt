@@ -27,6 +27,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -46,10 +47,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.ui.theme.CustomColors
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AiMagic
 import me.rerere.hugeicons.stroke.Mic01
@@ -583,9 +586,9 @@ private fun SettingSearchBar(navController: Navigator) {
                 )
                 Spacer(Modifier.width(10.dp))
                 BasicTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    singleLine = true,
+            value = query,
+            onValueChange = { query = it },
+            singleLine = true,
                     textStyle = MaterialTheme.typography.bodyMedium.copy(
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
@@ -602,7 +605,7 @@ private fun SettingSearchBar(navController: Navigator) {
                                     fontFamily = FontFamily.Serif,
                                     fontSize = 13.sp,
                                     letterSpacing = 1.2.sp,
-                                )
+        )
                             }
                             innerTextField()
                         }

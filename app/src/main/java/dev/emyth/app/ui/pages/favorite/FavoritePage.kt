@@ -31,12 +31,19 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -61,6 +68,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -78,11 +86,15 @@ import dev.emyth.app.ui.components.rite.Colophon
 import dev.emyth.app.ui.components.rite.RiteHeader
 import dev.emyth.app.ui.components.rite.clickableNoRipple
 import dev.emyth.app.ui.context.LocalNavController
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.utils.navigateToChatPage
+import dev.emyth.app.utils.plus
 import dev.emyth.app.utils.toLocalDateTime
 import java.time.Instant
 import kotlinx.coroutines.launch
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.Delete01
 import org.koin.androidx.compose.koinViewModel
 
 /**
@@ -116,18 +128,18 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                         letterSpacing = 4.sp,
                         fontSize = 13.sp,
                         text = stringResource(R.string.favorite_page_title),
-                    )
-                },
+            )
+        },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+            ) {
             CabinetBackdrop()
 
             if (favorites.isEmpty()) {
@@ -158,7 +170,7 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                                     modifier = Modifier.size(30.dp).alpha(0.22f),
                                 )
                                 Spacer(Modifier.width(8.dp))
-                                Text(
+                Text(
                                     text = "共 ${favorites.size} 件 · 均已归档",
                                     color = Rite.SilverDim.copy(alpha = 0.6f),
                                     fontFamily = FontFamily.Serif,
@@ -171,31 +183,31 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                                     contentDescription = null,
                                     contentScale = ContentScale.Fit,
                                     modifier = Modifier.size(26.dp).alpha(0.16f),
-                                )
+                )
+            }
+                        }
+        }
+
+            items(favorites, key = { it.id }) { item ->
+                        SwipeableSeal(
+                    item = item,
+                    onClick = { navigateToChatPage(navController, item.conversationId, nodeId = item.nodeId) },
+                    onDelete = {
+                        scope.launch {
+                            val entity = vm.getEntityByRefKey(item.refKey) ?: return@launch
+                            vm.removeFavorite(item.refKey)
+                            val result = snackbarHostState.showSnackbar(
+                                message = favoriteRemovedText,
+                                actionLabel = undoText,
+                                withDismissAction = true,
+                            )
+                            if (result == SnackbarResult.ActionPerformed) {
+                                vm.restoreFavorite(entity)
                             }
                         }
-                    }
-
-                    items(favorites, key = { it.id }) { item ->
-                        SwipeableSeal(
-                            item = item,
-                            onClick = { navigateToChatPage(navController, item.conversationId, nodeId = item.nodeId) },
-                            onDelete = {
-                                scope.launch {
-                                    val entity = vm.getEntityByRefKey(item.refKey) ?: return@launch
-                                    vm.removeFavorite(item.refKey)
-                                    val result = snackbarHostState.showSnackbar(
-                                        message = favoriteRemovedText,
-                                        actionLabel = undoText,
-                                        withDismissAction = true,
-                                    )
-                                    if (result == SnackbarResult.ActionPerformed) {
-                                        vm.restoreFavorite(entity)
-                                    }
-                                }
-                            },
+                    },
                             modifier = Modifier.fillMaxWidth().animateItem(),
-                        )
+                )
                     }
 
                     item(span = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan.FullLine) {
@@ -342,7 +354,7 @@ private fun SwipeableSeal(
                         fontFamily = FontFamily.Serif,
                         fontSize = 12.sp,
                         letterSpacing = 2.sp,
-                    )
+                )
                     Spacer(Modifier.width(7.dp))
                     Image(
                         painter = painterResource(R.drawable.rite_ring_pearl),
@@ -443,9 +455,9 @@ private fun SealCard(item: NodeFavoriteListItem, onClick: () -> Unit) {
                     fontFamily = FontFamily.Serif,
                     fontSize = 8.5.sp,
                     letterSpacing = 0.8.sp,
-                )
-            }
-        }
+        )
+    }
+}
 
         // 该条目的封蜡：未拆是实心，拆开即碎
         Image(
@@ -457,6 +469,6 @@ private fun SealCard(item: NodeFavoriteListItem, onClick: () -> Unit) {
                 .padding(top = 8.dp, end = 8.dp)
                 .size(13.dp)
                 .alpha(if (unsealed) 0.28f else 0.55f),
-        )
-    }
-}
+                )
+            }
+        }

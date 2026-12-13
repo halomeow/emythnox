@@ -5,8 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.extensions
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.ui.graphics.Color
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -87,11 +87,11 @@ fun SkillDetailPage(skillName: String) {
         topBar = {
             TopAppBar(
                 title = { Text(
+                    text = skillName,
                     color = Rite.Silver,
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    skillName
                 ) },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -316,12 +316,12 @@ private fun EditFileDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    letterSpacing = 2.5.sp,
-                    fontSize = 14.sp,
-                    skillFile.relativePath, fontFamily = FontFamily.Monospace
-                ) },
+            text = skillFile.relativePath,
+            color = Rite.Silver,
+            letterSpacing = 2.5.sp,
+            fontSize = 14.sp,
+            fontFamily = FontFamily.Monospace,
+        ) },
         text = {
             OutlinedTextField(
                 value = content,

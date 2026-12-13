@@ -24,11 +24,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
@@ -101,20 +103,20 @@ fun ImagePreviewDialog(
                     modifier = Modifier
                         .size(26.dp)
                         .clickable {
-                            lifecycleOwner.lifecycleScope.launch {
-                                runCatching {
-                                    toaster.show("正在保存")
-                                    val imgUrl = images[state.currentPage]
-                                    filesManager.saveMessageImage(context, imgUrl)
-                                    toaster.show(message = "已保存图片", type = ToastType.Success)
-                                }.onFailure {
-                                    it.printStackTrace()
-                                    toaster.show(
-                                        message = it.toString(),
-                                        type = ToastType.Error
-                                    )
-                                }
+                        lifecycleOwner.lifecycleScope.launch {
+                            runCatching {
+                                toaster.show("正在保存")
+                                val imgUrl = images[state.currentPage]
+                                filesManager.saveMessageImage(context, imgUrl)
+                                toaster.show(message = "已保存图片", type = ToastType.Success)
+                            }.onFailure {
+                                it.printStackTrace()
+                                toaster.show(
+                                    message = it.toString(),
+                                    type = ToastType.Error
+                                )
                             }
+                        }
                         },
                     contentAlignment = Alignment.Center
                 ) {
@@ -124,7 +126,7 @@ fun ImagePreviewDialog(
                         tint = Rite.Silver,
                         modifier = Modifier.size(16.dp)
                     )
-                }
+                    }
                 Box(
                     modifier = Modifier
                         .width(1.dp)
@@ -138,7 +140,7 @@ fun ImagePreviewDialog(
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 1.5.sp
                 )
+                }
             }
         }
     }
-}

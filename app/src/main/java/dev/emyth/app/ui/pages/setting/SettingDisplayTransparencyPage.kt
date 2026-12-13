@@ -16,8 +16,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.sp
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -29,14 +27,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.data.datastore.DisplaySetting
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.CardGroup
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
-import dev.emyth.app.ui.theme.RiteCtl
+
+
 
 @Composable
 fun SettingDisplayTransparencyPage(vm: SettingVM = koinViewModel()) {
@@ -58,7 +61,7 @@ fun SettingDisplayTransparencyPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "透明度设置"
+                    text = "透明度设置"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -80,7 +83,7 @@ fun SettingDisplayTransparencyPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "透明度设置"
+                    text = "透明度设置"
                 ) },
                 ) {
                     item(

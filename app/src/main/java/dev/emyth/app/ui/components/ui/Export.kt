@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -63,16 +65,16 @@ fun <T> ExportDialog(
                     title = stringResource(R.string.export_to_file),
                     caption = stringResource(R.string.export_to_file_desc),
                 ) {
-                    exporter.exportToFile()
-                    onDismiss()
+                        exporter.exportToFile()
+                        onDismiss()
                 }
                 ExportRow(
                     icon = HugeIcons.Share01,
                     title = stringResource(R.string.export_share),
                     caption = stringResource(R.string.export_share_desc),
                 ) {
-                    exporter.exportAndShare()
-                    onDismiss()
+                        exporter.exportAndShare()
+                        onDismiss()
                 }
             }
         },
@@ -125,6 +127,6 @@ private fun ExportRow(
                 fontFamily = FontFamily.Serif,
                 fontSize = 10.sp,
             )
+            }
         }
-    }
 }

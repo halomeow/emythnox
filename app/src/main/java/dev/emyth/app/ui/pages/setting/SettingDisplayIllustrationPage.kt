@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -131,7 +131,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "插图素材"
+                    text = "插图素材"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -154,7 +154,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "输入框背景"
+                    text = "输入框背景"
                 ) },
                 ) {
                     item(
@@ -192,7 +192,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "侧边栏背景"
+                    text = "侧边栏背景"
                 ) },
                 ) {
                     item(
@@ -230,7 +230,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "气泡背景"
+                    text = "气泡背景"
                 ) },
                 ) {
                     item(
@@ -283,7 +283,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "主题分享"
+                    text = "主题分享"
                 ) },
                 ) {
                     item {
@@ -301,7 +301,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "头像挂件"
+                    text = "头像挂件"
                 ) },
                 ) {
                     // ===== 头像大小 =====

@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -303,7 +303,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "系统工具"
+                    text = "系统工具"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -366,7 +366,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "后台保活"
+                    text = "后台保活"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -436,7 +436,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "位置服务"
+                    text = "位置服务"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -496,7 +496,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "通知服务"
+                    text = "通知服务"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -547,7 +547,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "应用使用统计"
+                    text = "应用使用统计"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -590,7 +590,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "探索周边"
+                    text = "探索周边"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -639,7 +639,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "Supabase 数据同步"
+                    text = "Supabase 数据同步"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -822,7 +822,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "相机/拍照服务"
+                    text = "相机/拍照服务"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -862,7 +862,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "Gadgetbridge 健康数据"
+                    text = "Gadgetbridge 健康数据"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -942,7 +942,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "设置闹钟"
+                    text = "设置闹钟"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -975,7 +975,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "设定定时器"
+                    text = "设定定时器"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -1009,7 +1009,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "电量信息"
+                    text = "电量信息"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -1043,7 +1043,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "音乐控制"
+                    text = "音乐控制"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -1104,7 +1104,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "短信读取"
+                    text = "短信读取"
                 ) },
                 modifier = Modifier.padding(horizontal = 8.dp)
             ) {
@@ -1151,7 +1151,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "操控光圈"
+                    text = "操控光圈"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("操控时亮光圈") },
@@ -1183,7 +1183,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "看屏"
+                    text = "看屏"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("启用看屏工具") },
@@ -1207,7 +1207,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "手电筒"
+                    text = "手电筒"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Flashlight, contentDescription = null) },
@@ -1232,7 +1232,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "Toast提示"
+                    text = "Toast提示"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Megaphone01, contentDescription = null) },
@@ -1257,7 +1257,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "震动"
+                    text = "震动"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
@@ -1282,7 +1282,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "屏幕亮度"
+                    text = "屏幕亮度"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Sun02, contentDescription = null) },
@@ -1327,7 +1327,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "音量控制"
+                    text = "音量控制"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Speaker01, contentDescription = null) },
@@ -1371,7 +1371,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "WiFi信息"
+                    text = "WiFi信息"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartphoneWifi, contentDescription = null) },
@@ -1408,7 +1408,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "电话信息"
+                    text = "电话信息"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
@@ -1445,7 +1445,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "分享"
+                    text = "分享"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Share05, contentDescription = null) },
@@ -1470,7 +1470,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "设置壁纸"
+                    text = "设置壁纸"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Image02, contentDescription = null) },
@@ -1495,7 +1495,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "唤醒屏幕"
+                    text = "唤醒屏幕"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.FullScreen, contentDescription = null) },
@@ -1520,7 +1520,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "媒体扫描"
+                    text = "媒体扫描"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Scan, contentDescription = null) },
@@ -1545,7 +1545,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "发送通知"
+                    text = "发送通知"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Notification02, contentDescription = null) },
@@ -1582,7 +1582,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "存储信息"
+                    text = "存储信息"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.HardDrive, contentDescription = null) },
@@ -1607,7 +1607,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "应用切换"
+                    text = "应用切换"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
@@ -1632,7 +1632,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "App 锁定"
+                    text = "App 锁定"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.SmartPhone01, contentDescription = null) },
@@ -1670,7 +1670,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "指纹验证"
+                    text = "指纹验证"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.FingerPrint, contentDescription = null) },
@@ -1701,7 +1701,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "锁对话"
+                    text = "锁对话"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.Lock, contentDescription = null) },
@@ -1745,7 +1745,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "任务弹窗"
+                    text = "任务弹窗"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.CheckList, contentDescription = null) },
@@ -1829,7 +1829,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "自主唤醒"
+                    text = "自主唤醒"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     leadingContent = { Icon(imageVector = HugeIcons.AlarmClock, contentDescription = null) },
@@ -1853,7 +1853,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "通话背景"
+                    text = "通话背景"
                 ) }, modifier = Modifier.padding(horizontal = 8.dp)) {
                 item(
                     headlineContent = { Text("背景颜色") },

@@ -7,9 +7,7 @@
 package dev.emyth.app.ui.pages.history;
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-
 import dev.emyth.app.ui.theme.Rite
-
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Pin
 import me.rerere.hugeicons.stroke.PinOff

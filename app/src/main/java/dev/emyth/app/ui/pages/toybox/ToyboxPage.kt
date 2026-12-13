@@ -35,8 +35,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -55,6 +58,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -69,7 +73,9 @@ import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.rite.Colophon
 import dev.emyth.app.ui.components.rite.RiteHeader
 import dev.emyth.app.ui.context.LocalNavController
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.utils.plus
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -77,6 +83,7 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.AppStore
 import me.rerere.hugeicons.stroke.Brain01
 import me.rerere.hugeicons.stroke.File02
+import me.rerere.hugeicons.stroke.Folder01
 import me.rerere.hugeicons.stroke.Puzzle
 import me.rerere.hugeicons.stroke.Tools
 
@@ -184,8 +191,8 @@ fun ToyboxPage() {
                         letterSpacing = 3.sp,
                         fontSize = 18.sp,
                         text = "玩具箱",
-                    )
-                },
+            )
+        },
                 navigationIcon = { BackButton() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
@@ -198,11 +205,11 @@ fun ToyboxPage() {
         ) {
             ToyBackdrop()
 
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
+        ) {
                 item("header") {
                 Column {
                     RiteHeader(title = "玩　具　箱", latin = "THE CURIOSITIES", titleSize = 19)
@@ -221,21 +228,21 @@ fun ToyboxPage() {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
-                        ) {
+                ) {
                             SectionRule("我　的　文　件", "RIKANOX", modifier = Modifier.weight(1f))
                             Spacer(Modifier.width(8.dp))
-                            Text(
+                    Text(
                                 text = "${files.size}",
                                 color = Rite.SilverDim.copy(alpha = 0.5f),
                                 fontFamily = FontFamily.Serif,
                                 fontSize = 11.sp,
                                 letterSpacing = 1.2.sp,
-                            )
-                        }
-                    }
+                    )
+                }
+            }
                 }
 
-                if (scanned && files.isEmpty()) {
+            if (scanned && files.isEmpty()) {
                     item("empty") {
                         Column(
                             modifier = Modifier
@@ -257,7 +264,7 @@ fun ToyboxPage() {
                                     )
                             )
                             Spacer(Modifier.height(10.dp))
-                            Text(
+                    Text(
                                 text = "这里是空的",
                                 color = Rite.SilverDim.copy(alpha = 0.7f),
                                 fontFamily = FontFamily.Serif,
@@ -271,12 +278,12 @@ fun ToyboxPage() {
                                 fontFamily = FontFamily.Serif,
                                 fontSize = 10.sp,
                                 letterSpacing = 0.5.sp,
-                            )
-                        }
-                    }
+                    )
+                }
+            }
                 }
 
-                items(files, key = { it.absolutePath }) { file ->
+            items(files, key = { it.absolutePath }) { file ->
                     FileSlab(
                         file = file,
                         onOpen = {
@@ -286,8 +293,8 @@ fun ToyboxPage() {
                                 openFile(context, file)
                             }
                         },
-                    )
-                }
+                            )
+                        }
 
                 item("tail") {
                     Colophon("CURIOSITIES · KEPT IN THE DARK")
@@ -440,14 +447,14 @@ private fun SectionRule(title: String, caption: String, modifier: Modifier = Mod
 private fun ToySlab(
     toy: Toy,
     onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
             .clickable(onClick = onClick)
             .padding(top = 14.dp, bottom = 14.dp, end = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
         // 左缘：一道竖银线，线头挂一枚菱形铆钉——陈列柜里的格位记号
         Column(
             modifier = Modifier.width(13.dp),
@@ -491,7 +498,7 @@ private fun ToySlab(
                 .weight(1f)
                 .padding(start = 11.dp),
         ) {
-            Text(
+                Text(
                 text = toy.title,
                 color = Rite.Silver,
                 fontFamily = FontFamily.Serif,
@@ -578,7 +585,7 @@ private fun FileSlab(
                 fontFamily = FontFamily.Serif,
                 fontSize = 9.5.sp,
                 letterSpacing = 1.6.sp,
-            )
+                )
+            }
         }
     }
-}

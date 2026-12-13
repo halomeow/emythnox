@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.pages.security
 
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -71,7 +71,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "清空日志"
+                    text = "清空日志"
                 ) },
             text = { Text("确定要删除所有安全审计日志吗？此操作不可恢复。") },
             confirmButton = {
@@ -102,7 +102,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "安全审计日志"
+                    text = "安全审计日志"
                 ) },
                 navigationIcon = { BackButton() },
                 actions = {

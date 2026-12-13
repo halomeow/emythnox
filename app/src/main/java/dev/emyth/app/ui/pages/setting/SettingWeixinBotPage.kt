@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import androidx.compose.material3.LargeFlexibleTopAppBar
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -120,7 +120,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "微信 Bot"
+                    text = "微信 Bot"
                 ) },
                 navigationIcon = { BackButton() },
                 colors = CustomColors.topBarColors
@@ -142,7 +142,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "说明"
+                    text = "说明"
                 ) },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
@@ -162,7 +162,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "登录"
+                    text = "登录"
                 ) },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
@@ -334,7 +334,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                     fontFamily = FontFamily.Serif,
                     letterSpacing = 2.5.sp,
                     fontSize = 14.sp,
-                    "运行"
+                    text = "运行"
                 ) },
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {

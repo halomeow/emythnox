@@ -32,8 +32,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -51,13 +56,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.R
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.JsonTree
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.JetbrainsMono
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.utils.JsonInstantPretty
@@ -103,8 +111,8 @@ fun LogPage() {
                             .clip(SlabShape)
                             .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f), SlabShape)
                             .clickable {
-                                Logging.clear()
-                                logs = Logging.getRecentLogs()
+                            Logging.clear()
+                            logs = Logging.getRecentLogs()
                             },
                         contentAlignment = Alignment.Center,
                     ) {
@@ -114,7 +122,7 @@ fun LogPage() {
                             modifier = Modifier.size(15.dp),
                             tint = Rite.SilverDim,
                         )
-                    }
+                        }
                     Spacer(Modifier.width(10.dp))
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
@@ -179,9 +187,9 @@ private fun LogBackdrop() {
                 start = androidx.compose.ui.geometry.Offset(x, 0f),
                 end = androidx.compose.ui.geometry.Offset(x, size.height * 0.55f),
                 strokeWidth = 0.8f,
-            )
-        }
+        )
     }
+}
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -380,13 +388,13 @@ private fun RequestLogDetail(log: LogEntry.RequestLog) {
                             .background(Rite.SilverLine.copy(alpha = 0.5f))
                     )
                     Spacer(Modifier.width(10.dp))
-                    Text(
+                Text(
                         text = "这一笔",
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
                         fontSize = 15.sp,
                         letterSpacing = 3.sp,
-                    )
+                )
                 }
             }
 

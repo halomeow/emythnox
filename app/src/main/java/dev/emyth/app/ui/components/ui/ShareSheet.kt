@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -132,17 +134,17 @@ fun ShareSheet(
                             .size(34.dp)
                             .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.6f), RoundedCornerShape(2.dp))
                             .clickable {
-                                val intent = Intent(Intent.ACTION_SEND)
-                                intent.type = "text/plain"
-                                intent.putExtra(
-                                    Intent.EXTRA_TEXT,
-                                    state.currentProvider?.encodeForShare() ?: ""
-                                )
-                                try {
-                                    context.startActivity(Intent.createChooser(intent, null))
-                                } catch (e: Exception) {
-                                    e.printStackTrace()
-                                }
+                            val intent = Intent(Intent.ACTION_SEND)
+                            intent.type = "text/plain"
+                            intent.putExtra(
+                                Intent.EXTRA_TEXT,
+                                state.currentProvider?.encodeForShare() ?: ""
+                            )
+                            try {
+                                context.startActivity(Intent.createChooser(intent, null))
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
                             },
                         contentAlignment = Alignment.Center
                     ) {
@@ -169,13 +171,13 @@ fun ShareSheet(
                             .aspectRatio(1f)
                             .graphicsLayer { alpha = glow + 0.7f }
                     ) {
-                        QRCode(
-                            value = state.currentProvider?.encodeForShare() ?: "",
-                            modifier = Modifier
+                QRCode(
+                    value = state.currentProvider?.encodeForShare() ?: "",
+                    modifier = Modifier
                                 .clip(RoundedCornerShape(2.dp))
-                                .fillMaxWidth()
-                                .aspectRatio(1f)
-                        )
+                        .fillMaxWidth()
+                        .aspectRatio(1f)
+                )
                     }
                 }
             }

@@ -53,14 +53,25 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LargeFlexibleTopAppBar
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -81,6 +92,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -97,7 +109,9 @@ import dev.emyth.app.data.db.entity.WorkshopSessionEntity
 import dev.emyth.app.data.workshop.WorkshopPromptPack
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.ui.DotLoading
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.utils.plus
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.ArrowUp01
@@ -226,11 +240,11 @@ fun WorkshopPage() {
                     RiteSquareKey(
                         icon = HugeIcons.Add01,
                         onClick = {
-                            vm.newSession()
-                            scope.launch { drawerState.close() }
+                        vm.newSession()
+                        scope.launch { drawerState.close() }
                         },
                     )
-                }
+                    }
                 SilverRule()
                 if (state.sessions.isEmpty()) {
                     Text(
@@ -265,17 +279,17 @@ fun WorkshopPage() {
                     horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     RiteTextKey(
-                        text = "清理空单",
+                        "清理空单",
                         onClick = {
-                            vm.cleanup()
-                            scope.launch { drawerState.close() }
+                        vm.cleanup()
+                        scope.launch { drawerState.close() }
                         },
                     )
                     RiteTextKey(
-                        text = "施工话术",
+                        "施工话术",
                         onClick = {
-                            showBlueprint = true
-                            scope.launch { drawerState.close() }
+                        showBlueprint = true
+                        scope.launch { drawerState.close() }
                         },
                     )
                 }
@@ -352,29 +366,29 @@ fun WorkshopPage() {
                         fileCount = state.files.size,
                         onSelect = { tab = it },
                     )
-                    when (tab) {
-                        0 -> ChatArea(
-                            sessions = state.sessions,
-                            currentSessionId = state.currentSessionId,
-                            messages = state.messages,
-                            listState = listState,
-                            onDeleteMessage = vm::deleteMessage,
-                            onSaveMessage = vm::saveMessageToFiles,
-                            onNewSession = vm::newSession,
-                        )
+                when (tab) {
+                    0 -> ChatArea(
+                        sessions = state.sessions,
+                        currentSessionId = state.currentSessionId,
+                        messages = state.messages,
+                        listState = listState,
+                        onDeleteMessage = vm::deleteMessage,
+                        onSaveMessage = vm::saveMessageToFiles,
+                        onNewSession = vm::newSession,
+                    )
 
-                        else -> FileArea(
-                            files = state.files,
-                            sessionId = state.currentSessionId,
-                            onImport = { vm.importFile(it) },
-                            onDelete = vm::deleteFile,
-                            onOpen = { openFile(context, it) },
-                            onRefresh = vm::refreshFiles,
-                        )
-                    }
+                    else -> FileArea(
+                        files = state.files,
+                        sessionId = state.currentSessionId,
+                        onImport = { vm.importFile(it) },
+                        onDelete = vm::deleteFile,
+                        onOpen = { openFile(context, it) },
+                        onRefresh = vm::refreshFiles,
+                    )
                 }
             }
         }
+    }
     }
 
     if (pendingDelete != null) {
@@ -646,8 +660,8 @@ private fun SessionRow(
             )
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(start = 0.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
         // 行标：一段竖银线，选中时更亮
         Box(
             modifier = Modifier
@@ -664,37 +678,37 @@ private fun SessionRow(
                 )
         )
         Spacer(Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
                 text = session.title,
                 color = if (selected) Rite.Silver else Rite.SilverDim,
                 fontFamily = FontFamily.Serif,
                 fontSize = 12.5.sp,
                 letterSpacing = 0.8.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             Spacer(Modifier.height(2.dp))
-            Text(
+                Text(
                 text = formatTime(session.updatedAt),
                 color = Rite.SilverDim.copy(alpha = 0.38f),
                 fontFamily = FontFamily.Serif,
                 fontSize = 9.sp,
                 letterSpacing = 1.sp,
-            )
-        }
+                )
+            }
         Box(
             modifier = Modifier
                 .size(30.dp)
                 .combinedClickable(onClick = onDelete),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(
-                HugeIcons.Delete01,
+                Icon(
+                    HugeIcons.Delete01,
                 contentDescription = "撕掉这张",
                 modifier = Modifier.size(13.dp),
                 tint = Rite.SilverDim.copy(alpha = 0.55f),
-            )
+                )
         }
     }
 }
@@ -797,11 +811,11 @@ private fun MessageSlab(
             )
             if (!isUser) {
                 RiteTextKey(
-                    text = "存入文件区",
+                    "存入文件区",
                     icon = HugeIcons.FloppyDisk,
                     onClick = onSave,
                 )
-            }
+                }
             Box(
                 modifier = Modifier
                     .size(26.dp)
@@ -889,28 +903,28 @@ private fun FileArea(
                         )
                 )
                 Spacer(Modifier.width(11.dp))
-                Icon(
-                    HugeIcons.Folder01,
-                    null,
+                        Icon(
+                            HugeIcons.Folder01,
+                            null,
                     modifier = Modifier.size(14.dp),
                     tint = Rite.SilverDim.copy(alpha = 0.7f),
-                )
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
+                        )
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
                         .padding(start = 9.dp),
-                ) {
-                    Text(
+                        ) {
+                            Text(
                         text = relative,
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
                         fontSize = 12.sp,
                         letterSpacing = 0.4.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                     Spacer(Modifier.height(2.dp))
-                    Text(
+                            Text(
                         text = formatSize(file.length()),
                         color = Rite.SilverDim.copy(alpha = 0.4f),
                         fontFamily = FontFamily.Serif,
@@ -920,29 +934,29 @@ private fun FileArea(
                     Spacer(Modifier.height(4.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         RiteTextKey(
-                            text = "导入玩具箱",
+                            "导入玩具箱",
                             icon = HugeIcons.FileImport,
                             onClick = { onImport(file) },
                         )
                         RiteTextKey(
-                            text = "打开",
+                            "打开",
                             icon = HugeIcons.Download01,
                             onClick = { onOpen(file) },
-                        )
+                            )
+                        }
                     }
-                }
                 Box(
                     modifier = Modifier
                         .size(28.dp)
                         .combinedClickable(onClick = { onDelete(file) }),
                     contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        HugeIcons.Delete01,
+                    ) {
+                            Icon(
+                                HugeIcons.Delete01,
                         contentDescription = "删掉这个文件",
                         modifier = Modifier.size(12.dp),
                         tint = Rite.SilverDim.copy(alpha = 0.45f),
-                    )
+                            )
                 }
             }
         }
@@ -1004,29 +1018,29 @@ private fun InputBar(
                                 .background(Rite.Slate.copy(alpha = 0.8f)),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(
+                                Text(
                                 text = file.name,
                                 color = Rite.SilverDim,
                                 fontFamily = FontFamily.Serif,
                                 fontSize = 10.5.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier
                                     .padding(start = 9.dp)
                                     .widthIn(max = 140.dp),
-                            )
+                                )
                             Box(
                                 modifier = Modifier
                                     .size(28.dp)
                                     .combinedClickable(onClick = { onRemoveAttachment(file) }),
                                 contentAlignment = Alignment.Center,
-                            ) {
-                                Icon(
-                                    HugeIcons.Delete01,
-                                    contentDescription = "移除",
+                                ) {
+                                    Icon(
+                                        HugeIcons.Delete01,
+                                        contentDescription = "移除",
                                     modifier = Modifier.size(11.dp),
                                     tint = Rite.SilverDim.copy(alpha = 0.5f),
-                                )
+                                    )
                             }
                         }
                     }
@@ -1040,22 +1054,22 @@ private fun InputBar(
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     RiteSquareKey(
                         icon = HugeIcons.Image02,
-                        onClick = onPickImage,
-                        enabled = enabled && !sending,
+                    onClick = onPickImage,
+                    enabled = enabled && !sending,
                     )
                     RiteSquareKey(
                         icon = HugeIcons.File02,
-                        onClick = onPickFile,
-                        enabled = enabled && !sending,
+                    onClick = onPickFile,
+                    enabled = enabled && !sending,
                     )
                 }
                 // 输入：无外框，底下一道银线收口
                 Column(modifier = Modifier.weight(1f)) {
                     BasicTextField(
-                        value = value,
-                        onValueChange = onValueChange,
-                        enabled = enabled && !sending,
-                        maxLines = 5,
+                    value = value,
+                    onValueChange = onValueChange,
+                    enabled = enabled && !sending,
+                    maxLines = 5,
                         textStyle = androidx.compose.ui.text.TextStyle(
                             color = Rite.Silver,
                             fontFamily = FontFamily.Serif,
@@ -1075,12 +1089,12 @@ private fun InputBar(
                                         color = Rite.SilverDim.copy(alpha = 0.35f),
                                         fontFamily = FontFamily.Serif,
                                         fontSize = 13.sp,
-                                    )
+                )
                                 }
                                 inner()
                             }
                         },
-                    )
+                        )
                     Spacer(Modifier.height(6.dp))
                     Box(
                         modifier = Modifier
@@ -1097,9 +1111,9 @@ private fun InputBar(
                     )
                 }
                 SendKey(canSend = canSend, sending = sending, onSend = onSend)
+                    }
+                }
             }
-        }
-    }
 }
 
 /** 寄出键：沉默待发，有字时银线呼吸 */
@@ -1270,10 +1284,10 @@ private fun PromptPackDialog(
                 }
                 Spacer(Modifier.height(8.dp))
                 RiteTextKey(
-                    text = "新写一包",
+                    "新写一包",
                     icon = HugeIcons.Add01,
                     onClick = onNew,
-                )
+                    )
             }
         },
         confirmButton = {
@@ -1324,7 +1338,7 @@ private fun NewPromptPackDialog(
                 enabled = title.isNotBlank() && content.isNotBlank(),
             ) {
                 RiteDialogConfirm(
-                    text = "存下",
+                    "存下",
                     color = if (title.isNotBlank() && content.isNotBlank()) Rite.Silver
                     else Rite.SilverDim.copy(alpha = 0.4f),
                 )

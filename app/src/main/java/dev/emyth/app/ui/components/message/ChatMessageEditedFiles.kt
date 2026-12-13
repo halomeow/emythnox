@@ -6,8 +6,8 @@
 
 package dev.emyth.app.ui.components.message
 
+import androidx.compose.material3.Card
 import dev.emyth.app.ui.theme.Rite
-
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts

@@ -181,10 +181,10 @@ fun TextArea(
                     .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f), SlabShape)
                     .padding(12.dp)
             ) {
-                OutlinedTextField(
-                    state = state,
+            OutlinedTextField(
+                state = state,
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = if (placeholder.isNotEmpty()) {
+                placeholder = if (placeholder.isNotEmpty()) {
                         {
                             Text(
                                 text = placeholder,
@@ -193,12 +193,12 @@ fun TextArea(
                                 fontSize = 12.5.sp,
                             )
                         }
-                    } else null,
-                    lineLimits = TextFieldLineLimits.MultiLine(
-                        minHeightInLines = minLines,
-                        maxHeightInLines = maxLines
-                    ),
-                    enabled = enabled,
+                } else null,
+                lineLimits = TextFieldLineLimits.MultiLine(
+                    minHeightInLines = minLines,
+                    maxHeightInLines = maxLines
+                ),
+                enabled = enabled,
                     readOnly = readOnly,
                     shape = SlabShape,
                     colors = OutlinedTextFieldDefaults.colors(
@@ -215,7 +215,7 @@ fun TextArea(
                         fontSize = 13.sp,
                         lineHeight = 21.sp,
                     ),
-                )
+            )
             }
         }
     }

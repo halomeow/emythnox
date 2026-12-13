@@ -169,16 +169,16 @@ fun HomePage() {
             ) {
                 chimes.forEachIndexed { index, chime ->
                     Box(modifier = Modifier.weight(chime.weight), contentAlignment = Alignment.TopCenter) {
-                        ChimeTag(
-                            chime = chime,
-                            index = index,
-                            onOpen = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                nav.navigate(chime.screen)
-                            },
-                        )
-                    }
+                    ChimeTag(
+                        chime = chime,
+                        index = index,
+                        onOpen = {
+                            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                            nav.navigate(chime.screen)
+                        },
+                    )
                 }
+            }
             }
 
             Spacer(modifier = Modifier.weight(1f))
@@ -476,9 +476,9 @@ private fun ScrapLayer() {
                 label = "scrap-bob-$index",
             )
 
-            Image(
+        Image(
                 painter = painterResource(scrap.drawable),
-                contentDescription = null,
+            contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
                     .width(scrap.width)
@@ -828,15 +828,15 @@ private fun HomeDialPanel(
                                 .width(18.dp)
                                 .height(1.dp)
                                 .background(SilverLine.copy(alpha = 0.45f))
-                        )
+                    )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "进入对话",
+                    Text(
+                        text = "进入对话",
                             color = SilverDim.copy(alpha = 0.9f),
                             fontSize = 9.sp,
                             letterSpacing = 3.sp,
                             maxLines = 1,
-                        )
+                    )
                         Spacer(modifier = Modifier.width(8.dp))
                         Box(
                             modifier = Modifier
