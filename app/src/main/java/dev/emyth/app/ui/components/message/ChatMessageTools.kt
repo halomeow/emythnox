@@ -1126,7 +1126,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                             q.options.forEach { option ->
                                                 FilterChip(
                                                     border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
-                                                    colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                                    colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
                                                         selectedLabelColor = Rite.Silver,
                                                         containerColor = Rite.Slate,
@@ -1156,7 +1156,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                                 val selectedSet = multiAnswers[q.id] ?: emptySet()
                                                 FilterChip(
                                                     border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
-                                                    colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                                    colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
                                                         selectedLabelColor = Rite.Silver,
                                                         containerColor = Rite.Slate,
@@ -1190,7 +1190,7 @@ private fun ChainOfThoughtScope.AskUserToolStep(
                                             q.options.forEach { option ->
                                                 FilterChip(
                                                     border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.26f)),
-                                                    colors = androidx.compose.material3.SelectableChipDefaults.filterChipColors(
+                                                    colors = androidx.compose.material3.FilterChipDefaults.filterChipColors(
                                                         selectedContainerColor = Rite.SilverBlueDeep,
                                                         selectedLabelColor = Rite.Silver,
                                                         containerColor = Rite.Slate,

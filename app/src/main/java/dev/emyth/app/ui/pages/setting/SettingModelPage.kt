@@ -142,7 +142,7 @@ private fun DefaultTranslationModelSetting(
                 fontFamily = FontFamily.Serif,
                 letterSpacing = 3.sp,
                 fontSize = 18.sp,
-                stringResource(R.string.setting_model_page_translate_model),
+                text = stringResource(R.string.setting_model_page_translate_model),
                 maxLines = 1
             )
         },
@@ -485,7 +485,7 @@ private fun DefaultOcrModelSetting(
                 fontFamily = FontFamily.Serif,
                 letterSpacing = 3.sp,
                 fontSize = 18.sp,
-                stringResource(R.string.setting_model_page_ocr_model),
+                text = stringResource(R.string.setting_model_page_ocr_model),
                 maxLines = 1
             )
         },
@@ -585,7 +585,7 @@ private fun DefaultCompressModelSetting(
                 fontFamily = FontFamily.Serif,
                 letterSpacing = 3.sp,
                 fontSize = 18.sp,
-                stringResource(R.string.setting_model_page_compress_model),
+                text = stringResource(R.string.setting_model_page_compress_model),
                 maxLines = 1
             )
         },
