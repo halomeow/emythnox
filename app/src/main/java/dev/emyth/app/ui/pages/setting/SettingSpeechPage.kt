@@ -706,7 +706,7 @@ private fun TTSProviderItem(
 
                 RadioButton(
                     selected = isSelected,
-                    onClick = onSelect
+                    onClick = onSelect,
                     colors = RiteCtl.radio(),
                 )
 
@@ -850,7 +850,7 @@ private fun ASRProviderItem(
 
                 RadioButton(
                     selected = isSelected,
-                    onClick = onSelect
+                    onClick = onSelect,
                     colors = RiteCtl.radio(),
                 )
 
