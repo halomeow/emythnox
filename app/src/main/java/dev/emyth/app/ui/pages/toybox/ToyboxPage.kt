@@ -177,11 +177,11 @@ fun ToyboxPage() {
             TopAppBar(
                 title = {
                     Text(
-                        text = "玩具箱",
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 5.sp,
-                        fontSize = 17.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = "玩具箱",
                     )
                 },
                 navigationIcon = { BackButton() },

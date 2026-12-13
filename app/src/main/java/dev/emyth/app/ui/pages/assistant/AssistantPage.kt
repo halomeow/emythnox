@@ -137,11 +137,11 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
             TopAppBar(
                 title = {
                     Text(
-                        text = "伴生",
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 5.sp,
-                        fontSize = 17.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = "伴生",
                     )
                 },
                 navigationIcon = { BackButton() },
@@ -951,10 +951,11 @@ private fun CompanionActionSheet(
             shape = SlabShape,
             title = {
                 Text(
-                    text = stringResource(R.string.assistant_page_delete),
                     color = Rite.Silver,
                     fontFamily = FontFamily.Serif,
-                    letterSpacing = 1.6.sp,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = stringResource(R.string.assistant_page_delete),
                 )
             },
             text = {

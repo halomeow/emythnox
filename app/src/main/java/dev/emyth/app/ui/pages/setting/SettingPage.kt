@@ -143,11 +143,11 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             LargeFlexibleTopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.settings),
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 4.sp,
-                        fontSize = 20.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.settings),
                     )
                 },
                 navigationIcon = {

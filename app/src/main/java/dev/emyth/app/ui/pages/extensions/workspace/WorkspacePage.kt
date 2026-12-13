@@ -135,11 +135,11 @@ fun WorkspacePage() {
             TopAppBar(
                 title = {
                     Text(
-                        text = "工坊",
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 5.sp,
-                        fontSize = 17.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = "工坊",
                     )
                 },
                 navigationIcon = { BackButton() },
@@ -640,11 +640,11 @@ private fun AddWorkspaceDialog(
         shape = SlabShape,
         title = {
             Text(
-                text = "立一间工房",
                 color = Rite.Silver,
                 fontFamily = FontFamily.Serif,
-                letterSpacing = 2.sp,
-                fontSize = 16.sp,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
+                text = "立一间工房",
             )
         },
         text = {

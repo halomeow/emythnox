@@ -93,11 +93,11 @@ fun StatsPage(vm: StatsVM = koinViewModel()) {
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.stats_page_title),
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        fontSize = 15.sp,
-                        letterSpacing = 2.5.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.stats_page_title),
                     )
                 },
                 navigationIcon = { BackButton() },

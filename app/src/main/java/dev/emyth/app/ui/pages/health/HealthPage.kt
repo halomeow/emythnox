@@ -115,11 +115,11 @@ fun HealthPage(vm: HealthVM = koinViewModel()) {
             TopAppBar(
                 title = {
                     Text(
-                        text = "脉　息",
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        fontSize = 15.sp,
-                        letterSpacing = 4.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = "脉　息",
                     )
                 },
                 navigationIcon = { BackButton() },

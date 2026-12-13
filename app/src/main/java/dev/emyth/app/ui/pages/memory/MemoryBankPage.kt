@@ -126,11 +126,11 @@ fun MemoryBankPage(
             TopAppBar(
                 title = {
                     Text(
-                        text = "星海档案",
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 4.sp,
-                        fontSize = 17.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = "星海档案",
                     )
                 },
                 navigationIcon = { BackButton() },
@@ -217,10 +217,11 @@ fun MemoryBankPage(
             shape = MemoryShape,
             title = {
                 Text(
-                    text = "从记忆里抹去",
-                    fontFamily = FontFamily.Serif,
                     color = Rite.Silver,
-                    letterSpacing = 1.6.sp,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = "从记忆里抹去",
                 )
             },
             text = {
@@ -254,10 +255,11 @@ fun MemoryBankPage(
             shape = MemoryShape,
             title = {
                 Text(
-                    text = "改写这段记忆",
-                    fontFamily = FontFamily.Serif,
                     color = Rite.Silver,
-                    letterSpacing = 1.6.sp,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = "改写这段记忆",
                 )
             },
             text = {
@@ -294,10 +296,11 @@ fun MemoryBankPage(
             shape = MemoryShape,
             title = {
                 Text(
-                    text = "亲手记下一件事",
-                    fontFamily = FontFamily.Serif,
                     color = Rite.Silver,
-                    letterSpacing = 1.6.sp,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = "亲手记下一件事",
                 )
             },
             text = {

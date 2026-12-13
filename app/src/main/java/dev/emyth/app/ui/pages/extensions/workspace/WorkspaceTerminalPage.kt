@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.extensions.workspace
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
 
 import android.graphics.Typeface
 import android.view.MotionEvent
@@ -68,9 +70,12 @@ fun WorkspaceTerminalPage(id: String) {
             TopAppBar(
                 title = {
                     Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
                         text = state.workspace?.name?.let { "${stringResource(R.string.workspace_terminal_title)} · $it" }
                             ?: stringResource(R.string.workspace_terminal_title),
-                        color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

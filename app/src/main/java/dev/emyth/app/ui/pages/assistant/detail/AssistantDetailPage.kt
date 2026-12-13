@@ -5,6 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.assistant.detail
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.BookOpen01
@@ -67,6 +70,10 @@ fun AssistantDetailPage(id: String) {
             LargeFlexibleTopAppBar(
                 title = {
                     Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
                         text = assistant.name.ifBlank {
                             stringResource(R.string.assistant_page_default_assistant)
                         },

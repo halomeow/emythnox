@@ -5,6 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.developer
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.FileScript
@@ -42,6 +45,10 @@ fun DeveloperPage(vm: DeveloperVM = koinViewModel()) {
             TopAppBar(
                 title = {
                     Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
                         text = "Developer Page",
                         maxLines = 1,
                     )

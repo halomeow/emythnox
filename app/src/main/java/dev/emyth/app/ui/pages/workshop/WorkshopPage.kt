@@ -289,11 +289,11 @@ fun WorkshopPage() {
                 TopAppBar(
                     title = {
                         Text(
-                            text = currentTitle,
                             color = Rite.Silver,
                             fontFamily = FontFamily.Serif,
-                            fontSize = 15.sp,
-                            letterSpacing = 2.sp,
+                            letterSpacing = 3.sp,
+                            fontSize = 18.sp,
+                            text = currentTitle,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

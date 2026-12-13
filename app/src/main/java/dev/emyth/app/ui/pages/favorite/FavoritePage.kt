@@ -102,11 +102,11 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                 navigationIcon = { BackButton() },
                 title = {
                     Text(
-                        text = stringResource(R.string.favorite_page_title),
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        fontSize = 15.sp,
                         letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.favorite_page_title),
                     )
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),

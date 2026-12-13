@@ -87,11 +87,11 @@ fun LogPage() {
             TopAppBar(
                 title = {
                     Text(
-                        text = "通讯簿",
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        fontSize = 15.sp,
                         letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = "通讯簿",
                     )
                 },
                 navigationIcon = { BackButton() },

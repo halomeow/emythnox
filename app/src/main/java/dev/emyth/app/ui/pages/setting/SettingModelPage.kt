@@ -5,6 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import me.rerere.ai.core.ReasoningLevel
 import me.rerere.hugeicons.HugeIcons
@@ -135,6 +138,10 @@ private fun DefaultTranslationModelSetting(
     ModelFeatureCard(
         title = {
             Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
                 stringResource(R.string.setting_model_page_translate_model),
                 maxLines = 1
             )
@@ -244,6 +251,10 @@ private fun DefaultSuggestionModelSetting(
     ModelFeatureCard(
         title = {
             Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
                 text = stringResource(R.string.setting_model_page_suggestion_model),
                 maxLines = 1
             )
@@ -470,6 +481,10 @@ private fun DefaultOcrModelSetting(
     ModelFeatureCard(
         title = {
             Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
                 stringResource(R.string.setting_model_page_ocr_model),
                 maxLines = 1
             )
@@ -566,6 +581,10 @@ private fun DefaultCompressModelSetting(
     ModelFeatureCard(
         title = {
             Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                letterSpacing = 3.sp,
+                fontSize = 18.sp,
                 stringResource(R.string.setting_model_page_compress_model),
                 maxLines = 1
             )

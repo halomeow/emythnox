@@ -101,10 +101,11 @@ fun SettingFilesPage(
             shape = SlabShape,
             title = {
                 Text(
-                    text = stringResource(R.string.setting_files_page_delete_file_title),
                     color = Rite.Silver,
                     fontFamily = FontFamily.Serif,
-                    letterSpacing = 1.6.sp,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = stringResource(R.string.setting_files_page_delete_file_title),
                 )
             },
             text = {
@@ -159,11 +160,11 @@ fun SettingFilesPage(
             TopAppBar(
                 title = {
                     Text(
-                        text = stringResource(R.string.setting_files_page_title),
                         color = Rite.Silver,
                         fontFamily = FontFamily.Serif,
-                        letterSpacing = 4.sp,
-                        fontSize = 17.sp,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
+                        text = stringResource(R.string.setting_files_page_title),
                     )
                 },
                 navigationIcon = { BackButton() },

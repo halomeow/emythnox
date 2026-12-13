@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.setting
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import dev.emyth.app.ui.theme.Rite
 
@@ -281,8 +283,11 @@ private fun ImportProviderButton(
             onDismissRequest = { showImportDialog = false },
             title = {
                 Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
                     text = stringResource(R.string.setting_provider_page_import_dialog_title),
-                    style = MaterialTheme.typography.headlineSmall
                 )
             },
             text = {

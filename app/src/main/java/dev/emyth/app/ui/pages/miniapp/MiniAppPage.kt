@@ -5,6 +5,9 @@
  */
 
 package dev.emyth.app.ui.pages.miniapp
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -134,9 +137,12 @@ fun MiniAppPage(
             TopAppBar(
                 title = {
                     Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
                         text = pageTitle,
                         maxLines = 1,
-                        style = MaterialTheme.typography.titleSmall,
                     )
                 },
                 navigationIcon = {

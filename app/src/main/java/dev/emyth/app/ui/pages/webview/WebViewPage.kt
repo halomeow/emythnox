@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.ui.pages.webview
+import dev.emyth.app.ui.theme.Rite
+import androidx.compose.ui.unit.sp
 
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.ArrowRight01
@@ -81,10 +83,13 @@ fun WebViewPage(url: String, content: String) {
             TopAppBar(
                 title = {
                     Text(
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 3.sp,
+                        fontSize = 18.sp,
                         text = state.pageTitle?.takeIf { it.isNotEmpty() } ?: state.currentUrl
                         ?: "",
                         maxLines = 1,
-                        style = MaterialTheme.typography.titleSmall
                     )
                 },
                 navigationIcon = {
