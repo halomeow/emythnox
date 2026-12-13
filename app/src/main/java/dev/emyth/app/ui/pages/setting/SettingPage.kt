@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.BasicTextField
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -533,7 +533,7 @@ private fun SettingSearchBar(navController: Navigator) {
                     modifier = Modifier.size(15.dp),
                 )
                 Spacer(Modifier.width(10.dp))
-                androidx.compose.material3.BasicTextField(
+                BasicTextField(
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
