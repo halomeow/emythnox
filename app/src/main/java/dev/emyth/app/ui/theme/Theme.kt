@@ -9,9 +9,11 @@ package dev.emyth.app.ui.theme
 import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.LocalOverscrollFactory
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import kotlinx.serialization.Serializable
 import dev.emyth.app.data.datastore.DisplayMaterialMode
@@ -41,6 +44,22 @@ val LocalDarkMode = compositionLocalOf { false }
 val LocalMaterialMode = compositionLocalOf { DisplayMaterialMode.FLAT }
 
 private val AMOLED_DARK_BACKGROUND = Color(0xFF000000)
+
+/**
+ * 圣仪形状：全套直角 2dp。
+ *
+ * 弹窗、底部抽屉、卡片、扩展面板全从这里取形，压掉 Material 默认的大圆角，
+ * 各处不再各自写 RoundedCornerShape。
+ */
+private val RiteShape = RoundedCornerShape(2.dp)
+
+private val RiteShapes = Shapes(
+    extraSmall = RiteShape,
+    small = RiteShape,
+    medium = RiteShape,
+    large = RiteShape,
+    extraLarge = RiteShape,
+)
 
 @Serializable
 enum class ColorMode {
@@ -178,6 +197,7 @@ fun RikkahubTheme(
         MaterialExpressiveTheme(
             colorScheme = finalColorScheme,
             typography = RiteTypography,
+            shapes = RiteShapes,
             content = content,
             motionScheme = MotionScheme.expressive()
         )
