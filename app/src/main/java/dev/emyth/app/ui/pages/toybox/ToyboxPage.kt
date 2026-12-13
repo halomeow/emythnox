@@ -66,6 +66,8 @@ import androidx.core.content.FileProvider
 import dev.emyth.app.R
 import dev.emyth.app.Screen
 import dev.emyth.app.ui.components.nav.BackButton
+import dev.emyth.app.ui.components.rite.Colophon
+import dev.emyth.app.ui.components.rite.RiteHeader
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.theme.Rite
 import java.io.File
@@ -201,7 +203,12 @@ fun ToyboxPage() {
                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                item("header") { ToyHeader() }
+                item("header") {
+                Column {
+                    RiteHeader(title = "玩　具　箱", latin = "THE CURIOSITIES", titleSize = 19)
+                    ToyHeader()
+                }
+            }
 
                 item("play-title") { SectionRule("玩　具", "TOYS") }
 
@@ -282,7 +289,9 @@ fun ToyboxPage() {
                     )
                 }
 
-                item("tail") { Spacer(Modifier.height(24.dp)) }
+                item("tail") {
+                    Colophon("CURIOSITIES · KEPT IN THE DARK")
+                }
             }
         }
     }
@@ -435,41 +444,48 @@ private fun ToySlab(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(SlabShape)
-            .background(
-                Brush.horizontalGradient(
-                    listOf(
-                        Rite.Panel.copy(alpha = 0.88f),
-                        Rite.Slate.copy(alpha = 0.72f),
-                    )
-                )
-            )
-            .border(0.8.dp, Rite.SilverLine.copy(alpha = 0.14f), SlabShape)
             .clickable(onClick = onClick)
-            .padding(top = 13.dp, bottom = 13.dp, end = 12.dp),
+            .padding(top = 14.dp, bottom = 14.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(
-            modifier = Modifier
-                .width(1.dp)
-                .height(32.dp)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(
-                            Color.Transparent,
-                            Rite.SilverLine.copy(alpha = 0.5f),
-                            Color.Transparent,
+        // 左缘：一道竖银线，线头挂一枚菱形铆钉——陈列柜里的格位记号
+        Column(
+            modifier = Modifier.width(13.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .height(34.dp)
+                    .background(
+                        Brush.verticalGradient(
+                            listOf(
+                                Color.Transparent,
+                                Rite.SilverLine.copy(alpha = 0.52f),
+                                Color.Transparent,
+                            )
                         )
                     )
-                )
-        )
+            )
+        }
         Spacer(Modifier.width(12.dp))
-        Icon(
-            imageVector = toy.icon,
-            contentDescription = toy.title,
-            tint = Rite.SilverBlue.copy(alpha = 0.82f),
-            modifier = Modifier.size(17.dp),
-        )
+        Box(
+            modifier = Modifier.size(22.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(R.drawable.rite_frame_gem_oval),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.matchParentSize().alpha(0.12f),
+            )
+            Icon(
+                imageVector = toy.icon,
+                contentDescription = toy.title,
+                tint = Rite.Silver.copy(alpha = 0.74f),
+                modifier = Modifier.size(15.dp),
+            )
+        }
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -514,27 +530,28 @@ private fun FileSlab(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(SlabShape)
-            .background(Rite.Slate.copy(alpha = 0.62f))
-            .border(
-                0.8.dp,
-                Rite.SilverLine.copy(alpha = if (isApk) 0.22f else 0.10f),
-                SlabShape,
-            )
             .clickable(onClick = onOpen)
-            .padding(horizontal = 12.dp, vertical = 11.dp),
+            .padding(start = 2.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        // 行首一小段横线，像账册的分项符
+        Box(
+            Modifier
+                .width(if (isApk) 14.dp else 7.dp)
+                .height(0.8.dp)
+                .background(Rite.SilverLine.copy(alpha = if (isApk) 0.40f else 0.16f))
+        )
+        Spacer(Modifier.width(11.dp))
         Icon(
             imageVector = if (isApk) HugeIcons.AppStore else HugeIcons.File02,
             contentDescription = null,
-            tint = if (isApk) Rite.SilverBlue.copy(alpha = 0.85f) else Rite.SilverDim.copy(alpha = 0.6f),
-            modifier = Modifier.size(15.dp),
+            tint = if (isApk) Rite.Silver.copy(alpha = 0.8f) else Rite.SilverDim.copy(alpha = 0.6f),
+            modifier = Modifier.size(14.dp),
         )
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(start = 10.dp),
+                .padding(start = 11.dp),
         ) {
             Text(
                 text = file.name,

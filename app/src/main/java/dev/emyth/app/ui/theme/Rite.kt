@@ -12,6 +12,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -241,6 +242,16 @@ object RiteCtl {
         selectedLabelColor = Rite.Silver,
         iconColor = Rite.SilverDim.copy(alpha = 0.60f),
         selectedLeadingIconColor = Rite.Silver,
+    )
+
+    @Composable
+    fun segmented() = SegmentedButtonDefaults.colors(
+        activeContainerColor = Rite.Silver.copy(alpha = 0.10f),
+        activeContentColor = Rite.Silver,
+        activeBorderColor = Rite.SilverLine.copy(alpha = 0.38f),
+        inactiveContainerColor = Color.Transparent,
+        inactiveContentColor = Rite.SilverDim.copy(alpha = 0.66f),
+        inactiveBorderColor = Rite.Outline,
     )
 
     @Composable

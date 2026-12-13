@@ -106,7 +106,8 @@ fun CompressContextDialog(
                                 shape = SegmentedButtonDefaults.itemShape(
                                     index = index,
                                     count = tokenOptions.size
-                                )
+                                ),
+                                colors = RiteCtl.segmented(),
                             ) {
                                 Text("$tokens")
                             }
@@ -128,7 +129,8 @@ fun CompressContextDialog(
                                 shape = SegmentedButtonDefaults.itemShape(
                                     index = index,
                                     count = keepRecentOptions.size
-                                )
+                                ),
+                                colors = RiteCtl.segmented(),
                             ) {
                                 Text("$count")
                             }

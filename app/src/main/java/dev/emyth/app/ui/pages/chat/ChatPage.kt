@@ -79,6 +79,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.background
 import androidx.compose.ui.Alignment
 import dev.emyth.app.ui.components.ui.toComposeColor
@@ -727,6 +730,7 @@ private fun TopBar(
         onUpdateTitle(it)
     }
 
+    Box {
     TopAppBar(
         colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
         navigationIcon = {
@@ -759,18 +763,21 @@ private fun TopBar(
                     Text(
                         text = conversation.title.ifBlank { stringResource(R.string.chat_page_new_chat) },
                         maxLines = 1,
-                        style = MaterialTheme.typography.bodyMedium,
                         overflow = TextOverflow.Ellipsis,
+                        color = Rite.Silver,
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 14.sp,
+                        letterSpacing = 1.6.sp,
                     )
                     if (model != null && provider != null) {
                         Text(
-                            text = "${assistant.name.ifBlank { stringResource(R.string.assistant_page_default_assistant) }} / ${model.displayName} (${provider.name})",
+                            text = "${assistant.name.ifBlank { stringResource(R.string.assistant_page_default_assistant) }} · ${model.displayName}",
                             overflow = TextOverflow.Ellipsis,
                             maxLines = 1,
-                            color = LocalContentColor.current.copy(0.65f),
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontSize = 8.sp,
-                            )
+                            color = Rite.SilverDim.copy(alpha = 0.42f),
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 8.sp,
+                            letterSpacing = 1.4.sp,
                         )
                     }
                 }
@@ -802,6 +809,24 @@ private fun TopBar(
             }
         },
     )
+    // 顶栏下缘一道收笔银线，只走七成宽
+    Box(
+        Modifier
+            .align(Alignment.TopCenter)
+            .offset(y = 64.dp)
+            .fillMaxWidth(0.72f)
+            .height(0.8.dp)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        Color.Transparent,
+                        Rite.SilverLine.copy(alpha = 0.20f),
+                        Color.Transparent,
+                    )
+                )
+            )
+    )
+    }
     titleState.EditStateContent { title, onUpdate ->
         AlertDialog(
             onDismissRequest = {

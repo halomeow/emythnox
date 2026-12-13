@@ -251,7 +251,8 @@ fun S3Tab(
                                         }
                                         updateS3Config(s3Config.copy(items = newItems))
                                     },
-                                    checked = item in s3Config.items
+                                    checked = item in s3Config.items,
+                                    colors = RiteCtl.segmented(),
                                 ) {
                                     Text(
                                         when (item) {

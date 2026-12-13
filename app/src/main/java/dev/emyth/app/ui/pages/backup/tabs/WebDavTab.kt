@@ -221,7 +221,8 @@ fun WebDavTab(
                                     }
                                     updateWebDavConfig(webDavConfig.copy(items = newItems))
                                 },
-                                checked = item in webDavConfig.items
+                                checked = item in webDavConfig.items,
+                                colors = RiteCtl.segmented(),
                             ) {
                                 Text(
                                     when (item) {

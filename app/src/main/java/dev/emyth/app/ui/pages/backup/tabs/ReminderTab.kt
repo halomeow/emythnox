@@ -80,6 +80,7 @@ fun ReminderTab(vm: BackupVM) {
                                     ),
                                     onClick = { updateConfig(config.copy(intervalDays = days)) },
                                     selected = config.intervalDays == days,
+                                    colors = RiteCtl.segmented(),
                                 ) {
                                     Text(stringResource(R.string.backup_page_reminder_interval_days, days))
                                 }
