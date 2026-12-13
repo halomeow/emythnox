@@ -181,16 +181,19 @@ object CustomColors {
     val topBarColors: TopAppBarColors
         @Composable get() {
             val tokens = LocalThemeTokens.current
+            // 圣仪：顶栏默认透明，滚起来也只压一层薄墨，让页面从头到尾是一张纸
             val container = tokens.topbarContainer?.let { Color(it) }
-                ?: colorScheme.surfaceContainer
+                ?: Color.Transparent
+            val scrolled = tokens.topbarContainer?.let { Color(it) }
+                ?: Color(0xE60A0A0B)
             val titleColor = tokens.topbarTitle?.let { Color(it) }
                 ?: Color.Unspecified
             val iconColor = tokens.topbarIcon?.let { Color(it) }
                 ?: Color.Unspecified
-            val base = if (!LocalDarkMode.current) TopAppBarDefaults.topAppBarColors(
+            val base = TopAppBarDefaults.topAppBarColors(
                 containerColor = container,
-                scrolledContainerColor = container
-            ) else TopAppBarDefaults.topAppBarColors()
+                scrolledContainerColor = scrolled,
+            )
             return base.copy(
                 titleContentColor = if (titleColor != Color.Unspecified) titleColor else base.titleContentColor,
                 navigationIconContentColor = if (iconColor != Color.Unspecified) iconColor else base.navigationIconContentColor,
