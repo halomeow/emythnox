@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -123,7 +125,7 @@ internal fun EditedFilesList(
             Surface(
                 onClick = { selectedPath = path },
                 shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.tertiaryContainer,
+                color = Rite.Slate,
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -149,7 +151,7 @@ internal fun EditedFilesList(
             Surface(
                 onClick = { expanded = true },
                 shape = RoundedCornerShape(50),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = Rite.Panel,
             ) {
                 Text(
                     text = "+${editedFiles.size - DEFAULT_VISIBLE_COUNT}",

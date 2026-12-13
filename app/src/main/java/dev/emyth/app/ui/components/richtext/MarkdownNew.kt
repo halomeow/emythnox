@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.richtext
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -563,7 +565,7 @@ private fun HtmlBlockquote(element: Element, onClickCitation: (String) -> Unit) 
     ProvideTextStyle(LocalTextStyle.current.copy(fontStyle = FontStyle.Italic)) {
         val quoteColor = LocalSettings.current.displaySetting.quoteColor?.let { it.toComposeColor() }
         val borderColor = quoteColor ?: MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
-        val bgColor = quoteColor?.copy(alpha = 0.2f) ?: MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f)
+        val bgColor = quoteColor?.copy(alpha = 0.2f) ?: Rite.Slate.copy(alpha = 0.2f)
         Column(
             modifier = Modifier
                 .drawWithContent {

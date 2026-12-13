@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -99,7 +101,7 @@ fun McpPickerButton(
                         badge = {
                             if (enabledServers.isNotEmpty()) {
                                 Badge(
-                                    containerColor = MaterialTheme.colorScheme.tertiaryContainer
+                                    containerColor = Rite.Slate
                                 ) {
                                     Text(text = enabledServers.size.toString())
                                 }

@@ -408,7 +408,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                             Text(
                                 text = memoryContent,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                color = Rite.Silver,
                                 modifier = Modifier.shimmer(isLoading = loading),
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
@@ -420,7 +420,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                             Text(
                                 text = answer,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                color = Rite.Silver,
                                 modifier = Modifier.shimmer(isLoading = loading),
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
@@ -439,7 +439,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                 Text(
                                     text = stringResource(R.string.chat_message_tool_search_results_count, items.size),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                                    color = Rite.Silver.copy(alpha = 0.8f),
                                 )
                             }
                         }
@@ -449,7 +449,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                         Text(
                             text = url,
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                            color = Rite.Silver.copy(alpha = 0.8f),
                         )
                     }
                     if (tool.toolName == ToolNames.TTS) {
@@ -531,7 +531,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                             Text(
                                 text = "$totalFiles files",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                color = Rite.Silver,
                                 modifier = Modifier.weight(1f),
                             )
                             FilledTonalButton(
@@ -925,7 +925,7 @@ private fun ScrapeWebPreview(content: JsonElement) {
                 Text(
                     text = urlObject["url"]?.jsonPrimitive?.content ?: "",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                    color = Rite.Silver.copy(alpha = 0.8f),
                     modifier = Modifier.fillMaxWidth()
                 )
                 Card {
@@ -1288,7 +1288,7 @@ private fun TtsVoiceBar(
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f))
+            .background(Rite.Panel.copy(alpha = 0.6f))
             .padding(horizontal = 3.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1352,7 +1352,7 @@ private fun TtsVoiceBar(
         Text(
             text = String.format("%d:%02d", remainingSec / 60, remainingSec % 60),
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = Rite.Silver,
             fontSize = 10.sp,
             modifier = Modifier.width(28.dp),
             textAlign = TextAlign.End
@@ -1364,7 +1364,7 @@ private fun TtsVoiceBar(
         Icon(
             imageVector = HugeIcons.Favourite,
             contentDescription = "收藏",
-            tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.6f),
+            tint = Rite.Silver.copy(alpha = 0.6f),
             modifier = Modifier
                 .size(15.dp)
                 .clickable { onFavorite() }

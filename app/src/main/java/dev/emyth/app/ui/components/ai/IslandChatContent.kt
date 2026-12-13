@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -166,9 +168,9 @@ private fun IslandMessageBubble(message: UIMessage) {
         Surface(
             shape = RoundedCornerShape(12.dp),
             color = if (isUser) {
-                MaterialTheme.colorScheme.primaryContainer
+                Rite.SilverBlueDeep
             } else {
-                MaterialTheme.colorScheme.surfaceContainerHigh
+                Rite.Panel
             },
         ) {
             Text(

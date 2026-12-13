@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.activity
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -135,7 +137,7 @@ class SafeModeActivity : ComponentActivity() {
                                     .fillMaxWidth()
                                     .weight(1f),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceVariant
+                                    containerColor = Rite.Slate
                                 )
                             ) {
                                 val vScroll = rememberScrollState()
@@ -240,9 +242,9 @@ private fun AssistantPickerSheet(
                         modifier = Modifier.animateItem(),
                         shape = MaterialTheme.shapes.large,
                         colors = CardDefaults.cardColors(
-                            containerColor = if (checked) MaterialTheme.colorScheme.primaryContainer
+                            containerColor = if (checked) Rite.SilverBlueDeep
                             else MaterialTheme.colorScheme.surface,
-                            contentColor = if (checked) MaterialTheme.colorScheme.onPrimaryContainer
+                            contentColor = if (checked) Rite.Silver
                             else MaterialTheme.colorScheme.onSurface,
                         ),
                     ) {

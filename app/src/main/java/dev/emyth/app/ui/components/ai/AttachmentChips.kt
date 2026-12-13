@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -90,7 +92,7 @@ internal fun MediaFileInputRow(
                             Surface(
                                 modifier = Modifier.size(34.dp),
                                 shape = RoundedCornerShape(10.dp),
-                                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                color = Rite.Panel,
                             ) {
                                 AsyncImage(
                                     model = part.url,
@@ -202,7 +204,7 @@ private fun AttachmentLeadingIcon(
     Surface(
         modifier = Modifier.size(34.dp),
         shape = RoundedCornerShape(10.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = Rite.Panel,
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),

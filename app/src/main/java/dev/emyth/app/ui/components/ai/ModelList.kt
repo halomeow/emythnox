@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -602,8 +604,8 @@ private fun ModelItem(
     Card(
         modifier = modifier,
         colors = CardDefaults.cardColors(
-            containerColor = if (select) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface,
-            contentColor = if (select) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+            containerColor = if (select) Rite.SilverBlueDeep else MaterialTheme.colorScheme.surface,
+            contentColor = if (select) Rite.Silver else MaterialTheme.colorScheme.onSurface,
         )
     ) {
         Row(
@@ -634,7 +636,7 @@ private fun ModelItem(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    color = Rite.Panel,
                     shape = MaterialTheme.shapes.small,
                 ) {
                     AutoAIIcon(

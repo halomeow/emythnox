@@ -575,7 +575,7 @@ fun ChatDrawerContent(
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.medium,
                     color = if (conversationToMoveFolder?.folderId == null) {
-                        MaterialTheme.colorScheme.surfaceVariant
+                        Rite.Slate
                     } else {
                         MaterialTheme.colorScheme.surface
                     },
@@ -605,7 +605,7 @@ fun ChatDrawerContent(
                             modifier = Modifier.fillMaxWidth(),
                             shape = MaterialTheme.shapes.medium,
                             color = if (isCurrent) {
-                                MaterialTheme.colorScheme.surfaceVariant
+                                Rite.Slate
                             } else {
                                 MaterialTheme.colorScheme.surface
                             },
@@ -989,7 +989,7 @@ private fun DrawerAction(
     Surface(
         onClick = onClick,
         modifier = modifier,
-        color = MaterialTheme.colorScheme.primaryContainer,
+        color = Rite.SilverBlueDeep,
         shape = CircleShape,
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
@@ -1154,7 +1154,7 @@ private fun AssistantItem(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
         color = if (isCurrentAssistant) {
-            MaterialTheme.colorScheme.surfaceVariant
+            Rite.Slate
         } else {
             MaterialTheme.colorScheme.surface
         },

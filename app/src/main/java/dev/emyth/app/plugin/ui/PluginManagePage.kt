@@ -6,6 +6,8 @@
 
 package dev.emyth.app.plugin.ui
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -350,7 +352,7 @@ private fun PluginFolderContent(
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f)
+                    containerColor = Rite.ErrorWash.copy(alpha = 0.6f)
                 )
             ) {
                 Column(
@@ -365,7 +367,7 @@ private fun PluginFolderContent(
                     Text(
                         text = stringResource(R.string.plugin_import_security_warning_message),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onErrorContainer
+                        color = Rite.Error
                     )
                     Text(
                         text = stringResource(R.string.plugin_import_security_warning_action),
@@ -424,7 +426,7 @@ private fun PluginFolderContent(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant
+                        containerColor = Rite.Slate
                     )
                 ) {
                     Column(

@@ -8,6 +8,8 @@
 
 package dev.emyth.app.ui.components.table
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -46,7 +48,7 @@ fun DataTable(
     modifier: Modifier = Modifier,
     cellPadding: Dp = 4.dp,
     cellBorder: BorderStroke? = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant),
-    headerBackground: Color = MaterialTheme.colorScheme.surfaceVariant,
+    headerBackground: Color = Rite.Slate,
     zebraStriping: Boolean = false,
     columnMinWidths: List<Dp> = emptyList(),
     columnMaxWidths: List<Dp> = emptyList(),

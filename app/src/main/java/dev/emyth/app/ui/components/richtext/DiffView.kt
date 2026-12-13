@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.richtext
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Column
@@ -75,7 +77,7 @@ fun DiffView(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(Rite.Ink)
             .horizontalScroll(rememberScrollState())
             .width(IntrinsicSize.Max)
             .padding(vertical = 4.dp),

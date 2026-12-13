@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.animateColorAsState
@@ -66,17 +68,17 @@ internal fun AsrButton(
     val isIdle = state.status == ASRStatus.Idle
     val targetContainerColor = when (state.status) {
         ASRStatus.Idle -> Color.Transparent
-        ASRStatus.Connecting -> MaterialTheme.colorScheme.secondaryContainer
-        ASRStatus.Listening -> MaterialTheme.colorScheme.primaryContainer
-        ASRStatus.Stopping -> MaterialTheme.colorScheme.tertiaryContainer
-        ASRStatus.Error -> MaterialTheme.colorScheme.errorContainer
+        ASRStatus.Connecting -> Rite.Panel
+        ASRStatus.Listening -> Rite.SilverBlueDeep
+        ASRStatus.Stopping -> Rite.Slate
+        ASRStatus.Error -> Rite.ErrorWash
     }
     val targetContentColor = when (state.status) {
         ASRStatus.Idle -> LocalContentColor.current
-        ASRStatus.Connecting -> MaterialTheme.colorScheme.onSecondaryContainer
-        ASRStatus.Listening -> MaterialTheme.colorScheme.onPrimaryContainer
-        ASRStatus.Stopping -> MaterialTheme.colorScheme.onTertiaryContainer
-        ASRStatus.Error -> MaterialTheme.colorScheme.onErrorContainer
+        ASRStatus.Connecting -> Rite.Silver
+        ASRStatus.Listening -> Rite.Silver
+        ASRStatus.Stopping -> Rite.SilverDim
+        ASRStatus.Error -> Rite.Error
     }
     val containerColor by animateColorAsState(
         targetValue = targetContainerColor,

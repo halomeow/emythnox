@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.imggen
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -457,8 +459,8 @@ private fun InputBar(
                 modifier = Modifier.size(40.dp),
                 shape = CircleShape,
                 color = when {
-                    isGenerating -> MaterialTheme.colorScheme.errorContainer
-                    !canSend -> MaterialTheme.colorScheme.surfaceContainerHigh
+                    isGenerating -> Rite.ErrorWash
+                    !canSend -> Rite.Panel
                     else -> MaterialTheme.colorScheme.primary
                 },
             ) {
@@ -470,7 +472,7 @@ private fun InputBar(
                         imageVector = if (isGenerating) HugeIcons.Cancel01 else HugeIcons.ArrowUp02,
                         contentDescription = stringResource(R.string.imggen_page_generate_image),
                         tint = when {
-                            isGenerating -> MaterialTheme.colorScheme.onErrorContainer
+                            isGenerating -> Rite.Error
                             !canSend -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                             else -> MaterialTheme.colorScheme.onPrimary
                         },
@@ -602,7 +604,7 @@ private fun ReferenceImagesRow(
                 modifier = Modifier.size(56.dp),
                 shape = RoundedCornerShape(12.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                color = Rite.Panel,
             ) {
                 Box {
                     AsyncImage(

@@ -5,6 +5,8 @@
  */
 
 package dev.emyth.app.plugin.ui
+
+import dev.emyth.app.ui.theme.Rite
  
 import android.net.Uri
 import android.util.Log
@@ -570,7 +572,7 @@ private fun RenderStats(component: PluginUIComponent, queryResults: Map<String, 
             }
             Card(
                 modifier = Modifier.weight(1f),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                colors = CardDefaults.cardColors(containerColor = Rite.SilverBlueDeep)
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(12.dp),
@@ -702,7 +704,7 @@ private fun CardGridItem(
                     else -> {
                         val initial = item[titleField]?.jsonPrimitive?.contentOrNull?.firstOrNull() ?: "?"
                         Box(
-                            modifier = Modifier.fillMaxWidth().height(120.dp).background(MaterialTheme.colorScheme.primaryContainer),
+                            modifier = Modifier.fillMaxWidth().height(120.dp).background(Rite.SilverBlueDeep),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(text = initial.toString(), style = MaterialTheme.typography.displayMedium, color = MaterialTheme.colorScheme.primary)
@@ -716,8 +718,8 @@ private fun CardGridItem(
                     val tag = tagField?.let { item[it]?.jsonPrimitive?.contentOrNull }
                     if (tag != null) {
                         Spacer(modifier = Modifier.height(2.dp))
-                        Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(8.dp)) {
-                            Text(text = tag, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer)
+                        Surface(color = Rite.Panel, shape = RoundedCornerShape(8.dp)) {
+                            Text(text = tag, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp), style = MaterialTheme.typography.labelSmall, color = Rite.Silver)
                         }
                     }
                 }
@@ -726,7 +728,7 @@ private fun CardGridItem(
                 val key = item[deleteKeyField]?.jsonPrimitive?.contentOrNull ?: ""
                 IconButton(
                     onClick = { onDelete(key) },
-                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(28.dp).clip(CircleShape).background(MaterialTheme.colorScheme.errorContainer)
+                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(28.dp).clip(CircleShape).background(Rite.ErrorWash)
                 ) {
                     Icon(HugeIcons.Delete02, contentDescription = "删除", modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.error)
                 }
@@ -769,7 +771,7 @@ private fun RenderCardList(
                         val tag = tagField?.let { item[it]?.jsonPrimitive?.contentOrNull }
                         if (tag != null) {
                             Spacer(modifier = Modifier.height(2.dp))
-                            Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(8.dp)) {
+                            Surface(color = Rite.Panel, shape = RoundedCornerShape(8.dp)) {
                                 Text(text = tag, modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp), style = MaterialTheme.typography.labelSmall)
                             }
                         }

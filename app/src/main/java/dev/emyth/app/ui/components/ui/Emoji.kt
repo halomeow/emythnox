@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ui
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -148,7 +150,7 @@ fun EmojiPicker(
                                 containerColor = if (isSelected) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
-                                    MaterialTheme.colorScheme.surfaceVariant
+                                    Rite.Slate
                                 }
                             )
                         ) {
@@ -259,7 +261,7 @@ private fun EmojiItem(
             )
             .clip(RoundedCornerShape(8.dp))
             .background(
-                MaterialTheme.colorScheme.surfaceVariant.copy(
+                Rite.Slate.copy(
                     alpha = if (hasVariants) 0.5f else 0.3f
                 )
             ),
@@ -314,7 +316,7 @@ private fun EmojiModifierPicker(
                                 .size(48.dp)
                                 .clickable { onEmojiSelected(variant) }
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)),
+                                .background(Rite.Slate.copy(alpha = 0.3f)),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(

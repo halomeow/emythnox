@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Tick01
 import me.rerere.hugeicons.stroke.StopCircle
@@ -662,7 +664,7 @@ private fun TTSProviderItem(
         modifier = modifier,
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected) {
-                MaterialTheme.colorScheme.primaryContainer
+                Rite.SilverBlueDeep
             } else {
                 CustomColors.listItemColors.containerColor
             }
@@ -688,7 +690,7 @@ private fun TTSProviderItem(
                         text = provider.name.ifEmpty { stringResource(R.string.setting_tts_page_default_name) },
                         style = MaterialTheme.typography.titleMedium,
                         color = if (isSelected) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
+                            Rite.Silver
                         } else {
                             MaterialTheme.colorScheme.onSurface
                         }
@@ -808,7 +810,7 @@ private fun ASRProviderItem(
         modifier = modifier,
         colors = CardDefaults.cardColors(
             containerColor = if (isSelected) {
-                MaterialTheme.colorScheme.primaryContainer
+                Rite.SilverBlueDeep
             } else {
                 CustomColors.listItemColors.containerColor
             }
@@ -834,7 +836,7 @@ private fun ASRProviderItem(
                         text = provider.name.ifEmpty { stringResource(R.string.setting_asr_page_default_name) },
                         style = MaterialTheme.typography.titleMedium,
                         color = if (isSelected) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
+                            Rite.Silver
                         } else {
                             MaterialTheme.colorScheme.onSurface
                         }

@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Play
 import me.rerere.hugeicons.stroke.Delete01
@@ -312,7 +314,7 @@ private fun SearchTestSection(
                     searchResult.items.forEachIndexed { index, item ->
                         Card(
                             colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                                containerColor = Rite.Ink
                             )
                         ) {
                             Column(

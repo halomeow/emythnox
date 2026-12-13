@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ui
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -63,7 +65,7 @@ fun TextAvatar(
     text: String,
     modifier: Modifier = Modifier,
     loading: Boolean = false,
-    color: Color = MaterialTheme.colorScheme.secondaryContainer
+    color: Color = Rite.Panel
 ) {
     Box(
         modifier = modifier
@@ -135,7 +137,7 @@ fun UIAvatar(
                 if (onUpdate != null) showPickOption = true
             },
             tonalElevation = 4.dp,
-            color = MaterialTheme.colorScheme.secondaryContainer,
+            color = Rite.Panel,
         ) {
             Box(
                 contentAlignment = Alignment.Center,
@@ -185,7 +187,7 @@ fun UIAvatar(
                     .align(Alignment.BottomEnd)
                     .size(14.dp)
                     .clip(MaterialTheme.shapes.small)
-                    .background(MaterialTheme.colorScheme.tertiaryContainer),
+                    .background(Rite.Slate),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -194,7 +196,7 @@ fun UIAvatar(
                     modifier = Modifier
                         .size(10.dp)
                         .padding(1.dp),
-                    tint = MaterialTheme.colorScheme.onTertiaryContainer
+                    tint = Rite.SilverDim
                 )
             }
         }

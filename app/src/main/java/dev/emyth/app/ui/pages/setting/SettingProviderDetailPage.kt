@@ -58,12 +58,16 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.MultiChoiceSegmentedButtonRow
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import dev.emyth.app.ui.theme.Rite
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.SwipeToDismissBox
@@ -1025,7 +1029,15 @@ private fun ModelTypeSelector(
     ) {
         ModelType.entries.forEachIndexed { index, type ->
             SegmentedButton(
-                shape = SegmentedButtonDefaults.itemShape(index, ModelType.entries.size),
+                shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = Rite.SilverBlueDeep,
+                    activeContentColor = Rite.Silver,
+                    activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                    inactiveContainerColor = Rite.Slate,
+                    inactiveContentColor = Rite.SilverDim,
+                    inactiveBorderColor = Rite.Outline,
+                ),
                 label = {
                     Text(
                         text = stringResource(
@@ -1063,7 +1075,15 @@ private fun ModelModalitySelector(
             Modality.entries.forEachIndexed { index, modality ->
                 SegmentedButton(
                     checked = modality in inputModalities,
-                    shape = SegmentedButtonDefaults.itemShape(index, Modality.entries.size),
+                    shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = Rite.SilverBlueDeep,
+                        activeContentColor = Rite.Silver,
+                        activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                        inactiveContainerColor = Rite.Slate,
+                        inactiveContentColor = Rite.SilverDim,
+                        inactiveBorderColor = Rite.Outline,
+                    ),
                     onCheckedChange = {
                         if (it) {
                             onUpdateInputModalities(inputModalities + modality)
@@ -1094,7 +1114,15 @@ private fun ModelModalitySelector(
             Modality.entries.forEachIndexed { index, modality ->
                 SegmentedButton(
                     checked = modality in outputModalities,
-                    shape = SegmentedButtonDefaults.itemShape(index, Modality.entries.size),
+                    shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                        activeContainerColor = Rite.SilverBlueDeep,
+                        activeContentColor = Rite.Silver,
+                        activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                        inactiveContainerColor = Rite.Slate,
+                        inactiveContentColor = Rite.SilverDim,
+                        inactiveBorderColor = Rite.Outline,
+                    ),
                     onCheckedChange = {
                         if (it) {
                             onUpdateOutputModalities(outputModalities + modality)
@@ -1132,7 +1160,15 @@ fun ModalAbilitySelector(
         ModelAbility.entries.forEachIndexed { index, ability ->
             SegmentedButton(
                 checked = ability in abilities,
-                shape = SegmentedButtonDefaults.itemShape(index, ModelAbility.entries.size),
+                shape = RoundedCornerShape(2.dp),
+colors = SegmentedButtonDefaults.colors(
+                    activeContainerColor = Rite.SilverBlueDeep,
+                    activeContentColor = Rite.Silver,
+                    activeBorderColor = Rite.SilverLine.copy(alpha = 0.5f),
+                    inactiveContainerColor = Rite.Slate,
+                    inactiveContentColor = Rite.SilverDim,
+                    inactiveBorderColor = Rite.Outline,
+                ),
                 onCheckedChange = {
                     if (it) {
                         onUpdateAbilities(abilities + ability)
@@ -1287,7 +1323,11 @@ private fun ModelCard(
         gesturesEnabled = true,
         modifier = modifier
     ) {
-        OutlinedCard {
+        OutlinedCard(
+            shape = RoundedCornerShape(2.dp),
+            colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
+            border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f)),
+        ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1296,8 +1336,8 @@ private fun ModelCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = MaterialTheme.shapes.small,
+                    color = Rite.Slate,
+                    shape = RoundedCornerShape(2.dp),
                 ) {
                     AutoAIIcon(
                         name = model.modelId,
@@ -1450,7 +1490,10 @@ private fun ProviderOverrideSettings(
 
         if (providerOverride != null) {
             OutlinedCard(
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(2.dp),
+                colors = CardDefaults.outlinedCardColors(containerColor = Rite.Slate),
+                border = BorderStroke(0.8.dp, Rite.SilverLine.copy(alpha = 0.16f)),
             ) {
                 Column(
                     modifier = Modifier

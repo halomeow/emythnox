@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.net.Uri
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Camera01
@@ -516,7 +518,7 @@ private fun ProviderItem(
         colors = CardDefaults.cardColors(
             containerColor = if (provider.enabled) {
                 CustomColors.listItemColors.containerColor
-            } else MaterialTheme.colorScheme.errorContainer,
+            } else Rite.ErrorWash,
         ),
         onClick = {
             onClick()

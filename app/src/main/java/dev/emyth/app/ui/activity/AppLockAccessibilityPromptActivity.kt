@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.activity
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
@@ -55,13 +57,13 @@ class AppLockAccessibilityPromptActivity : ComponentActivity() {
                         )
                         Surface(
                             shape = RoundedCornerShape(16.dp),
-                            color = MaterialTheme.colorScheme.secondaryContainer,
+                            color = Rite.Panel,
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
                                 text = "锁机功能需要无障碍权限才能生效。请在下方开启「RikkaHub」的无障碍服务后返回,锁定会自动继续。",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                color = Rite.Silver,
                                 textAlign = TextAlign.Center,
                                 modifier = Modifier.padding(16.dp)
                             )

@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ui
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -101,7 +103,7 @@ private fun TelegramVoiceBar(
 
     Surface(
         shape = RoundedCornerShape(24.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        color = Rite.Panel,
         tonalElevation = 2.dp,
         shadowElevation = 4.dp,
         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
@@ -176,7 +178,7 @@ private fun TelegramVoiceBar(
             Text(
                 text = String.format("%d:%02d", remainingSec / 60, remainingSec % 60),
                 style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                color = Rite.Silver,
                 fontSize = 12.sp,
                 modifier = Modifier.width(36.dp),
                 textAlign = TextAlign.End
@@ -200,7 +202,7 @@ private fun TelegramVoiceBar(
                 Text(
                     text = "${"%.1f".format(playbackState.speed)}x",
                     fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                    color = Rite.Silver
                 )
             }
         }

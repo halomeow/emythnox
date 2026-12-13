@@ -58,6 +58,9 @@ object Rite {
 
     /** 错误色：压掉饱和度，避免整屏偏红 */
     val Error = Color(0xFFB4595F)
+
+    /** 错误底色：暗红石板，替代 Material 的亮红 errorContainer */
+    val ErrorWash = Color(0xFF2A1417)
 }
 
 /**

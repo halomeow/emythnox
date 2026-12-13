@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
@@ -241,7 +243,7 @@ fun CollapsibleTranslationText(
                     .fillMaxWidth()
                     .padding(top = 8.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f)
+                    containerColor = Rite.SilverBlueDeep.copy(alpha = 0.3f)
                 ),
                 shape = MaterialTheme.shapes.medium
             ) {

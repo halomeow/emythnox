@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import android.os.Build
 
@@ -217,9 +219,9 @@ fun SettingWebPage() {
                     )
                 },
                 containerColor = if (serverState.isRunning) {
-                    MaterialTheme.colorScheme.errorContainer
+                    Rite.ErrorWash
                 } else {
-                    MaterialTheme.colorScheme.primaryContainer
+                    Rite.SilverBlueDeep
                 },
             )
         },

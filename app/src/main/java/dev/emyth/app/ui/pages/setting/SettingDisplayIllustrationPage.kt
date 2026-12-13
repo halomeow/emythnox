@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -318,7 +320,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                                 .padding(0.dp)
                                                 .size(80.dp)
                                                 .clip(CircleShape)
-                                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                                .background(Rite.Slate)
                                         )
                                         // 挂件叠加层
                                         Box(
@@ -428,7 +430,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                                 .padding(0.dp)
                                                 .size(80.dp)
                                                 .clip(CircleShape)
-                                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                                .background(Rite.Slate)
                                         )
                                         // 挂件叠加层
                                         Box(

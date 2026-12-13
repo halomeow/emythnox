@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ui
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Context
 import android.util.Log
 import androidx.compose.foundation.Canvas
@@ -188,7 +190,7 @@ fun ColorPickerDialog(
                             modifier = Modifier
                                 .size(28.dp)
                                 .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .background(Rite.Slate)
                                 .clickable {
                                     try {
                                         val newLong = cur.toArgbLong()

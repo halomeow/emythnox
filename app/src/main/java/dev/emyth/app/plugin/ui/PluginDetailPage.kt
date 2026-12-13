@@ -6,6 +6,8 @@
 
 package dev.emyth.app.plugin.ui
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -505,14 +507,14 @@ private fun SupabaseSetupInstructions() {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
+            containerColor = Rite.SilverBlueDeep
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = "数据库初始化",
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
+                color = Rite.Silver
             )
             
             Spacer(modifier = Modifier.height(8.dp))
@@ -520,7 +522,7 @@ private fun SupabaseSetupInstructions() {
             Text(
                 text = "首次使用需要在 Supabase 数据库中创建表。复制以下 SQL 到 Supabase Dashboard 的 SQL Editor 中执行：",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
+                color = Rite.Silver
             )
             
             Spacer(modifier = Modifier.height(12.dp))

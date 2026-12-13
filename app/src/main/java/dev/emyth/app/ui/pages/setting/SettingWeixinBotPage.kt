@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -261,7 +263,7 @@ fun SettingWeixinBotPage(vm: SettingVM = koinViewModel()) {
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(horizontal = 8.dp)
-                            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.medium)
+                            .background(Rite.Slate, MaterialTheme.shapes.medium)
                             .padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp)

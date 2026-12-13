@@ -1342,7 +1342,7 @@ internal fun AudioPlayerBubble(url: String) {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(Rite.Panel)
             .padding(start = 4.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1431,7 +1431,7 @@ internal fun AudioPlayerBubble(url: String) {
         Text(
             text = String.format("%d:%02d", displaySec / 60, displaySec % 60),
             style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = Rite.Silver,
             fontSize = 13.sp,
             modifier = Modifier.width(36.dp),
             textAlign = TextAlign.End

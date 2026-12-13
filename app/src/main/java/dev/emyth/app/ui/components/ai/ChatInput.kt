@@ -173,7 +173,7 @@ fun ChatInput(
 ) {
     val toaster = LocalToaster.current
     val assistant = settings.getCurrentAssistant()
-    val hazeTintColor = MaterialTheme.colorScheme.surfaceContainerLow
+    val hazeTintColor = Rite.Ink
     val tokens = LocalThemeTokens.current
 
     val keyboardController = LocalSoftwareKeyboardController.current

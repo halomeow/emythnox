@@ -6,6 +6,8 @@
 
 package dev.emyth.app.workflow.ui
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -241,7 +243,7 @@ private fun ActionRow(index: Int, action: WorkflowAction) {
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                MaterialTheme.colorScheme.surfaceVariant,
+                Rite.Slate,
                 RoundedCornerShape(8.dp),
             )
             .padding(8.dp),

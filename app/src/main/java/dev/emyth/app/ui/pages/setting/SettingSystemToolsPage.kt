@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
@@ -132,7 +134,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
     if (showIslandColorPicker) {
         ColorPickerDialog(
             initialColor = islandColor.toLong(),
-            defaultColor = MaterialTheme.colorScheme.surfaceVariant,
+            defaultColor = Rite.Slate,
             onConfirm = { color ->
                 val c = color?.toInt() ?: 0xFF000000.toInt()
                 dev.emyth.app.data.service.IslandPrefs.setColor(context, c)
@@ -146,7 +148,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
     if (showLockColorPicker) {
         ColorPickerDialog(
             initialColor = settings.lockChatSetting.lockBackgroundColor,
-            defaultColor = MaterialTheme.colorScheme.surfaceVariant,
+            defaultColor = Rite.Slate,
             onConfirm = {
                 vm.updateSettings(settings.copy(lockChatSetting = settings.lockChatSetting.copy(lockBackgroundColor = it)))
                 showLockColorPicker = false
@@ -158,7 +160,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
     if (showGlowColorPicker) {
         ColorPickerDialog(
             initialColor = systemToolsSetting.automationGlowColor,
-            defaultColor = MaterialTheme.colorScheme.surfaceVariant,
+            defaultColor = Rite.Slate,
             onConfirm = {
                 updateSystemToolsSetting(systemToolsSetting.copy(automationGlowColor = it ?: 0xFF00E5FFL))
                 showGlowColorPicker = false
@@ -171,7 +173,7 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
     if (showTaskBgColorPicker) {
         ColorPickerDialog(
             initialColor = settings.taskSetting.backgroundColor,
-            defaultColor = MaterialTheme.colorScheme.surfaceVariant,
+            defaultColor = Rite.Slate,
             onConfirm = {
                 vm.updateSettings(settings.copy(taskSetting = settings.taskSetting.copy(backgroundColor = it)))
                 showTaskBgColorPicker = false

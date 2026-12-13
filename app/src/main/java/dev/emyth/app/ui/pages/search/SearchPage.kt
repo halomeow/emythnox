@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.search
 
+import dev.emyth.app.ui.theme.Rite
+
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Refresh01
 import androidx.compose.foundation.layout.Arrangement
@@ -221,7 +223,7 @@ private fun SearchResultItem(
     result: MessageSearchResult,
     onClick: () -> Unit,
 ) {
-    val highlightColor = MaterialTheme.colorScheme.tertiaryContainer
+    val highlightColor = Rite.Slate
     val untitled = stringResource(R.string.search_page_untitled)
     val snippetText = buildAnnotatedString {
         val snippet = result.snippet

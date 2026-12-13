@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
 import me.rerere.hugeicons.stroke.PencilEdit01
@@ -223,9 +225,9 @@ private fun AddProviderDialog(
                         onClick = { selectedType = type },
                         colors = CardDefaults.cardColors(
                             containerColor = if (isSelected) {
-                                MaterialTheme.colorScheme.primaryContainer
+                                Rite.SilverBlueDeep
                             } else {
-                                MaterialTheme.colorScheme.surfaceContainerLow
+                                Rite.Ink
                             }
                         )
                     ) {
@@ -244,7 +246,7 @@ private fun AddProviderDialog(
                                 text = name,
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = if (isSelected) {
-                                    MaterialTheme.colorScheme.onPrimaryContainer
+                                    Rite.Silver
                                 } else {
                                     MaterialTheme.colorScheme.onSurface
                                 }

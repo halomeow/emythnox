@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.history;
 
+import dev.emyth.app.ui.theme.Rite
+
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Pin
 import me.rerere.hugeicons.stroke.PinOff
@@ -202,7 +204,7 @@ private fun SwipeableConversationItem(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
-                        MaterialTheme.colorScheme.errorContainer,
+                        Rite.ErrorWash,
                         RoundedCornerShape(25)
                     )
                     .padding(horizontal = 20.dp),
@@ -211,7 +213,7 @@ private fun SwipeableConversationItem(
                 Icon(
                     imageVector = HugeIcons.Delete01,
                     contentDescription = stringResource(R.string.history_page_delete),
-                    tint = MaterialTheme.colorScheme.onErrorContainer
+                    tint = Rite.Error
                 )
             }
         },

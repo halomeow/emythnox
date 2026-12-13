@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.setting
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,7 +86,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     if (showUserBubbleColorPicker) {
         ColorPickerDialog(
             initialColor = displaySetting.userBubbleColor,
-            defaultColor = MaterialTheme.colorScheme.secondaryContainer,
+            defaultColor = Rite.Panel,
             onConfirm = { updateDisplaySetting(displaySetting.copy(userBubbleColor = it)) },
             onDismiss = { showUserBubbleColorPicker = false }
         )
@@ -92,7 +94,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     if (showAssistantBubbleColorPicker) {
         ColorPickerDialog(
             initialColor = displaySetting.assistantBubbleColor,
-            defaultColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            defaultColor = Rite.Panel,
             onConfirm = { updateDisplaySetting(displaySetting.copy(assistantBubbleColor = it)) },
             onDismiss = { showAssistantBubbleColorPicker = false }
         )
@@ -108,7 +110,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     if (showThinkingBubbleColorPicker) {
         ColorPickerDialog(
             initialColor = displaySetting.thinkingBubbleColor,
-            defaultColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            defaultColor = Rite.Panel,
             onConfirm = { updateDisplaySetting(displaySetting.copy(thinkingBubbleColor = it)) },
             onDismiss = { showThinkingBubbleColorPicker = false }
         )
@@ -132,7 +134,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     if (showInputFieldColorPicker) {
         ColorPickerDialog(
             initialColor = displaySetting.inputFieldColor,
-            defaultColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            defaultColor = Rite.Inkest,
             onConfirm = { updateDisplaySetting(displaySetting.copy(inputFieldColor = it)) },
             onDismiss = { showInputFieldColorPicker = false }
         )
@@ -207,7 +209,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                     modifier = Modifier
                                         .size(16.dp)
                                         .background(
-                                            displaySetting.userBubbleColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.secondaryContainer,
+                                            displaySetting.userBubbleColor?.let { it.toComposeColor() } ?: Rite.Panel,
                                             CircleShape
                                         )
                                 )
@@ -227,7 +229,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                     modifier = Modifier
                                         .size(16.dp)
                                         .background(
-                                            displaySetting.assistantBubbleColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.surfaceContainerHigh,
+                                            displaySetting.assistantBubbleColor?.let { it.toComposeColor() } ?: Rite.Panel,
                                             CircleShape
                                         )
                                 )
@@ -325,7 +327,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                     modifier = Modifier
                                         .size(16.dp)
                                         .background(
-                                            displaySetting.inputFieldColor?.let { it.toComposeColor() } ?: MaterialTheme.colorScheme.surfaceContainerLowest,
+                                            displaySetting.inputFieldColor?.let { it.toComposeColor() } ?: Rite.Inkest,
                                             CircleShape
                                         )
                                 )

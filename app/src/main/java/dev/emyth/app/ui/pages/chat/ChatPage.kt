@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.net.Uri
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -838,7 +840,7 @@ private fun TopBar(
 @Composable
 private fun LockChatBar(remaining: Long, message: String, backgroundColor: Long? = null, onRequestUnlock: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().background(backgroundColor?.toComposeColor() ?: MaterialTheme.colorScheme.surfaceVariant).padding(16.dp),
+        modifier = Modifier.fillMaxWidth().background(backgroundColor?.toComposeColor() ?: Rite.Slate).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(

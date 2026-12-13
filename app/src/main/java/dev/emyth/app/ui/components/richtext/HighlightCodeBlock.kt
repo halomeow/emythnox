@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.richtext
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.ClipData
 import android.net.Uri
 import androidx.activity.compose.ManagedActivityResultLauncher
@@ -182,7 +184,7 @@ fun HighlightCodeBlock(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .background(Rite.Panelest)
                 .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             HighlightCodeActions(

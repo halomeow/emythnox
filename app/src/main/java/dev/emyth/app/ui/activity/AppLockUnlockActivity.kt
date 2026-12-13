@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.activity
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.graphics.drawable.Drawable
@@ -142,13 +144,13 @@ private fun AppLockUnlockScreen(
                 if (!lockMessage.isNullOrBlank()) {
                     Surface(
                         shape = RoundedCornerShape(16.dp),
-                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        color = Rite.Panel,
                         modifier = Modifier.padding(horizontal = 8.dp),
                     ) {
                         Text(
                             text = lockMessage,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            color = Rite.Silver,
                             modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
                             textAlign = TextAlign.Center,
                         )
@@ -184,7 +186,7 @@ private fun AppIconWithBadge(appIcon: Drawable?, contentDescription: String) {
                 modifier = Modifier
                     .size(72.dp)
                     .clip(RoundedCornerShape(18.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                    .background(Rite.Slate),
                 contentAlignment = Alignment.Center,
             ) { Text(text = "\uD83D\uDCF1", fontSize = 32.sp) }
         }
@@ -262,13 +264,13 @@ private fun PinUnlockContent(
         if (!lockMessage.isNullOrBlank()) {
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.secondaryContainer,
+                color = Rite.Panel,
                 modifier = Modifier.padding(horizontal = 8.dp),
             ) {
                 Text(
                     text = lockMessage,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = Rite.Silver,
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
                     textAlign = TextAlign.Center,
                 )
@@ -291,7 +293,7 @@ private fun PinUnlockContent(
                         .size(14.dp)
                         .background(
                             color = if (index < pin.length) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.surfaceVariant,
+                                else Rite.Slate,
                             shape = CircleShape
                         )
                     )

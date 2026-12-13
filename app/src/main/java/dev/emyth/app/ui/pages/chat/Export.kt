@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import dev.emyth.app.ui.theme.Rite
+
 import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
@@ -612,7 +614,7 @@ private fun ExportedChatMessage(
                                                 Card(
                                                     shape = MaterialTheme.shapes.medium,
                                                     colors = CardDefaults.cardColors(
-                                                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                                        containerColor = Rite.Ink,
                                                     )
                                                 ) {
                                                     MarkdownBlock(

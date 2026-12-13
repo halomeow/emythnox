@@ -97,7 +97,7 @@ private val LocalCardColor = staticCompositionLocalOf { Color.White }
 fun <T> ChainOfThought(
     modifier: Modifier = Modifier,
     cardColors: CardColors = CardDefaults.cardColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+        containerColor = Rite.Slate,
     ),
     steps: List<T>,
     collapsedVisibleCount: Int = 2,
@@ -160,7 +160,7 @@ fun <T> ChainOfThought(
                                 Modifier
                             }
                         )
-                        .clip(MaterialTheme.shapes.small)
+                        .clip(RoundedCornerShape(2.dp))
                         .clickable { expanded = !expanded }
                         .padding(vertical = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -471,11 +471,11 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                     .then(
                         if (onClick != null) {
                             Modifier
-                                .clip(MaterialTheme.shapes.small)
+                                .clip(RoundedCornerShape(2.dp))
                                 .clickable { onClick() }
                         } else if (hasContent) {
                             Modifier
-                                .clip(MaterialTheme.shapes.small)
+                                .clip(RoundedCornerShape(2.dp))
                                 .clickable { onExpandedChange(!expanded) }
                         } else {
                             Modifier
@@ -508,7 +508,7 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                                 modifier = Modifier
                                     .size(8.dp)
                                     .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.onSurfaceVariant)
+                                    .background(Rite.SilverBlue.copy(alpha = 0.75f))
                             )
                         }
                     }
@@ -538,14 +538,14 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                         imageVector = HugeIcons.ArrowRight01,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = Rite.SilverDim.copy(alpha = 0.7f),
                     )
                 } else if (hasContent) {
                     Icon(
                         imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = Rite.SilverDim.copy(alpha = 0.7f),
                     )
                 }
             }

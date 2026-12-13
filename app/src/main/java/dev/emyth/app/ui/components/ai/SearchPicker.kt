@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.theme.Rite
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -243,14 +245,14 @@ private fun AppSearchSettings(
         itemsIndexed(settings.searchServices) { index, service ->
             val containerColor = animateColorAsState(
                 if (settings.searchServiceSelected == index) {
-                    MaterialTheme.colorScheme.primaryContainer
+                    Rite.SilverBlueDeep
                 } else {
                     MaterialTheme.colorScheme.surface
                 }
             )
             val textColor = animateColorAsState(
                 if (settings.searchServiceSelected == index) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
+                    Rite.Silver
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 }
