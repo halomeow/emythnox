@@ -260,7 +260,7 @@ fun ChatDrawerContent(
             ) {
             // 顶饰：一道华丽的巴洛克银边，压住侧栏抬头
             Image(
-                painter = painterResource(R.drawable.rite_floral_garland),
+                painter = painterResource(R.drawable.rite_floral_garland_silver),
                 contentDescription = null,
                 contentScale = ContentScale.FillWidth,
                 modifier = Modifier
