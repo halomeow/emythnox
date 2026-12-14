@@ -220,23 +220,13 @@ private fun HomeGround(settings: Settings) {
 
     Box(modifier = Modifier.fillMaxSize().background(HomeBase)) {
         if (!wallpaper.isNullOrBlank()) {
-            // 用户设了自定义壁纸：它就是最底层，压到接近全黑，只留一点点形
+            // 用户设了自定义壁纸。压暗交给下面那层统一的暗角去做——
+            // 这里再叠一层，壁纸就要被吃掉两次，看起来比聊天页暗一大截。
             AsyncImage(
                 model = wallpaper,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize().alpha(wallpaperAlpha),
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            0f to Color.Black.copy(alpha = 0.55f),
-                            0.45f to Color.Black.copy(alpha = 0.28f),
-                            1f to Color.Black.copy(alpha = 0.72f),
-                        )
-                    )
             )
         } else {
             // 没有壁纸：纯黑深灰 + 一线极暗的银蓝，冷到底
@@ -278,16 +268,19 @@ private fun HomeGround(settings: Settings) {
             )
         }
 
-        // 上下压暗，中间留出呼吸区
+        // 上下压暗，中间留出呼吸区。
+        // 有壁纸时压得更轻：壁纸是用户自己挑的，不该只剩一个剪影；
+        // 没有壁纸时这里压的是渐变底，可以放心加深。
+        val hasWallpaper = !wallpaper.isNullOrBlank()
         Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(
                     Brush.verticalGradient(
-                        0f to Color.Black.copy(alpha = 0.58f),
-                        0.40f to Color.Black.copy(alpha = 0.06f),
-                        0.78f to Color.Black.copy(alpha = 0.28f),
-                        1f to Color.Black.copy(alpha = 0.74f),
+                        0f to Color.Black.copy(alpha = if (hasWallpaper) 0.34f else 0.58f),
+                        0.40f to Color.Black.copy(alpha = 0.02f),
+                        0.78f to Color.Black.copy(alpha = if (hasWallpaper) 0.14f else 0.28f),
+                        1f to Color.Black.copy(alpha = if (hasWallpaper) 0.44f else 0.74f),
                     )
                 )
         )
