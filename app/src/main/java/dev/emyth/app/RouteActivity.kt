@@ -7,6 +7,7 @@
 package dev.emyth.app
 
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.ui.toComposeColor
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.app.PictureInPictureParams
@@ -442,7 +443,7 @@ class RouteActivity : ComponentActivity() {
                 // 在这里统一灌一次，删除/报错/错误卡片就都跟着变
                 SideEffect {
                     Rite.errorOverride = settings.displaySetting.errorTextColor
-                        ?.let { dev.emyth.app.ui.components.ui.toComposeColor(it) }
+                        ?.let { it.toComposeColor() }
                 }
                 Toaster(
                     state = toastState,
