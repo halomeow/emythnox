@@ -51,6 +51,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -294,6 +295,7 @@ private fun ConversationItem(
     }
     Box(
         modifier = modifier
+            .padding(horizontal = 4.dp, vertical = 1.dp)
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
@@ -302,10 +304,17 @@ private fun ConversationItem(
                     showDropdownMenu = true
                 }
             )
-            .padding(vertical = 7.dp, horizontal = 12.dp),
+            .padding(vertical = 0.dp),
     ) {
+        Image(
+            painter = painterResource(R.drawable.rite_paper_torn),
+            contentDescription = null,
+            contentScale = ContentScale.FillBounds,
+            colorFilter = ColorFilter.tint(if (selected) Color(0xFF202024) else Color(0xFF111113)),
+            modifier = Modifier.matchParentSize().alpha(if (selected) 0.94f else 0.60f),
+        )
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 13.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // 选中态：左侧一根短银线，而不是整块底色
@@ -324,8 +333,9 @@ private fun ConversationItem(
                 letterSpacing = 1.6.sp,
                 fontSize = 13.sp,
                 fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
+                color = Rite.Silver.copy(alpha = if (selected) 0.96f else 0.68f),
+                modifier = Modifier.weight(1f),
             )
-            Spacer(Modifier.weight(1f))
 
             // 置顶图标
             AnimatedVisibility(conversation.isPinned) {

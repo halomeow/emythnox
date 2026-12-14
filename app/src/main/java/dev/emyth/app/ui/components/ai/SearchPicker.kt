@@ -6,6 +6,10 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.components.rite.paperBackground
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.Image
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -99,9 +104,11 @@ fun SearchPickerButton(
                 contentAlignment = Alignment.Center
             ) {
                 if (model?.tools?.contains(BuiltInTools.Search) == true) {
-                    RiteGlyph(
-                        imageVector = HugeIcons.AiSearch02,
+                    Image(
+                        painter = painterResource(R.drawable.rite_nib_silver),
                         contentDescription = stringResource(R.string.use_web_search),
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(21.dp).alpha(0.86f),
                     )
                 } else if (enableSearch && currentService != null) {
                     AutoAIIcon(
@@ -109,9 +116,11 @@ fun SearchPickerButton(
                         color = Color.Transparent
                     )
                 } else {
-                    RiteGlyph(
-                        imageVector = HugeIcons.Search01,
+                    Image(
+                        painter = painterResource(R.drawable.rite_nib_silver),
                         contentDescription = stringResource(R.string.use_web_search),
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(21.dp).alpha(0.56f),
                     )
                 }
             }
@@ -131,6 +140,7 @@ fun SearchPickerButton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .fillMaxHeight(0.7f)
+                    .paperBackground()
                     .padding(16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)

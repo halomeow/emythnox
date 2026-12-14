@@ -6,6 +6,11 @@
 
 package dev.emyth.app.ui.components.ai
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.draw.rotate
+import dev.emyth.app.ui.components.rite.rememberPaperSheet
+import dev.emyth.app.ui.components.rite.paperBackground
+import dev.emyth.app.ui.components.rite.drawPaperSheet
 import android.net.Uri
 import android.util.Log
 import androidx.activity.compose.BackHandler
@@ -73,6 +78,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.layout.ContentScale
@@ -528,15 +534,20 @@ fun ChatInput(
                     ),
                 shape = RiteShape,
                 tonalElevation = 0.dp,
-                // When background image is set, make surface transparent so image is visible
-                color = if (inputBgBitmap != null) Color.Transparent
-                    else if (settings.displaySetting.enableBlurEffect) Color.Transparent
-                    else tokens.inputContainer?.let { Color(it) }
-                        ?: settings.displaySetting.inputFieldColor?.let { it.toComposeColor() }
-                        ?: Rite.Slate.copy(alpha = 0.94f),
+                color = Color.Transparent,
             ) {
                 // Use Box so background image can match parent size
                 Box {
+                    val paper = rememberPaperSheet()
+                    if (paper != null) {
+                        Canvas(modifier = Modifier.matchParentSize().alpha(0.99f)) {
+                            drawPaperSheet(
+                                image = paper,
+                                edgePx = 26.dp.toPx(),
+                                tint = Color(0xFF141417),
+                            )
+                        }
+                    }
                     // Background image inside input area (matches content size exactly)
                     if (inputBgBitmap != null) {
                         Image(
@@ -629,9 +640,14 @@ fun ChatInput(
                                 onClick = {
                                     expandToggle(ExpandState.Files)
                                 }) {
-                                RiteGlyph(
-                                    imageVector = if (expand == ExpandState.Files) HugeIcons.Cancel01 else HugeIcons.Add01,
-                                    contentDescription = stringResource(R.string.more_options)
+                                Image(
+                                    painter = painterResource(
+                                        if (expand == ExpandState.Files) R.drawable.rite_crossbones_silver
+                                        else R.drawable.rite_ring_beads_silver
+                                    ),
+                                    contentDescription = stringResource(R.string.more_options),
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier.size(22.dp).alpha(0.86f),
                                 )
                             }
 
@@ -665,11 +681,11 @@ fun ChatInput(
                                             color = Rite.SilverBlue,
                                         )
                                     } else {
-                                        RiteGlyph(
-                                            imageVector = HugeIcons.Voice,
+                                        Image(
+                                            painter = painterResource(R.drawable.rite_wing_cluster_silver),
                                             contentDescription = "Voice",
-                                            tint = Rite.SilverDim,
-                                            modifier = Modifier.size(18.dp)
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.size(21.dp).alpha(0.80f),
                                         )
                                     }
                                 }
@@ -725,11 +741,11 @@ fun ChatInput(
                                             modifier = Modifier.size(18.dp)
                                         )
                                     } else {
-                                        RiteGlyph(
-                                            imageVector = HugeIcons.ArrowUp02,
+                                        Image(
+                                            painter = painterResource(R.drawable.rite_nib_silver),
                                             contentDescription = stringResource(R.string.send),
-                                            tint = contentColor,
-                                            modifier = Modifier.size(18.dp)
+                                            colorFilter = ColorFilter.tint(contentColor),
+                                            modifier = Modifier.size(23.dp).rotate(-12f).alpha(0.9f),
                                         )
                                     }
                                 }
@@ -765,9 +781,9 @@ fun ChatInput(
                             ),
                         shape = RiteShape,
                         tonalElevation = 0.dp,
-                        color = if (settings.displaySetting.enableBlurEffect) Color.Transparent
-                            else Rite.Panel.copy(alpha = 0.96f),
+                        color = Color.Transparent,
                     ) {
+                        Box(Modifier.paperBackground(tint = Color(0xFF15151A))) {
                         FilesPicker(
                             conversation = conversation,
                             state = state,
@@ -786,6 +802,7 @@ fun ChatInput(
                             onPickAudio = { audioPickerLauncher.launch("audio/*") },
                             onPickFile = { filePickerLauncher.launch(arrayOf("*/*")) },
                         )
+                        }
                     }
                 }
             }
@@ -1006,11 +1023,13 @@ private fun TextInputRow(
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
                 focusedContainerColor = (LocalThemeTokens.current.inputContainer?.let { Color(it) }
-                    ?: Rite.Slate).copy(alpha = 0.35f),
+                    ?: Rite.Void).copy(alpha = 0.40f),
                 unfocusedContainerColor = (LocalThemeTokens.current.inputContainer?.let { Color(it) }
                     ?: Rite.Slate).copy(alpha = 0.35f),
                 focusedTextColor = Rite.Silver,
                 unfocusedTextColor = Rite.Silver,
+                focusedPlaceholderColor = Rite.SilverDim.copy(alpha = 0.52f),
+                unfocusedPlaceholderColor = Rite.SilverDim.copy(alpha = 0.52f),
                 cursorColor = Rite.SilverBlue,
             ),
             trailingIcon = {

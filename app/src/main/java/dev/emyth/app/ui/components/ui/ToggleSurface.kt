@@ -6,6 +6,20 @@
 
 package dev.emyth.app.ui.components.ui
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
@@ -26,18 +40,39 @@ fun ToggleSurface(
     onClick: () -> Unit = {},
     content: @Composable () -> Unit
 ) {
-    Surface(
-        onClick = onClick,
-        color = if (checked) Rite.SilverBlueDeep else Color.Transparent,
-        contentColor = if (checked) Rite.Silver else Rite.SilverDim,
-        border = BorderStroke(0.7.dp, if (checked) Rite.SilverLine else Color.Transparent),
-        modifier = modifier,
-        shape = shape,
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp
+    // 一层不描边、不铺底的点击区：开启时只在字样下方压一条银线。
+    val interaction = remember { MutableInteractionSource() }
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                onClick = onClick,
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        ProvideTextStyle(MaterialTheme.typography.labelLarge) {
-            content()
+        CompositionLocalProvider(
+            LocalContentColor provides if (checked) Rite.Silver else Rite.SilverDim.copy(alpha = 0.72f)
+        ) {
+            ProvideTextStyle(MaterialTheme.typography.labelLarge) {
+                content()
+            }
         }
+        Box(
+            modifier = Modifier
+                .padding(top = 2.dp)
+                .width(16.dp)
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Color.Transparent,
+                            Rite.SilverLine.copy(alpha = if (checked) 0.72f else 0.10f),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
     }
 }

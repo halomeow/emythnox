@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import dev.emyth.app.ui.components.rite.paperBackground
 import androidx.activity.ComponentActivity
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -226,7 +227,12 @@ fun ChatDrawerContent(
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             // 幕布：两张半透明素材从中间向两侧拉开，底下压一层素黑
-            CurtainVeil()
+            Image(
+                painter = painterResource(R.drawable.rite_grunge_dark),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().alpha(0.34f),
+            )
             // 侧边栏背景图（最底层）
             val drawerBgPath = settings.displaySetting.drawerBackgroundPath
             if (drawerBgPath.isNotEmpty()) {
@@ -252,14 +258,16 @@ fun ChatDrawerContent(
                 modifier = Modifier.padding(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-            // 装饰层：抽屉顶部一条贝壳花边（仅声明装饰的主题包可见）
-            if (decoration != null) {
-                DecorationScallop(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 2.dp)
-                )
-            }
+            // 顶饰：一道华丽的巴洛克银边，压住侧栏抬头
+            Image(
+                painter = painterResource(R.drawable.rite_floral_garland),
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(26.dp)
+                    .alpha(0.34f),
+            )
 
             if (settings.displaySetting.showUpdates && !isPlayStore) {
                 UpdateCard(vm)
@@ -278,6 +286,13 @@ fun ChatDrawerContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Image(
+                        painter = painterResource(R.drawable.rite_frame_gem_oval),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(66.dp).alpha(0.34f),
+                    )
                 UIAvatar(
                     name = settings.displaySetting.userNickname.ifBlank { stringResource(R.string.user_default_name) },
                     value = settings.displaySetting.userAvatar,
@@ -290,8 +305,9 @@ fun ChatDrawerContent(
                             )
                         )
                     },
-                    modifier = Modifier.size(50.dp),
+                    modifier = Modifier.size(42.dp),
                 )
+                }
 
                 Column(
                     modifier = Modifier.weight(1f),
@@ -327,14 +343,18 @@ fun ChatDrawerContent(
                 }
             }
 
-            // 装饰层：昵称下方的珍珠进度点（仅声明装饰的主题包可见）
-            if (decoration != null) {
-                DecorationPearls(
-                    count = 5,
-                    filled = 3,
-                    modifier = Modifier.padding(horizontal = 8.dp),
-                )
-            }
+            // 昵称下方：一段极细的银线，不画进度点
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 10.dp, vertical = 2.dp)
+                    .height(1.dp)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.30f), Color.Transparent)
+                        )
+                    )
+            )
 
             DrawerActions(
                 navController = navController,
@@ -484,6 +504,7 @@ fun ChatDrawerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 400.dp)
+                    .paperBackground()
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -750,6 +771,7 @@ fun ChatDrawerContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(max = 400.dp)
+                    .paperBackground()
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -900,11 +922,10 @@ private fun DrawerActions(
             alpha = drawerItemAlpha,
             onClick = { navController.navigate(Screen.MessageSearch) },
         ) { tint, modifier ->
-            RiteGlyph(
-                imageVector = HugeIcons.Search01,
+            Image(
+                painter = painterResource(R.drawable.rite_nib_silver),
                 contentDescription = null,
-                modifier = modifier.size(15.dp),
-                tint = tint,
+                modifier = modifier.size(20.dp).alpha(0.80f),
             )
         }
         RiteEntryRow(
@@ -912,11 +933,10 @@ private fun DrawerActions(
             alpha = drawerItemAlpha,
             onClick = { navController.navigate(Screen.History) },
         ) { tint, modifier ->
-            RiteGlyph(
-                imageVector = HugeIcons.TransactionHistory,
+            Image(
+                painter = painterResource(R.drawable.rite_key_old_silver),
                 contentDescription = null,
-                modifier = modifier.size(15.dp),
-                tint = tint,
+                modifier = modifier.size(20.dp).alpha(0.76f),
             )
         }
     }

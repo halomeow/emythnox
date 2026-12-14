@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.ui
 
+import dev.emyth.app.ui.components.rite.rememberPaperSheet
+import dev.emyth.app.ui.components.rite.drawPaperSheet
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -101,7 +103,7 @@ private val LocalCardColor = staticCompositionLocalOf { Color.White }
 fun <T> ChainOfThought(
     modifier: Modifier = Modifier,
     cardColors: CardColors = CardDefaults.cardColors(
-        containerColor = Rite.Slate,
+        containerColor = Color.Transparent,
     ),
     steps: List<T>,
     collapsedVisibleCount: Int = 2,
@@ -134,6 +136,7 @@ fun <T> ChainOfThought(
             Column(
             modifier = modifier
                 .fillMaxWidth()
+                .background(Color.Transparent)
                     .animateContentSize(
                         animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec()
                 )
@@ -476,7 +479,7 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                     Box(
                         modifier = Modifier
                             .size(20.dp)
-                            .background(LocalCardColor.current),
+                            .background(Color.Transparent),
                         contentAlignment = Alignment.Center,
                     ) {
                         if (icon != null) {
@@ -544,9 +547,21 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                                 Modifier
                             }
                         )
-                        .padding(start = 32.dp, top = 4.dp, bottom = 8.dp)
+                        .padding(start = 18.dp, top = 2.dp, bottom = 10.dp, end = 4.dp)
                 ) {
-                    content()
+                    Box {
+                        val paper = rememberPaperSheet()
+                        if (paper != null) {
+                            Canvas(modifier = Modifier.matchParentSize().alpha(0.97f)) {
+                                drawPaperSheet(
+                                    image = paper,
+                                    edgePx = 30.dp.toPx(),
+                                    tint = Color(0xFF16161A),
+                                )
+                            }
+                        }
+                        Box(Modifier.padding(horizontal = 22.dp, vertical = 18.dp)) { content() }
+                    }
                 }
             }
         }

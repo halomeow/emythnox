@@ -764,7 +764,11 @@ private fun TopBar(
                             scope.launch { drawerState.open() }
                         }
                     ) {
-                        RiteGlyph(HugeIcons.Menu03, "Messages")
+Image(
+                            painter = painterResource(R.drawable.rite_key_old_silver),
+                            contentDescription = "Messages",
+                            modifier = Modifier.size(25.dp).alpha(0.86f),
+                        )
                     }
                 }
             }
@@ -822,12 +826,16 @@ private fun TopBar(
                 size = 17.dp,
                 tint = Rite.SilverDim.copy(alpha = 0.9f),
             )
-            RiteSeal(
-                imageVector = HugeIcons.MessageAdd01,
-                onClick = { onNewChat() },
-                size = 17.dp,
-                tint = Rite.SilverDim.copy(alpha = 0.9f),
-            )
+            Box(
+                modifier = Modifier.size(38.dp).clickable(onClick = onNewChat),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.rite_quill_silver),
+                    contentDescription = stringResource(R.string.chat_page_new_chat),
+                    modifier = Modifier.size(28.dp).alpha(0.82f),
+                )
+            }
             Spacer(Modifier.width(6.dp))
         },
     )

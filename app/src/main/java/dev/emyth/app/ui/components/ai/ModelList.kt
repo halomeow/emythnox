@@ -6,6 +6,11 @@
 
 package dev.emyth.app.ui.components.ai
 
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.Image
+import dev.emyth.app.ui.components.rite.paperBackground
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -168,10 +173,11 @@ fun ModelSelector(
                     color = Color.Transparent
                 )
             } else {
-                RiteGlyph(
-                    imageVector = HugeIcons.Brain02,
+                Image(
+                    painter = painterResource(R.drawable.rite_gem_flower_silver),
                     contentDescription = stringResource(R.string.setting_model_page_chat_model),
-                    modifier = Modifier.size(20.dp)
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.size(26.dp).alpha(0.84f),
                 )
             }
         }
@@ -191,6 +197,7 @@ fun ModelSelector(
         ) {
             Column(
                 modifier = Modifier
+                    .paperBackground()
                     .padding(8.dp)
                     .fillMaxHeight(0.8f)
                     .imePadding(),

@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.rite.rememberPaperSheet
+import dev.emyth.app.ui.components.rite.drawPaperSheet
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.alpha
 import android.content.Intent
@@ -32,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +44,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -69,6 +73,7 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -1177,13 +1182,13 @@ private fun BubbleSurface(
 }
 
 /**
- * 去气泡的正文容器。
+ * 一页被胶带钉在圣所墙上的话。
  *
- * 用户和助手都不再包 Surface：文字直接浮在背景上，靠左边一根 1dp 的银线做前缀。
- * 银线不是一个纯色矩形，而是「上端渐隐 → 中段亮 → 下端渐隐」的竖渐变，
- * 高度靠 IntrinsicSize.Min 跟着内容走，所以短消息线短、长消息线长。
+ * 助手是浅色打字纸、深墨字；用户是深色卡纸、银字——像参考图里黑白两种纸交替贴在一面墙上。
+ * 纸是九宫格画的，所以长句只会把纸腹拉长，纸边还是手撕的形状。
  *
- * 用户的线贴右侧、内容右对齐，助手的线贴左侧——不靠气泡背景也能一眼分清谁在说话。
+ * 正文里 Markdown 自带一整套颜色（代码块、表格、引用都读 colorScheme），
+ * 所以浅纸内部直接把 colorScheme 切成浅底，内部元素才能自动变成可读的深色。
  */
 @Composable
 private fun FlowText(
@@ -1197,96 +1202,97 @@ private fun FlowText(
             onClick = onClick,
             onLongClick = onLongPress,
         )
-
         onClick != null -> Modifier.clickable(onClick = onClick)
         onLongPress != null -> Modifier.combinedClickable(
             onClick = {},
             onLongClick = onLongPress,
         )
-
         else -> Modifier
     }
-    val lineDim = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.18f)
-    val lineBright = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.34f)
+    val display = LocalDisplaySettings.current
+    val body = LocalTextStyle.current
+    val paper = rememberPaperSheet()
+    val base = body.copy(
+        fontSize = body.fontSize * 0.94f,
+        lineHeight = body.lineHeight * 1.14f,
+        letterSpacing = 0.25.sp,
+        fontFamily = if (display.chatFontFamily == ChatFontFamily.CUSTOM) body.fontFamily else FontFamily.Serif,
+    )
+    val lightScheme = MaterialTheme.colorScheme.copy(
+        onSurface = Color(0xFF232326),
+        onSurfaceVariant = Color(0xFF4B4B50),
+        surface = Color(0xFFEDEAE2),
+        surfaceVariant = Color(0xFFDEDAD0),
+        surfaceContainer = Color(0xFFE4E0D7),
+        surfaceContainerHigh = Color(0xFFDAD6CC),
+        outline = Color(0xFF8B887F),
+        outlineVariant = Color(0xFFBDB9AF),
+        primary = Color(0xFF3A3A40),
+        secondary = Color(0xFF4E4E55),
+        tertiary = Color(0xFF3A3A40),
+    )
+    val bodyStyle = if (isUser) base.copy(color = Color(0xFFDCDCE0)) else base.copy(color = Color(0xFF232326))
 
-    // 页边记号：一道两端渐隐的银线，线头/线尾各钉一枚印记。
-    // 助手侧是蛾（它替你在纸上说话），用户侧是蝴蝶结（这句话是你系上去的）。
-    // 印记只落在句读处，不参与排版，所以长句的线会自然拉长。
-    val marker: @Composable () -> Unit = {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start,
+    ) {
         Box(
             modifier = Modifier
-                .width(13.dp)
-                .fillMaxHeight(),
+                .fillMaxWidth(if (isUser) 0.87f else 0.92f)
+                .then(clickModifier),
         ) {
+            if (paper != null) {
+                Canvas(modifier = Modifier.matchParentSize().alpha(if (isUser) 0.98f else 0.96f)) {
+                    drawPaperSheet(
+                        image = paper,
+                        edgePx = 34.dp.toPx(),
+                        tint = if (isUser) Color(0xFF15151A) else null,
+                    )
+                }
+            }
+            // 一片压住纸角的胶带，不是边框。
             Box(
                 modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(horizontal = 6.dp)
-                    .fillMaxHeight()
-                    .width(1.dp)
+                    .align(if (isUser) Alignment.TopEnd else Alignment.TopStart)
+                    .offset(y = (-5).dp, x = if (isUser) (-32).dp else 32.dp)
+                    .width(44.dp)
+                    .height(14.dp)
+                    .rotate(if (isUser) 3.5f else -4f)
                     .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                Color.Transparent,
-                                lineDim,
-                                lineBright,
-                                lineDim,
-                                Color.Transparent,
-                            )
-                        )
-                    )
+                        if (isUser) Color(0xFF8A8A92).copy(alpha = 0.30f)
+                        else Color(0xFF565248).copy(alpha = 0.26f)
+                    ),
             )
             Image(
                 painter = painterResource(
-                    if (isUser) dev.emyth.app.R.drawable.home_bow else dev.emyth.app.R.drawable.home_moth
+                    if (isUser) R.drawable.rite_nib_silver else R.drawable.rite_medallion_dove
                 ),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier
-                    .align(if (isUser) Alignment.BottomEnd else Alignment.TopStart)
-                    .size(if (isUser) 11.dp else 13.dp)
-                    .alpha(if (isUser) 0.30f else 0.22f)
-                    .rotate(if (isUser) 8f else -6f),
+                    .align(if (isUser) Alignment.BottomEnd else Alignment.BottomStart)
+                    .padding(if (isUser) 14.dp else 13.dp)
+                    .size(if (isUser) 18.dp else 16.dp)
+                    .alpha(if (isUser) 0.34f else 0.30f),
             )
-        }
-    }
-
-    // 衬线体 + 收半号：Material 的默认字号在这套银底上偏大偏现代，压到 0.94 倍；
-    // 用户显式选了别的字体时只收字号，不覆盖字体
-    val display = LocalDisplaySettings.current
-    val body = LocalTextStyle.current
-    val base = body.copy(
-        fontSize = body.fontSize * 0.94f,
-        lineHeight = body.lineHeight * 0.97f,
-        letterSpacing = 0.3.sp,
-    )
-    val bodyStyle = when (display.chatFontFamily) {
-        ChatFontFamily.CUSTOM -> base
-        else -> base.copy(fontFamily = FontFamily.Serif)
-    }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .then(clickModifier),
-        horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start,
-    ) {
-        if (!isUser) {
-            marker()
-            Spacer(modifier = Modifier.width(10.dp))
-            Box(modifier = Modifier.weight(1f)) {
-                ProvideTextStyle(bodyStyle) { content() }
+            val inner: @Composable () -> Unit = {
+                ProvideTextStyle(bodyStyle) {
+                    Column(
+                        modifier = Modifier.padding(
+                            start = if (isUser) 22.dp else 26.dp,
+                            end = if (isUser) 26.dp else 22.dp,
+                            top = 24.dp,
+                            bottom = 26.dp,
+                        ),
+                    ) { content() }
+                }
             }
-        } else {
-            Box(
-                modifier = Modifier.weight(1f),
-                contentAlignment = Alignment.CenterEnd,
-            ) {
-                ProvideTextStyle(bodyStyle) { content() }
+            if (isUser) {
+                inner()
+            } else {
+                MaterialTheme(colorScheme = lightScheme) { inner() }
             }
-            Spacer(modifier = Modifier.width(10.dp))
-            marker()
         }
     }
 }

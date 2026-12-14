@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.components.rite.paperBackground
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -232,6 +233,7 @@ private fun InjectionQuickConfigSheet(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.75f)
+                .paperBackground()
                 .padding(horizontal = 16.dp),
         ) {
             ExtensionSelector(
@@ -269,7 +271,12 @@ private fun InjectionQuickConfigSheet(
 @Composable
 private fun ImagePickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        RiteGlyph(HugeIcons.Image02, null)
+Image(
+            painter = painterResource(R.drawable.rite_brooch_silver),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(21.dp),
+        )
     }, text = {
         Text(stringResource(R.string.photo))
     }) {
@@ -285,7 +292,12 @@ fun TakePicButton(onLaunchCamera: () -> Unit = {}) {
         permissionState = cameraPermission
     ) {
         BigIconTextButton(icon = {
-            RiteGlyph(HugeIcons.Camera01, null)
+    Image(
+            painter = painterResource(R.drawable.rite_frame_gem_oval),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(21.dp),
+        )
         }, text = {
             Text(stringResource(R.string.take_picture))
         }) {
@@ -301,7 +313,12 @@ fun TakePicButton(onLaunchCamera: () -> Unit = {}) {
 @Composable
 fun VideoPickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        RiteGlyph(HugeIcons.Video01, null)
+Image(
+            painter = painterResource(R.drawable.rite_frame_lace_sq),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(21.dp),
+        )
     }, text = {
         Text(stringResource(R.string.video))
     }) {
@@ -312,7 +329,12 @@ fun VideoPickButton(onClick: () -> Unit = {}) {
 @Composable
 fun AudioPickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        RiteGlyph(HugeIcons.MusicNote03, null)
+Image(
+            painter = painterResource(R.drawable.rite_ring_oval),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(21.dp),
+        )
     }, text = {
         Text(stringResource(R.string.audio))
     }) {
@@ -323,7 +345,12 @@ fun AudioPickButton(onClick: () -> Unit = {}) {
 @Composable
 fun FilePickButton(onClick: () -> Unit = {}) {
     BigIconTextButton(icon = {
-        RiteGlyph(HugeIcons.Files02, null)
+Image(
+            painter = painterResource(R.drawable.rite_key_old_silver),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.size(21.dp),
+        )
     }, text = {
         Text(stringResource(R.string.upload_file))
     }) {
