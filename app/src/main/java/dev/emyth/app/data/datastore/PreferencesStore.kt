@@ -816,6 +816,8 @@ data class DisplaySetting(
     val nicknameColor: Long? = null,
     /** 危险/报错文字颜色（删除、错误提示等） */
     val errorTextColor: Long? = null,
+    /** 聊天消息里的时间戳颜色 */
+    val messageTimeColor: Long? = null,
     /** 侧栏欢迎语颜色 */
     val greetingColor: Long? = null,
     val globalTextColor: Long? = null,

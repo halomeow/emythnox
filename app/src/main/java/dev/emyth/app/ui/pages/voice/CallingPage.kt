@@ -58,11 +58,13 @@ import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.R
 
 // 跟通话页同一套冷银：底、深、银、暗银、银线
-private val RiteBase = Color(0xFF0A0B0E)
-private val RiteDeep = Color(0xFF12141A)
-private val Silver = Color(0xFFE8ECF4)
-private val SilverDim = Color(0xFF9AA3B4)
-private val SilverLine = Color(0xFFCBD3E2)
+// 中性灰：原来这几个值都带蓝（B 通道比 R 高 20 以上），
+// 整页看过去发紫。现在三通道等值，只剩灰阶。
+private val RiteBase = Color(0xFF0B0B0C)
+private val RiteDeep = Color(0xFF151517)
+private val Silver = Color(0xFFECECEE)
+private val SilverDim = Color(0xFF9C9CA1)
+private val SilverLine = Color(0xFFCFCFD4)
 
 /**
  * 呼叫中界面（用户主动呼叫我，等待 AI 自主决定接/拒）。
@@ -86,7 +88,7 @@ fun CallingPage(
             .drawBehind {
                 drawRect(
                     brush = Brush.verticalGradient(
-                        listOf(RiteBase, RiteDeep, Color(0xFF08080A))
+                        listOf(RiteBase, RiteDeep, Color(0xFF09090A))
                     )
                 )
                 drawRect(

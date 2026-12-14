@@ -72,6 +72,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     var showNicknameColorPicker by remember { mutableStateOf(false) }
     var showGreetingColorPicker by remember { mutableStateOf(false) }
     var showErrorTextColorPicker by remember { mutableStateOf(false) }
+    var showMessageTimeColorPicker by remember { mutableStateOf(false) }
 
     if (showChatTextColorPicker) {
         ColorPickerDialog(
@@ -87,6 +88,14 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
             defaultColor = Rite.Silver,
             onConfirm = { updateDisplaySetting(displaySetting.copy(nicknameColor = it)) },
             onDismiss = { showNicknameColorPicker = false }
+        )
+    }
+    if (showMessageTimeColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.messageTimeColor,
+            defaultColor = Rite.SilverDim,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(messageTimeColor = it)) },
+            onDismiss = { showMessageTimeColorPicker = false }
         )
     }
     if (showErrorTextColorPicker) {
@@ -256,6 +265,26 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                 GhostKey(text = "自定义", onClick = { showGreetingColorPicker = true })
                                 if (displaySetting.greetingColor != null) {
                                     GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(greetingColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("消息时间颜色") },
+                        supportingContent = { Text("聊天里名字下方那行时间") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.messageTimeColor?.let { it.toComposeColor() } ?: Rite.SilverDim,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showMessageTimeColorPicker = true })
+                                if (displaySetting.messageTimeColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(messageTimeColor = null)) })
                                 }
                             }
                         },

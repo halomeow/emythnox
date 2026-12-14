@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.ui.toComposeColor
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontFamily
 import android.graphics.BitmapFactory
@@ -101,13 +102,17 @@ fun ChatMessageUserAvatar(
                         letterSpacing = 1.4.sp,
                     ),
                     maxLines = 1,
-                    color = LocalContentColor.current.copy(alpha = 0.85f),
+                    color = settings.displaySetting.nicknameColor
+                        ?.let { it.toComposeColor() }
+                        ?: LocalContentColor.current.copy(alpha = 0.85f),
                 )
                 if (settings.displaySetting.showDateBelowName) {
                     Text(
                         text = message.createdAt.toJavaLocalDateTime().toLocalString(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = LocalContentColor.current.copy(alpha = 0.6f),
+                        color = settings.displaySetting.messageTimeColor
+                            ?.let { it.toComposeColor() }
+                            ?: LocalContentColor.current.copy(alpha = 0.6f),
                         maxLines = 1,
                     )
                 }
@@ -183,13 +188,18 @@ fun ChatMessageAssistantAvatar(
                                     letterSpacing = 1.4.sp,
                                 ),
                                 maxLines = 1,
+                                color = settings.displaySetting.nicknameColor
+                                    ?.let { it.toComposeColor() }
+                                    ?: LocalContentColor.current,
                             )
                         }
                         if (settings.displaySetting.showDateBelowName) {
                             Text(
                                 text = message.createdAt.toJavaLocalDateTime().toLocalString(),
                                 style = MaterialTheme.typography.titleSmall,
-                                color = LocalContentColor.current.copy(alpha = 0.8f),
+                                color = settings.displaySetting.messageTimeColor
+                                    ?.let { it.toComposeColor() }
+                                    ?: LocalContentColor.current.copy(alpha = 0.8f),
                                 maxLines = 1,
                             )
                         }

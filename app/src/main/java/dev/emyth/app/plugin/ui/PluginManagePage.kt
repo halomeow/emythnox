@@ -385,14 +385,21 @@ private fun PluginFolderContent(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            RiteCard(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = Rite.ErrorWash.copy(alpha = 0.6f)
-                )
-            ) {
-                Column(
+            // 不再用整块暗红底：一块红卡片在这套银灰里像故障提示。
+            // 改成左缘一道细线，标题与正文照常，警告感由文字本身承担。
+            RiteCard(modifier = Modifier.fillMaxWidth()) {
+                Row(
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .width(1.dp)
+                            .height(46.dp)
+                            .background(Rite.Error.copy(alpha = 0.55f))
+                    )
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
@@ -403,13 +410,14 @@ private fun PluginFolderContent(
                     Text(
                         text = stringResource(R.string.plugin_import_security_warning_message),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Rite.Error
+                        color = Rite.SilverDim
                     )
                     Text(
                         text = stringResource(R.string.plugin_import_security_warning_action),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary
+                        color = Rite.Silver
                     )
+                }
                 }
             }
         }

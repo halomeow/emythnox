@@ -243,35 +243,9 @@ fun ChatDrawerContent(
                     .fillMaxSize()
                     .background(Color(0xFF050506))
             )
-            // 侧栏背景图：只当墙面的肌理，压到几乎看不见。
-            // 放大到 0.08 是为了让人感觉「后面有一层纹理」，
-            // 而不是把用户的整张截图当底色贴上来。
-            val drawerBgPath = settings.displaySetting.drawerBackgroundPath
-            if (drawerBgPath.isNotEmpty()) {
-                val bgFile = java.io.File(drawerBgPath)
-                if (bgFile.exists()) {
-                    val bgBitmap = remember(drawerBgPath) {
-                        BitmapFactory.decodeFile(drawerBgPath)
-                    }
-                    if (bgBitmap != null) {
-                        Image(
-                            bitmap = bgBitmap.asImageBitmap(),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .alpha(0.08f),
-                            contentScale = ContentScale.Crop,
-                        )
-                    }
-                }
-            }
-            // 幕布肌理：叠在背景图之上，给深底一点石头的颗粒
-            Image(
-                painter = painterResource(R.drawable.rite_grunge_dark),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().alpha(0.20f),
-            )
+            // 侧栏不铺任何图。之前那张背景图即使压到 0.08，
+            // 叠在 300dp 宽的竖条里仍然是一块洗不掉的脏色；
+            // 深色底上真正的质感应该来自留白与银线，不是贴图。
 
             Column(
                 modifier = Modifier.padding(8.dp),

@@ -108,17 +108,18 @@ import me.rerere.hugeicons.stroke.VolumeOff
 private const val TAG = "VoiceCallPage"
 
 // 通灵仪式的冷色板：和首页、聊天页同一套银
-private val RiteBase = Color(0xFF0A0B0E)
-private val RiteDeep = Color(0xFF12141A)
-private val Silver = Color(0xFFE8ECF4)
-private val SilverDim = Color(0xFF9AA3B4)
-private val SilverLine = Color(0xFFCBD3E2)
+// 中性灰：三通道等值，避免整页发蓝发紫
+private val RiteBase = Color(0xFF0B0B0C)
+private val RiteDeep = Color(0xFF151517)
+private val Silver = Color(0xFFECECEE)
+private val SilverDim = Color(0xFF9C9CA1)
+private val SilverLine = Color(0xFFCFCFD4)
 
 // 状态主色：全部收进银 / 银蓝，状态只靠明度与呼吸节奏区分，不靠色相
-private val ColorIdle = Color(0xFF7E8697)
-private val ColorListening = Color(0xFF8FA6C4)
-private val ColorProcessing = Color(0xFFA9B8CE)
-private val ColorSpeaking = Color(0xFFE8ECF4)
+private val ColorIdle = Color(0xFF828286)
+private val ColorListening = Color(0xFFA0A0A6)
+private val ColorProcessing = Color(0xFFB6B6BC)
+private val ColorSpeaking = Color(0xFFECECEE)
 
 /**
  * 状态 -> 主色
@@ -263,7 +264,7 @@ fun VoiceCallPage(
                 drawRect(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            Color(0xFF26303F).copy(alpha = 0.55f),
+                            Color(0xFF2A2A2E).copy(alpha = 0.55f),
                             Color.Transparent
                         ),
                         center = Offset(size.width * 0.82f, size.height * 0.18f),

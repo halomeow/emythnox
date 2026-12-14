@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.rite.paperBackground
 import android.util.Log
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -961,6 +962,7 @@ private fun GenericToolPreview(
     Column(
         modifier = Modifier
             .fillMaxHeight(0.8f)
+            .paperBackground()
             .padding(16.dp)
             .verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -970,14 +972,27 @@ private fun GenericToolPreview(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = stringResource(R.string.chat_message_tool_call_title),
-                color = Rite.Silver,
-                fontFamily = FontFamily.Serif,
-                fontSize = 16.sp,
-                letterSpacing = 2.5.sp,
-                textAlign = TextAlign.Center
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(11.dp),
+            ) {
+                // 标题前一道银线：和全站其它标题同一套记号，
+                // 让这个弹出来的面板看起来仍是「一页纸」而不是一个对话框
+                Box(
+                    Modifier
+                        .width(1.dp)
+                        .height(22.dp)
+                        .background(Rite.SilverLine.copy(alpha = 0.55f))
+                )
+                Text(
+                    text = stringResource(R.string.chat_message_tool_call_title),
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 16.sp,
+                    letterSpacing = 2.5.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
 
             if (isMemoryOperation && memoryId != null) {
                 IconButton(
