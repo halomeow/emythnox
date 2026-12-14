@@ -160,7 +160,14 @@ internal fun FilesPicker(
         val activeCount =
             assistant.quickMessageIds.size + assistant.modeInjectionIds.size + assistant.lorebookIds.size + assistant.enabledSkills.size
         FilesRow(
-            icon = HugeIcons.Package,
+            icon = {
+                Image(
+                    painter = painterResource(R.drawable.rite_box_swirl),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    contentScale = ContentScale.Fit,
+                )
+            },
             title = stringResource(R.string.assistant_page_tab_extensions),
             trailing = if (activeCount > 0) activeCount.toString() else null,
             onClick = { onShowInjectionSheetChange(true) },
@@ -168,7 +175,14 @@ internal fun FilesPicker(
 
         // Compress History Button
         FilesRow(
-            icon = HugeIcons.Package01,
+            icon = {
+                Image(
+                    painter = painterResource(R.drawable.rite_brooch),
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    contentScale = ContentScale.Fit,
+                )
+            },
             title = stringResource(R.string.chat_page_compress_context),
             trailing = if (conversation.messageNodes.isNotEmpty()) {
                 stringResource(R.string.chat_page_message_count, conversation.messageNodes.size)
@@ -326,7 +340,7 @@ private val FilesShape = RoundedCornerShape(1.dp)
  */
 @Composable
 private fun FilesRow(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: @Composable () -> Unit,
     title: String,
     trailing: String?,
     onClick: () -> Unit,
@@ -336,9 +350,9 @@ private fun FilesRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(horizontal = 2.dp, vertical = 12.dp),
+            .padding(horizontal = 2.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(11.dp),
+        horizontalArrangement = Arrangement.spacedBy(13.dp),
     ) {
         Box(
             modifier = Modifier
@@ -350,12 +364,14 @@ private fun FilesRow(
                     )
                 )
         )
-        RiteGlyph(
-            imageVector = icon,
-            contentDescription = null,
-            size = 16.dp,
-            tint = Rite.SilverDim.copy(alpha = if (faint) 0.66f else 0.92f),
-        )
+        Box(
+            modifier = Modifier.size(18.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            CompositionLocalProvider(LocalContentColor provides Rite.SilverDim.copy(alpha = if (faint) 0.66f else 0.92f)) {
+                icon()
+            }
+        }
         Text(
             text = title,
             fontFamily = FontFamily.Serif,
