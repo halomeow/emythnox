@@ -41,7 +41,12 @@ data class Assistant(
     val customHeaders: List<CustomHeader> = emptyList(),
     val customBodies: List<CustomBody> = emptyList(),
     val mcpServers: Set<Uuid> = emptySet(),
-    val localTools: List<LocalToolOption> = listOf(LocalToolOption.TimeInfo),
+    // 本地音乐默认开启：工具早就写好了，但默认关着，
+    // 于是助手完全调不到唱片页，只会说「我找不到这个功能」
+    val localTools: List<LocalToolOption> = listOf(
+        LocalToolOption.TimeInfo,
+        LocalToolOption.LocalMusic,
+    ),
     val workspaceId: Uuid? = null,
     val background: String? = null,
     val backgroundOpacity: Float = 1.0f,

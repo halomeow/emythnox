@@ -197,35 +197,21 @@ fun RiteGlyph(
 ) {
     val relic = relicFor(imageVector)
     if (relic != null) {
-        // 素材件：保留调用点给的 heightIn / padding / size，
-        // 只补一个默认边长。上一版在内部硬写 .size(size)，
-        // 把调用点的尺寸压回 24dp，于是小图标全被放大成一坨金属。
-        val base = if (tint == Color.Unspecified) Rite.SilverDim else tint
-        val peak = lerp(base, Rite.Silver, 0.55f)
-        val shade = lerp(base, Rite.Void, 0.40f)
+        // 素材件：原样使用，不叠加渐变，也不接受调用点的 tint。
+        //
+        // 之前给素材套了「上亮下暗」的银渐变、又让 tint 参与上色，
+        // 结果每枚素材都被二次染色：原本的灰度被抹平、轮廓发灰发脏。
+        // 素材本身已经是银的，任何再上色都只会把它弄难看。
         Box(
             modifier = modifier
                 .size(size)
-                .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
                 .then(
                     if (contentDescription != null) {
                         Modifier.semantics { this.contentDescription = contentDescription }
                     } else {
                         Modifier
                     }
-                )
-                .drawWithContent {
-                    drawContent()
-                    // 素材本身是透明底黑线，压成银时只留刻痕，不铺底色
-                    drawRect(
-                        brush = Brush.verticalGradient(
-                            0f to peak,
-                            0.55f to base,
-                            1f to shade,
-                        ),
-                        blendMode = BlendMode.SrcIn,
-                    )
-                },
+                ),
             contentAlignment = Alignment.Center,
         ) {
             Image(

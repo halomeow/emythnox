@@ -235,14 +235,17 @@ fun ChatDrawerContent(
         windowInsets = WindowInsets(0, 0, 0, 0),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
-            // 幕布：两张半透明素材从中间向两侧拉开，底下压一层素黑
-            Image(
-                painter = painterResource(R.drawable.rite_grunge_dark),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().alpha(0.34f),
+            // 底层先压一块实心黑。抽屉必须完全不透：
+            // 任何一点透明都会把后面的聊天页、系统状态栏、输入栏透进来，
+            // 读起来像两张界面叠在一起。
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFF050506))
             )
-            // 侧边栏背景图（最底层）
+            // 侧栏背景图：只当墙面的肌理，压到几乎看不见。
+            // 放大到 0.08 是为了让人感觉「后面有一层纹理」，
+            // 而不是把用户的整张截图当底色贴上来。
             val drawerBgPath = settings.displaySetting.drawerBackgroundPath
             if (drawerBgPath.isNotEmpty()) {
                 val bgFile = java.io.File(drawerBgPath)
@@ -256,12 +259,19 @@ fun ChatDrawerContent(
                             contentDescription = null,
                             modifier = Modifier
                                 .fillMaxSize()
-                                .alpha(0.15f),
+                                .alpha(0.08f),
                             contentScale = ContentScale.Crop,
                         )
                     }
                 }
             }
+            // 幕布肌理：叠在背景图之上，给深底一点石头的颗粒
+            Image(
+                painter = painterResource(R.drawable.rite_grunge_dark),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().alpha(0.20f),
+            )
 
             Column(
                 modifier = Modifier.padding(8.dp),

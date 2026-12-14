@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.components.ui
 
-import dev.emyth.app.ui.components.rite.rememberPaperSheet
-import dev.emyth.app.ui.components.rite.drawPaperSheet
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -70,7 +68,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.graphics.Brush
@@ -549,19 +546,9 @@ private class ChainOfThoughtScopeImpl : ChainOfThoughtScope {
                         )
                         .padding(start = 18.dp, top = 2.dp, bottom = 10.dp, end = 4.dp)
                 ) {
-                    Box {
-                        val paper = rememberPaperSheet()
-                        if (paper != null) {
-                            Canvas(modifier = Modifier.matchParentSize().alpha(0.97f)) {
-                                drawPaperSheet(
-                                    image = paper,
-                                    edgePx = 30.dp.toPx(),
-                                    tint = Color(0xFF16161A),
-                                )
-                            }
-                        }
-                        Box(Modifier.padding(horizontal = 22.dp, vertical = 18.dp)) { content() }
-                    }
+                    // 展开的思考内容直接浮在页面上，不再垫一张纸——
+                    // 折叠时是一条流动虚线，展开时不该突然多出一个容器
+                    Box(Modifier.padding(horizontal = 2.dp, vertical = 6.dp)) { content() }
                 }
             }
         }
