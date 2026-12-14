@@ -449,11 +449,12 @@ private fun FullCallContent(
                         .slowSpin(),
                     contentScale = ContentScale.Fit,
                         )
-                // 金属相框素材
+                // 椭圆银框：voice_frame 是方形相框，套在圆形头像上四角会露出方边。
+                // rite_frame_oval_thin 中心是镂空的，圆形头像正好落在框里。
                 Image(
-                    painter = painterResource(R.drawable.voice_frame),
+                    painter = painterResource(R.drawable.rite_frame_oval_thin_silver),
                     contentDescription = null,
-                    modifier = Modifier.size(196.dp).alpha(0.62f),
+                    modifier = Modifier.size(196.dp).alpha(0.75f),
                     contentScale = ContentScale.Fit,
                 )
                 AssistantPortrait(

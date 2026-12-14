@@ -51,8 +51,13 @@ import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.CallIncoming01
 import me.rerere.hugeicons.stroke.Cancel01
 
-private val ColorIncoming = Color(0xFFFDAE4F) // 来电主色: 琥珀
-private val ColorBgIncoming = Color(0xFF241A0B) // 暖深褐底
+// 来电页与呼叫页、通话页同一套中性灰。
+// 原来的琥珀底把整页染成暖褐，配上紫、绿两个实心圆按钮，
+// 像一块彩色的系统弹窗，完全脱离了圣所的银灰语境。
+private val ColorIncoming = Color(0xFFB4B4BA) // 来电主色：中性浅灰
+private val ColorBgIncoming = Color(0xFF0B0B0C) // 深底
+private val RiteDeepIncoming = Color(0xFF151517)
+private val SilverLineIncoming = Color(0xFFCFCFD4)
 
 /**
  * 来电界面 (AI 主动发起语音通话时弹出)
@@ -119,17 +124,22 @@ fun IncomingCallPage(
             .background(ColorBgIncoming)
             .drawBehind {
                 drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(ColorBgIncoming, RiteDeepIncoming, Color(0xFF09090A))
+                    )
+                )
+                // 极淡的银雾，让中段有呼吸，但不改变整页的灰
+                drawRect(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            accentColor.copy(alpha = 0.4f),
-                            accentColor.copy(alpha = 0.15f),
+                            SilverLineIncoming.copy(alpha = 0.10f),
                             Color.Transparent
                         ),
                         center = androidx.compose.ui.geometry.Offset(
                             size.width / 2f,
                             size.height * 0.38f
                         ),
-                        radius = size.maxDimension * 0.7f
+                        radius = size.maxDimension * 0.55f
                     )
                 )
             }
@@ -145,17 +155,19 @@ fun IncomingCallPage(
                 modifier = Modifier.padding(top = 90.dp)
             ) {
                 Text(
-                    text = "语音通话来电",
-                    color = accentColor,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Medium
+                    text = "通话来电",
+                    color = accentColor.copy(alpha = 0.70f),
+                    fontSize = 11.sp,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
+                    letterSpacing = 6.sp,
                 )
                 Spacer(modifier = Modifier.size(12.dp))
                 Text(
                     text = assistantName.ifBlank { "AI 助手" },
-                    color = Color.White,
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Medium
+                    color = Color(0xFFECECEE),
+                    fontSize = 24.sp,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
+                    letterSpacing = 3.sp,
                 )
             }
 
@@ -176,25 +188,24 @@ fun IncomingCallPage(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(bottom = 72.dp)
             ) {
-                // 拒接
+                // 拒接：中性灰金属盘，外圈只比接听暗一档
                 IncomingCallButton(
                     icon = HugeIcons.Cancel01,
                     contentDescription = "拒接",
                     onClick = onDecline,
-                    backgroundColor = MaterialTheme.colorScheme.error,
-                    iconTint = Color.White,
+                    backgroundColor = Color(0xFF161618),
+                    iconTint = Color(0xFFB6B6BC),
                     label = "拒接"
                 )
 
-                // 接听
+                // 接听：同一块盘，外圈更亮，表示主操作
                 IncomingCallButton(
                     icon = HugeIcons.CallIncoming01,
                     contentDescription = "接听",
                     onClick = onStartCall,
-                    backgroundColor = Color(0xFF4CAF50),
-                    iconTint = Color.White,
+                    backgroundColor = Color(0xFF1D1D20),
+                    iconTint = Color(0xFFECECEE),
                     label = "接听",
-                    // 接听按钮放大一点, 强调主操作
                     size = 76.dp
                 )
             }
@@ -215,10 +226,14 @@ private fun IncomingCallButton(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // 金属盘：外圈一道银线代替实心彩块
         Surface(
             onClick = onClick,
             shape = CircleShape,
             color = backgroundColor,
+            border = androidx.compose.foundation.BorderStroke(
+                0.8.dp, Color(0xFFCFCFD4).copy(alpha = 0.34f)
+            ),
             modifier = Modifier.size(size)
         ) {
             Box(
@@ -236,8 +251,10 @@ private fun IncomingCallButton(
         Spacer(modifier = Modifier.size(8.dp))
         Text(
             text = label,
-            color = Color.White.copy(alpha = 0.8f),
-            fontSize = 13.sp
+            color = Color(0xFF9C9CA1),
+            fontSize = 11.sp,
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Serif,
+            letterSpacing = 3.sp,
         )
     }
 }

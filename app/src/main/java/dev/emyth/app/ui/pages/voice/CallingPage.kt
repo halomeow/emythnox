@@ -171,7 +171,7 @@ fun CallingPage(
                         contentScale = ContentScale.Fit,
                     )
                     Image(
-                        painter = painterResource(R.drawable.voice_frame),
+                        painter = painterResource(R.drawable.rite_frame_oval_thin_silver),
                         contentDescription = null,
                         modifier = Modifier.size(196.dp).alpha(0.62f),
                         contentScale = ContentScale.Fit,
