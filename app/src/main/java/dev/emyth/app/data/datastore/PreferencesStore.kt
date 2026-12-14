@@ -818,6 +818,10 @@ data class DisplaySetting(
     val errorTextColor: Long? = null,
     /** 聊天消息里的时间戳颜色 */
     val messageTimeColor: Long? = null,
+    /** 「思考了 N 秒」这行字与思考链标题的颜色 */
+    val thinkingLabelColor: Long? = null,
+    /** 消息下方的 token / 速度统计这一排的颜色 */
+    val tokenUsageColor: Long? = null,
     /** 侧栏欢迎语颜色 */
     val greetingColor: Long? = null,
     val globalTextColor: Long? = null,

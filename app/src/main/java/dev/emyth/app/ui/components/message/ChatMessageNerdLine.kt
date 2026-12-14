@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -45,9 +46,10 @@ fun ChatMessageNerdLine(
     color: Color = MaterialTheme.colorScheme.secondary.copy(alpha = 0.5f),
 ) {
     val settings = LocalSettings.current.displaySetting
+    val usageColor = settings.tokenUsageColor?.let { it.toComposeColor() } ?: color
 
-    ProvideTextStyle(MaterialTheme.typography.labelSmall.copy(color = color)) {
-        CompositionLocalProvider(LocalContentColor provides color) {
+    ProvideTextStyle(MaterialTheme.typography.labelSmall.copy(color = usageColor)) {
+        CompositionLocalProvider(LocalContentColor provides usageColor) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
@@ -61,7 +63,6 @@ fun ChatMessageNerdLine(
                             RiteGlyph(
                                 imageVector = HugeIcons.Upload02,
                                 contentDescription = "Input",
-                                tint = color,
                                 modifier = Modifier.size(12.dp)
                             )
                         },

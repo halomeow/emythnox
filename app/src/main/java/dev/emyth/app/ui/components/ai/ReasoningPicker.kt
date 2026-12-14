@@ -6,6 +6,15 @@
 
 package dev.emyth.app.ui.components.ai
 
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.Canvas
 import dev.emyth.app.ui.components.rite.paperBackground
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -177,42 +186,97 @@ fun ReasoningPicker(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Slider(
-                    value = sliderValue,
-                    onValueChange = { sliderValue = it },
-                    onValueChangeFinished = {
-                        val snappedIndex = sliderValue.roundToInt().coerceIn(0, levelCount - 1)
-                        sliderValue = snappedIndex.toFloat()
-                        onUpdateReasoningLevel(levels[snappedIndex])
-                    },
-                    valueRange = 0f..(levelCount - 1).toFloat(),
-                    steps = levelCount - 2,
-                    modifier = Modifier.fillMaxWidth(),
-                    thumb = {
-                        Box(
-                            modifier = Modifier
-                                .size(24.dp)
-                                .clip(RoundedCornerShape(1.dp))
-                                .background(MaterialTheme.colorScheme.primary),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(10.dp)
-                                    .clip(RoundedCornerShape(1.dp))
-                                    .background(MaterialTheme.colorScheme.onPrimary)
+                // Material Slider 的粗轨道 + 方块滑钮是整套界面里最像原生控件的一处。
+                // 换成一条极细银线：已选段亮、未选段暗，每档一枚刻点，滑钮是一枚银珠。
+                val levelCountF = (levelCount - 1).toFloat()
+                BoxWithConstraints(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(38.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    val knobSize = 16.dp
+                    Canvas(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(12.dp)
+                    ) {
+                        val y = size.height / 2f
+                        val progress = (sliderValue / levelCountF).coerceIn(0f, 1f)
+                        if (progress > 0f) {
+                            drawLine(
+                                color = Rite.SilverLine.copy(alpha = 0.68f),
+                                start = Offset(0f, y),
+                                end = Offset(size.width * progress, y),
+                                strokeWidth = 1.dp.toPx(),
                             )
                         }
-                    },
-                    track = { sliderState ->
-                        SliderDefaults.Track(
-                            sliderState = sliderState,
-                            drawStopIndicator = null,
-                            thumbTrackGapSize = 0.dp,
+                        drawLine(
+                            color = Rite.SilverLine.copy(alpha = 0.14f),
+                            start = Offset(size.width * progress, y),
+                            end = Offset(size.width, y),
+                            strokeWidth = 1.dp.toPx(),
                         )
-                    },
-                    colors = RiteCtl.slider(),
-                )
+                        for (i in 0 until levelCount) {
+                            val x = size.width * (i / levelCountF)
+                            drawCircle(
+                                color = Rite.SilverLine.copy(
+                                    alpha = if (i <= sliderValue.roundToInt()) 0.55f else 0.18f
+                                ),
+                                radius = 1.5.dp.toPx(),
+                                center = Offset(x, y),
+                            )
+                        }
+                    }
+                    Box(
+                        modifier = Modifier
+                            .offset(x = (maxWidth - knobSize) * (sliderValue / levelCountF))
+                            .size(knobSize)
+                            .drawBehind {
+                                drawCircle(
+                                    brush = Brush.radialGradient(
+                                        listOf(
+                                            Rite.Silver,
+                                            Rite.SilverDim,
+                                            Rite.SilverLine.copy(alpha = 0.24f),
+                                        )
+                                    ),
+                                    radius = size.minDimension / 2f,
+                                )
+                            }
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(38.dp)
+                            .pointerInput(levelCountF) {
+                                detectTapGestures { pos ->
+                                    val w = size.width.toFloat()
+                                    if (w > 0f) {
+                                        val idx = ((pos.x / w) * levelCountF)
+                                            .roundToInt().coerceIn(0, levelCount - 1)
+                                        sliderValue = idx.toFloat()
+                                        onUpdateReasoningLevel(levels[idx])
+                                    }
+                                }
+                            }
+                            .pointerInput(levelCountF) {
+                                detectDragGestures(
+                                    onDragEnd = {
+                                        val idx = sliderValue.roundToInt().coerceIn(0, levelCount - 1)
+                                        sliderValue = idx.toFloat()
+                                        onUpdateReasoningLevel(levels[idx])
+                                    }
+                                ) { change, _ ->
+                                    change.consume()
+                                    val w = size.width.toFloat()
+                                    if (w > 0f) {
+                                        sliderValue = (change.position.x / w).coerceIn(0f, 1f) * levelCountF
+                                    }
+                                }
+                            }
+                    )
+                }
 
                 ReasoningScale(
                     selectedLevel = reasoningLevel,

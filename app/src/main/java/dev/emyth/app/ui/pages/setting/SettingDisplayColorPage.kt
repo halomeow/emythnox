@@ -73,6 +73,8 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     var showGreetingColorPicker by remember { mutableStateOf(false) }
     var showErrorTextColorPicker by remember { mutableStateOf(false) }
     var showMessageTimeColorPicker by remember { mutableStateOf(false) }
+    var showThinkingLabelColorPicker by remember { mutableStateOf(false) }
+    var showTokenUsageColorPicker by remember { mutableStateOf(false) }
 
     if (showChatTextColorPicker) {
         ColorPickerDialog(
@@ -88,6 +90,22 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
             defaultColor = Rite.Silver,
             onConfirm = { updateDisplaySetting(displaySetting.copy(nicknameColor = it)) },
             onDismiss = { showNicknameColorPicker = false }
+        )
+    }
+    if (showThinkingLabelColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.thinkingLabelColor,
+            defaultColor = MaterialTheme.colorScheme.secondary,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(thinkingLabelColor = it)) },
+            onDismiss = { showThinkingLabelColorPicker = false }
+        )
+    }
+    if (showTokenUsageColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.tokenUsageColor,
+            defaultColor = MaterialTheme.colorScheme.secondary,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(tokenUsageColor = it)) },
+            onDismiss = { showTokenUsageColorPicker = false }
         )
     }
     if (showMessageTimeColorPicker) {
@@ -265,6 +283,48 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                 GhostKey(text = "自定义", onClick = { showGreetingColorPicker = true })
                                 if (displaySetting.greetingColor != null) {
                                     GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(greetingColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("思考时长文字颜色") },
+                        supportingContent = { Text("「思考了 N 秒」这一行") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.thinkingLabelColor?.let { it.toComposeColor() }
+                                                ?: MaterialTheme.colorScheme.secondary,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showThinkingLabelColorPicker = true })
+                                if (displaySetting.thinkingLabelColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(thinkingLabelColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("用量统计文字颜色") },
+                        supportingContent = { Text("消息下方 token / 速度那一排") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.tokenUsageColor?.let { it.toComposeColor() }
+                                                ?: MaterialTheme.colorScheme.secondary,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showTokenUsageColorPicker = true })
+                                if (displaySetting.tokenUsageColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(tokenUsageColor = null)) })
                                 }
                             }
                         },

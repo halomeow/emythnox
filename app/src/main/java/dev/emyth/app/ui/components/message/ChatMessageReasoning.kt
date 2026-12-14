@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.message
 
+import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -221,7 +222,9 @@ fun ChainOfThoughtScope.ChatMessageReasoningStep(
                         state.duration.toDouble(DurationUnit.SECONDS).toFloat()
                     ),
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = LocalDisplaySettings.current.thinkingLabelColor
+                        ?.let { it.toComposeColor() }
+                        ?: MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.shimmer(isLoading = loading),
                 )
             }
@@ -231,7 +234,9 @@ fun ChainOfThoughtScope.ChatMessageReasoningStep(
                 Text(
                     text = state.duration.toString(DurationUnit.SECONDS, 1),
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary,
+                    color = LocalDisplaySettings.current.thinkingLabelColor
+                        ?.let { it.toComposeColor() }
+                        ?: MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.shimmer(isLoading = loading),
                 )
             }

@@ -23,6 +23,10 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
@@ -621,10 +625,13 @@ private fun ModelItem(
 ) {
     val navController = LocalNavController.current
     val interactionSource = remember { MutableInteractionSource() }
+    // 不再套一层有底色的卡片：一屏十几行、每行一块底板，
+    // 看起来就是一堆现代列表块。改成「左缘一根银线 + 紧排的文字」，
+    // 选中只是那根线变亮。
     RiteCard(
         modifier = modifier,
         colors = CardDefaults.cardColors(
-            containerColor = if (select) Rite.SilverBlueDeep else Color.Transparent,
+            containerColor = Color.Transparent,
             contentColor = if (select) Rite.Silver else MaterialTheme.colorScheme.onSurface,
         )
     ) {
@@ -633,8 +640,15 @@ private fun ModelItem(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 12.dp, horizontal = 16.dp)
+                .padding(vertical = 7.dp, horizontal = if (select) 10.dp else 12.dp)
         ) {
+            Box(
+                modifier = Modifier
+                    .width(1.dp)
+                    .height(if (select) 28.dp else 0.dp)
+                    .background(Rite.SilverLine.copy(alpha = 0.80f))
+            )
+            Spacer(Modifier.width(9.dp))
             Row(
                 modifier = Modifier
                     .weight(1f)
@@ -655,24 +669,21 @@ private fun ModelItem(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Surface(
-                    color = Rite.Panel,
-                    shape = MaterialTheme.shapes.small,
-                ) {
-                    AutoAIIcon(
-                        name = model.modelId,
-                        modifier = Modifier
-                            .padding(4.dp)
-                            .size(32.dp)
-                    )
-                }
+                // 图标不再垫一块深色方块：那层 Surface 让每行都多出一个黑方框
+                AutoAIIcon(
+                    name = model.modelId,
+                    modifier = Modifier.size(24.dp)
+                )
                 Column(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
                     Text(
                         text = model.displayName,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontFamily = FontFamily.Serif,
+                            letterSpacing = 0.8.sp,
+                        ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )

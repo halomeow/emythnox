@@ -939,8 +939,9 @@ private fun PlayButterfly(isPlaying: Boolean) {
     )
     val flutter = if (isPlaying) breathe else 1f
 
+    // 蝴蝶本身有一圈留白，46dp 的框在待机时显得过大，压到 40dp 并与两侧键对齐
     Box(
-        modifier = Modifier.size(46.dp),
+        modifier = Modifier.size(40.dp),
         contentAlignment = Alignment.Center,
     ) {
         // 收翅：暂停态

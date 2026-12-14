@@ -528,9 +528,12 @@ private fun ProviderItem(
     RiteCard(
         modifier = modifier,
         colors = CardDefaults.cardColors(
+            // 停用的提供商原来铺一整块暗红（Rite.ErrorWash），
+            // 一屏十几个卡片全红，像整页报错。停用只是「没开」，
+            // 不是错误，用更深的中性底 + 一道细银边表示即可。
             containerColor = if (provider.enabled) {
                 Color.Transparent
-            } else Rite.ErrorWash,
+            } else Color(0xFF0F0F11),
         ),
         onClick = {
             onClick()
