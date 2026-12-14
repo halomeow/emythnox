@@ -66,7 +66,14 @@ object Rite {
     val Outline = Color(0xFF2B2B2F)
 
     /** 错误色：压掉饱和度，避免整屏偏红 */
-    val Error = Color(0xFFB4645F)
+    /**
+     * 危险/报错色。48 处调用点直接写 Rite.Error，所以这里留一个可覆盖的入口：
+     * 设置里选了自定义色就覆盖它，没选就退回默认的暗红。
+     */
+    var errorOverride: Color? = null
+
+    val Error: Color
+        get() = errorOverride ?: Color(0xFFB4645F)
 
     /** 错误底色：暗红石板，替代 Material 的亮红 errorContainer */
     val ErrorWash = Color(0xFF2A1416)

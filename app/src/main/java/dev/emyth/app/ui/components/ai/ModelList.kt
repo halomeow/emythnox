@@ -6,6 +6,7 @@
 
 package dev.emyth.app.ui.components.ai
 
+import dev.emyth.app.ui.components.rite.RiteMotif
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Box
@@ -167,10 +168,12 @@ fun ModelSelector(
             },
         ) {
             if (model != null) {
-                AutoAIIcon(
-                    modifier = Modifier.size(36.dp),
-                    name = model.modelId,
-                    color = Color.Transparent
+                // 输入栏里只留一枚银件，不要品牌蓝图标——那是唯一一处
+                // 在本该全银的排里突然亮起一块彩色
+                RiteMotif(
+                    drawable = R.drawable.rite_gem_flower_silver,
+                    size = 24.dp,
+                    alpha = 0.90f,
                 )
             } else {
                 Image(

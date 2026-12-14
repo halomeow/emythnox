@@ -174,10 +174,10 @@ fun CardGroup(
                 LocalContentColor provides Rite.SilverDim.copy(alpha = 0.72f)
             ) {
                 ProvideTextStyle(
-                    MaterialTheme.typography.labelMedium.copy(
+                    MaterialTheme.typography.labelSmall.copy(
                         fontFamily = FontFamily.Serif,
                         fontWeight = FontWeight.Normal,
-                        letterSpacing = 3.sp,
+                        letterSpacing = 2.4.sp,
                     )
                 ) {
                     Row(

@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.chat
 
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.WindowInsets
 import dev.emyth.app.ui.components.rite.paperBackground
 import androidx.activity.ComponentActivity
 import android.graphics.BitmapFactory
@@ -221,11 +223,16 @@ fun ChatDrawerContent(
     val decoration = rememberActiveDecoration()
 
     ModalDrawerSheet(
-        modifier = Modifier.width(300.dp),
+        modifier = Modifier
+            .width(300.dp)
+            // 越过状态栏与导航栏：抽屉必须从第一像素铺到最后像素，
+            // 否则顶部会露出系统状态栏、底部露出输入栏
+            .windowInsetsPadding(WindowInsets(0, 0, 0, 0)),
         // 必须不透明：半透明会把聊天页的输入框与系统状态栏透进来，
         // 像两块界面叠在一起。石纹已经画在抽屉自己身上。
         drawerContainerColor = Color(0xFF050506),
         drawerShape = RoundedCornerShape(topEnd = 1.dp, bottomEnd = 1.dp),
+        windowInsets = WindowInsets(0, 0, 0, 0),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             // 幕布：两张半透明素材从中间向两侧拉开，底下压一层素黑

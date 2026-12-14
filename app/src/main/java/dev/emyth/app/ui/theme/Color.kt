@@ -181,12 +181,12 @@ object CustomColors {
     val topBarColors: TopAppBarColors
         @Composable get() {
             val tokens = LocalThemeTokens.current
-            // 圣仪：顶栏默认透明，滚起来也只压一层薄墨，让页面从头到尾是一张纸
-            // 不透明：聊天内容会从透明顶栏下面透上来，和标题叠成两层字
+            // 顶栏完全透明：它只是让出滚动区，不该在页面上切出一条色带。
+            // 内容叠字的问题由 ChatList 的 contentPadding 解决，不靠遮盖。
             val container = tokens.topbarContainer?.let { Color(it) }
-                ?: Color(0xFF08080A)
+                ?: Color.Transparent
             val scrolled = tokens.topbarContainer?.let { Color(it) }
-                ?: Color(0xE60A0A0B)
+                ?: Color.Transparent
             val titleColor = tokens.topbarTitle?.let { Color(it) }
                 ?: Color.Unspecified
             val iconColor = tokens.topbarIcon?.let { Color(it) }

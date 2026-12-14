@@ -71,6 +71,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     var showInputFieldColorPicker by remember { mutableStateOf(false) }
     var showNicknameColorPicker by remember { mutableStateOf(false) }
     var showGreetingColorPicker by remember { mutableStateOf(false) }
+    var showErrorTextColorPicker by remember { mutableStateOf(false) }
 
     if (showChatTextColorPicker) {
         ColorPickerDialog(
@@ -86,6 +87,14 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
             defaultColor = Rite.Silver,
             onConfirm = { updateDisplaySetting(displaySetting.copy(nicknameColor = it)) },
             onDismiss = { showNicknameColorPicker = false }
+        )
+    }
+    if (showErrorTextColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.errorTextColor,
+            defaultColor = Rite.Error,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(errorTextColor = it)) },
+            onDismiss = { showErrorTextColorPicker = false }
         )
     }
     if (showGreetingColorPicker) {
@@ -247,6 +256,26 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                 GhostKey(text = "自定义", onClick = { showGreetingColorPicker = true })
                                 if (displaySetting.greetingColor != null) {
                                     GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(greetingColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("危险/报错文字颜色") },
+                        supportingContent = { Text("删除、错误提示等") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.errorTextColor?.let { it.toComposeColor() } ?: Rite.Error,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showErrorTextColorPicker = true })
+                                if (displaySetting.errorTextColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(errorTextColor = null)) })
                                 }
                             }
                         },

@@ -6,8 +6,6 @@
 
 package dev.emyth.app.ui.components.message
 
-import dev.emyth.app.ui.components.rite.rememberPaperSheet
-import dev.emyth.app.ui.components.rite.drawPaperSheet
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.alpha
 import android.content.Intent
@@ -73,7 +71,6 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -1211,87 +1208,53 @@ private fun FlowText(
     }
     val display = LocalDisplaySettings.current
     val body = LocalTextStyle.current
-    val paper = rememberPaperSheet()
     val base = body.copy(
         fontSize = body.fontSize * 0.94f,
-        lineHeight = body.lineHeight * 1.14f,
+        lineHeight = body.lineHeight * 1.16f,
         letterSpacing = 0.25.sp,
         fontFamily = if (display.chatFontFamily == ChatFontFamily.CUSTOM) body.fontFamily else FontFamily.Serif,
     )
-    val lightScheme = MaterialTheme.colorScheme.copy(
-        onSurface = Color(0xFF232326),
-        onSurfaceVariant = Color(0xFF4B4B50),
-        surface = Color(0xFFEDEAE2),
-        surfaceVariant = Color(0xFFDEDAD0),
-        surfaceContainer = Color(0xFFE4E0D7),
-        surfaceContainerHigh = Color(0xFFDAD6CC),
-        outline = Color(0xFF8B887F),
-        outlineVariant = Color(0xFFBDB9AF),
-        primary = Color(0xFF3A3A40),
-        secondary = Color(0xFF4E4E55),
-        tertiary = Color(0xFF3A3A40),
-    )
-    val bodyStyle = if (isUser) base.copy(color = Color(0xFFDCDCE0)) else base.copy(color = Color(0xFF232326))
+    val bodyStyle = if (isUser) {
+        base.copy(color = Color(0xFFDCDCE0))
+    } else {
+        base.copy(color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.94f))
+    }
 
+    // 不再有气泡、纸条、边框。两侧只靠对齐与页边记号区分：
+    // 用户的话靠右，助手的话靠左，各自前面一小段银线做句读。
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(clickModifier),
         horizontalArrangement = if (isUser) Arrangement.End else Arrangement.Start,
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxWidth(if (isUser) 0.87f else 0.92f)
-                .then(clickModifier),
+            modifier = Modifier.fillMaxWidth(0.92f),
+            contentAlignment = if (isUser) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
-            if (paper != null) {
-                Canvas(modifier = Modifier.matchParentSize().alpha(if (isUser) 0.98f else 0.96f)) {
-                    drawPaperSheet(
-                        image = paper,
-                        edgePx = 34.dp.toPx(),
-                        tint = if (isUser) Color(0xFF15151A) else null,
-                    )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (isUser) Spacer(Modifier.width(0.dp))
+                // 页边银线：上端渐隐、中段亮、下端渐隐
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .height(if (isUser) 15.dp else 17.dp)
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    Color.Transparent,
+                                    Rite.SilverLine.copy(alpha = 0.42f),
+                                    Color.Transparent,
+                                )
+                            )
+                        )
+                )
+                Box(modifier = Modifier.weight(1f, fill = false)) {
+                    ProvideTextStyle(bodyStyle) { content() }
                 }
-            }
-            // 一片压住纸角的胶带，不是边框。
-            Box(
-                modifier = Modifier
-                    .align(if (isUser) Alignment.TopEnd else Alignment.TopStart)
-                    .offset(y = (-5).dp, x = if (isUser) (-32).dp else 32.dp)
-                    .width(44.dp)
-                    .height(14.dp)
-                    .rotate(if (isUser) 3.5f else -4f)
-                    .background(
-                        if (isUser) Color(0xFF8A8A92).copy(alpha = 0.30f)
-                        else Color(0xFF565248).copy(alpha = 0.26f)
-                    ),
-            )
-            Image(
-                painter = painterResource(
-                    if (isUser) R.drawable.rite_nib_silver else R.drawable.rite_medallion_dove
-                ),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .align(if (isUser) Alignment.BottomEnd else Alignment.BottomStart)
-                    .padding(if (isUser) 14.dp else 13.dp)
-                    .size(if (isUser) 18.dp else 16.dp)
-                    .alpha(if (isUser) 0.34f else 0.30f),
-            )
-            val inner: @Composable () -> Unit = {
-                ProvideTextStyle(bodyStyle) {
-                    Column(
-                        modifier = Modifier.padding(
-                            start = if (isUser) 22.dp else 26.dp,
-                            end = if (isUser) 26.dp else 22.dp,
-                            top = 24.dp,
-                            bottom = 26.dp,
-                        ),
-                    ) { content() }
-                }
-            }
-            if (isUser) {
-                inner()
-            } else {
-                MaterialTheme(colorScheme = lightScheme) { inner() }
             }
         }
     }
