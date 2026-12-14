@@ -69,6 +69,8 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     var showChatBackgroundColorPicker by remember { mutableStateOf(false) }
     var showPrimaryColorPicker by remember { mutableStateOf(false) }
     var showInputFieldColorPicker by remember { mutableStateOf(false) }
+    var showNicknameColorPicker by remember { mutableStateOf(false) }
+    var showGreetingColorPicker by remember { mutableStateOf(false) }
 
     if (showChatTextColorPicker) {
         ColorPickerDialog(
@@ -76,6 +78,22 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
             defaultColor = MaterialTheme.colorScheme.onSurface,
             onConfirm = { updateDisplaySetting(displaySetting.copy(chatTextColor = it)) },
             onDismiss = { showChatTextColorPicker = false }
+        )
+    }
+    if (showNicknameColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.nicknameColor,
+            defaultColor = Rite.Silver,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(nicknameColor = it)) },
+            onDismiss = { showNicknameColorPicker = false }
+        )
+    }
+    if (showGreetingColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.greetingColor,
+            defaultColor = Rite.SilverDim,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(greetingColor = it)) },
+            onDismiss = { showGreetingColorPicker = false }
         )
     }
     if (showGlobalTextColorPicker) {
@@ -191,6 +209,44 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                 GhostKey(text = "自定义", onClick = { showChatTextColorPicker = true })
                                 if (displaySetting.chatTextColor != null) {
                                     GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(chatTextColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("侧栏昵称颜色") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.nicknameColor?.let { it.toComposeColor() } ?: Rite.Silver,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showNicknameColorPicker = true })
+                                if (displaySetting.nicknameColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(nicknameColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("侧栏欢迎语颜色") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.greetingColor?.let { it.toComposeColor() } ?: Rite.SilverDim,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showGreetingColorPicker = true })
+                                if (displaySetting.greetingColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(greetingColor = null)) })
                                 }
                             }
                         },

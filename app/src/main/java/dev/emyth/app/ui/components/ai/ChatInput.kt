@@ -538,16 +538,37 @@ fun ChatInput(
             ) {
                 // Use Box so background image can match parent size
                 Box {
-                    val paper = rememberPaperSheet()
-                    if (paper != null) {
-                        Canvas(modifier = Modifier.matchParentSize().alpha(0.99f)) {
-                            drawPaperSheet(
-                                image = paper,
-                                edgePx = 26.dp.toPx(),
-                                tint = Color(0xFF141417),
+                    // 不再铺整块底板：只留上下两道渐隐银线，中间让衬纸透上来。
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        Color.Transparent,
+                                        Rite.SilverLine.copy(alpha = 0.30f),
+                                        Color.Transparent,
+                                    )
+                                )
                             )
-                        }
-                    }
+                    )
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        Color.Transparent,
+                                        Rite.SilverLine.copy(alpha = 0.18f),
+                                        Color.Transparent,
+                                    )
+                                )
+                            )
+                    )
                     // Background image inside input area (matches content size exactly)
                     if (inputBgBitmap != null) {
                         Image(
@@ -1022,10 +1043,8 @@ private fun TextInputRow(
             colors = TextFieldDefaults.colors().copy(
                 unfocusedIndicatorColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
-                focusedContainerColor = (LocalThemeTokens.current.inputContainer?.let { Color(it) }
-                    ?: Rite.Void).copy(alpha = 0.40f),
-                unfocusedContainerColor = (LocalThemeTokens.current.inputContainer?.let { Color(it) }
-                    ?: Rite.Slate).copy(alpha = 0.35f),
+                focusedContainerColor = Color.Transparent,
+                unfocusedContainerColor = Color.Transparent,
                 focusedTextColor = Rite.Silver,
                 unfocusedTextColor = Rite.Silver,
                 focusedPlaceholderColor = Rite.SilverDim.copy(alpha = 0.52f),

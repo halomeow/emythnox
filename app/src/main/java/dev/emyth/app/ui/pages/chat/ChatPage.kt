@@ -839,17 +839,22 @@ Image(
             Spacer(Modifier.width(6.dp))
         },
     )
-    // 顶栏下缘：一羽银线（素材），两端落在纸外
-    Image(
-        painter = painterResource(R.drawable.rite_hairline),
-        contentDescription = null,
-        contentScale = ContentScale.FillWidth,
+    // 顶栏下缘：一道收笔银线。素材贴在 62dp 处会压住标题第二行，
+    // 所以这里只留一条一像素的线，两端渐隐。
+    Box(
         modifier = Modifier
-            .align(Alignment.TopCenter)
-            .offset(y = 62.dp)
-            .fillMaxWidth(0.78f)
-            .height(7.dp)
-            .alpha(0.30f),
+            .align(Alignment.BottomCenter)
+            .fillMaxWidth(0.86f)
+            .height(1.dp)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        Color.Transparent,
+                        Rite.SilverLine.copy(alpha = 0.26f),
+                        Color.Transparent,
+                    )
+                )
+            )
     )
     }
     titleState.EditStateContent { title, onUpdate ->

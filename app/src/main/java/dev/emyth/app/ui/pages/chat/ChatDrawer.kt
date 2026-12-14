@@ -141,6 +141,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
 import dev.emyth.app.ui.components.rite.RiteGlyph
+import dev.emyth.app.ui.components.rite.RiteMotif
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -221,8 +222,9 @@ fun ChatDrawerContent(
 
     ModalDrawerSheet(
         modifier = Modifier.width(300.dp),
-        // 半透明：底下的石纹衬纸要从抽屉里透出来，不能是一块纯黑
-        drawerContainerColor = Color(0xF0050507),
+        // 必须不透明：半透明会把聊天页的输入框与系统状态栏透进来，
+        // 像两块界面叠在一起。石纹已经画在抽屉自己身上。
+        drawerContainerColor = Color(0xFF050506),
         drawerShape = RoundedCornerShape(topEnd = 1.dp, bottomEnd = 1.dp),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -320,6 +322,9 @@ fun ChatDrawerContent(
                         Text(
                             text = settings.displaySetting.userNickname.ifBlank { stringResource(R.string.user_default_name) },
                             style = MaterialTheme.typography.titleMedium,
+                            fontFamily = FontFamily.Serif,
+                            letterSpacing = 1.8.sp,
+                            color = settings.displaySetting.nicknameColor?.let { Color(it) } ?: Rite.Silver,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.clickable {
@@ -338,7 +343,12 @@ fun ChatDrawerContent(
                         )
                     }
                     Greeting(
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontFamily = FontFamily.Serif,
+                            letterSpacing = 1.6.sp,
+                        ),
+                        color = settings.displaySetting.greetingColor?.let { Color(it) }
+                            ?: Rite.SilverDim.copy(alpha = 0.72f),
                     )
                 }
             }
@@ -1077,13 +1087,10 @@ private fun FolderChip(
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             if (icon != null) {
-                RiteGlyph(
-                    icon,
-                    null,
-                    modifier = Modifier.size(11.dp),
-                    tint = MaterialTheme.colorScheme.onSurface.copy(
-                        alpha = if (selected) 0.80f else 0.40f
-                    ),
+                RiteMotif(
+                    drawable = R.drawable.rite_frame_case_silver,
+                    size = 12.dp,
+                    alpha = if (selected) 0.86f else 0.52f,
                 )
             }
             Text(

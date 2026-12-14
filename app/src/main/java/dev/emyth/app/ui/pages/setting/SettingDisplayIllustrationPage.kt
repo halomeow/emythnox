@@ -77,6 +77,7 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
 
     val bgDir = remember { File(context.filesDir, "input_backgrounds").apply { mkdirs() } }
     val drawerBgDir = remember { File(context.filesDir, "drawer_backgrounds").apply { mkdirs() } }
+    val siteBgDir = remember { File(context.filesDir, "site_backgrounds").apply { mkdirs() } }
 
     // Input background picker launcher
     val bgPickerLauncher = rememberLauncherForActivityResult(
@@ -101,6 +102,19 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                 destFile.outputStream().use { output -> input.copyTo(output) }
             }
             updateDisplaySetting(displaySetting.copy(drawerBackgroundPath = destFile.absolutePath))
+        }
+    }
+
+    // Site background picker launcher
+    val siteBgPickerLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        uri?.let {
+            val destFile = File(siteBgDir, "site_bg_${System.currentTimeMillis()}.png")
+            context.contentResolver.openInputStream(it)?.use { input ->
+                destFile.outputStream().use { output -> input.copyTo(output) }
+            }
+            updateDisplaySetting(displaySetting.copy(siteBackgroundPath = destFile.absolutePath))
         }
     }
 
@@ -178,6 +192,44 @@ fun SettingDisplayIllustrationPage(vm: SettingVM = koinViewModel()) {
                                 }
                                 GhostKey(text = "选择图片", onClick = {
                                     bgPickerLauncher.launch(arrayOf("image/*"))
+                                })
+                            }
+                        },
+                    )
+                }
+            }
+
+            // 全站背景：首页与聊天页以外的所有页面共用这一张
+            item {
+                CardGroup(
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    title = { Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 2.5.sp,
+                    fontSize = 14.sp,
+                    text = "全站背景"
+                ) },
+                ) {
+                    item(
+                        headlineContent = { Text("其他页面背景图") },
+                        supportingContent = {
+                            Text(
+                                if (displaySetting.siteBackgroundPath.isNotBlank() && File(displaySetting.siteBackgroundPath).exists())
+                                    "当前背景: ${File(displaySetting.siteBackgroundPath).name}"
+                                else "首页与聊天页之外的页面统一用这张"
+                            )
+                        },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                if (displaySetting.siteBackgroundPath.isNotBlank()) {
+                                    GhostKey(text = "清除", onClick = {
+                                        File(displaySetting.siteBackgroundPath).delete()
+                                        updateDisplaySetting(displaySetting.copy(siteBackgroundPath = ""))
+                                    })
+                                }
+                                GhostKey(text = "选择图片", onClick = {
+                                    siteBgPickerLauncher.launch(arrayOf("image/*"))
                                 })
                             }
                         },

@@ -8,6 +8,7 @@ package dev.emyth.app.ui.components.ui
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -18,7 +19,8 @@ import java.util.Calendar
 @Composable
 fun Greeting(
     modifier: Modifier = Modifier,
-    style: TextStyle = MaterialTheme.typography.headlineMedium
+    style: TextStyle = MaterialTheme.typography.headlineMedium,
+    color: Color = Color.Unspecified,
 ) {
     @Composable
     fun getGreetingMessage(): String {
@@ -34,6 +36,7 @@ fun Greeting(
     Text(
         text = getGreetingMessage(),
         style = style,
+        color = color,
         modifier = modifier
     )
 }

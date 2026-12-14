@@ -812,6 +812,10 @@ data class DisplaySetting(
     val drawerItemAlpha: Float = 1f,
     // 颜色自定义
     val chatTextColor: Long? = null,
+    /** 侧栏昵称颜色 */
+    val nicknameColor: Long? = null,
+    /** 侧栏欢迎语颜色 */
+    val greetingColor: Long? = null,
     val globalTextColor: Long? = null,
     val userBubbleColor: Long? = null,
     val assistantBubbleColor: Long? = null,
@@ -819,6 +823,11 @@ data class DisplaySetting(
     val thinkingFontSizeRatio: Float = 1.0f,
     val thinkingBubbleColor: Long? = null,
     val chatBackgroundColor: Long? = null,
+    /**
+     * 全站背景图。首页与聊天页各自有自己的壁纸，其余页面共用这一张。
+     * 为空时退回内置石纹。
+     */
+    val siteBackgroundPath: String = "",
     val primaryColor: Long? = null,
     val inputFieldColor: Long? = null,
     // 气泡圆角

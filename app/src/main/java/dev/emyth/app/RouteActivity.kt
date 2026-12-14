@@ -448,13 +448,24 @@ class RouteActivity : ComponentActivity() {
                     modifier = Modifier
                         .fillMaxSize()
                         .background(MaterialTheme.colorScheme.background)
-                        // 全站同一张衬纸：底下压石纹，上面盖一层暗角。
+                        // 全站同一张衬纸：用户挑的图优先，没挑就用内置石纹。
                         // 页面自己不再铺实色底，于是每页都是同一张纸的另一段。
-                        .paint(
-                            painter = painterResource(id = R.drawable.home_bg_stone),
-                            contentScale = ContentScale.Crop,
-                            alpha = 0.55f,
-                        )
+                        .let { base ->
+                            val custom = settings.displaySetting.siteBackgroundPath
+                            if (custom.isNotBlank() && java.io.File(custom).exists()) {
+                                base.paint(
+                                    painter = coil3.compose.rememberAsyncImagePainter(custom),
+                                    contentScale = ContentScale.Crop,
+                                    alpha = 1f,
+                                )
+                            } else {
+                                base.paint(
+                                    painter = painterResource(id = R.drawable.home_bg_stone),
+                                    contentScale = ContentScale.Crop,
+                                    alpha = 0.55f,
+                                )
+                            }
+                        }
                         .background(
                             Brush.verticalGradient(
                                 listOf(

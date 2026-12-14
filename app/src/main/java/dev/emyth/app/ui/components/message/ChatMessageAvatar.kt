@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.components.message
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -92,7 +94,12 @@ fun ChatMessageUserAvatar(
             ) {
                 Text(
                     text = nickname.ifEmpty { stringResource(R.string.user_default_name) },
-                    style = MaterialTheme.typography.titleSmall,
+                    // 与助手名称同一套字体与字号：原来一个是 titleSmallEmphasized、
+                    // 一个是 titleSmall，两种字体放在同一屏里像两个人写的
+                    style = MaterialTheme.typography.titleSmallEmphasized.copy(
+                        fontFamily = FontFamily.Serif,
+                        letterSpacing = 1.4.sp,
+                    ),
                     maxLines = 1,
                     color = LocalContentColor.current.copy(alpha = 0.85f),
                 )
@@ -171,7 +178,10 @@ fun ChatMessageAssistantAvatar(
                             }
                             Text(
                                 text = assistant.name.ifEmpty { stringResource(R.string.assistant_page_default_assistant) },
-                                style = MaterialTheme.typography.titleSmallEmphasized,
+                                style = MaterialTheme.typography.titleSmallEmphasized.copy(
+                                    fontFamily = FontFamily.Serif,
+                                    letterSpacing = 1.4.sp,
+                                ),
                                 maxLines = 1,
                             )
                         }
@@ -212,7 +222,10 @@ fun ChatMessageAssistantAvatar(
                             }
                             Text(
                                 text = model.displayName,
-                                style = MaterialTheme.typography.titleSmallEmphasized,
+                                style = MaterialTheme.typography.titleSmallEmphasized.copy(
+                                    fontFamily = FontFamily.Serif,
+                                    letterSpacing = 1.4.sp,
+                                ),
                             )
                         }
                         if (settings.displaySetting.showDateBelowName) {

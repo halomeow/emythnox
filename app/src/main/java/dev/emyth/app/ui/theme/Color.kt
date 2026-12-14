@@ -182,8 +182,9 @@ object CustomColors {
         @Composable get() {
             val tokens = LocalThemeTokens.current
             // 圣仪：顶栏默认透明，滚起来也只压一层薄墨，让页面从头到尾是一张纸
+            // 不透明：聊天内容会从透明顶栏下面透上来，和标题叠成两层字
             val container = tokens.topbarContainer?.let { Color(it) }
-                ?: Color.Transparent
+                ?: Color(0xFF08080A)
             val scrolled = tokens.topbarContainer?.let { Color(it) }
                 ?: Color(0xE60A0A0B)
             val titleColor = tokens.topbarTitle?.let { Color(it) }
