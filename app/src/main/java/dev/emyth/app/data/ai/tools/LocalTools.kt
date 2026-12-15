@@ -1453,7 +1453,7 @@ class LocalTools(
     private fun createGenerateImageTool() = Tool(
         name = "generate_image",
         needsApproval = true,
-        description = "生图：调用生图模型生成图片。prompt=图片描述(英文效果更好)，numOfImages=数量(1-4)，aspectRatio=宽高比(square/landscape/portrait)。生成后图片保存到相册。",
+        description = "生图：调用生图模型生成图片。prompt=图片描述(英文效果更好)，numOfImages=数量(1-4)，aspectRatio=像素尺寸(1536x2752/1696x2528/1792x2400/2048x2048/2400x1792/2528x1696/2752x1536/auto)，默认 2048x2048。生成后图片保存到相册。",
         parameters = {
             InputSchema.Obj(
                 properties = buildJsonObject {
@@ -1467,7 +1467,7 @@ class LocalTools(
                     })
                     put("aspectRatio", buildJsonObject {
                         put("type", "string")
-                        put("description", "宽高比 square/landscape/portrait，默认 square")
+                        put("description", "像素尺寸 1536x2752/1696x2528/1792x2400/2048x2048/2400x1792/2528x1696/2752x1536/auto，默认 2048x2048")
                     })
                 },
                 required = listOf("prompt")
@@ -1481,9 +1481,10 @@ class LocalTools(
             }
             val num = params["numOfImages"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 1
             val aspect = when (params["aspectRatio"]?.jsonPrimitive?.contentOrNull?.lowercase()) {
-                "landscape" -> ImageAspectRatio.LANDSCAPE
-                "portrait" -> ImageAspectRatio.PORTRAIT
-                else -> ImageAspectRatio.SQUARE
+                "landscape" -> ImageAspectRatio.S2752x1536
+                "portrait" -> ImageAspectRatio.S1536x2752
+                else -> ImageAspectRatio.entries.find { it.size == params["aspectRatio"]?.jsonPrimitive?.contentOrNull?.lowercase() }
+                    ?: ImageAspectRatio.S2048x2048
             }
             val store = getKoin().get<SettingsStore>()
             val providerManager = getKoin().get<ProviderManager>()
@@ -1622,7 +1623,7 @@ class LocalTools(
     private fun createEditImageTool() = Tool(
         name = "edit_image",
         needsApproval = true,
-        description = "图生图：带参考图生成图片(锁定形象,通用)。prompt=图片描述。reference=参考图槽位名(任意自定义,可选)。images=额外参考图路径或base64(逗号分隔,可选)。numOfImages=数量(1-4)。aspectRatio=宽高比(square/landscape/portrait)。",
+        description = "图生图：带参考图生成图片(锁定形象,通用)。prompt=图片描述。reference=参考图槽位名(任意自定义,可选)。images=额外参考图路径或base64(逗号分隔,可选)。numOfImages=数量(1-4)。aspectRatio=像素尺寸(1536x2752/1696x2528/1792x2400/2048x2048/2400x1792/2528x1696/2752x1536/auto)。",
         parameters = {
             InputSchema.Obj(
                 properties = buildJsonObject {
@@ -1644,7 +1645,7 @@ class LocalTools(
                     })
                     put("aspectRatio", buildJsonObject {
                         put("type", "string")
-                        put("description", "宽高比 square/landscape/portrait，默认 square")
+                        put("description", "像素尺寸 1536x2752/1696x2528/1792x2400/2048x2048/2400x1792/2528x1696/2752x1536/auto，默认 2048x2048")
                     })
                 },
                 required = listOf("prompt")
@@ -1658,9 +1659,10 @@ class LocalTools(
             }
             val num = params["numOfImages"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 1
             val aspect = when (params["aspectRatio"]?.jsonPrimitive?.contentOrNull?.lowercase()) {
-                "landscape" -> ImageAspectRatio.LANDSCAPE
-                "portrait" -> ImageAspectRatio.PORTRAIT
-                else -> ImageAspectRatio.SQUARE
+                "landscape" -> ImageAspectRatio.S2752x1536
+                "portrait" -> ImageAspectRatio.S1536x2752
+                else -> ImageAspectRatio.entries.find { it.size == params["aspectRatio"]?.jsonPrimitive?.contentOrNull?.lowercase() }
+                    ?: ImageAspectRatio.S2048x2048
             }
             val store = getKoin().get<SettingsStore>()
             val providerManager = getKoin().get<ProviderManager>()

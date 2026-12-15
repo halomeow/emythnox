@@ -74,7 +74,7 @@ data class ImageGenerationParams(
     val model: Model,
     val prompt: String,
     val numOfImages: Int = 1,
-    val aspectRatio: ImageAspectRatio = ImageAspectRatio.SQUARE,
+    val aspectRatio: ImageAspectRatio = ImageAspectRatio.S2048x2048,
     val customHeaders: List<CustomHeader> = emptyList(),
     val customBody: List<CustomBody> = emptyList(),
 )
@@ -85,7 +85,7 @@ data class ImageEditParams(
     val prompt: String,
     val images: List<String>,
     val numOfImages: Int = 1,
-    val aspectRatio: ImageAspectRatio = ImageAspectRatio.SQUARE,
+    val aspectRatio: ImageAspectRatio = ImageAspectRatio.S2048x2048,
     val customHeaders: List<CustomHeader> = emptyList(),
     val customBody: List<CustomBody> = emptyList(),
 )

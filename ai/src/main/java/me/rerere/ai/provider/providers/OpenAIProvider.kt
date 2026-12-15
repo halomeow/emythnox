@@ -417,14 +417,16 @@ class OpenAIProvider(
         else -> "image/png"
     }
 
+    // 先用用户选的像素尺寸，被拒就沿备用链降级（各家白名单不同）
     private fun imageSizesFor(ratio: ImageAspectRatio): List<String> = when (ratio) {
-        ImageAspectRatio.LANDSCAPE -> listOf(
-            "1536x1024", "1792x1024", "1344x768", "1216x832", "1024x768"
-        )
-        ImageAspectRatio.PORTRAIT -> listOf(
-            "1024x1536", "1024x1792", "768x1344", "832x1216", "768x1024"
-        )
-        ImageAspectRatio.SQUARE -> listOf("1024x1024", "768x768", "512x512")
+        ImageAspectRatio.AUTO -> listOf("auto", "1024x1024")
+        ImageAspectRatio.S1536x2752 -> listOf(ratio.size, "1024x1536")
+        ImageAspectRatio.S1696x2528 -> listOf(ratio.size, "1024x1536")
+        ImageAspectRatio.S1792x2400 -> listOf(ratio.size, "1024x1536")
+        ImageAspectRatio.S2048x2048 -> listOf(ratio.size, "1024x1024")
+        ImageAspectRatio.S2400x1792 -> listOf(ratio.size, "1536x1024")
+        ImageAspectRatio.S2528x1696 -> listOf(ratio.size, "1536x1024")
+        ImageAspectRatio.S2752x1536 -> listOf(ratio.size, "1536x1024")
     }
 
     private fun File.imageMediaType(): String = when (extension.lowercase()) {

@@ -804,9 +804,14 @@ class GoogleProvider(private val client: OkHttpClient, context: Context? = null)
                 put("sampleCount", params.numOfImages)
                 put(
                     "aspectRatio", when (params.aspectRatio) {
-                        ImageAspectRatio.SQUARE -> "1:1"
-                        ImageAspectRatio.LANDSCAPE -> "16:9"
-                        ImageAspectRatio.PORTRAIT -> "9:16"
+                        ImageAspectRatio.S1536x2752 -> "9:16"
+                        ImageAspectRatio.S1696x2528 -> "2:3"
+                        ImageAspectRatio.S1792x2400 -> "3:4"
+                        ImageAspectRatio.S2048x2048 -> "1:1"
+                        ImageAspectRatio.S2400x1792 -> "4:3"
+                        ImageAspectRatio.S2528x1696 -> "3:2"
+                        ImageAspectRatio.S2752x1536 -> "16:9"
+                        ImageAspectRatio.AUTO -> "1:1"
                     }
                 )
             }

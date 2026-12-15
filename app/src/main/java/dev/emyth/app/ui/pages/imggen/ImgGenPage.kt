@@ -916,15 +916,8 @@ private fun SettingsBottomSheet(
                             selected = aspectRatio == ratio,
                             onClick = { vm.updateAspectRatio(ratio) },
                             label = {
-                                Text(
-                                    stringResource(
-                                        when (ratio) {
-                                            ImageAspectRatio.SQUARE -> R.string.imggen_page_aspect_ratio_square
-                                            ImageAspectRatio.LANDSCAPE -> R.string.imggen_page_aspect_ratio_landscape
-                                            ImageAspectRatio.PORTRAIT -> R.string.imggen_page_aspect_ratio_portrait
-                                        }
-                                    )
-                                )
+                                // 直接标像素尺寸，与生图接口的 size 字段一致
+                                Text(ratio.size.replace('x', '×'))
                             }
                         )
                     }
