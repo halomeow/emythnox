@@ -424,6 +424,7 @@
   <string name="imggen_page_no_generated_images">暂无生成的图片</string>
   <string name="imggen_page_prompt_placeholder">描述您想要生成的图片...</string>
   <string name="imggen_page_save">保存</string>
+  <string name="imggen_page_save_saving">正在保存…</string>
   <string name="imggen_page_save_failed">保存失败: %1$s</string>
   <string name="imggen_page_settings_title">图片生成设置</string>
   <string name="imggen_page_title">图片生成</string>

@@ -102,8 +102,9 @@ fun ChatMessageUserAvatar(
                         letterSpacing = 1.4.sp,
                     ),
                     maxLines = 1,
-                    color = settings.displaySetting.nicknameColor
+                    color = settings.displaySetting.chatUserNameColor
                         ?.let { it.toComposeColor() }
+                        ?: settings.displaySetting.nicknameColor?.let { it.toComposeColor() }
                         ?: LocalContentColor.current.copy(alpha = 0.85f),
                 )
                 if (settings.displaySetting.showDateBelowName) {
@@ -188,8 +189,9 @@ fun ChatMessageAssistantAvatar(
                                     letterSpacing = 1.4.sp,
                                 ),
                                 maxLines = 1,
-                                color = settings.displaySetting.nicknameColor
+                                color = settings.displaySetting.chatAssistantNameColor
                                     ?.let { it.toComposeColor() }
+                                    ?: settings.displaySetting.nicknameColor?.let { it.toComposeColor() }
                                     ?: LocalContentColor.current,
                             )
                         }
@@ -236,13 +238,21 @@ fun ChatMessageAssistantAvatar(
                                     fontFamily = FontFamily.Serif,
                                     letterSpacing = 1.4.sp,
                                 ),
+                                maxLines = 1,
+                                color = settings.displaySetting.chatAssistantNameColor
+                                    ?.let { it.toComposeColor() }
+                                    ?: settings.displaySetting.nicknameColor?.let { it.toComposeColor() }
+                                    ?: LocalContentColor.current,
                             )
                         }
                         if (settings.displaySetting.showDateBelowName) {
                             Text(
                                 text = message.createdAt.toJavaLocalDateTime().toLocalString(),
                                 style = MaterialTheme.typography.labelSmall,
-                                color = LocalContentColor.current.copy(alpha = 0.8f)
+                                color = settings.displaySetting.messageTimeColor
+                                    ?.let { it.toComposeColor() }
+                                    ?: LocalContentColor.current.copy(alpha = 0.8f),
+                                maxLines = 1,
                             )
                         }
                     }

@@ -301,11 +301,12 @@ class FilesManager(
 
             image.startsWith("file:") -> {
                 val file = image.toUri().toFile()
-                activityContext.exportImageFile(activity, file)
+                activityContext.exportImageFile(activity, file, file.name)
             }
 
             image.startsWith("/") -> {
-                activityContext.exportImageFile(activity, File(image))
+                val file = File(image)
+                activityContext.exportImageFile(activity, file, file.name)
             }
 
             image.startsWith("http") -> {

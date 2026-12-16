@@ -75,6 +75,8 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
     var showMessageTimeColorPicker by remember { mutableStateOf(false) }
     var showThinkingLabelColorPicker by remember { mutableStateOf(false) }
     var showTokenUsageColorPicker by remember { mutableStateOf(false) }
+    var showChatAssistantNameColorPicker by remember { mutableStateOf(false) }
+    var showChatUserNameColorPicker by remember { mutableStateOf(false) }
 
     if (showChatTextColorPicker) {
         ColorPickerDialog(
@@ -114,6 +116,22 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
             defaultColor = Rite.SilverDim,
             onConfirm = { updateDisplaySetting(displaySetting.copy(messageTimeColor = it)) },
             onDismiss = { showMessageTimeColorPicker = false }
+        )
+    }
+    if (showChatAssistantNameColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.chatAssistantNameColor,
+            defaultColor = Rite.Silver,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(chatAssistantNameColor = it)) },
+            onDismiss = { showChatAssistantNameColorPicker = false }
+        )
+    }
+    if (showChatUserNameColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.chatUserNameColor,
+            defaultColor = Rite.Silver,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(chatUserNameColor = it)) },
+            onDismiss = { showChatUserNameColorPicker = false }
         )
     }
     if (showErrorTextColorPicker) {
@@ -325,6 +343,46 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                                 GhostKey(text = "自定义", onClick = { showTokenUsageColorPicker = true })
                                 if (displaySetting.tokenUsageColor != null) {
                                     GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(tokenUsageColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("聊天页助手名字颜色") },
+                        supportingContent = { Text("左上角助手名称与模型名") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.chatAssistantNameColor?.let { it.toComposeColor() } ?: Rite.Silver,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showChatAssistantNameColorPicker = true })
+                                if (displaySetting.chatAssistantNameColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(chatAssistantNameColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("聊天页用户昵称颜色") },
+                        supportingContent = { Text("右上角用户名字") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.chatUserNameColor?.let { it.toComposeColor() } ?: Rite.Silver,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showChatUserNameColorPicker = true })
+                                if (displaySetting.chatUserNameColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(chatUserNameColor = null)) })
                                 }
                             }
                         },

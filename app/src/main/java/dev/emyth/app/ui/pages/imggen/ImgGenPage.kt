@@ -10,6 +10,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -111,6 +112,7 @@ import dev.emyth.app.ui.components.ui.ImagePreviewDialog
 import dev.emyth.app.ui.components.ui.OutlinedNumberInput
 import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.utils.ImageUtils
+import dev.emyth.app.utils.saveToGallery
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import java.io.File
@@ -275,8 +277,29 @@ private fun ImageGenScreen(
     val settings by vm.settingsStore.settingsFlow.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     val toaster = LocalToaster.current
+    val context = LocalContext.current
     var showSettingsSheet by remember { mutableStateOf(false) }
     val sheetState = rememberModalBottomSheetState()
+
+    // 长按图片即存进相册
+    val saveImageToGallery: (String) -> Unit = { path ->
+        scope.launch {
+            toaster.show(message = context.getString(R.string.imggen_page_save_saving))
+            saveToGallery(context, path)
+                .onSuccess {
+                    toaster.show(
+                        message = context.getString(R.string.imggen_page_image_saved_success),
+                        type = ToastType.Success
+                    )
+                }
+                .onFailure {
+                    toaster.show(
+                        message = context.getString(R.string.imggen_page_save_failed, it.message),
+                        type = ToastType.Error
+                    )
+                }
+        }
+    }
 
     LaunchedEffect(error) {
         error?.let { errorMessage ->
@@ -316,7 +339,10 @@ private fun ImageGenScreen(
                                 .weight(1f)
                                 .aspectRatio(1f)
                                 .clip(RoundedCornerShape(1.dp))
-                                .clickable { showPreview = true },
+                                .combinedClickable(
+                                    onClick = { showPreview = true },
+                                    onLongClick = { saveImageToGallery(image.filePath) }
+                                ),
                             contentScale = ContentScale.Crop
                         )
 
@@ -675,6 +701,26 @@ private fun ImageGalleryScreen(
     val toaster = LocalToaster.current
     val pullToRefreshState = rememberPullToRefreshState()
 
+    // 长按图片即存进相册
+    val saveImageToGallery: (String) -> Unit = { path ->
+        scope.launch {
+            toaster.show(message = context.getString(R.string.imggen_page_save_saving))
+            saveToGallery(context, path)
+                .onSuccess {
+                    toaster.show(
+                        message = context.getString(R.string.imggen_page_image_saved_success),
+                        type = ToastType.Success
+                    )
+                }
+                .onFailure {
+                    toaster.show(
+                        message = context.getString(R.string.imggen_page_save_failed, it.message),
+                        type = ToastType.Error
+                    )
+                }
+        }
+    }
+
     PullToRefreshBox(
         isRefreshing = false,
         onRefresh = { generatedImages.refresh() },
@@ -730,7 +776,10 @@ private fun ImageGalleryScreen(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .aspectRatio(1f)
-                                        .clickable { showPreview = true },
+                                        .combinedClickable(
+                                            onClick = { showPreview = true },
+                                            onLongClick = { saveImageToGallery(it.filePath) }
+                                        ),
                                     contentScale = ContentScale.Crop
                                 )
 

@@ -824,6 +824,10 @@ data class DisplaySetting(
     val tokenUsageColor: Long? = null,
     /** 侧栏欢迎语颜色 */
     val greetingColor: Long? = null,
+    /** 聊天页里助手名字的颜色 */
+    val chatAssistantNameColor: Long? = null,
+    /** 聊天页里用户昵称的颜色 */
+    val chatUserNameColor: Long? = null,
     val globalTextColor: Long? = null,
     val userBubbleColor: Long? = null,
     val assistantBubbleColor: Long? = null,
