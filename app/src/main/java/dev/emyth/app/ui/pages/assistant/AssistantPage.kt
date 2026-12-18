@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.pages.assistant
 
 import dev.emyth.app.ui.components.rite.riteEdgeLine
+import dev.emyth.app.ui.components.rite.RiteHeader
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Copy01
@@ -29,22 +30,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -56,7 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -71,9 +60,6 @@ import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.data.model.Assistant
 import dev.emyth.app.data.model.AssistantMemory
 import dev.emyth.app.ui.components.nav.BackButton
-import dev.emyth.app.ui.components.ui.FormItem
-import dev.emyth.app.ui.components.ui.Tag
-import dev.emyth.app.ui.components.ui.TagType
 import dev.emyth.app.ui.components.ui.UIAvatar
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.hooks.EditState
@@ -97,12 +83,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -186,7 +170,7 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
             CompanionBackdrop()
 
             Column(modifier = Modifier.fillMaxSize()) {
-                CompanionHeader()
+                RiteHeader(title = "伴　生", latin = "THE COMPANIONS", titleSize = 17, ornament = true)
 
             val lazyListState = rememberLazyListState()
             val isFiltering = selectedTagIds.isNotEmpty() || searchQuery.isNotBlank()
@@ -239,7 +223,7 @@ fun AssistantPage(vm: AssistantVM = koinViewModel()) {
                     .fillMaxSize()
                     .imePadding(),
                         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 2.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
                 state = lazyListState,
             ) {
                 lazyItems(filteredAssistants, key = { assistant -> assistant.id }) { assistant ->
@@ -375,63 +359,6 @@ private fun CompanionBackdrop() {
                     translationY = breath * 6f
                 },
         )
-    }
-}
-
-/** 标题：一线垂银 + 伴生 + 小字 */
-@Composable
-private fun CompanionHeader() {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .width(1.dp)
-                .height(26.dp)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.42f))
-                    )
-                )
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = "伴　生",
-            color = Rite.Silver,
-            fontFamily = FontFamily.Serif,
-            fontSize = 15.sp,
-            letterSpacing = 6.sp,
-        )
-        Spacer(Modifier.height(4.dp))
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Box(
-                modifier = Modifier
-                    .width(20.dp)
-                    .height(0.8.dp)
-                    .background(Rite.SilverLine.copy(alpha = 0.22f))
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                text = "COMPANIONS",
-                color = Rite.SilverDim.copy(alpha = 0.34f),
-                fontFamily = FontFamily.Serif,
-                fontSize = 7.5.sp,
-                letterSpacing = 3.sp,
-            )
-            Spacer(Modifier.width(8.dp))
-            Box(
-                modifier = Modifier
-                    .width(20.dp)
-                    .height(0.8.dp)
-                    .background(Rite.SilverLine.copy(alpha = 0.22f))
-            )
-        }
-        Spacer(Modifier.height(12.dp))
     }
 }
 
@@ -586,8 +513,7 @@ private fun CompanionSlab(
     Row(
         modifier = modifier
             .clip(SlabShape)
-            .background(Rite.Slate.copy(alpha = 0.78f))
-            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.13f))
+            .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.18f))
             .clickable(onClick = onEdit)
             .padding(top = 12.dp, bottom = 12.dp, end = 2.dp),
         verticalAlignment = Alignment.CenterVertically,

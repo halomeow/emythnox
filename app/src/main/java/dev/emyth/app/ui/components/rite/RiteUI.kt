@@ -289,6 +289,7 @@ fun RiteHeader(
     latin: String? = null,
     modifier: Modifier = Modifier,
     titleSize: Int = 20,
+    ornament: Boolean = false,
 ) {
     Column(
         modifier.fillMaxWidth().padding(top = 10.dp, bottom = 18.dp),
@@ -313,14 +314,41 @@ fun RiteHeader(
                 .rotate(45f)
         )
         Spacer(Modifier.height(7.dp))
-        Text(
-            text = title,
-            color = Rite.Silver,
-            fontFamily = FontFamily.Serif,
-            fontSize = titleSize.sp,
-            letterSpacing = 8.sp,
-            textAlign = TextAlign.Center,
-        )
+        if (ornament) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(
+                    painter = painterResource(R.drawable.rite_leaf_branch),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.width(34.dp).alpha(0.18f).rotate(-14f),
+                )
+                Spacer(Modifier.width(12.dp))
+                Text(
+                    text = title,
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = titleSize.sp,
+                    letterSpacing = 8.sp,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.width(12.dp))
+                Image(
+                    painter = painterResource(R.drawable.rite_leaf_branch),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.width(34.dp).alpha(0.18f).rotate(194f),
+                )
+            }
+        } else {
+            Text(
+                text = title,
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = titleSize.sp,
+                letterSpacing = 8.sp,
+                textAlign = TextAlign.Center,
+            )
+        }
         if (latin != null) {
             Spacer(Modifier.height(5.dp))
             Text(

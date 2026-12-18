@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Emyth
  * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
  * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
@@ -22,10 +22,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -43,7 +41,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -103,12 +100,12 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-import dev.emyth.app.ui.components.rite.RiteCard
+import dev.emyth.app.ui.components.rite.RiteHeader
+import dev.emyth.app.ui.components.rite.riteEdgeLine
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -133,8 +130,8 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                     text = stringResource(R.string.setting_page_sponsor_alert_title),
                     color = Rite.Silver,
                     fontFamily = FontFamily.Serif,
-                    fontSize = 14.sp,
-                    letterSpacing = 2.5.sp,
+                    fontSize = 12.sp,
+                    letterSpacing = 2.2.sp,
                 )
             },
             text = { Text(stringResource(R.string.setting_page_sponsor_alert_desc)) },
@@ -182,7 +179,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item("settingHeader") {
-                MachinePlaque()
+                RiteHeader(title = "机　枢", latin = "THE WORKS", titleSize = 19, ornament = true)
             }
 
             item("settingSearch") {
@@ -209,8 +206,8 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                             text = stringResource(R.string.setting_page_general_settings),
                             color = Rite.Silver,
                             fontFamily = FontFamily.Serif,
-                            fontSize = 14.sp,
-                            letterSpacing = 2.5.sp,
+                            fontSize = 12.sp,
+                            letterSpacing = 2.2.sp,
                         )
                     },
                 ) {
@@ -288,8 +285,8 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                             text = stringResource(R.string.setting_page_model_and_services),
                             color = Rite.Silver,
                             fontFamily = FontFamily.Serif,
-                            fontSize = 14.sp,
-                            letterSpacing = 2.5.sp,
+                            fontSize = 12.sp,
+                            letterSpacing = 2.2.sp,
                         )
                     },
                 ) {
@@ -385,8 +382,8 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                             text = stringResource(R.string.setting_page_data_settings),
                             color = Rite.Silver,
                             fontFamily = FontFamily.Serif,
-                            fontSize = 14.sp,
-                            letterSpacing = 2.5.sp,
+                            fontSize = 12.sp,
+                            letterSpacing = 2.2.sp,
                         )
                     },
                 ) {
@@ -487,11 +484,12 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
 
 @Composable
 private fun ProviderConfigWarningCard(navController: Navigator) {
-    RiteCard(
-        modifier = Modifier.padding(8.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Rite.ErrorWash
-        )
+    Column(
+        modifier = Modifier
+            .padding(horizontal = 12.dp)
+            .fillMaxWidth()
+            .background(Rite.ErrorWash.copy(alpha = 0.32f))
+            .riteEdgeLine(Rite.Error.copy(alpha = 0.24f)),
     ) {
         Column(
             modifier = Modifier
@@ -671,82 +669,5 @@ private fun SettingSearchBar(navController: Navigator) {
                 }
             }
         }
-    }
-}
-
-/**
- * 设置页的题签：一张压在暗墙上的小铜牌。
- * 一垂银 + 「机　枢」+ 花体注，两侧各探一枚蚀刻枝叶，中间留白当呼吸。
- */
-@Composable
-private fun MachinePlaque() {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 2.dp, bottom = 2.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Box(
-            modifier = Modifier
-                .width(1.dp)
-                .height(24.dp)
-                .background(
-                    androidx.compose.ui.graphics.Brush.verticalGradient(
-                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.52f))
-                    )
-                )
-        )
-        Spacer(Modifier.height(9.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Image(
-                painter = painterResource(R.drawable.rite_leaf_branch),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .width(38.dp)
-                    .alpha(0.16f)
-                    .rotate(-14f),
-            )
-            Spacer(Modifier.width(12.dp))
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "机　枢",
-                    color = Rite.Silver,
-                    fontFamily = FontFamily.Serif,
-                    fontSize = 19.sp,
-                    letterSpacing = 8.sp,
-                )
-                Spacer(Modifier.height(5.dp))
-                Text(
-                    text = "THE WORKS",
-                    color = Rite.SilverDim.copy(alpha = 0.42f),
-                    fontFamily = FontFamily.Serif,
-                    fontSize = 8.sp,
-                    letterSpacing = 3.2.sp,
-                )
-            }
-            Spacer(Modifier.width(12.dp))
-            Image(
-                painter = painterResource(R.drawable.rite_leaf_branch),
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier
-                    .width(38.dp)
-                    .alpha(0.16f)
-                    .rotate(194f),
-            )
-        }
-        Spacer(Modifier.height(11.dp))
-        // 双线：一浓一淡，中间断口
-        Box(
-            modifier = Modifier
-                .width(96.dp)
-                .height(0.8.dp)
-                .background(
-                    androidx.compose.ui.graphics.Brush.horizontalGradient(
-                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.34f), Color.Transparent)
-                    )
-                )
-        )
     }
 }
