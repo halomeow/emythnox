@@ -620,7 +620,7 @@ class VoiceCallService : Service(), KoinComponent {
                 Log.w(TAG, "暂停 ASR 失败", e)
             }
         }
-        tts.speak(text, flush = !toolAudioStarted)
+        tts.speak(text, flushCalled = !toolAudioStarted)
         toolAudioStarted = true
         Log.d(TAG, "Tool TTS via call channel: $text")
     }
