@@ -102,7 +102,12 @@ class VoiceCallService : Service(), KoinComponent {
     private var lastAssistantText: String = ""
     private var hasSentCurrentMessage = false
 
+    // 本条回复里 AI 调用了 text_to_speech 工具：只用工具语音，不再自动朗读回复正文
+    private var suppressReplyTts: Boolean = false
+    private var toolAudioStarted: Boolean = false
+
     // 流式 TTS: 记录已发送给 TTS 的文本长度
+
     private var ttsSentLength: Int = 0
 
     // 静音状态 (独立于 _uiState.isMuted, 检测循环里直接读这个字段更快)
@@ -112,7 +117,22 @@ class VoiceCallService : Service(), KoinComponent {
     private var isSpeakerOn: Boolean = true
 
     companion object {
+        @Volatile
+        private var instance: VoiceCallService? = null
+
+        /**
+         * 通话进行中时把 text_to_speech 工具的语音走通话的 TTS 通道；
+         * 没有通话时返回 false，调用方照旧用全局 TTS。
+         */
+        fun speakInCall(text: String): Boolean {
+            val service = instance ?: return false
+            if (text.isBlank()) return true
+            service.serviceScope.launch { service.speakToolAudio(text) }
+            return true
+        }
+
         private val _activeConversationId = MutableStateFlow<String?>(null)
+
         val activeConversationId: StateFlow<String?> = _activeConversationId.asStateFlow()
 
         fun isRunning(): Boolean = _activeConversationId.value != null
@@ -191,6 +211,7 @@ class VoiceCallService : Service(), KoinComponent {
         }
 
         _activeConversationId.value = convIdStr
+        instance = this
 
         // 关键修复: 必须先同步调用 startForeground, 用一个初始状态的通知占位.
         // Android 要求 startForegroundService() 调用后 5 秒内必须调用 startForeground(),
@@ -444,6 +465,8 @@ class VoiceCallService : Service(), KoinComponent {
         }
         ttsSentLength = 0
         lastAssistantText = ""
+        suppressReplyTts = false
+        toolAudioStarted = false
 
         try {
             chatService.sendMessage(
@@ -487,9 +510,19 @@ class VoiceCallService : Service(), KoinComponent {
                 // 更新 UI 显示的 AI 回复
                 _uiState.update { it.copy(assistantText = currentText) }
 
-                // 流式 TTS: 只朗读新增的部分
-                if (currentText.length > ttsSentLength) {
-                    val newText = currentText.substring(ttsSentLength)
+                // 本条回复是否带 text_to_speech 工具调用：有则跳过正文自动朗读，
+                // 只等工具语音（通过通话 TTS 播放）出声。
+                val hasToolTts = lastMessage.parts.any {
+                    it is UIMessagePart.Tool && it.toolName == "text_to_speech"
+                }
+                if (hasToolTts && !suppressReplyTts) {
+                    suppressReplyTts = true
+                }
+
+                // 流式 TTS: 只朗读新增的部分（引用块 > 开头的整行不朗读）
+                val speakable = speakableText(currentText)
+                if (!suppressReplyTts && speakable.length > ttsSentLength) {
+                    val newText = speakable.substring(ttsSentLength)
                     // 按句子分割, 朗读完整句子
                     val sentences = extractCompleteSentences(newText)
                     for (sentence in sentences) {
@@ -498,7 +531,7 @@ class VoiceCallService : Service(), KoinComponent {
                             Log.d(TAG, "Streaming TTS: $sentence")
                         }
                     }
-                    ttsSentLength = currentText.length - getPendingRemainder(newText).length
+                    ttsSentLength = speakable.length - getPendingRemainder(newText).length
                 }
 
                 // 一旦 AI 有内容输出, 立即切换到 Speaking 状态
@@ -537,14 +570,14 @@ class VoiceCallService : Service(), KoinComponent {
             Log.w(TAG, "暂停 ASR 失败", e)
         }
 
-        // 朗读最后剩余的文本
-        val finalText = _uiState.value.assistantText
-        if (finalText.length > ttsSentLength) {
-            val remaining = finalText.substring(ttsSentLength)
+        // 朗读最后剩余的文本（引用块跳过；工具语音回复不朗读正文）
+        val speakableFull = speakableText(_uiState.value.assistantText)
+        if (!suppressReplyTts && speakableFull.length > ttsSentLength) {
+            val remaining = speakableFull.substring(ttsSentLength)
             if (remaining.isNotBlank()) {
                 tts.enqueueText(remaining)
-                ttsSentLength = finalText.length
             }
+            ttsSentLength = speakableFull.length
         }
 
         _uiState.update { it.copy(status = VoiceCallStatus.Speaking) }
@@ -552,12 +585,44 @@ class VoiceCallService : Service(), KoinComponent {
         waitForTtsToFinish()
 
         // 朗读结束后把 AI 语音落盘成语音条，写回聊天页
-        persistAssistantVoice(_uiState.value.assistantText)
+        // （工具语音回复已经有工具语音条，不再重复挂一条）
+        if (!suppressReplyTts) {
+            persistAssistantVoice(_uiState.value.assistantText)
+        }
 
         // 回到监听
         if (_uiState.value.status == VoiceCallStatus.Speaking) {
             startListening()
         }
+    }
+
+    /**
+     * 去掉引用块（> 开头的整行，如翻译对照块）后的可朗读文本。
+     * 随原文逐字增长时结果前缀稳定，可直接用长度做增量朗读。
+     */
+    private fun speakableText(text: String): String =
+        text.lines()
+            .filterNot { it.trimStart().startsWith(">") }
+            .joinToString("\n")
+
+    /**
+     * 把 text_to_speech 工具的语音放到当前通话的 TTS 通道里播放，
+     * 同时禁止本条回复正文的自动 TTS（中英文不同时出声）。
+     */
+    private suspend fun speakToolAudio(text: String) {
+        suppressReplyTts = true
+        if (_uiState.value.status == VoiceCallStatus.Processing) {
+            _uiState.update { it.copy(status = VoiceCallStatus.Speaking) }
+            startInterruptDetection()
+            try {
+                asr.stop()
+            } catch (e: Exception) {
+                Log.w(TAG, "暂停 ASR 失败", e)
+            }
+        }
+        tts.speak(text, flush = !toolAudioStarted)
+        toolAudioStarted = true
+        Log.d(TAG, "Tool TTS via call channel: $text")
     }
 
     /**
@@ -758,8 +823,9 @@ class VoiceCallService : Service(), KoinComponent {
         // 打断前先取出已合成的音频，startListening 里的 tts.stop() 会清空它们
         val audio = tts.assembleAudio()
         val text = _uiState.value.assistantText
+        val saveVoice = !suppressReplyTts
         startListening()
-        if (audio != null && text.isNotBlank()) {
+        if (saveVoice && audio != null && text.isNotBlank()) {
             serviceScope.launch { saveVoiceAudio(text, audio) }
         }
     }
@@ -893,6 +959,9 @@ class VoiceCallService : Service(), KoinComponent {
         _uiState.update {
             it.copy(status = VoiceCallStatus.Idle)
         }
+        suppressReplyTts = false
+        toolAudioStarted = false
+        if (instance === this) instance = null
         _activeConversationId.value = null
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)

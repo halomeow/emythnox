@@ -408,7 +408,12 @@ class RouteActivity : ComponentActivity() {
         LaunchedEffect(tts) {
             eventBus.events.collect { event ->
                 when (event) {
-                    is AppEvent.Speak -> tts.speak(event.text)
+                    is AppEvent.Speak -> {
+                        // 通话进行中：走通话 TTS 通道（与通话音频同路），没有通话才走全局 TTS
+                        if (!VoiceCallService.speakInCall(event.text)) {
+                            tts.speak(event.text)
+                        }
+                    }
                     is AppEvent.EmojiSelected -> { /* handled in UIAvatar */ }
                     is AppEvent.McpOAuthCallback -> Unit // 由 McpManager 消费
                     is AppEvent.RequestVoiceCall -> {
