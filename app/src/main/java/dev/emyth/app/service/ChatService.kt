@@ -1759,6 +1759,43 @@ addAll(localTools.getTools(assistant.localTools, dev.emyth.app.data.ai.tools.Too
         }
     }
 
+    /**
+     * MOSS-Live 每轮结束：把用户转写和助手回复（含语音条）写回对话。
+     * 不走 sendMessage，避免再触发一轮大模型生成。
+     */
+    suspend fun appendLiveTurn(
+        conversationId: Uuid,
+        userText: String,
+        assistantText: String,
+        voiceUrl: String?,
+        durationMs: Long,
+    ) {
+        val session = getOrCreateSession(conversationId)
+        session.saveMutex.withLock {
+            val latest = session.state.value
+            val additions = buildList<dev.emyth.app.data.model.MessageNode> {
+                if (userText.isNotBlank()) {
+                    add(UIMessage(role = MessageRole.USER, parts = listOf(UIMessagePart.Text(userText))).toMessageNode())
+                }
+                if (assistantText.isNotBlank() || voiceUrl != null) {
+                    val parts = buildList<UIMessagePart> {
+                        if (assistantText.isNotBlank()) add(UIMessagePart.Text(assistantText))
+                        if (voiceUrl != null) {
+                            add(UIMessagePart.VoiceMessage(url = voiceUrl, duration = durationMs, transcript = ""))
+                        }
+                    }
+                    add(UIMessage(role = MessageRole.ASSISTANT, parts = parts).toMessageNode())
+                }
+            }
+            if (additions.isEmpty()) return@withLock
+            val updated = latest.copy(
+                messageNodes = latest.messageNodes + additions,
+                updateAt = java.time.Instant.now()
+            )
+            saveConversation(conversationId, updated)
+        }
+    }
+
     suspend fun saveConversation(conversationId: Uuid, conversation: Conversation) {
         val exists = conversationRepo.existsConversationById(conversation.id)
         if (!exists && conversation.title.isBlank() && conversation.messageNodes.isEmpty()) {

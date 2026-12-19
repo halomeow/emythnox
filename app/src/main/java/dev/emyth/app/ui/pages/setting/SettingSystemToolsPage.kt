@@ -1736,6 +1736,104 @@ fun SettingSystemToolsPage(vm: SettingVM = koinViewModel()) {
             }
             }
 
+
+            // MOSS 实时对话（WebSocket /v1/realtime 全双工）
+            item {
+                CardGroup(title = { Text("MOSS 实时对话") }, modifier = Modifier.padding(horizontal = 8.dp)) {
+                item(
+                    headlineContent = { Text("启用 MOSS Live 通话") },
+                    supportingContent = { Text("开启后通话改走 MOSS-Live-1.1 全双工实时会话（自带 ASR + 大模型 + 语音）；每轮文字与 AI 语音会同步到聊天页。需填 API Key") },
+                    trailingContent = {
+                        Switch(
+                            checked = settings.voiceCallSetting.mossLiveEnabled,
+                            onCheckedChange = { on ->
+                                vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(mossLiveEnabled = on)))
+                            },
+                            colors = RiteCtl.switch(),
+                        )
+                    }
+                )
+                if (settings.voiceCallSetting.mossLiveEnabled) {
+                    item(
+                        headlineContent = { Text("API Key") },
+                        supportingContent = {
+                            OutlinedTextField(
+                                value = settings.voiceCallSetting.mossLiveApiKey,
+                                onValueChange = { v ->
+                                    vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(mossLiveApiKey = v)))
+                                },
+                                placeholder = { Text("Bearer Key") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
+                            )
+                        }
+                    )
+                    item(
+                        headlineContent = { Text("音色 ID") },
+                        supportingContent = {
+                            OutlinedTextField(
+                                value = settings.voiceCallSetting.mossLiveVoiceId,
+                                onValueChange = { v ->
+                                    vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(mossLiveVoiceId = v)))
+                                },
+                                placeholder = { Text("voice_name") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
+                            )
+                        }
+                    )
+                    item(
+                        headlineContent = { Text("模型") },
+                        supportingContent = {
+                            OutlinedTextField(
+                                value = settings.voiceCallSetting.mossLiveModel,
+                                onValueChange = { v ->
+                                    vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(mossLiveModel = v)))
+                                },
+                                placeholder = { Text("moss-live-1.1") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
+                            )
+                        }
+                    )
+                    item(
+                        headlineContent = { Text("接口地址") },
+                        supportingContent = {
+                            OutlinedTextField(
+                                value = settings.voiceCallSetting.mossLiveBaseUrl,
+                                onValueChange = { v ->
+                                    vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(mossLiveBaseUrl = v)))
+                                },
+                                placeholder = { Text("https://api.mosi.cn") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
+                            )
+                        }
+                    )
+                    item(
+                        headlineContent = { Text("人设 / 指令") },
+                        supportingContent = {
+                            OutlinedTextField(
+                                value = settings.voiceCallSetting.mossLiveInstructions,
+                                onValueChange = { v ->
+                                    vm.updateSettings(settings.copy(voiceCallSetting = settings.voiceCallSetting.copy(mossLiveInstructions = v)))
+                                },
+                                placeholder = { Text("可留空；写入 session.instructions") },
+                                singleLine = false,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                                colors = RiteCtl.outlined(),
+                            )
+                        }
+                    )
+                }
+            }
+            }
+
+
             item { Colophon("SYSTEMA TOOLIORUM") }
         }
 

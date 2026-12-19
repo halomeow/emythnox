@@ -40,6 +40,8 @@ import dev.emyth.app.R
 import dev.emyth.app.RouteActivity
 import dev.emyth.app.VOICE_CALL_NOTIFICATION_CHANNEL_ID
 import dev.emyth.app.data.datastore.SettingsStore
+import dev.emyth.app.data.datastore.VoiceCallSetting
+import me.rerere.tts.live.MossLiveController
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.files.saveUploadFromBytes
 import dev.emyth.app.data.model.Conversation
@@ -115,6 +117,10 @@ class VoiceCallService : Service(), KoinComponent {
 
     // 免提状态: true 走扬声器, false 走听筒
     private var isSpeakerOn: Boolean = true
+
+    // MOSS Live 实时对话模式
+    private var liveController: MossLiveController? = null
+    private var liveMode: Boolean = false
 
     companion object {
         @Volatile
@@ -315,7 +321,16 @@ class VoiceCallService : Service(), KoinComponent {
         hasSentCurrentMessage = false
         ttsSentLength = 0
         isMuted = false
+        runCatching { liveController?.dispose() }
+        liveController = null
         applyAudioRoute()
+
+        val callSetting = settingsStore.settingsFlow.value.voiceCallSetting
+        if (callSetting.mossLiveEnabled && callSetting.mossLiveApiKey.isNotBlank()) {
+            startLiveCall(callSetting)
+            return
+        }
+        liveMode = false
 
         _uiState.update {
             it.copy(
@@ -344,6 +359,96 @@ class VoiceCallService : Service(), KoinComponent {
         startVadDetection()
         startAsrMonitor()
         startConversationMonitor()
+    }
+
+    // ---- MOSS Live 实时对话 ----
+
+    private fun startLiveCall(cfg: VoiceCallSetting) {
+        liveMode = true
+        _uiState.update {
+            it.copy(
+                status = VoiceCallStatus.Processing,
+                userTranscript = "",
+                assistantText = "",
+                errorMessage = null,
+                isMuted = false,
+                amplitudes = emptyList(),
+            )
+        }
+        val controller = MossLiveController(
+            context = applicationContext,
+            httpClient = httpClient,
+            apiKey = cfg.mossLiveApiKey.trim(),
+            baseUrl = cfg.mossLiveBaseUrl.ifBlank { "https://api.mosi.cn" },
+            model = cfg.mossLiveModel.ifBlank { "moss-live-1.1" },
+            voiceId = cfg.mossLiveVoiceId.trim(),
+            instructions = cfg.mossLiveInstructions,
+            onStatus = { status -> handleLiveStatus(status) },
+            onAmplitude = { amp -> pushLiveAmplitude(amp) },
+            onUserTranscript = { text, _ ->
+                _uiState.update { it.copy(userTranscript = text) }
+            },
+            onAssistantTranscript = { text, _ ->
+                _uiState.update { it.copy(assistantText = text) }
+            },
+            onError = { msg ->
+                _uiState.update { it.copy(errorMessage = "实时对话错误: $msg") }
+            },
+            onTurnCompleted = { userText, assistantText, wav, durationMs ->
+                saveLiveTurn(userText, assistantText, wav, durationMs)
+            },
+        )
+        liveController = controller
+        controller.connect()
+    }
+
+    private fun handleLiveStatus(status: String) {
+        if (!liveMode) return
+        val mapped = when (status) {
+            "connecting" -> VoiceCallStatus.Processing
+            "listening", "idle" -> VoiceCallStatus.Listening
+            "speaking" -> VoiceCallStatus.Speaking
+            else -> null
+        } ?: return
+        _uiState.update { it.copy(status = mapped) }
+    }
+
+    private fun pushLiveAmplitude(amp: Float) {
+        serviceScope.launch {
+            _uiState.update { state ->
+                state.copy(amplitudes = (state.amplitudes + amp).takeLast(20))
+            }
+        }
+    }
+
+    private fun saveLiveTurn(userText: String, assistantText: String, wav: ByteArray?, durationMs: Long) {
+        if (userText.isBlank() && assistantText.isBlank() && wav == null) return
+        serviceScope.launch {
+            try {
+                var voiceUrl: String? = null
+                var voiceDuration = durationMs
+                if (wav != null && wav.isNotEmpty()) {
+                    val entity = filesManager.saveUploadFromBytes(
+                        bytes = wav,
+                        displayName = "voice_${System.currentTimeMillis()}.wav",
+                        mimeType = "audio/wav",
+                    )
+                    val file = filesManager.getFile(entity)
+                    voiceUrl = file.toUri().toString()
+                    voiceDuration = withContext(Dispatchers.IO) { readAudioDurationMs(file.absolutePath) }
+                }
+                chatService.appendLiveTurn(
+                    conversationId = conversationId,
+                    userText = userText,
+                    assistantText = assistantText,
+                    voiceUrl = voiceUrl,
+                    durationMs = voiceDuration,
+                )
+                Log.d(TAG, "Live 轮次已同步到聊天页 voiceUrl=$voiceUrl durationMs=$voiceDuration")
+            } catch (e: Exception) {
+                Log.e(TAG, "保存 Live 轮次失败", e)
+            }
+        }
     }
 
     /**
@@ -917,6 +1022,12 @@ class VoiceCallService : Service(), KoinComponent {
         isMuted = !isMuted
         _uiState.update { it.copy(isMuted = isMuted) }
 
+        if (liveMode) {
+            runCatching { liveController?.setMicEnabled(!isMuted) }
+                .onFailure { Log.e(TAG, "Live 麦克风切换失败", it) }
+            return
+        }
+
         try {
             if (isMuted) {
                 asr.stop()
@@ -951,6 +1062,15 @@ class VoiceCallService : Service(), KoinComponent {
         interruptDetectJob?.cancel()
         asr.stop()
         tts.stop()
+        liveMode = false
+        liveController?.let { ctrl ->
+            runCatching { ctrl.close() }
+            serviceScope.launch {
+                delay(2500)
+                runCatching { ctrl.dispose() }
+            }
+        }
+        liveController = null
         resetAudioRoute()
         // 挂断时中断 AI 生成，避免"挂了还傻乎乎往下说"
         serviceScope.launch {

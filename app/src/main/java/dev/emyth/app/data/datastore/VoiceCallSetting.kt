@@ -20,4 +20,11 @@ data class VoiceCallSetting(
     val useAssistantBackground: Boolean = false,
     // 指定助手的背景图：assistantId -> 本地路径
     val assistantBackgrounds: Map<String, String> = emptyMap(),
+    // MOSS Live 实时对话（WebSocket /v1/realtime 全双工会话，替代本地 ASR + TTS 流程）
+    val mossLiveEnabled: Boolean = false,
+    val mossLiveApiKey: String = "",
+    val mossLiveVoiceId: String = "",
+    val mossLiveBaseUrl: String = "https://api.mosi.cn",
+    val mossLiveModel: String = "moss-live-1.1",
+    val mossLiveInstructions: String = "",
 )
