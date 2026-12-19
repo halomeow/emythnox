@@ -1721,6 +1721,44 @@ addAll(localTools.getTools(assistant.localTools, dev.emyth.app.data.ai.tools.Too
         }
     }
 
+    /**
+     * 给本会话当前最后一条助手消息追加（或替换）一个语音条 part。
+     * 语音通话里 AI 的朗读音频落盘后用这个入口写回聊天页。
+     */
+    suspend fun attachVoiceToLastAssistantMessage(
+        conversationId: Uuid,
+        voiceUrl: String,
+        durationMs: Long,
+        transcript: String,
+    ) {
+        val session = getOrCreateSession(conversationId)
+        session.saveMutex.withLock {
+            val latest = session.state.value
+            val assistantIndex = latest.currentMessages.indexOfLast { it.role == MessageRole.ASSISTANT }
+            if (assistantIndex < 0) return@withLock
+            val oldMessage = latest.currentMessages[assistantIndex]
+            val voicePart = UIMessagePart.VoiceMessage(
+                url = voiceUrl,
+                duration = durationMs,
+                transcript = transcript,
+            )
+            val newParts = oldMessage.parts.filterNot { it is UIMessagePart.VoiceMessage } + voicePart
+            val updated = latest.copy(
+                messageNodes = latest.messageNodes.mapIndexed { index, node ->
+                    if (index != assistantIndex) node
+                    else {
+                        val msgList = node.messages.toMutableList()
+                        if (node.selectIndex in msgList.indices) {
+                            msgList[node.selectIndex] = oldMessage.copy(parts = newParts)
+                        }
+                        node.copy(messages = msgList)
+                    }
+                }
+            )
+            saveConversation(conversationId, updated)
+        }
+    }
+
     suspend fun saveConversation(conversationId: Uuid, conversation: Conversation) {
         val exists = conversationRepo.existsConversationById(conversation.id)
         if (!exists && conversation.title.isBlank() && conversation.messageNodes.isEmpty()) {

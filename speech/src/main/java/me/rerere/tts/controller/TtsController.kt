@@ -23,11 +23,13 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import me.rerere.tts.model.AudioFormat
 import me.rerere.tts.model.PlaybackState
 import me.rerere.tts.model.PlaybackStatus
 import me.rerere.tts.model.TTSResponse
 import me.rerere.tts.provider.TTSManager
 import me.rerere.tts.provider.TTSProviderSetting
+import java.io.ByteArrayOutputStream
 import java.util.UUID
 
 private const val TAG = "TtsController"
@@ -58,6 +60,8 @@ class TtsController(
     private val queue: java.util.concurrent.ConcurrentLinkedQueue<TtsChunk> = java.util.concurrent.ConcurrentLinkedQueue()
     private val allChunks: MutableList<TtsChunk> = mutableListOf()
     private val cache = java.util.concurrent.ConcurrentHashMap<UUID, kotlinx.coroutines.Deferred<TTSResponse>>()
+    // 实际合成过的分片音频（供语音通话把 AI 语音保存成语音条用）
+    private val sessionAudio = java.util.concurrent.ConcurrentHashMap<Int, TTSResponse>()
     private var lastPrefetchedIndex: Int = -1
 
     // 行为参数
@@ -159,6 +163,7 @@ class TtsController(
         allChunks.clear()
         cache.values.forEach { it.cancel(CancellationException("Reset")) }
         cache.clear()
+        sessionAudio.clear()
         lastPrefetchedIndex = -1
         _isSpeaking.update { false }
         _currentChunk.update { 0 }
@@ -209,6 +214,7 @@ class TtsController(
         allChunks.clear()
         cache.values.forEach { it.cancel(CancellationException("Stopped")) }
         cache.clear()
+        sessionAudio.clear()
         lastPrefetchedIndex = -1
         _isSpeaking.update { false }
         _currentChunk.update { 0 }
@@ -308,9 +314,65 @@ class TtsController(
             scope.async(Dispatchers.IO) { synthesizer.synthesize(provider, chunk) }
         }
         return try {
-            deferred.await()
+            deferred.await().also { sessionAudio[chunk.index] = it }
         } finally {
             // 可按需保留缓存（此处保留，便于重播/重试）
+        }
+    }
+
+    /**
+     * 把本轮已实际合成（已进入播放队列）的所有分片按顺序拼成一段完整音频，
+     * 统一成 WAV（PCM 直接包 WAV 头；WAV 拆头后重新拼接再包头；MP3 直接拼接帧）。
+     * 没有可拼的音频时返回 null。
+     */
+    fun assembleAudio(): TTSResponse? {
+        val ordered = sessionAudio.toSortedMap().values.toList()
+        if (ordered.isEmpty()) return null
+        val firstFormat = ordered.first().format
+        val sameFormat = ordered.filter { it.format == firstFormat && it.audioData.isNotEmpty() }
+        if (sameFormat.isEmpty()) return null
+        return try {
+            when (firstFormat) {
+                AudioFormat.PCM -> {
+                    val sampleRate = sameFormat.first().sampleRate ?: 24000
+                    val out = ByteArrayOutputStream()
+                    sameFormat.forEach { out.write(it.audioData) }
+                    TTSResponse(
+                        audioData = pcmToWav(out.toByteArray(), sampleRate),
+                        format = AudioFormat.WAV,
+                        sampleRate = sampleRate,
+                    )
+                }
+
+                AudioFormat.WAV -> {
+                    val parsed = sameFormat.mapNotNull { parseWav(it.audioData) }
+                    if (parsed.isEmpty()) return null
+                    val sampleRate = parsed.first().sampleRate
+                    val channels = parsed.first().channels
+                    val bits = parsed.first().bitsPerSample
+                    val out = ByteArrayOutputStream()
+                    parsed.filter { it.sampleRate == sampleRate && it.channels == channels && it.bitsPerSample == bits }
+                        .forEach { out.write(it.pcm) }
+                    TTSResponse(
+                        audioData = pcmToWav(out.toByteArray(), sampleRate, channels, bits),
+                        format = AudioFormat.WAV,
+                        sampleRate = sampleRate,
+                    )
+                }
+
+                else -> {
+                    val out = ByteArrayOutputStream()
+                    sameFormat.forEach { out.write(it.audioData) }
+                    TTSResponse(
+                        audioData = out.toByteArray(),
+                        format = firstFormat,
+                        sampleRate = sameFormat.first().sampleRate,
+                    )
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "assembleAudio failed", e)
+            null
         }
     }
     // endregion

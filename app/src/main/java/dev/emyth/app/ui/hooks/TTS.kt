@@ -20,6 +20,7 @@ import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.getSelectedTTSProvider
 import dev.emyth.app.utils.stripMarkdown
 import me.rerere.tts.model.PlaybackState
+import me.rerere.tts.model.TTSResponse
 import me.rerere.tts.provider.TTSManager
 import me.rerere.tts.provider.TTSProviderSetting
 import me.rerere.tts.controller.TtsController
@@ -104,6 +105,12 @@ interface CustomTtsState {
      * @param text 要追加朗读的文本片段
      */
     fun enqueueText(text: String)
+
+    /**
+     * 把本轮已朗读的分片音频拼成一段完整音频（WAV/MP3），
+     * 语音通话用它把 AI 回复保存成聊天页语音条。
+     */
+    fun assembleAudio(): TTSResponse?
 }
 
 internal class CustomTtsStateImpl(
@@ -165,6 +172,8 @@ internal class CustomTtsStateImpl(
         if (processed.isBlank()) return
         controller.speak(processed, flush = false)
     }
+
+    override fun assembleAudio(): TTSResponse? = controller.assembleAudio()
 
     override fun cleanup() {
         controller.dispose()

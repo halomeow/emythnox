@@ -20,11 +20,15 @@ object VoiceMessageTransformer : InputMessageTransformer {
     ): List<UIMessage> {
         return messages.map { message ->
             message.copy(
-                parts = message.parts.map { part ->
+                parts = message.parts.mapNotNull { part ->
                     when (part) {
                         is UIMessagePart.VoiceMessage -> {
                             if (part.transcript.isNotBlank()) {
                                 UIMessagePart.Text(text = part.transcript)
+                            } else if (message.role == me.rerere.ai.core.MessageRole.ASSISTANT) {
+                                // 助手消息里的语音条只是 UI 附带的朗读音频，没有转写时
+                                // 不往模型输入里塞 “[语音消息]”（原文已在同条消息的文本里）。
+                                null
                             } else {
                                 UIMessagePart.Text(text = "[语音消息]")
                             }

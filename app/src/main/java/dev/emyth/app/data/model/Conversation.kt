@@ -154,5 +154,10 @@ private fun UIMessagePart.fileUri(): Uri? = when (this) {
     is UIMessagePart.Document -> url.takeIf { it.startsWith("file://") }?.toUri()
     is UIMessagePart.Video -> url.takeIf { it.startsWith("file://") }?.toUri()
     is UIMessagePart.Audio -> url.takeIf { it.startsWith("file://") }?.toUri()
+    is UIMessagePart.VoiceMessage -> when {
+        url.startsWith("file://") -> url.toUri()
+        url.startsWith("/") -> java.io.File(url).toUri()
+        else -> null
+    }
     else -> null
 }

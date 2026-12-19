@@ -15,6 +15,7 @@ import android.content.pm.ServiceInfo
 import android.os.Binder
 import android.os.IBinder
 import android.util.Log
+import androidx.core.net.toUri
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
@@ -30,12 +31,17 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import me.rerere.tts.model.AudioFormat
+import me.rerere.tts.model.TTSResponse
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.ui.UIMessagePart
 import dev.emyth.app.R
 import dev.emyth.app.RouteActivity
 import dev.emyth.app.VOICE_CALL_NOTIFICATION_CHANNEL_ID
 import dev.emyth.app.data.datastore.SettingsStore
+import dev.emyth.app.data.files.FilesManager
+import dev.emyth.app.data.files.saveUploadFromBytes
 import dev.emyth.app.data.model.Conversation
 import dev.emyth.app.ui.hooks.CustomAsrState
 import dev.emyth.app.ui.hooks.CustomTtsState
@@ -65,6 +71,7 @@ class VoiceCallService : Service(), KoinComponent {
     private val chatService: ChatService by inject()
     private val httpClient: OkHttpClient by inject()
     private val settingsStore: SettingsStore by inject()
+    private val filesManager: FilesManager by inject()
 
     private val serviceScope = CoroutineScope(
         SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e ->
@@ -88,6 +95,7 @@ class VoiceCallService : Service(), KoinComponent {
     private var conversationMonitorJob: Job? = null
     private var asrMonitorJob: Job? = null
     private var interruptDetectJob: Job? = null
+    private var ttsErrorJob: Job? = null
     private var lastSpokenText: String = ""
 
     // 跟踪 AI 消息的增量, 用于流式 TTS
@@ -227,6 +235,16 @@ class VoiceCallService : Service(), KoinComponent {
                             manager.notify(NOTIFICATION_ID, buildNotification(state))
                         } catch (e: Exception) {
                             Log.e(TAG, "刷新通话通知失败", e)
+                        }
+                    }
+                }
+
+                // 订阅 TTS 报错：合成/请求失败时把真实原因显示到通话界面
+                launch {
+                    tts.error.collect { err ->
+                        if (!err.isNullOrBlank()) {
+                            Log.e(TAG, "TTS 底层报错: $err")
+                            _uiState.update { it.copy(errorMessage = "朗读失败: $err") }
                         }
                     }
                 }
@@ -533,10 +551,76 @@ class VoiceCallService : Service(), KoinComponent {
         startInterruptDetection()
         waitForTtsToFinish()
 
+        // 朗读结束后把 AI 语音落盘成语音条，写回聊天页
+        persistAssistantVoice(_uiState.value.assistantText)
+
         // 回到监听
         if (_uiState.value.status == VoiceCallStatus.Speaking) {
             startListening()
         }
+    }
+
+    /**
+     * 把本轮朗读的分片音频拼成一段完整音频，落盘并挂到最后一条 AI 回复上。
+     */
+    private suspend fun persistAssistantVoice(text: String) {
+        if (text.isBlank()) return
+        val audio = tts.assembleAudio() ?: return
+        saveVoiceAudio(text, audio)
+    }
+
+    private suspend fun saveVoiceAudio(text: String, audio: TTSResponse) {
+        try {
+            val ext = when (audio.format) {
+                AudioFormat.MP3 -> "mp3"
+                AudioFormat.WAV -> "wav"
+                AudioFormat.OGG -> "ogg"
+                AudioFormat.AAC -> "aac"
+                AudioFormat.OPUS -> "opus"
+                AudioFormat.PCM -> "wav"
+            }
+            val mime = when (audio.format) {
+                AudioFormat.MP3 -> "audio/mpeg"
+                AudioFormat.WAV -> "audio/wav"
+                AudioFormat.OGG -> "audio/ogg"
+                AudioFormat.AAC -> "audio/aac"
+                AudioFormat.OPUS -> "audio/opus"
+                AudioFormat.PCM -> "audio/wav"
+            }
+            val entity = filesManager.saveUploadFromBytes(
+                bytes = audio.audioData,
+                displayName = "voice_${System.currentTimeMillis()}.$ext",
+                mimeType = mime,
+            )
+            val file = filesManager.getFile(entity)
+            val durationMs = withContext(Dispatchers.IO) { readAudioDurationMs(file.absolutePath) }
+            // transcript 留空：原文已在同一条消息的文本里，避免聊天页重复显示一段文字
+            chatService.attachVoiceToLastAssistantMessage(
+                conversationId = conversationId,
+                voiceUrl = file.toUri().toString(),
+                durationMs = durationMs,
+                transcript = "",
+            )
+            Log.d(TAG, "AI 语音已保存为语音条: ${file.absolutePath}, durationMs=$durationMs")
+        } catch (e: Exception) {
+            Log.e(TAG, "保存 AI 语音条失败", e)
+        }
+    }
+
+    private fun readAudioDurationMs(path: String): Long {
+        try {
+            val retriever = android.media.MediaMetadataRetriever()
+            try {
+                retriever.setDataSource(path)
+                retriever.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)
+                    ?.toLongOrNull()?.let { return it }
+            } finally {
+                retriever.release()
+            }
+        } catch (e: Exception) {
+            Log.w(TAG, "读取音频时长失败: $path", e)
+        }
+        return 1000L
     }
 
     private suspend fun waitForTtsToFinish() {
@@ -671,7 +755,13 @@ class VoiceCallService : Service(), KoinComponent {
         if (_uiState.value.status != VoiceCallStatus.Speaking) return
         speakingMonitorJob?.cancel()
         interruptDetectJob?.cancel()
+        // 打断前先取出已合成的音频，startListening 里的 tts.stop() 会清空它们
+        val audio = tts.assembleAudio()
+        val text = _uiState.value.assistantText
         startListening()
+        if (audio != null && text.isNotBlank()) {
+            serviceScope.launch { saveVoiceAudio(text, audio) }
+        }
     }
 
     /**

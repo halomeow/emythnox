@@ -233,6 +233,27 @@ sealed class TTSProviderSetting {
         }
     }
 
+    @Serializable
+    @SerialName("moss")
+    data class Moss(
+        override var id: Uuid = Uuid.random(),
+        override var name: String = "MOSS TTS",
+        val apiKey: String = "",
+        val baseUrl: String = "https://api.mosi.cn/v1",
+        val model: String = "moss-tts-1.5-flash",
+        val voiceId: String = ""
+    ) : TTSProviderSetting() {
+        override fun copyProvider(
+            id: Uuid,
+            name: String,
+        ): TTSProviderSetting {
+            return this.copy(
+                id = id,
+                name = name,
+            )
+        }
+    }
+
     companion object {
         val Types by lazy {
             listOf(
@@ -246,6 +267,7 @@ sealed class TTSProviderSetting {
                 MiMo::class,
                 ElevenLabs::class,
                 DeepSeek::class,
+                Moss::class,
             )
         }
     }

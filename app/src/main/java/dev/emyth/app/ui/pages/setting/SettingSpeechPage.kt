@@ -78,6 +78,9 @@ import dev.emyth.app.ui.components.ui.AutoAIIcon
 import dev.emyth.app.ui.components.ui.Tag
 import dev.emyth.app.ui.components.ui.TagType
 import dev.emyth.app.ui.context.LocalTTSState
+import dev.emyth.app.ui.context.LocalToaster
+import com.dokar.sonner.ToastType
+import androidx.compose.runtime.LaunchedEffect
 import dev.emyth.app.ui.pages.setting.components.ASRProviderConfigure
 import dev.emyth.app.ui.pages.setting.components.TTSProviderConfigure
 import dev.emyth.app.ui.theme.CustomColors
@@ -102,6 +105,13 @@ import dev.emyth.app.ui.components.rite.GhostKey
 @Composable
 fun SettingSpeechPage(vm: SettingVM = koinViewModel()) {
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val toaster = LocalToaster.current
+    val ttsErrors = LocalTTSState.current.error.collectAsState()
+    LaunchedEffect(ttsErrors.value) {
+        ttsErrors.value?.takeIf { it.isNotBlank() }?.let { msg ->
+            toaster.show(message = "TTS 错误: $msg", type = ToastType.Error)
+        }
+    }
     var editingTTSProvider by remember { mutableStateOf<TTSProviderSetting?>(null) }
     var editingASRProvider by remember { mutableStateOf<ASRProviderSetting?>(null) }
     var selectedPage by remember { mutableIntStateOf(0) }
@@ -698,6 +708,7 @@ private fun TTSProviderItem(
                             is TTSProviderSetting.MiMo -> "MiMo"
                             is TTSProviderSetting.ElevenLabs -> "ElevenLabs"
                             is TTSProviderSetting.DeepSeek -> "DeepSeek"
+                            is TTSProviderSetting.Moss -> "MOSS"
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

@@ -65,6 +65,7 @@ fun TTSProviderConfigure(
                         is TTSProviderSetting.MiMo -> "MiMo"
                         is TTSProviderSetting.ElevenLabs -> "ElevenLabs"
                         is TTSProviderSetting.DeepSeek -> "DeepSeek"
+                        is TTSProviderSetting.Moss -> "MOSS"
                     },
                     onValueChange = {},
                     readOnly = true,
@@ -95,6 +96,7 @@ fun TTSProviderConfigure(
                                         TTSProviderSetting.MiMo::class -> "MiMo"
                                         TTSProviderSetting.ElevenLabs::class -> "ElevenLabs"
                                         TTSProviderSetting.DeepSeek::class -> "DeepSeek"
+                                        TTSProviderSetting.Moss::class -> "MOSS"
                                         else -> providerClass.simpleName ?: "Unknown"
                                     }
                                 )
@@ -152,6 +154,11 @@ fun TTSProviderConfigure(
                                         name = "DeepSeek TTS"
                                     )
 
+                                    TTSProviderSetting.Moss::class -> TTSProviderSetting.Moss(
+                                        id = setting.id,
+                                        name = "MOSS TTS"
+                                    )
+
                                     else -> setting
                                 }
                                 onValueChange(newSetting)
@@ -190,6 +197,7 @@ fun TTSProviderConfigure(
             is TTSProviderSetting.MiMo -> MiMoTTSConfiguration(setting, onValueChange)
             is TTSProviderSetting.ElevenLabs -> ElevenLabsTTSConfiguration(setting, onValueChange)
             is TTSProviderSetting.DeepSeek -> DeepSeekTTSConfiguration(setting, onValueChange)
+            is TTSProviderSetting.Moss -> MossTTSConfiguration(setting, onValueChange)
         }
     }
 }
@@ -1228,5 +1236,71 @@ private fun DeepSeekTTSConfiguration(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun MossTTSConfiguration(
+    setting: TTSProviderSetting.Moss,
+    onValueChange: (TTSProviderSetting) -> Unit
+) {
+    FormItem(
+        label = { Text(stringResource(R.string.setting_tts_page_api_key)) },
+        description = { Text(stringResource(R.string.setting_tts_page_api_key_description)) }
+    ) {
+        OutlinedTextField(
+            value = setting.apiKey,
+            onValueChange = { newApiKey ->
+                onValueChange(setting.copy(apiKey = newApiKey))
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("MOSS API Key") },
+            colors = RiteCtl.outlined(),
+        )
+    }
+
+    FormItem(
+        label = { Text(stringResource(R.string.setting_tts_page_base_url)) },
+        description = { Text(stringResource(R.string.setting_tts_page_base_url_description)) }
+    ) {
+        OutlinedTextField(
+            value = setting.baseUrl,
+            onValueChange = { newBaseUrl ->
+                onValueChange(setting.copy(baseUrl = newBaseUrl))
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("https://api.mosi.cn/v1") },
+            colors = RiteCtl.outlined(),
+        )
+    }
+
+    FormItem(
+        label = { Text(stringResource(R.string.setting_tts_page_model)) },
+        description = { Text(stringResource(R.string.setting_tts_page_model_description)) }
+    ) {
+        OutlinedTextField(
+            value = setting.model,
+            onValueChange = { newModel ->
+                onValueChange(setting.copy(model = newModel))
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("moss-tts-1.5-flash") },
+            colors = RiteCtl.outlined(),
+        )
+    }
+
+    FormItem(
+        label = { Text("音色 ID (voice_id)") },
+        description = { Text("直接填写 MOSS 音色 UUID；可用 GET /v1/audio/voices 查询") }
+    ) {
+        OutlinedTextField(
+            value = setting.voiceId,
+            onValueChange = { newVoiceId ->
+                onValueChange(setting.copy(voiceId = newVoiceId))
+            },
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = { Text("94aa4989-c7e9-5007-ae42-ab401823e6c9") },
+            colors = RiteCtl.outlined(),
+        )
     }
 }
