@@ -94,6 +94,43 @@ interface MemoryEntryDAO {
     @Query("SELECT DISTINCT assistant_id FROM memory_entries WHERE assistant_id IS NOT NULL")
     suspend fun getDistinctAssistantIds(): List<String>
 
+    // ===== 记忆柜按角色筛选（严格匹配，不含全局） =====
+
+    @Query("SELECT * FROM memory_entries WHERE active = 1 AND assistant_id = :assistantId ORDER BY created_at DESC LIMIT :limit")
+    suspend fun getActiveEntriesByAssistant(assistantId: String, limit: Int): List<MemoryEntryEntity>
+
+    @Query("SELECT * FROM memory_entries WHERE active = 1 AND assistant_id IS NULL ORDER BY created_at DESC LIMIT :limit")
+    suspend fun getGlobalEntries(limit: Int): List<MemoryEntryEntity>
+
+    @Query(
+        """
+        SELECT * FROM memory_entries
+        WHERE active = 1 AND assistant_id = :assistantId
+          AND (detail LIKE '%' || :keyword || '%' OR summary LIKE '%' || :keyword || '%')
+        ORDER BY created_at DESC LIMIT :limit
+        """
+    )
+    suspend fun searchEntriesByAssistant(keyword: String, assistantId: String, limit: Int): List<MemoryEntryEntity>
+
+    @Query(
+        """
+        SELECT * FROM memory_entries
+        WHERE active = 1 AND assistant_id IS NULL
+          AND (detail LIKE '%' || :keyword || '%' OR summary LIKE '%' || :keyword || '%')
+        ORDER BY created_at DESC LIMIT :limit
+        """
+    )
+    suspend fun searchGlobalEntries(keyword: String, limit: Int): List<MemoryEntryEntity>
+
+    @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 1 AND assistant_id IS NULL")
+    suspend fun countActiveGlobal(): Int
+
+    @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 1 AND created_at >= :since AND assistant_id = :assistantId")
+    suspend fun countActiveSinceByAssistant(assistantId: String, since: Long): Int
+
+    @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 1 AND created_at >= :since AND assistant_id IS NULL")
+    suspend fun countActiveSinceGlobal(since: Long): Int
+
     @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 1 AND created_at >= :since")
     suspend fun countActiveSince(since: Long): Int
 

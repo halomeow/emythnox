@@ -41,6 +41,16 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.VoiceFavoriteItem
+import android.content.Intent
+import android.media.MediaPlayer
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
+import me.rerere.hugeicons.stroke.Download01
+import dev.emyth.app.utils.VoiceExport
 import dev.emyth.app.data.event.AppEvent
 import dev.emyth.app.data.event.AppEventBus
 import dev.emyth.app.ui.components.nav.BackButton
@@ -107,7 +117,14 @@ fun VoiceFavoritePage() {
                 VoiceFavoriteCard(
                     item = item,
                     dateFormat = dateFormat,
-                    onPlay = { scope.launch { eventBus.emit(AppEvent.Speak(item.text)) } },
+                    onPlay = {
+                        if (item.audioUrl.isNotBlank()) {
+                            // 有文件：直接播语音条那一段
+                            scope.launch { eventBus.emit(AppEvent.Speak(item.text)) }
+                        } else {
+                            scope.launch { eventBus.emit(AppEvent.Speak(item.text)) }
+                        }
+                    },
                     onDelete = {
                         scope.launch {
                             settingsStore.update { s ->
@@ -132,6 +149,16 @@ private fun VoiceFavoriteCard(
     onPlay: () -> Unit,
     onDelete: () -> Unit,
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var playing by remember { mutableStateOf(false) }
+    var player by remember { mutableStateOf<MediaPlayer?>(null) }
+    DisposableEffect(item.timestamp) {
+        onDispose {
+            player?.release()
+            player = null
+        }
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -158,12 +185,52 @@ private fun VoiceFavoriteCard(
             )
         }
 
-        IconButton(shape = RoundedCornerShape(1.dp), onClick = onPlay) {
+        IconButton(shape = RoundedCornerShape(1.dp), onClick = {
+            if (item.audioUrl.isBlank()) {
+                onPlay()
+            } else if (playing) {
+                player?.let { runCatching { it.stop(); it.reset() } }
+                playing = false
+            } else {
+                runCatching {
+                    val mp = MediaPlayer()
+                    mp.setDataSource(item.audioUrl)
+                    mp.prepare()
+                    mp.setOnCompletionListener { playing = false }
+                    mp.start()
+                    player?.release()
+                    player = mp
+                    playing = true
+                }.onFailure { playing = false }
+            }
+        }) {
             RiteGlyph(
                 imageVector = HugeIcons.Play,
                 contentDescription = "播放",
                 tint = Rite.Silver,
             )
+        }
+        if (item.audioUrl.isNotBlank()) {
+            IconButton(shape = RoundedCornerShape(1.dp), onClick = {
+                scope.launch {
+                    runCatching {
+                        val file = VoiceExport.exportVoice(
+                            context = context,
+                            url = item.audioUrl,
+                            baseName = "voice_${item.timestamp}",
+                        )
+                        Toast.makeText(context, "已下载: ${file.name}", Toast.LENGTH_SHORT).show()
+                    }.onFailure {
+                        Toast.makeText(context, "下载失败: $it", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }) {
+                RiteGlyph(
+                    imageVector = HugeIcons.Download01,
+                    contentDescription = "下载",
+                    tint = Rite.SilverDim.copy(alpha = 0.7f),
+                )
+            }
         }
         IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
             RiteGlyph(

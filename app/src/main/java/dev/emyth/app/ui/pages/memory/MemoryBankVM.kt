@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.db.entity.MemoryBankEntity
 import dev.emyth.app.data.service.MemoryBankService
 import dev.emyth.app.data.db.entity.MemoryEntryEntity
@@ -26,7 +27,12 @@ import dev.emyth.app.data.db.entity.MemoryTagEntity
  */
 class MemoryBankVM(
     private val memoryBankService: MemoryBankService,
+    private val settingsStore: SettingsStore,
 ) : ViewModel() {
+
+    /** assistantId -> 角色名（来自设置里的助手列表） */
+    private val _assistantLabels = MutableStateFlow<Map<String, String>>(emptyMap())
+    val assistantLabels: StateFlow<Map<String, String>> = _assistantLabels.asStateFlow()
 
     private val _entries = MutableStateFlow<List<MemoryEntryEntity>>(emptyList())
     val entries: StateFlow<List<MemoryEntryEntity>> = _entries.asStateFlow()
@@ -61,7 +67,15 @@ class MemoryBankVM(
         viewModelScope.launch {
             _loading.value = true
             try {
-                _assistantIds.value = memoryBankService.getAssistantIds()
+                val knownNames = buildMap {
+                    settingsStore.settingsFlow.value.assistants.forEach { a ->
+                        put(a.id.toString(), a.name.ifBlank { "未命名助手" })
+                    }
+                }
+                _assistantLabels.value = knownNames
+                val dbIds = memoryBankService.getAssistantIds()
+                val withGlobal = dbIds + listOf(MemoryBankService.GLOBAL_FILTER)
+                _assistantIds.value = withGlobal
                 val assistantId = _selectedAssistantId.value
                 _total.value = memoryBankService.countEntries(assistantId)
                 _todayCount.value = memoryBankService.countEntriesToday(assistantId)

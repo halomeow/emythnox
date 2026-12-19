@@ -104,6 +104,12 @@ import androidx.compose.ui.text.font.FontFamily
 import dev.emyth.app.R
 import me.rerere.hugeicons.stroke.VolumeHigh
 import me.rerere.hugeicons.stroke.VolumeOff
+import me.rerere.hugeicons.stroke.Favourite
+import me.rerere.hugeicons.stroke.Download01
+import dev.emyth.app.data.datastore.VoiceFavoriteItem
+import dev.emyth.app.utils.VoiceExport
+import android.widget.Toast
+import kotlinx.coroutines.launch
 
 private const val TAG = "VoiceCallPage"
 
@@ -154,6 +160,7 @@ fun VoiceCallPage(
     onBack: () -> Unit,
 ) {
     val context = LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val isInPip by RouteActivity.isInPip
     val settingsStore = remember { getKoin().get<SettingsStore>() }
     val callSettings by settingsStore.settingsFlow.collectAsStateWithLifecycle()
@@ -337,6 +344,53 @@ fun VoiceCallPage(
                 canControl = boundService != null,
                 onToggleSpeak = { boundService?.toggleSpeaker() },
                 onToggleMute = { boundService?.toggleMute() },
+                onFavoriteVoice = {
+                    val url = uiState.lastVoiceUrl
+                    if (url.isNotBlank()) {
+                        scope.launch {
+                            runCatching {
+                                val store = getKoin().get<SettingsStore>()
+                                store.update { setting ->
+                                    val list = setting.voiceFavoriteSetting.favorites
+                                    if (list.any { it.audioUrl == url }) setting
+                                    else setting.copy(
+                                        voiceFavoriteSetting = setting.voiceFavoriteSetting.copy(
+                                            favorites = list + VoiceFavoriteItem(
+                                                text = uiState.lastVoiceText,
+                                                timestamp = System.currentTimeMillis(),
+                                                audioUrl = url,
+                                            )
+                                        )
+                                    )
+                                }
+                                Toast.makeText(context, "已收藏到语音", Toast.LENGTH_SHORT).show()
+                            }.onFailure {
+                                Toast.makeText(context, "收藏失败: $it", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    } else {
+                        Toast.makeText(context, "本轮还没有可收藏的语音", Toast.LENGTH_SHORT).show()
+                    }
+                },
+                onDownloadVoice = {
+                    val url = uiState.lastVoiceUrl
+                    if (url.isNotBlank()) {
+                        scope.launch {
+                            runCatching {
+                                val file = VoiceExport.exportVoice(
+                                    context = context,
+                                    url = url,
+                                    baseName = "voice_${System.currentTimeMillis()}",
+                                )
+                                Toast.makeText(context, "已下载: ${file.name}", Toast.LENGTH_SHORT).show()
+                            }.onFailure {
+                                Toast.makeText(context, "下载失败: $it", Toast.LENGTH_SHORT).show()
+                            }
+                        }
+                    } else {
+                        Toast.makeText(context, "本轮还没有可下载的语音", Toast.LENGTH_SHORT).show()
+                    }
+                },
                 onHangUp = {
                     VoiceCallService.stop(context)
                     onBack()
@@ -398,6 +452,8 @@ private fun FullCallContent(
     canControl: Boolean,
     onToggleSpeak: () -> Unit,
     onToggleMute: () -> Unit,
+    onFavoriteVoice: () -> Unit,
+    onDownloadVoice: () -> Unit,
     onHangUp: () -> Unit,
 ) {
         Column(
@@ -552,6 +608,7 @@ private fun FullCallContent(
                     )
                 }
             // 挂断不再是红色实心：跟另两个盘一样是银线圆盘，只是外圈更亮一档
+            // 挂断不再是红色实心：跟另两个盘一样是银线圆盘，只是外圈更亮一档
             RiteDisc(
                 size = 62.dp,
                 accentColor = Silver,
@@ -564,6 +621,25 @@ private fun FullCallContent(
                     tint = Silver,
                     modifier = Modifier.size(20.dp)
                 )
+        }
+        // 收藏 / 下载本轮语音
+        if (uiState.lastVoiceUrl.isNotBlank()) {
+            Spacer(modifier = Modifier.size(18.dp))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                RiteGlyph(
+                    imageVector = HugeIcons.Favourite,
+                    contentDescription = "收藏语音",
+                    tint = SilverDim,
+                    modifier = Modifier.size(18.dp).clickable(onClick = onFavoriteVoice),
+                )
+                Spacer(modifier = Modifier.size(10.dp))
+                RiteGlyph(
+                    imageVector = HugeIcons.Download01,
+                    contentDescription = "下载语音",
+                    tint = SilverDim,
+                    modifier = Modifier.size(18.dp).clickable(onClick = onDownloadVoice),
+                )
+            }
         }
         }
     }

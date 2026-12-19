@@ -122,7 +122,16 @@ import me.rerere.ai.ui.UIMessagePart
 import me.rerere.ai.ui.isEmptyUIMessage
 import me.rerere.ai.ui.recallPresentation
 import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.Download01
+import me.rerere.hugeicons.stroke.Favourite
 import me.rerere.hugeicons.stroke.File02
+import androidx.compose.runtime.rememberCoroutineScope
+import android.widget.Toast
+import dev.emyth.app.data.datastore.SettingsStore
+import dev.emyth.app.data.datastore.VoiceFavoriteItem
+import dev.emyth.app.utils.VoiceExport
+import kotlinx.coroutines.launch
+import org.koin.java.KoinJavaComponent.getKoin
 import me.rerere.hugeicons.stroke.Idea01
 import me.rerere.hugeicons.stroke.MusicNote03
 import me.rerere.hugeicons.stroke.PlayCircle
@@ -1431,6 +1440,7 @@ internal fun VoiceMessageBubble(
     isUser: Boolean,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var isPlaying by remember { mutableStateOf(false) }
     var mediaPlayer by remember { mutableStateOf<MediaPlayer?>(null) }
  
@@ -1520,6 +1530,62 @@ internal fun VoiceMessageBubble(
                     text = "${durationSec}″",
                     style = MaterialTheme.typography.labelMedium,
                     color = if (isUser) Rite.Silver else Rite.SilverDim,
+                )
+                Spacer(Modifier.weight(1f))
+                // 下载：存到 rikanox/语音/
+                RiteGlyph(
+                    imageVector = HugeIcons.Download01,
+                    contentDescription = "下载",
+                    tint = Rite.SilverDim.copy(alpha = 0.75f),
+                    modifier = Modifier
+                        .size(15.dp)
+                        .clickable {
+                            scope.launch {
+                                runCatching {
+                                    val file = VoiceExport.exportVoice(
+                                        context = context,
+                                        url = voiceMessage.url,
+                                        baseName = "voice_${System.currentTimeMillis()}",
+                                    )
+                                    Toast.makeText(context, "已下载: ${file.name}", Toast.LENGTH_SHORT).show()
+                                }.onFailure {
+                                    Toast.makeText(context, "下载失败: $it", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                )
+                // 收藏到语音收藏
+                RiteGlyph(
+                    imageVector = HugeIcons.Favourite,
+                    contentDescription = "收藏",
+                    tint = Rite.SilverDim.copy(alpha = 0.75f),
+                    modifier = Modifier
+                        .size(15.dp)
+                        .clickable {
+                            scope.launch {
+                                runCatching {
+                                    val store = getKoin().get<SettingsStore>()
+                                    val favText = voiceMessage.transcript
+                                    store.update { setting ->
+                                        val list = setting.voiceFavoriteSetting.favorites
+                                        val existed = list.any { it.audioUrl == voiceMessage.url && voiceMessage.url.isNotBlank() }
+                                        if (existed) setting
+                                        else setting.copy(
+                                            voiceFavoriteSetting = setting.voiceFavoriteSetting.copy(
+                                                favorites = list + VoiceFavoriteItem(
+                                                    text = favText,
+                                                    timestamp = System.currentTimeMillis(),
+                                                    audioUrl = voiceMessage.url,
+                                                )
+                                            )
+                                        )
+                                    }
+                                    Toast.makeText(context, "已收藏", Toast.LENGTH_SHORT).show()
+                                }.onFailure {
+                                    Toast.makeText(context, "收藏失败: $it", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
                 )
             }
             // Show transcript text below the voice bubble (like WeChat)

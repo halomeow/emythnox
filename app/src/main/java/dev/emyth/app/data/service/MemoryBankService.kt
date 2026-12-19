@@ -50,6 +50,58 @@ class MemoryBankService(
             .distinct()
     }
 
+    // ===== 按角色筛选（GLOBAL_FILTER = "__global__" 表示只看全局条目） =====
+    companion object {
+        const val GLOBAL_FILTER = "__global__"
+    }
+
+    suspend fun listEntriesForUi(assistantId: String?, limit: Int = 300): List<MemoryEntryEntity> =
+        withContext(Dispatchers.IO) {
+            when (assistantId) {
+                null -> memoryEntryDAO.getActiveEntriesLimit(null, limit)
+                GLOBAL_FILTER -> memoryEntryDAO.getGlobalEntries(limit)
+                else -> memoryEntryDAO.getActiveEntriesByAssistant(assistantId, limit)
+            }
+        }
+
+    suspend fun searchEntries(keyword: String, assistantId: String?, limit: Int = 300): List<MemoryEntryEntity> =
+        withContext(Dispatchers.IO) {
+            when (assistantId) {
+                null -> {
+                    if (keyword.isBlank()) memoryEntryDAO.getActiveEntriesLimit(null, limit)
+                    else memoryEntryDAO.searchEntries(keyword, null, limit)
+                }
+                GLOBAL_FILTER -> {
+                    if (keyword.isBlank()) memoryEntryDAO.getGlobalEntries(limit)
+                    else memoryEntryDAO.searchGlobalEntries(keyword, limit)
+                }
+                else -> {
+                    if (keyword.isBlank()) memoryEntryDAO.getActiveEntriesByAssistant(assistantId, limit)
+                    else memoryEntryDAO.searchEntriesByAssistant(keyword, assistantId, limit)
+                }
+            }
+        }
+
+    suspend fun countEntries(assistantId: String? = null): Int = withContext(Dispatchers.IO) {
+        when (assistantId) {
+            null -> memoryEntryDAO.countActive()
+            GLOBAL_FILTER -> memoryEntryDAO.countActiveGlobal()
+            else -> memoryEntryDAO.countActiveByAssistant(assistantId)
+        }
+    }
+
+    /** 今天记下的条目数：判断「它今天记住了几件事」 */
+    suspend fun countEntriesToday(assistantId: String? = null): Int = withContext(Dispatchers.IO) {
+        val startOfDay = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+            .parse(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date()))
+            ?.time ?: 0L
+        when (assistantId) {
+            null -> memoryEntryDAO.countActiveSince(startOfDay)
+            GLOBAL_FILTER -> memoryEntryDAO.countActiveSinceGlobal(startOfDay)
+            else -> memoryEntryDAO.countActiveSinceByAssistant(assistantId, startOfDay)
+        }
+    }
+
     suspend fun getStats(assistantId: String? = null): MemoryStats = withContext(Dispatchers.IO) {
         val total = if (assistantId != null) {
             memoryBankDAO.getCountByAssistant(assistantId)

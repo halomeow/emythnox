@@ -444,6 +444,9 @@ class VoiceCallService : Service(), KoinComponent {
                     voiceUrl = voiceUrl,
                     durationMs = voiceDuration,
                 )
+                if (voiceUrl != null) {
+                    _uiState.update { it.copy(lastVoiceUrl = voiceUrl, lastVoiceText = assistantText) }
+                }
                 Log.d(TAG, "Live 轮次已同步到聊天页 voiceUrl=$voiceUrl durationMs=$voiceDuration")
             } catch (e: Exception) {
                 Log.e(TAG, "保存 Live 轮次失败", e)
@@ -771,6 +774,7 @@ class VoiceCallService : Service(), KoinComponent {
                 durationMs = durationMs,
                 transcript = "",
             )
+            _uiState.update { it.copy(lastVoiceUrl = file.toUri().toString(), lastVoiceText = text) }
             Log.d(TAG, "AI 语音已保存为语音条: ${file.absolutePath}, durationMs=$durationMs")
         } catch (e: Exception) {
             Log.e(TAG, "保存 AI 语音条失败", e)

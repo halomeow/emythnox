@@ -33,6 +33,9 @@ data class VoiceCallUiState(
     val isMuted: Boolean = false,
     val isSpeakerOn: Boolean = true,
     val autoSendEnabled: Boolean = true,
+    // 最近一轮已落盘的 AI 语音（用于通话页收藏）
+    val lastVoiceUrl: String = "",
+    val lastVoiceText: String = "",
 ) {
     val isActive: Boolean
         get() = status != VoiceCallStatus.Idle

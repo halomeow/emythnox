@@ -126,6 +126,7 @@ fun MemoryBankPage(
     val searchQuery by vm.searchQuery.collectAsStateWithLifecycle()
     val selectedAssistantId by vm.selectedAssistantId.collectAsStateWithLifecycle()
     val assistantIds by vm.assistantIds.collectAsStateWithLifecycle()
+    val assistantLabels by vm.assistantLabels.collectAsStateWithLifecycle()
     val loading by vm.loading.collectAsStateWithLifecycle()
     val total by vm.total.collectAsStateWithLifecycle()
     val todayCount by vm.todayCount.collectAsStateWithLifecycle()
@@ -200,6 +201,7 @@ fun MemoryBankPage(
                         AssistantRail(
                             selected = selectedAssistantId,
                             ids = assistantIds,
+                            labels = assistantLabels,
                             onSelect = { vm.setSelectedAssistantId(it) },
                     )
                 }
@@ -589,6 +591,7 @@ private fun ArchiveSearchBar(value: String, onValueChange: (String) -> Unit) {
 private fun AssistantRail(
     selected: String?,
     ids: List<String>,
+    labels: Map<String, String>,
     onSelect: (String?) -> Unit,
 ) {
     FlowRow(
@@ -602,8 +605,10 @@ private fun AssistantRail(
             onClick = { onSelect(null) },
         )
         ids.forEach { id ->
+            val label = if (id == MemoryBankService.GLOBAL_FILTER) "全局"
+                else labels[id] ?: id.take(8)
             AssistantChip(
-                label = id.take(10),
+                label = label,
                 active = selected == id,
                 onClick = { onSelect(id) },
             )

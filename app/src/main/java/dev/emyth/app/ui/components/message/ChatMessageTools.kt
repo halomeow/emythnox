@@ -142,6 +142,12 @@ import dev.emyth.app.utils.jsonPrimitiveOrNull
 import dev.emyth.app.utils.openUrl
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.VoiceFavoriteItem
+import dev.emyth.app.data.datastore.getSelectedTTSProvider
+import me.rerere.tts.model.TTSRequest
+import me.rerere.tts.provider.TTSManager
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
+import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.java.KoinJavaComponent.getKoin
 import org.koin.compose.koinInject
 import androidx.compose.foundation.border
@@ -1411,6 +1417,38 @@ private fun TtsVoiceBar(
             modifier = Modifier
                 .size(15.dp)
                 .clickable { onFavorite() }
+        )
+
+        Spacer(modifier = Modifier.width(6.dp))
+
+        // 下载：本轮合成语音存到 rikanox/语音/
+        val downloadContext = LocalContext.current
+        val downloadScope = rememberCoroutineScope()
+        RiteGlyph(
+            imageVector = HugeIcons.Download01,
+            contentDescription = "下载",
+            tint = Rite.Silver.copy(alpha = 0.6f),
+            modifier = Modifier
+                .size(15.dp)
+                .clickable {
+                    downloadScope.launch {
+                        runCatching {
+                            val store = getKoin().get<SettingsStore>()
+                            val provider = store.settingsFlow.value.getSelectedTTSProvider()
+                            if (provider == null) error("没有配置语音合成，请先在语音设置里配好")
+                            val chunks = TTSManager(downloadContext).generateSpeech(provider, TTSRequest(text)).toList()
+                            if (chunks.isEmpty()) error("合成失败：没有返回音频")
+                            val data = chunks.flatMap { c -> c.data.toList() }.toByteArray()
+                            val ext = when (chunks.last().format.name.lowercase()) { "mp3" -> "mp3"; "wav" -> "wav"; "ogg" -> "ogg"; "aac" -> "aac"; "opus" -> "opus"; else -> "wav" }
+                            val dir = java.io.File("/storage/emulated/0/rikanox/语音").apply { mkdirs() }
+                            var file = java.io.File(dir, "voice_${System.currentTimeMillis()}.$ext")
+                            var idx = 2
+                            while (file.exists()) { file = java.io.File(dir, "voice_${System.currentTimeMillis()}_${idx}.$ext"); idx++ }
+                            file.outputStream().use { it.write(data) }
+                            android.widget.Toast.makeText(downloadContext, "已下载: ${file.name}", android.widget.Toast.LENGTH_SHORT).show()
+                        }.onFailure { android.widget.Toast.makeText(downloadContext, "下载失败: $it", android.widget.Toast.LENGTH_SHORT).show() }
+                    }
+                }
         )
     }
 }

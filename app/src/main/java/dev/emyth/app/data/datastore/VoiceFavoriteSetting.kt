@@ -15,6 +15,8 @@ import kotlinx.serialization.Serializable
 data class VoiceFavoriteItem(
     val text: String = "",
     val timestamp: Long = 0,
+    // 语音条文件（file://... 或 http...）；为空表示老式「存文本、回听重合成」条目
+    val audioUrl: String = "",
 )
 
 /**
