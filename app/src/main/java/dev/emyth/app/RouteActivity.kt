@@ -27,9 +27,10 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -184,6 +185,23 @@ import org.koin.compose.koinInject
 import kotlin.uuid.Uuid
 
 private const val TAG = "RouteActivity"
+
+/**
+ * 页面进退：不再左右推屏幕，而像一页纸被掀起、落下。
+ * 新页自上方几像素落位并淡入，旧页微微后撤、淡出。
+ */
+private val RiteEase = CubicBezierEasing(0.2f, 0.62f, 0.24f, 1f)
+private val RiteFadeIn = fadeIn(tween(320, easing = RiteEase))
+private val RiteFadeOut = fadeOut(tween(220, easing = RiteEase))
+private val RiteLeave = fadeOut(tween(220, easing = RiteEase)) +
+    scaleOut(targetScale = 1.012f, animationSpec = tween(220, easing = RiteEase))
+
+private fun RiteEnter(rising: Boolean) =
+    fadeIn(tween(360, easing = RiteEase)) +
+        scaleIn(initialScale = 0.985f, animationSpec = tween(360, easing = RiteEase)) +
+        slideInVertically(animationSpec = tween(360, easing = RiteEase)) { h ->
+            if (rising) h / 90 else -h / 90
+        }
 
 class RouteActivity : ComponentActivity() {
     companion object {
@@ -510,31 +528,26 @@ class RouteActivity : ComponentActivity() {
                             }
                         },
                         transitionSpec = {
-                            if (backStack.size == 1) fadeIn() togetherWith fadeOut()
-                            else {
-                                slideInHorizontally { it } togetherWith
-                                    slideOutHorizontally { -it / 2 } + scaleOut(targetScale = 0.7f) + fadeOut()
-                            }
+                            if (backStack.size == 1) RiteFadeIn togetherWith RiteFadeOut
+                            else RiteEnter(rising = true) togetherWith RiteLeave
                         },
                         popTransitionSpec = {
-                            slideInHorizontally { -it / 2 } + scaleIn(initialScale = 0.7f) + fadeIn() togetherWith
-                                slideOutHorizontally { it }
+                            RiteEnter(rising = false) togetherWith RiteLeave
                         },
                         predictivePopTransitionSpec = {
-                            slideInHorizontally { -it / 2 } + scaleIn(initialScale = 0.7f) + fadeIn() togetherWith
-                                slideOutHorizontally { it }
+                            RiteEnter(rising = false) togetherWith RiteLeave
                         },
                         entryProvider = entryProvider {
                             entry<Screen.Home>(
-                                metadata = NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() }
-                                        + NavDisplay.popTransitionSpec { fadeIn() togetherWith fadeOut() }
+                                metadata = NavDisplay.transitionSpec { RiteFadeIn togetherWith RiteFadeOut }
+                                        + NavDisplay.popTransitionSpec { RiteFadeIn togetherWith RiteFadeOut }
                             ) {
                                 HomePage()
                             }
 
                             entry<Screen.Chat>(
-                                metadata = NavDisplay.transitionSpec { fadeIn() togetherWith fadeOut() }
-                                        + NavDisplay.popTransitionSpec { fadeIn() togetherWith fadeOut() }
+                                metadata = NavDisplay.transitionSpec { RiteFadeIn togetherWith RiteFadeOut }
+                                        + NavDisplay.popTransitionSpec { RiteFadeIn togetherWith RiteFadeOut }
                             ) { key ->
                                 ChatPage(
                                     id = Uuid.parse(key.id),

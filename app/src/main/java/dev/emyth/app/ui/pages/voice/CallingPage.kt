@@ -170,11 +170,17 @@ fun CallingPage(
                             .slowSpin(),
                         contentScale = ContentScale.Fit,
                     )
-                    Image(
-                        painter = painterResource(R.drawable.rite_frame_oval_thin_silver),
-                        contentDescription = null,
-                        modifier = Modifier.size(196.dp).alpha(0.62f),
-                        contentScale = ContentScale.Fit,
+                    // 一圈极淡的银线：不描形、不画椭圆，只作为呼吸的环
+                    Box(
+                        modifier = Modifier
+                            .size(168.dp)
+                            .drawBehind {
+                                drawCircle(
+                                    color = SilverLine.copy(alpha = 0.24f),
+                                    radius = size.minDimension / 2f - 1.dp.toPx(),
+                                    style = Stroke(width = 1.dp.toPx()),
+                                )
+                            },
                     )
                     CallingMoth(size = 128.dp)
                 }

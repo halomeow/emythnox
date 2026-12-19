@@ -136,7 +136,7 @@ private fun VoiceFavoriteCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(1.dp))
-            .background(Rite.Panel.copy(alpha = 0.5f))
+            .background(Rite.Panel)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -146,6 +146,7 @@ private fun VoiceFavoriteCard(
             Text(
                 text = item.text,
                 style = MaterialTheme.typography.bodyMedium,
+                color = Rite.Silver,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -153,7 +154,7 @@ private fun VoiceFavoriteCard(
             Text(
                 text = dateFormat.format(Date(item.timestamp)),
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                color = Rite.SilverDim.copy(alpha = 0.6f),
             )
         }
 
@@ -161,14 +162,14 @@ private fun VoiceFavoriteCard(
             RiteGlyph(
                 imageVector = HugeIcons.Play,
                 contentDescription = "播放",
-                tint = MaterialTheme.colorScheme.primary,
+                tint = Rite.Silver,
             )
         }
         IconButton(shape = RoundedCornerShape(1.dp), onClick = onDelete) {
             RiteGlyph(
                 imageVector = HugeIcons.Delete01,
                 contentDescription = "删除",
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                tint = Rite.SilverDim.copy(alpha = 0.55f),
             )
         }
     }

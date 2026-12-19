@@ -38,9 +38,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
@@ -60,13 +62,23 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.data.db.entity.WorkshopMessageEntity
+import dev.emyth.app.data.model.Assistant
+import dev.emyth.app.data.datastore.findModelById
+import dev.emyth.app.data.model.Avatar
 import dev.emyth.app.data.db.entity.WorkshopSessionEntity
 import dev.emyth.app.data.workshop.WorkshopPromptPack
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.rite.riteEdgeLine
 import dev.emyth.app.ui.components.rite.RiteHeader
+import dev.emyth.app.ui.components.rite.RiteSheetHandle
+import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.rite.RiteGlyph
+import dev.emyth.app.ui.components.ai.ModelSelector
+import dev.emyth.app.ui.components.ui.UIAvatar
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.theme.RiteScrim
+import dev.emyth.app.ui.theme.RiteSheetShape
+import me.rerere.ai.provider.ModelType
 import dev.emyth.app.utils.plus
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Add01
@@ -103,7 +115,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.TopAppBar
@@ -349,6 +360,7 @@ fun WorkshopPage() {
                             input = ""
                             vm.send(text)
                         },
+                        onStop = vm::stop,
                     )
                 }
             },
@@ -373,11 +385,21 @@ fun WorkshopPage() {
                         fileCount = state.files.size,
                         onSelect = { tab = it },
                     )
+                    AtelierStrip(
+                        assistants = state.assistants,
+                        assistantId = state.assistantId,
+                        providers = state.providers,
+                        modelId = state.modelId,
+                        onSelectAssistant = vm::selectAssistant,
+                        onSelectModel = { vm.selectModel(it) },
+                    )
                 when (tab) {
                     0 -> ChatArea(
                         sessions = state.sessions,
                         currentSessionId = state.currentSessionId,
                         messages = state.messages,
+                        streaming = state.streaming,
+                        sending = state.sending,
                         listState = listState,
                         onDeleteMessage = vm::deleteMessage,
                         onSaveMessage = vm::saveMessageToFiles,
@@ -712,6 +734,8 @@ private fun ChatArea(
     sessions: List<WorkshopSessionEntity>,
     currentSessionId: String?,
     messages: List<WorkshopMessageEntity>,
+    streaming: String,
+    sending: Boolean,
     listState: androidx.compose.foundation.lazy.LazyListState,
     onDeleteMessage: (String) -> Unit,
     onSaveMessage: (WorkshopMessageEntity) -> Unit,
@@ -726,7 +750,7 @@ private fun ChatArea(
         )
         return
     }
-    if (messages.isEmpty()) {
+    if (messages.isEmpty() && !sending) {
         EmptyHint(
             title = "从这里开工",
             body = "直接说要做的东西，比如「做一个番茄钟，能后台计时，深色界面」。机知道文件该怎么摆，不用解释格式。",
@@ -745,6 +769,193 @@ private fun ChatArea(
                 onDelete = { onDeleteMessage(message.id) },
                 onSave = { onSaveMessage(message) },
             )
+        }
+        if (sending && streaming.isNotBlank()) {
+            item("streaming") {
+                StreamingSlab(text = streaming)
+            }
+        }
+    }
+}
+
+/** 正在生成中的那张施工单：和落库后的石片同一副样子，下面挂一行「落笔中」。 */
+@Composable
+private fun StreamingSlab(text: String) {
+    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .riteEdgeLine(Rite.SilverLine.copy(alpha = 0.20f))
+                .padding(horizontal = 13.dp, vertical = 10.dp),
+        ) {
+            Text(
+                text = text,
+                color = Rite.SilverDim,
+                fontFamily = FontFamily.Serif,
+                fontSize = 12.5.sp,
+                lineHeight = 20.sp,
+            )
+        }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.padding(top = 4.dp, start = 4.dp),
+        ) {
+            DotLoading(size = 5.dp, color = Rite.SilverBlue)
+            Text(
+                text = "落笔中",
+                color = Rite.SilverDim.copy(alpha = 0.45f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 8.5.sp,
+                letterSpacing = 1.6.sp,
+            )
+        }
+    }
+}
+
+/** 施工区顶端的实录栏：当前助手 + 模型。点名字换助手，点模型换模型。 */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AtelierStrip(
+    assistants: List<Assistant>,
+    assistantId: kotlin.uuid.Uuid?,
+    providers: List<me.rerere.ai.provider.ProviderSetting>,
+    modelId: kotlin.uuid.Uuid?,
+    onSelectAssistant: (Assistant) -> Unit,
+    onSelectModel: (me.rerere.ai.provider.Model) -> Unit,
+) {
+    val assistant = assistants.find { it.id == assistantId } ?: assistants.firstOrNull()
+    var showAssistants by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 18.dp, end = 14.dp, top = 4.dp, bottom = 0.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        // 当前助手
+        Row(
+            modifier = Modifier
+                .clip(SlabShape)
+                .combinedClickable(onClick = { showAssistants = true })
+                .padding(vertical = 4.dp, horizontal = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            UIAvatar(
+                name = assistant?.name.orEmpty(),
+                value = assistant?.avatar ?: Avatar.Dummy,
+                modifier = Modifier.size(18.dp),
+            )
+            Text(
+                text = assistant?.name?.ifBlank { null } ?: "默认助手",
+                color = Rite.Silver.copy(alpha = 0.86f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 11.sp,
+                letterSpacing = 1.2.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 110.dp),
+            )
+        }
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(12.dp)
+                .background(Rite.SilverLine.copy(alpha = 0.22f))
+        )
+        // 当前模型：一枚银件开模型列表，右侧是模型名
+        ModelSelector(
+            modelId = modelId,
+            providers = providers,
+            type = ModelType.CHAT,
+            onlyIcon = true,
+            onSelect = onSelectModel,
+        )
+        val modelName = modelId?.let { providers.findModelById(it)?.displayName }
+        if (!modelName.isNullOrBlank()) {
+            Text(
+                text = modelName,
+                color = Rite.SilverDim.copy(alpha = 0.82f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 10.5.sp,
+                letterSpacing = 1.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 132.dp),
+            )
+        }
+        Spacer(Modifier.weight(1f))
+    }
+
+    if (showAssistants) {
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val scope = rememberCoroutineScope()
+        ModalBottomSheet(
+            onDismissRequest = { showAssistants = false },
+            sheetState = sheetState,
+            shape = RiteSheetShape,
+            containerColor = Rite.Panel,
+            scrimColor = RiteScrim,
+            dragHandle = { RiteSheetHandle() },
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp)
+                    .padding(bottom = 26.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = "换一位来施工",
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 13.sp,
+                    letterSpacing = 2.4.sp,
+                    modifier = Modifier.padding(bottom = 10.dp),
+                )
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    items(assistants, key = { it.id.toString() }) { item ->
+                        val selected = item.id == assistantId
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(SlabShape)
+                                .background(if (selected) Rite.SilverBlueDeep.copy(alpha = 0.42f) else Color.Transparent)
+                                .combinedClickable(onClick = {
+                                    onSelectAssistant(item)
+                                    scope.launch {
+                                        sheetState.hide()
+                                        showAssistants = false
+                                    }
+                                })
+                                .padding(horizontal = 10.dp, vertical = 9.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            UIAvatar(
+                                name = item.name,
+                                value = item.avatar,
+                                modifier = Modifier.size(24.dp),
+                            )
+                            Text(
+                                text = item.name.ifBlank { "默认助手" },
+                                color = if (selected) Rite.Silver else Rite.SilverDim,
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 12.sp,
+                                letterSpacing = 1.2.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -958,6 +1169,7 @@ private fun InputBar(
     sending: Boolean,
     enabled: Boolean,
     onSend: () -> Unit,
+    onStop: () -> Unit = {},
 ) {
     val canSend = enabled && !sending && (value.isNotBlank() || attachments.isNotEmpty())
     Box(
@@ -1092,7 +1304,7 @@ private fun InputBar(
                             )
                     )
                 }
-                SendKey(canSend = canSend, sending = sending, onSend = onSend)
+                SendKey(canSend = canSend, sending = sending, onSend = onSend, onStop = onStop)
                     }
                 }
             }
@@ -1100,7 +1312,7 @@ private fun InputBar(
 
 /** 寄出键：沉默待发，有字时银线呼吸 */
 @Composable
-private fun SendKey(canSend: Boolean, sending: Boolean, onSend: () -> Unit) {
+private fun SendKey(canSend: Boolean, sending: Boolean, onSend: () -> Unit, onStop: () -> Unit = {}) {
     val transition = rememberInfiniteTransition(label = "send")
     val glow by transition.animateFloat(
         initialValue = 0.35f,
@@ -1113,7 +1325,7 @@ private fun SendKey(canSend: Boolean, sending: Boolean, onSend: () -> Unit) {
     Box(
         modifier = Modifier
             .size(42.dp)
-            .combinedClickable(enabled = canSend, onClick = onSend),
+            .combinedClickable(enabled = canSend || sending, onClick = { if (sending) onStop() else onSend() }),
         contentAlignment = Alignment.Center,
     ) {
         if (canSend && !sending) {

@@ -14,12 +14,15 @@ import androidx.lifecycle.viewModelScope
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.findModelById
 import dev.emyth.app.data.datastore.findProvider
+import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.data.datastore.getCurrentChatModel
+import dev.emyth.app.data.model.Assistant
 import dev.emyth.app.data.db.entity.WorkshopMessageEntity
 import dev.emyth.app.data.db.entity.WorkshopSessionEntity
 import dev.emyth.app.data.repository.WorkshopRepository
 import dev.emyth.app.data.workshop.WorkshopBlueprint
 import dev.emyth.app.data.workshop.WorkshopPromptPack
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,12 +33,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.core.ReasoningLevel
+import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderManager
+import me.rerere.ai.provider.ProviderSetting
 import me.rerere.ai.provider.TextGenerationParams
 import me.rerere.ai.ui.UIMessage
 import me.rerere.ai.ui.UIMessagePart
+import me.rerere.ai.ui.handleMessageChunk
 import java.io.File
 import java.util.UUID
+import kotlin.uuid.Uuid
 
 private const val TAG = "WorkshopVM"
 
@@ -49,8 +56,14 @@ data class WorkshopUiState(
     val attachments: List<File> = emptyList(),
     val promptPacks: List<WorkshopPromptPack> = emptyList(),
     val sending: Boolean = false,
+    val streaming: String = "",
     val notice: String? = null,
     val error: String? = null,
+    // 工坊自己的一套「用哪个助手、哪个模型」；和聊天页互不干扰
+    val assistants: List<Assistant> = emptyList(),
+    val providers: List<ProviderSetting> = emptyList(),
+    val assistantId: Uuid? = null,
+    val modelId: Uuid? = null,
 )
 
 /**
@@ -67,6 +80,7 @@ class WorkshopVM(
     val state = _state.asStateFlow()
 
     private var messageJob: Job? = null
+    private var sendJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -81,9 +95,31 @@ class WorkshopVM(
         }
         viewModelScope.launch {
             settingsStore.settingsFlow.collect { settings ->
-                _state.update { it.copy(promptPacks = settings.workshopPromptPacks) }
+                val current = _state.value
+                val assistant = settings.assistants.find { it.id == current.assistantId }
+                    ?: settings.getCurrentAssistant()
+                val modelId = current.modelId?.takeIf { id -> settings.findModelById(id) != null }
+                    ?: assistant.chatModelId?.takeIf { id -> settings.findModelById(id) != null }
+                    ?: settings.chatModelId
+                _state.update {
+                    it.copy(
+                        promptPacks = settings.workshopPromptPacks,
+                        assistants = settings.assistants,
+                        providers = settings.providers,
+                        assistantId = assistant.id,
+                        modelId = modelId,
+                    )
+                }
             }
         }
+    }
+
+    fun selectAssistant(assistant: Assistant) {
+        _state.update { it.copy(assistantId = assistant.id) }
+    }
+
+    fun selectModel(model: Model) {
+        _state.update { it.copy(modelId = model.id) }
     }
 
     fun selectSession(sessionId: String) {
@@ -142,8 +178,9 @@ class WorkshopVM(
         val content = text.trim()
         val pending = _state.value.attachments
         if ((content.isBlank() && pending.isEmpty()) || _state.value.sending) return
-        viewModelScope.launch {
-            _state.update { it.copy(sending = true, error = null, attachments = emptyList()) }
+        sendJob?.cancel()
+        sendJob = viewModelScope.launch {
+            _state.update { it.copy(sending = true, streaming = "", error = null, attachments = emptyList()) }
             try {
                 val stored = if (pending.isEmpty()) {
                     content
@@ -160,19 +197,20 @@ class WorkshopVM(
                 val reply = generateReply(sessionId, stored, pending)
                 repository.addMessage(sessionId, "assistant", reply)
                 refreshFiles()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e(TAG, "send failed", e)
                 _state.update { it.copy(error = e.message ?: "生成失败，检查模型和服务商配置") }
             } finally {
-                _state.update { it.copy(sending = false) }
+                _state.update { it.copy(sending = false, streaming = "") }
             }
         }
     }
 
     fun stop() {
-        // 简单打断：本轮协程结束时不会再落库
-        messageJob?.cancel()
-        _state.update { it.copy(sending = false) }
+        // 中断本轮生成：取消发送任务，回复不落库
+        sendJob?.cancel()
     }
 
     /** 相册图片 / 任意附件都先复制进本单的 attachments/，再随下一条消息一起发 */
@@ -226,11 +264,16 @@ class WorkshopVM(
         attachments: List<File> = emptyList(),
     ): String = withContext(Dispatchers.IO) {
         val settings = settingsStore.settingsFlowRaw.first()
-        val model = settings.getCurrentChatModel()
+        val state = _state.value
+        val assistant = settings.assistants.find { it.id == state.assistantId }
+            ?: settings.getCurrentAssistant()
+        val model = state.modelId?.let { settings.findModelById(it) }
+            ?: assistant.chatModelId?.let { settings.findModelById(it) }
+            ?: settings.getCurrentChatModel()
             ?: settings.findModelById(settings.chatModelId)
             ?: error("还没有可用的对话模型，先去设置里选一个")
         val provider = model.findProvider(settings.providers)
-            ?: error("找不到模型对应的服务商")
+            ?: error("找不到模型对应的服务商，检查模型列表是否已被删除")
 
         val history = repository.getMessages(sessionId)
         val transcript = history
@@ -242,8 +285,6 @@ class WorkshopVM(
             .takeLast(6000)
 
         val prompt = buildString {
-            appendLine(WorkshopBlueprint.TEXT)
-            appendLine()
             if (transcript.isNotBlank()) {
                 appendLine("【本次施工已有对话】")
                 appendLine(transcript)
@@ -269,22 +310,63 @@ class WorkshopVM(
                 .forEach { add(UIMessagePart.Image(url = "file://${it.absolutePath}")) }
         }
 
+        val systemPrompt = buildString {
+            if (assistant.systemPrompt.isNotBlank()) {
+                appendLine(assistant.systemPrompt.trim())
+                appendLine()
+            }
+            append(WorkshopBlueprint.TEXT)
+        }
+
         val providerImpl = providerManager.getProviderByType(provider)
-        val result = providerImpl.generateText(
-            providerSetting = provider,
-            messages = listOf(
-                UIMessage(
-                    role = MessageRole.USER,
-                    parts = parts,
-                )
-            ),
-            params = TextGenerationParams(
-                model = model,
-                reasoningLevel = ReasoningLevel.OFF,
-                maxTokens = 8192,
+        val baseMessages = listOf(
+            UIMessage.system(systemPrompt),
+            UIMessage(
+                role = MessageRole.USER,
+                parts = parts,
             ),
         )
-        result.choices.firstOrNull()?.message?.toText()?.trim().orEmpty()
+        val params = TextGenerationParams(
+            model = model,
+            temperature = assistant.temperature,
+            topP = assistant.topP,
+            maxTokens = assistant.maxTokens ?: 8192,
+            reasoningLevel = assistant.reasoningLevel,
+            customHeaders = buildList {
+                addAll(assistant.customHeaders)
+                addAll(model.customHeaders)
+            },
+            customBody = buildList {
+                addAll(assistant.customBodies)
+                addAll(model.customBodies)
+            },
+        )
+
+        // 与聊天页一致走流式：边生成边往施工区落字，不靠超时兜底
+        var messages = baseMessages
+        var streamed = ""
+        if (assistant.streamOutput) {
+            providerImpl.streamText(
+                providerSetting = provider,
+                messages = baseMessages,
+                params = params,
+            ).collect { chunk ->
+                messages = messages.handleMessageChunk(chunk = chunk, model = model)
+                val text = messages.last().toText()
+                if (text != streamed) {
+                    streamed = text
+                    _state.update { it.copy(streaming = text) }
+                }
+            }
+        } else {
+            val chunk = providerImpl.generateText(
+                providerSetting = provider,
+                messages = baseMessages,
+                params = params,
+            )
+            messages = messages.handleMessageChunk(chunk = chunk, model = model)
+        }
+        messages.lastOrNull { it.role == MessageRole.ASSISTANT }?.toText()?.trim().orEmpty()
             .ifBlank { error("模型返回了空内容") }
     }
 

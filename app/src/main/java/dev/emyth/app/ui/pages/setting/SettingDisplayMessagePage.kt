@@ -8,7 +8,10 @@ package dev.emyth.app.ui.pages.setting
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -49,6 +52,8 @@ import dev.emyth.app.data.datastore.DisplaySetting
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.richtext.MarkdownBlock
 import dev.emyth.app.ui.components.ui.CardGroup
+import dev.emyth.app.ui.components.ui.ColorPickerDialog
+import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
 import org.koin.androidx.compose.koinViewModel
@@ -71,6 +76,35 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    var showAssistantNameColorPicker by remember { mutableStateOf(false) }
+    var showUserNameColorPicker by remember { mutableStateOf(false) }
+    var showMessageTimeColorPicker by remember { mutableStateOf(false) }
+
+    if (showAssistantNameColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.chatAssistantNameColor,
+            defaultColor = Rite.Silver,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(chatAssistantNameColor = it)) },
+            onDismiss = { showAssistantNameColorPicker = false }
+        )
+    }
+    if (showUserNameColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.chatUserNameColor,
+            defaultColor = Rite.Silver,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(chatUserNameColor = it)) },
+            onDismiss = { showUserNameColorPicker = false }
+        )
+    }
+    if (showMessageTimeColorPicker) {
+        ColorPickerDialog(
+            initialColor = displaySetting.messageTimeColor,
+            defaultColor = Rite.SilverDim,
+            onConfirm = { updateDisplaySetting(displaySetting.copy(messageTimeColor = it)) },
+            onDismiss = { showMessageTimeColorPicker = false }
+        )
+    }
 
     val fontDir = remember { File(context.filesDir, "custom_fonts").apply { mkdirs() } }
     val fontPickerLauncher = rememberLauncherForActivityResult(
@@ -415,6 +449,83 @@ colors = SegmentedButtonDefaults.colors(
                             }
                         )
                     }
+                }
+            }
+
+            // 名字与时间颜色
+            item {
+                CardGroup(
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    title = {
+                        Text(
+                            text = "名字与时间颜色",
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 14.sp,
+                            letterSpacing = 2.5.sp,
+                        )
+                    },
+                ) {
+                    item(
+                        headlineContent = { Text("聊天页助手名字颜色") },
+                        supportingContent = { Text("每条消息左侧的名字") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.chatAssistantNameColor?.let { it.toComposeColor() } ?: Rite.Silver,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showAssistantNameColorPicker = true })
+                                if (displaySetting.chatAssistantNameColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(chatAssistantNameColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("聊天页用户昵称颜色") },
+                        supportingContent = { Text("每条消息右侧的昵称") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.chatUserNameColor?.let { it.toComposeColor() } ?: Rite.Silver,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showUserNameColorPicker = true })
+                                if (displaySetting.chatUserNameColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(chatUserNameColor = null)) })
+                                }
+                            }
+                        },
+                    )
+                    item(
+                        headlineContent = { Text("消息时间颜色") },
+                        supportingContent = { Text("名字下方那行日期与时间") },
+                        trailingContent = {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(16.dp)
+                                        .background(
+                                            displaySetting.messageTimeColor?.let { it.toComposeColor() } ?: Rite.SilverDim,
+                                            RoundedCornerShape(1.dp)
+                                        )
+                                )
+                                GhostKey(text = "自定义", onClick = { showMessageTimeColorPicker = true })
+                                if (displaySetting.messageTimeColor != null) {
+                                    GhostKey(text = "重置", onClick = { updateDisplaySetting(displaySetting.copy(messageTimeColor = null)) })
+                                }
+                            }
+                        },
+                    )
                 }
             }
         }

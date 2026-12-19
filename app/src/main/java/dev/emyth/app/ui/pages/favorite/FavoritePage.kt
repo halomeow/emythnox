@@ -293,7 +293,7 @@ private fun EmptyCabinet() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        BreathingOrnament(R.drawable.rite_frame_baroque, 84.dp, base = 0.10f, swing = 0.07f)
+        BreathingOrnament(R.drawable.rite_frame_baroque_silver, 84.dp, base = 0.10f, swing = 0.07f)
         Spacer(Modifier.height(14.dp))
         Text(
             text = stringResource(R.string.favorite_page_no_favorites),
@@ -329,6 +329,10 @@ private fun SwipeableSeal(
         if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) onDelete()
     }
 
+    val swipeAlpha by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (dismissState.targetValue == SwipeToDismissBoxValue.Settled) 0f else 1f,
+        label = "seal-swipe",
+    )
     SwipeToDismissBox(
         state = dismissState,
         backgroundContent = {
@@ -336,7 +340,7 @@ private fun SwipeableSeal(
                 Modifier
                     .fillMaxSize()
                     .clip(SealShape)
-                    .background(Rite.ErrorWash.copy(alpha = 0.9f))
+                    .background(Rite.ErrorWash.copy(alpha = 0.9f * swipeAlpha))
                     ,
                 contentAlignment = Alignment.CenterEnd,
             ) {
@@ -346,7 +350,7 @@ private fun SwipeableSeal(
                 ) {
                     Text(
                         text = "焚",
-                        color = Rite.Error.copy(alpha = 0.85f),
+                        color = Rite.Error.copy(alpha = 0.85f * swipeAlpha),
                         fontFamily = FontFamily.Serif,
                         fontSize = 12.sp,
                         letterSpacing = 2.sp,
@@ -356,7 +360,7 @@ private fun SwipeableSeal(
                         painter = painterResource(R.drawable.rite_ring_pearl),
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(15.dp).alpha(0.6f),
+                        modifier = Modifier.size(15.dp).alpha(0.6f * swipeAlpha),
                     )
                 }
             }
@@ -381,17 +385,11 @@ private fun SealCard(item: NodeFavoriteListItem, onClick: () -> Unit) {
             .fillMaxWidth()
             .clip(SealShape)
     ) {
-        // 衬纸：烧边纸，撕口朝外
-        Image(
-            painter = painterResource(R.drawable.rite_paper_torn2),
-            contentDescription = null,
-            contentScale = ContentScale.FillBounds,
-            modifier = Modifier.matchParentSize().alpha(0.11f),
-        )
+        // 石板底：不透明的冷银灰，底层壁纸的暖色透不上来
         Box(
             Modifier
                 .matchParentSize()
-                .background(Brush.verticalGradient(listOf(Rite.Parchment.copy(alpha = 0.82f), Rite.Slate.copy(alpha = 0.7f))))
+                .background(Brush.verticalGradient(listOf(Rite.Panel, Rite.Slate)))
         )
         // 左缘装订线
         Box(

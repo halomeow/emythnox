@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,6 +40,7 @@ import dev.emyth.app.data.model.Avatar
 import dev.emyth.app.ui.components.decoration.DecorationBow
 import dev.emyth.app.ui.components.decoration.rememberActiveDecoration
 import dev.emyth.app.ui.components.ui.AutoAIIcon
+import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.components.ui.UIAvatar
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.utils.toLocalString
@@ -104,8 +104,7 @@ fun ChatMessageUserAvatar(
                     maxLines = 1,
                     color = settings.displaySetting.chatUserNameColor
                         ?.let { it.toComposeColor() }
-                        ?: settings.displaySetting.nicknameColor?.let { it.toComposeColor() }
-                        ?: LocalContentColor.current.copy(alpha = 0.85f),
+                        ?: Rite.Silver.copy(alpha = 0.9f),
                 )
                 if (settings.displaySetting.showDateBelowName) {
                     Text(
@@ -113,7 +112,7 @@ fun ChatMessageUserAvatar(
                         style = MaterialTheme.typography.labelSmall,
                         color = settings.displaySetting.messageTimeColor
                             ?.let { it.toComposeColor() }
-                            ?: LocalContentColor.current.copy(alpha = 0.6f),
+                            ?: Rite.SilverDim.copy(alpha = 0.66f),
                         maxLines = 1,
                     )
                 }
@@ -191,20 +190,19 @@ fun ChatMessageAssistantAvatar(
                                 maxLines = 1,
                                 color = settings.displaySetting.chatAssistantNameColor
                                     ?.let { it.toComposeColor() }
-                                    ?: settings.displaySetting.nicknameColor?.let { it.toComposeColor() }
-                                    ?: LocalContentColor.current,
+                                                ?: Rite.Silver,
                             )
                         }
-                        if (settings.displaySetting.showDateBelowName) {
-                            Text(
-                                text = message.createdAt.toJavaLocalDateTime().toLocalString(),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = settings.displaySetting.messageTimeColor
-                                    ?.let { it.toComposeColor() }
-                                    ?: LocalContentColor.current.copy(alpha = 0.8f),
-                                maxLines = 1,
-                            )
-                        }
+                    }
+                    if (settings.displaySetting.showDateBelowName) {
+                        Text(
+                            text = message.createdAt.toJavaLocalDateTime().toLocalString(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = settings.displaySetting.messageTimeColor
+                                ?.let { it.toComposeColor() }
+                                ?: Rite.SilverDim.copy(alpha = 0.66f),
+                            maxLines = 1,
+                        )
                     }
                 }
             } else if (model != null) {
@@ -241,20 +239,19 @@ fun ChatMessageAssistantAvatar(
                                 maxLines = 1,
                                 color = settings.displaySetting.chatAssistantNameColor
                                     ?.let { it.toComposeColor() }
-                                    ?: settings.displaySetting.nicknameColor?.let { it.toComposeColor() }
-                                    ?: LocalContentColor.current,
+                                                ?: Rite.Silver,
                             )
                         }
-                        if (settings.displaySetting.showDateBelowName) {
-                            Text(
-                                text = message.createdAt.toJavaLocalDateTime().toLocalString(),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = settings.displaySetting.messageTimeColor
-                                    ?.let { it.toComposeColor() }
-                                    ?: LocalContentColor.current.copy(alpha = 0.8f),
-                                maxLines = 1,
-                            )
-                        }
+                    }
+                    if (settings.displaySetting.showDateBelowName) {
+                        Text(
+                            text = message.createdAt.toJavaLocalDateTime().toLocalString(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = settings.displaySetting.messageTimeColor
+                                ?.let { it.toComposeColor() }
+                                ?: Rite.SilverDim.copy(alpha = 0.66f),
+                            maxLines = 1,
+                        )
                     }
                 }
             }

@@ -349,7 +349,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                     )
                     item(
                         headlineContent = { Text("聊天页助手名字颜色") },
-                        supportingContent = { Text("左上角助手名称与模型名") },
+                        supportingContent = { Text("每条消息左侧的名字") },
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(
@@ -369,7 +369,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                     )
                     item(
                         headlineContent = { Text("聊天页用户昵称颜色") },
-                        supportingContent = { Text("右上角用户名字") },
+                        supportingContent = { Text("每条消息右侧的昵称") },
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(
@@ -389,7 +389,7 @@ fun SettingDisplayColorPage(vm: SettingVM = koinViewModel()) {
                     )
                     item(
                         headlineContent = { Text("消息时间颜色") },
-                        supportingContent = { Text("聊天里名字下方那行时间") },
+                        supportingContent = { Text("名字下方那行日期与时间") },
                         trailingContent = {
                             Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(
