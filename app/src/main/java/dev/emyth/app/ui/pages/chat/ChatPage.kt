@@ -353,6 +353,7 @@ fun ChatPage(id: Uuid, text: String?, files: List<Uri>, nodeId: Uuid? = null, au
                     errors = errors,
                     onDismissError = { vm.dismissError(it) },
                     onClearAllErrors = { vm.clearAllErrors() },
+                    nodeId = nodeId,
                 )
             }
         }
@@ -386,6 +387,7 @@ fun ChatPage(id: Uuid, text: String?, files: List<Uri>, nodeId: Uuid? = null, au
                     errors = errors,
                     onDismissError = { vm.dismissError(it) },
                     onClearAllErrors = { vm.clearAllErrors() },
+                    nodeId = nodeId,
                 )
             }
             BackHandler(drawerState.isOpen) {
@@ -413,6 +415,7 @@ private fun ChatPageContent(
     errors: List<ChatError>,
     onDismissError: (Uuid) -> Unit,
     onClearAllErrors: () -> Unit,
+    nodeId: Uuid? = null,
 ) {
     val scope = rememberCoroutineScope()
     val toaster = LocalToaster.current
