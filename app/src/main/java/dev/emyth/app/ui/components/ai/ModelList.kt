@@ -17,6 +17,7 @@ import dev.emyth.app.ui.components.rite.paperBackground
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -109,6 +110,7 @@ import org.koin.compose.koinInject
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 import kotlin.uuid.Uuid
+import dev.emyth.app.ui.components.rite.RiteSearchField
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.RiteSheetHandle
@@ -367,34 +369,23 @@ private fun ColumnScope.ModelList(
         }.toMap()
     }
 
-    Surface(
-        shape = RoundedCornerShape(1.dp),
+    // 搜索栏：不再是四边闭合的方框，只一道底线 + 一枚银钥匙
+    RiteSearchField(
+        value = searchKeywords,
+        onValueChange = { searchKeywords = it },
+        placeholder = stringResource(R.string.model_list_search_placeholder),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp),
-    ) {
-        OutlinedTextField(
-            value = searchKeywords,
-            onValueChange = { searchKeywords = it },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = {
-                Text(
-                    text = stringResource(R.string.model_list_search_placeholder),
-                )
-            },
-            shape = RoundedCornerShape(1.dp),
-            colors = TextFieldDefaults.colors(
-                unfocusedIndicatorColor = Color.Transparent,
-                focusedIndicatorColor = Color.Transparent,
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-            ),
-            leadingIcon = {
-                RiteGlyph(HugeIcons.Search01, null)
-            },
-            maxLines = 1,
-        )
-    }
+            .padding(horizontal = 14.dp, vertical = 4.dp),
+        leading = {
+            RiteGlyph(
+                imageVector = HugeIcons.Search01,
+                contentDescription = null,
+                modifier = Modifier.size(15.dp),
+                tint = Rite.SilverDim.copy(alpha = 0.7f),
+            )
+        },
+    )
 
     LazyColumn(
         state = lazyListState,
@@ -610,21 +601,36 @@ private fun ColumnScope.ModelList(
             state = providerBadgeListState
         ) {
             items(providers) { provider ->
-                AssistChip(
-                    shape = RoundedCornerShape(1.dp),
-                    onClick = {
-                        val position = providerPositions[provider.id] ?: 0
-                        coroutineScope.launch {
-                            lazyListState.animateScrollToItem(position)
+                // 厂商跳转条：不用 Material 的 AssistChip（它自带一圈边框和底板），
+                // 改成一行注记：厂商小标 + 名字，当前所在那家亮一点。
+                val current = providerPositions.entries
+                    .filter { lazyListState.firstVisibleItemIndex > it.value }
+                    .maxByOrNull { it.value }?.key
+                val isHere = current == provider.id
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(1.dp))
+                        .clickable {
+                            val position = providerPositions[provider.id] ?: 0
+                            coroutineScope.launch {
+                                lazyListState.animateScrollToItem(position)
+                            }
                         }
-                    },
-                    label = {
-                        Text(provider.name)
-                    },
-                    leadingIcon = {
-                        AutoAIIcon(name = provider.name, modifier = Modifier.size(16.dp))
-                    },
-                )
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    AutoAIIcon(name = provider.name, modifier = Modifier.size(14.dp))
+                    Text(
+                        text = provider.name,
+                        color = if (isHere) Rite.Silver else Rite.SilverDim.copy(alpha = 0.52f),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontFamily = FontFamily.Serif,
+                            letterSpacing = 0.6.sp,
+                        ),
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }

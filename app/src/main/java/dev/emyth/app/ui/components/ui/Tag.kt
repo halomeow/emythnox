@@ -47,7 +47,13 @@ fun Tag(
     onClick: (() -> Unit)? = null,
     children: @Composable RowScope.() -> Unit
 ) {
-    // 圣仪：不再用饱和底色，改用极暗底 + 细银线，靠字色区分类型
+    // 圣仪：标签不铺底、不描边。
+    //
+    // 之前给每枚标签垫了一块 accent.copy(alpha=0.08f) 的底，
+    // 于是一行模型名下面挂着七八个浅灰小方块，
+    // 整页看起来像一张贴满便签的表格，而不是一行注记。
+    //
+    // 现在标签只靠字色区分：内容多一点就暖一点，危险才用红。
     val accent = when (type) {
         TagType.SUCCESS -> Rite.SilverBlue
         TagType.ERROR -> Rite.Error
@@ -55,13 +61,9 @@ fun Tag(
         TagType.INFO -> Rite.SilverBlue
         else -> Rite.SilverDim
     }
-    val background = when (type) {
-        TagType.ERROR -> Rite.Error.copy(alpha = 0.10f)
-        else -> accent.copy(alpha = 0.08f)
-    }
     ProvideTextStyle(
         MaterialTheme.typography.labelSmall.copy(
-            color = accent.copy(alpha = 0.92f),
+            color = accent.copy(alpha = 0.72f),
             fontFamily = FontFamily.Serif,
             letterSpacing = 0.8.sp,
         )
@@ -69,7 +71,6 @@ fun Tag(
         Row(
             modifier = modifier
                 .clip(TagShape)
-                .background(background)
                 .let {
                     if (onClick != null) {
                         it.clickable { onClick() }
@@ -77,7 +78,7 @@ fun Tag(
                         it
                     }
                 }
-                .padding(horizontal = 6.dp, vertical = 1.5.dp),
+                .padding(horizontal = 1.dp, vertical = 1.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             children()

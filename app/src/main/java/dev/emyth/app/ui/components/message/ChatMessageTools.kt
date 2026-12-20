@@ -138,6 +138,7 @@ import dev.emyth.app.ui.hooks.CustomTtsState
 import dev.emyth.app.ui.modifier.shimmer
 import me.rerere.tts.model.PlaybackStatus
 import dev.emyth.app.utils.JsonInstant
+import dev.emyth.app.utils.VoiceExport
 import dev.emyth.app.utils.JsonInstantPretty
 import dev.emyth.app.utils.jsonPrimitiveOrNull
 import dev.emyth.app.utils.openUrl
@@ -477,12 +478,41 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                             onFavorite = {
                                 scope.launch {
                                     val store = getKoin().get<SettingsStore>()
+                                    // 收藏时就把音频合成出来存到 app 内部目录：
+                                    // 这样收藏册里能直接回放、能直接下载，
+                                    // 不用每次回听都再合成一遍。
+                                    val audioPath = runCatching {
+                                        val provider = store.settingsFlow.value.getSelectedTTSProvider()
+                                            ?: error("没有配置语音合成")
+                                        val context = LocalContext.current.applicationContext
+                                        val dir = java.io.File(context.filesDir, "voice_favorites").apply { mkdirs() }
+                                        val chunks = TTSManager(context)
+                                            .generateSpeech(provider, TTSRequest(text)).toList()
+                                        if (chunks.isEmpty()) error("没有音频")
+                                        val ext = when (chunks.last().format.name.lowercase()) {
+                                            "mp3" -> "mp3"; "wav" -> "wav"; "ogg" -> "ogg"
+                                            "aac" -> "aac"; "opus" -> "opus"; else -> "mp3"
+                                        }
+                                        val file = java.io.File(dir, "vf_${System.currentTimeMillis()}.$ext")
+                                        val data = chunks.flatMap { c -> c.data.toList() }.toByteArray()
+                                        file.outputStream().use { it.write(data) }
+                                        file.absolutePath
+                                    }.getOrNull().orEmpty()
                                     store.update { setting ->
-                                        val fav = VoiceFavoriteItem(text = text, timestamp = System.currentTimeMillis())
+                                        val fav = VoiceFavoriteItem(
+                                            text = text,
+                                            timestamp = System.currentTimeMillis(),
+                                            audioUrl = audioPath,
+                                        )
                                         val list = setting.voiceFavoriteSetting.favorites
                                         val newList = if (list.any { it.text == text }) list else list + fav
                                         setting.copy(voiceFavoriteSetting = setting.voiceFavoriteSetting.copy(favorites = newList))
                                     }
+                                    android.widget.Toast.makeText(
+                                        LocalContext.current,
+                                        if (audioPath.isNotEmpty()) "已收藏" else "已收藏（回听时合成）",
+                                        android.widget.Toast.LENGTH_SHORT
+                                    ).show()
                                 }
                             }
                         )
@@ -1437,17 +1467,15 @@ private fun TtsVoiceBar(
                             val store = getKoin().get<SettingsStore>()
                             val provider = store.settingsFlow.value.getSelectedTTSProvider()
                             if (provider == null) error("没有配置语音合成，请先在语音设置里配好")
-                            val chunks = TTSManager(downloadContext).generateSpeech(provider, TTSRequest(text)).toList()
-                            if (chunks.isEmpty()) error("合成失败：没有返回音频")
-                            val data = chunks.flatMap { c -> c.data.toList() }.toByteArray()
-                            val ext = when (chunks.last().format.name.lowercase()) { "mp3" -> "mp3"; "wav" -> "wav"; "ogg" -> "ogg"; "aac" -> "aac"; "opus" -> "opus"; else -> "wav" }
-                            val dir = java.io.File("/storage/emulated/0/rikanox/语音").apply { mkdirs() }
-                            var file = java.io.File(dir, "voice_${System.currentTimeMillis()}.$ext")
-                            var idx = 2
-                            while (file.exists()) { file = java.io.File(dir, "voice_${System.currentTimeMillis()}_${idx}.$ext"); idx++ }
-                            file.outputStream().use { it.write(data) }
+                            // 合成与写盘都收在 VoiceExport 里，跟通话语音条同一条出口
+                            val file = VoiceExport.exportTts(
+                                context = downloadContext,
+                                text = text,
+                                provider = provider,
+                                baseName = "tts_${System.currentTimeMillis()}",
+                            )
                             android.widget.Toast.makeText(downloadContext, "已下载: ${file.name}", android.widget.Toast.LENGTH_SHORT).show()
-                        }.onFailure { android.widget.Toast.makeText(downloadContext, "下载失败: $it", android.widget.Toast.LENGTH_SHORT).show() }
+                        }.onFailure { android.widget.Toast.makeText(downloadContext, "下载失败: ${it.message ?: it}", android.widget.Toast.LENGTH_SHORT).show() }
                     }
                 }
         )

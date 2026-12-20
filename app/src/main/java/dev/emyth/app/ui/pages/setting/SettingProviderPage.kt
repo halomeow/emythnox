@@ -17,6 +17,14 @@ import me.rerere.hugeicons.stroke.Search01
 import me.rerere.hugeicons.stroke.Cancel01
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
+import coil3.svg.css
+import dev.emyth.app.utils.computeAIIconByName
+import dev.emyth.app.utils.toCssHex
+import dev.emyth.app.ui.components.rite.clickableNoRipple
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -97,6 +105,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
 import dev.emyth.app.ui.components.rite.RiteCard
 import dev.emyth.app.ui.components.rite.RiteGlyph
+import dev.emyth.app.ui.components.rite.RiteSearchField
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -188,40 +197,50 @@ fun SettingProviderPage(vm: SettingVM = koinViewModel()) {
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            // Search bar
-            OutlinedTextField(
+            // Search bar：不再是一个四边闭合的输入框，只一道底线
+            RiteSearchField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
+                placeholder = stringResource(R.string.setting_provider_page_search_providers),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                placeholder = { Text(stringResource(R.string.setting_provider_page_search_providers)) },
-                leadingIcon = {
-                    RiteGlyph(HugeIcons.Search01, contentDescription = null)
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                leading = {
+                    RiteGlyph(
+                        imageVector = HugeIcons.Search01,
+                        contentDescription = null,
+                        modifier = Modifier.size(15.dp),
+                        tint = Rite.SilverDim.copy(alpha = 0.7f),
+                    )
                 },
-                trailingIcon = {
+                trailing = {
                     if (searchQuery.isNotEmpty()) {
-                        IconButton(shape = RoundedCornerShape(1.dp), onClick = { searchQuery = "" }) {
-                            RiteGlyph(HugeIcons.Cancel01, contentDescription = "Clear")
-                        }
+                        RiteGlyph(
+                            imageVector = HugeIcons.Cancel01,
+                            contentDescription = "Clear",
+                            modifier = Modifier
+                                .size(15.dp)
+                                .clickableNoRipple { searchQuery = "" },
+                            tint = Rite.SilverDim.copy(alpha = 0.6f),
+                        )
                     }
                 },
-                singleLine = true,
-                shape = RoundedCornerShape(1.dp),
-                colors = RiteCtl.outlined(),
             )
 
 
+            // 一列长清单：两列并排时每张卡都挤成一小块，
+            // 厂商名和说明挤在一起，看不出这是个名字。
+            // 一列排下来才像一份名录。
             LazyVerticalStaggeredGrid(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
                     .imePadding(),
-                contentPadding = PaddingValues(16.dp),
-                verticalItemSpacing = 8.dp,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(start = 18.dp, end = 14.dp, top = 4.dp, bottom = 24.dp),
+                verticalItemSpacing = 2.dp,
+                horizontalArrangement = Arrangement.spacedBy(0.dp),
                 state = lazyListState,
-                columns = StaggeredGridCells.Fixed(2)
+                columns = StaggeredGridCells.Fixed(1)
             ) {
                 items(filteredProviders, key = { it.id }) { provider ->
                     ReorderableItem(
@@ -525,72 +544,129 @@ private fun ProviderItem(
     dragHandle: @Composable () -> Unit,
     onClick: () -> Unit
 ) {
-    RiteCard(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-            // 停用的提供商原来铺一整块暗红（Rite.ErrorWash），
-            // 一屏十几个卡片全红，像整页报错。停用只是「没开」，
-            // 不是错误，用更深的中性底 + 一道细银边表示即可。
-            containerColor = if (provider.enabled) {
-                Color.Transparent
-            } else Color(0xFF0F0F11),
-        ),
-        onClick = {
-            onClick()
-        }
+    // 不用 RiteCard：它左缘那道竖银线在一屏十几张并排的卡里，
+    // 变成了一排竖线，像一列表单输入框。
+    //
+    // 这里改成「一行陈列」：上排一枚厂牌记号 + 名字 + 拖柄，
+    // 下排一行小字注记（启用状态 / 模型数 / 优惠）。
+    // 没有底板、没有边框、没有圆盘。
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(1.dp))
+            .clickableNoRipple { onClick() }
+            .padding(horizontal = 4.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                AutoAIIcon(
-                    name = provider.name,
-                    modifier = Modifier.size(36.dp)
-                )
-                Spacer(modifier = Modifier.weight(1f))
-                dragHandle()
-            }
+            // 厂牌记号：厂商有自己的 svg 标识就贴自己的，
+            // 没有就用一个字（不再垫一个深色圆盘——圆只留给唱片和头像）。
+            ProviderMark(name = provider.name, enabled = provider.enabled)
             Column(
-                modifier = Modifier,
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
                     text = provider.name,
-                    style = MaterialTheme.typography.titleLarge,
+                    color = if (provider.enabled) Rite.Silver else Rite.SilverDim.copy(alpha = 0.62f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 15.sp,
+                    letterSpacing = 1.sp,
+                    lineHeight = 20.sp,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
-                ProvideTextStyle(MaterialTheme.typography.labelSmall) {
-                    CompositionLocalProvider(LocalContentColor provides LocalContentColor.current.copy(alpha = 0.7f)) {
-                        provider.shortDescription()
-                    }
-                }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                // 启用状态只用一枚小点表示，不写字块
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
-                    Tag(type = if (provider.enabled) TagType.SUCCESS else TagType.WARNING) {
-                        Text(stringResource(if (provider.enabled) R.string.setting_provider_page_enabled else R.string.setting_provider_page_disabled))
-                    }
-                    Tag(type = TagType.INFO) {
-                        Text(
-                            stringResource(
-                                R.string.setting_provider_page_model_count,
-                                provider.models.size
+                    Box(
+                        Modifier
+                            .size(4.dp)
+                            .background(
+                                if (provider.enabled) Rite.SilverBlue.copy(alpha = 0.85f)
+                                else Rite.SilverDim.copy(alpha = 0.28f)
                             )
-                        )
-                    }
+                    )
+                    Text(
+                        text = stringResource(
+                            if (provider.enabled) R.string.setting_provider_page_enabled
+                            else R.string.setting_provider_page_disabled
+                        ),
+                        color = Rite.SilverDim.copy(alpha = 0.48f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 9.5.sp,
+                        letterSpacing = 0.8.sp,
+                    )
+                    Text(
+                        text = "·",
+                        color = Rite.SilverDim.copy(alpha = 0.24f),
+                        fontSize = 9.5.sp,
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.setting_provider_page_model_count,
+                            provider.models.size
+                        ),
+                        color = Rite.SilverDim.copy(alpha = 0.48f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 9.5.sp,
+                        letterSpacing = 0.8.sp,
+                    )
                     if (provider.name == "AiHubMix") {
-                        Tag(type = TagType.INFO) {
-                            Text("10% 优惠")
-                        }
+                        Text(
+                            text = "· 10% 优惠",
+                            color = Rite.SilverBlue.copy(alpha = 0.62f),
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 9.5.sp,
+                            letterSpacing = 0.8.sp,
+                        )
                     }
                 }
             }
+            dragHandle()
+        }
+    }
+}
+
+/**
+ * 厂牌记号。
+ *
+ * 有厂商自己的 svg 标识就贴标识；没有就把名字的第一个字做成一枚银字，
+ * 用衬线体、不垫底色。整页一眼扫过去是一列字，不是一列圆盘。
+ */
+@Composable
+private fun ProviderMark(name: String, enabled: Boolean) {
+    val path = remember(name) { computeAIIconByName(name) }
+    if (path != null) {
+        Box(
+            modifier = Modifier.size(34.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data("file:///android_asset/icons/$path")
+                    .css("""svg { fill: ${Rite.Silver.toCssHex()}; }""")
+                    .build(),
+                contentDescription = name,
+                modifier = Modifier.size(26.dp),
+            )
+        }
+    } else {
+        Box(
+            modifier = Modifier.size(34.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = name.take(1).uppercase(),
+                color = if (enabled) Rite.Silver.copy(alpha = 0.82f) else Rite.SilverDim.copy(alpha = 0.34f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 20.sp,
+                letterSpacing = 0.sp,
+            )
         }
     }
 }

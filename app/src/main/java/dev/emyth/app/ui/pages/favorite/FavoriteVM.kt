@@ -80,6 +80,45 @@ class FavoriteVM(
         .map { it.favoriteTags }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
+    /**
+     * 收藏的语音。
+     *
+     * 语音收藏原来单独一个页面，现在并进收藏册：「声章」那一页。
+     * 数据还是原来那份 voiceFavoriteSetting，不动存储格式。
+     */
+    val voiceFavorites = settingsStore.settingsFlow
+        .map { it.voiceFavoriteSetting.favorites }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    /** 删掉一条语音收藏。 */
+    fun removeVoiceFavorite(timestamp: Long) {
+        viewModelScope.launch {
+            settingsStore.update { current ->
+                current.copy(
+                    voiceFavoriteSetting = current.voiceFavoriteSetting.copy(
+                        favorites = current.voiceFavoriteSetting.favorites.filterNot { it.timestamp == timestamp }
+                    )
+                )
+            }
+        }
+    }
+
+    /** 给一条语音收藏改名（存进 text 前缀不合适，这里只保留原样文本，名字走单独的标题字段）。 */
+    fun renameVoiceFavorite(timestamp: Long, text: String) {
+        val clean = text.trim()
+        viewModelScope.launch {
+            settingsStore.update { current ->
+                current.copy(
+                    voiceFavoriteSetting = current.voiceFavoriteSetting.copy(
+                        favorites = current.voiceFavoriteSetting.favorites.map {
+                            if (it.timestamp == timestamp) it.copy(text = clean) else it
+                        }
+                    )
+                )
+            }
+        }
+    }
+
     fun removeFavorite(refKey: String) {
         viewModelScope.launch {
             favoriteRepository.deleteByRefKey(refKey)

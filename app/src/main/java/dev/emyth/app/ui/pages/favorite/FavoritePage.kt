@@ -49,6 +49,19 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import dev.emyth.app.data.datastore.getSelectedTTSProvider
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Canvas
+import org.koin.java.KoinJavaComponent.getKoin
+import android.widget.Toast
+import dev.emyth.app.utils.VoiceExport
+import dev.emyth.app.data.event.AppEventBus
+import dev.emyth.app.data.event.AppEvent
+import dev.emyth.app.data.datastore.VoiceFavoriteItem
+import androidx.compose.runtime.DisposableEffect
+import android.media.MediaPlayer
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -122,11 +135,14 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
 
     val favorites = vm.nodeFavorites.collectAsStateWithLifecycle().value
     val allTags = vm.tags.collectAsStateWithLifecycle().value
+    val voiceFavorites = vm.voiceFavorites.collectAsStateWithLifecycle().value
 
     val favoriteRemovedText = stringResource(R.string.favorite_page_removed)
     val undoText = stringResource(R.string.history_page_undo)
     val copiedText = stringResource(R.string.favorite_page_copied)
 
+    // 收藏册有两册：文字的（聊天收藏）与声音的（语音收藏）
+    var cabinet by remember { mutableStateOf(Cabinet.TEXT) }
     // 当前选中的分类标签；null = 全部
     var activeTag by remember { mutableStateOf<String?>(null) }
     // 打开的详情条目
@@ -178,9 +194,28 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
         ) {
             CabinetBackdrop()
 
-            if (favorites.isEmpty()) {
-                EmptyCabinet()
-            } else {
+            // 两册：文字册（聊天收藏）与声章（语音收藏）
+            Column(modifier = Modifier.fillMaxSize()) {
+                CabinetTabs(
+                    current = cabinet,
+                    textCount = favorites.size,
+                    voiceCount = voiceFavorites.size,
+                    onSelect = { cabinet = it },
+                )
+                if (cabinet == Cabinet.VOICE) {
+                    VoiceCabinet(
+                        items = voiceFavorites,
+                        onPlayText = { text ->
+                            scope.launch {
+                                val bus = getKoin().get<AppEventBus>()
+                                bus.emit(AppEvent.Speak(text))
+                            }
+                        },
+                        onDelete = { vm.removeVoiceFavorite(it.timestamp) },
+                    )
+                } else if (favorites.isEmpty()) {
+                    EmptyCabinet()
+                } else {
                 LazyVerticalStaggeredGrid(
                     columns = StaggeredGridCells.Fixed(2),
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 30.dp),
@@ -245,6 +280,7 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
 
                     item(span = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan.FullLine) {
                         Colophon("CABINET OF SMALL ETERNITIES")
+                    }
                     }
                 }
             }
@@ -573,6 +609,329 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
 }
 
 /* ---------------------------------------------------------------------------
+ * 收藏册的两册
+ * ------------------------------------------------------------------------- */
+
+/** 收藏册有哪两册。 */
+private enum class Cabinet { TEXT, VOICE }
+
+/**
+ * 两册的标签：像册脊上贴的两枚题签。
+ *
+ * 不做按钮边框，只靠字色与底下那道银线区分当前在哪一册。
+ */
+@Composable
+private fun CabinetTabs(
+    current: Cabinet,
+    textCount: Int,
+    voiceCount: Int,
+    onSelect: (Cabinet) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CabinetTab(
+            title = "文　字",
+            latin = "TEXT",
+            count = textCount,
+            active = current == Cabinet.TEXT,
+            onClick = { onSelect(Cabinet.TEXT) },
+        )
+        CabinetTab(
+            title = "声　章",
+            latin = "VOICE",
+            count = voiceCount,
+            active = current == Cabinet.VOICE,
+            onClick = { onSelect(Cabinet.VOICE) },
+        )
+    }
+}
+
+@Composable
+private fun CabinetTab(
+    title: String,
+    latin: String,
+    count: Int,
+    active: Boolean,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .clip(RoundedCornerShape(1.dp))
+            .clickableNoRipple { onClick() },
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(
+            text = title,
+            color = if (active) Rite.Silver else Rite.SilverDim.copy(alpha = 0.44f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 13.sp,
+            letterSpacing = 3.sp,
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = "$latin · $count",
+            color = if (active) Rite.SilverBlue.copy(alpha = 0.72f) else Rite.SilverDim.copy(alpha = 0.28f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 8.sp,
+            letterSpacing = 1.6.sp,
+        )
+        Spacer(Modifier.height(4.dp))
+        // 当前那册底下压一道银线
+        Box(
+            Modifier
+                .width(if (active) 42.dp else 0.dp)
+                .height(1.dp)
+                .background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            Color.Transparent,
+                            Rite.SilverLine.copy(alpha = if (active) 0.85f else 0f),
+                            Color.Transparent,
+                        )
+                    )
+                )
+        )
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * 声章：语音收藏的那一册
+ * ------------------------------------------------------------------------- */
+
+@Composable
+private fun VoiceCabinet(
+    items: List<VoiceFavoriteItem>,
+    onPlayText: (String) -> Unit,
+    onDelete: (VoiceFavoriteItem) -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    if (items.isEmpty()) {
+        Column(
+            Modifier.fillMaxSize().padding(horizontal = 40.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            RiteInkSeal(
+                drawable = themeFrame("emptySeal", R.drawable.rite_wing_cluster),
+                size = 88.dp,
+            )
+            Spacer(Modifier.height(12.dp))
+            BreathingOrnament(R.drawable.rite_frame_baroque_silver, 84.dp, base = 0.10f, swing = 0.07f)
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = "还没有收藏的语音",
+                color = Rite.SilverDim.copy(alpha = 0.6f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 12.sp,
+                letterSpacing = 1.4.sp,
+            )
+        }
+        return
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 30.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item {
+            Column {
+                RiteHeader(
+                    title = "声　章",
+                    latin = "THE VOICE CHEST",
+                    titleSize = 19,
+                )
+                Text(
+                    text = "共 ${items.size} 段 · 回听与下载",
+                    color = Rite.SilverDim.copy(alpha = 0.5f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.sp,
+                    letterSpacing = 1.6.sp,
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(10.dp))
+                RiteDivider(alpha = 0.2f)
+            }
+        }
+        items(items, key = { it.timestamp }) { item ->
+            VoiceChipCard(
+                item = item,
+                onPlay = {
+                    if (item.audioUrl.isNotBlank()) {
+                        playLocalAudio(context, item.audioUrl)
+                    } else {
+                        onPlayText(item.text)
+                    }
+                },
+                onDownload = {
+                    scope.launch {
+                        runCatching {
+                            val file = if (item.audioUrl.isNotBlank()) {
+                                VoiceExport.exportVoice(
+                                    context = context,
+                                    url = item.audioUrl,
+                                    baseName = "voice_${item.timestamp}",
+                                )
+                            } else {
+                                val store = getKoin().get<dev.emyth.app.data.datastore.SettingsStore>()
+                                val provider = store.settingsFlow.value
+                                    .getSelectedTTSProvider()
+                                    ?: error("没有配置语音合成，请先在语音设置里配好")
+                                VoiceExport.exportTts(
+                                    context = context,
+                                    text = item.text,
+                                    provider = provider,
+                                    baseName = "voice_${item.timestamp}",
+                                )
+                            }
+                            Toast.makeText(context, "已下载: ${file.name}", Toast.LENGTH_SHORT).show()
+                        }.onFailure {
+                            Toast.makeText(
+                                context,
+                                "下载失败: ${it.message ?: it}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    }
+                },
+                onDelete = { onDelete(item) },
+            )
+        }
+        item {
+            Colophon("VOICES KEPT IN SILVER")
+        }
+    }
+}
+
+/** 播一段本地音频文件。 */
+private fun playLocalAudio(context: android.content.Context, path: String) {
+    runCatching {
+        val mp = MediaPlayer()
+        val uri = if (path.startsWith("/")) android.net.Uri.fromFile(java.io.File(path)) else android.net.Uri.parse(path)
+        mp.setDataSource(context, uri)
+        mp.prepare()
+        mp.setOnCompletionListener { runCatching { it.release() } }
+        mp.start()
+    }
+}
+
+/** 一段语音：波形 + 原文 + 三个动作。 */
+@Composable
+private fun VoiceChipCard(
+    item: VoiceFavoriteItem,
+    onPlay: () -> Unit,
+    onDownload: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val bars = remember(item.timestamp) {
+        val rnd = java.util.Random(item.timestamp)
+        List(28) { 0.16f + rnd.nextFloat() * 0.84f }
+    }
+    val playing = remember { mutableStateOf(false) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(1.dp))
+            .background(Rite.Panel.copy(alpha = 0.42f))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            // 播放：一枚银圆点，播放时轻轻呼吸
+            Box(
+                modifier = Modifier
+                    .size(30.dp)
+                    .clip(RoundedCornerShape(1.dp))
+                    .background(Rite.SilverBlueDeep.copy(alpha = 0.30f))
+                    .clickableNoRipple {
+                        onPlay()
+                        playing.value = !playing.value
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "▶",
+                    color = Rite.Silver,
+                    fontSize = 11.sp,
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            // 波形
+            Canvas(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(22.dp)
+            ) {
+                val barWidth = 2f
+                val gap = (size.width - barWidth * bars.size) / (bars.size - 1).coerceAtLeast(1)
+                bars.forEachIndexed { index, ratio ->
+                    val h = size.height * ratio.coerceIn(0.18f, 1f)
+                    drawRoundRect(
+                        color = Rite.SilverBlue.copy(alpha = if (playing.value) 0.72f else 0.34f),
+                        topLeft = androidx.compose.ui.geometry.Offset(index * (barWidth + gap), (size.height - h) / 2f),
+                        size = androidx.compose.ui.geometry.Size(barWidth, h),
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(1f, 1f),
+                    )
+                }
+            }
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = Instant.ofEpochMilli(item.timestamp).toLocalDateTime(),
+                color = Rite.SilverDim.copy(alpha = 0.30f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 8.sp,
+                letterSpacing = 0.6.sp,
+                maxLines = 1,
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = item.text.ifBlank { "（无文本）" },
+            color = Rite.SilverDim.copy(alpha = 0.76f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 12.sp,
+            lineHeight = 18.sp,
+            maxLines = 4,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Spacer(Modifier.height(8.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            GhostKey(
+                text = "下载",
+                onClick = onDownload,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 5.dp),
+            )
+            GhostKey(
+                text = "移除",
+                onClick = onDelete,
+                danger = true,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 5.dp),
+            )
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = if (item.audioUrl.isNotBlank()) "已存音频" else "回听时合成",
+                color = Rite.SilverDim.copy(alpha = 0.28f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 8.sp,
+                letterSpacing = 0.8.sp,
+            )
+        }
+    }
+}
+
+/* ---------------------------------------------------------------------------
  * 贴纸卡：一张相框贴纸 + 框下的题签
  * ------------------------------------------------------------------------- */
 
@@ -617,30 +976,24 @@ private fun StickerCard(
                 contentPadding = 8.dp,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                // 贴纸里的东西：这段内容的一小截
+                // 框里不写字：素材本来是空的相框，文字压上去就毁了它。
+                // 框内只留一层纸底 + 一枚极淡的墨迹，暗示「里面有一件东西」。
                 Box(
                     Modifier
                         .fillMaxSize()
                         .clip(SealShape)
                         .background(Brush.verticalGradient(listOf(Rite.Panel, Rite.Slate)))
                 )
-                Column(
-                    Modifier
+                Image(
+                    painter = painterResource(R.drawable.rite_quill),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
                         .align(Alignment.Center)
-                        .padding(horizontal = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(
-                        text = item.preview.ifBlank { "…" },
-                        color = Rite.SilverDim.copy(alpha = 0.62f),
-                        fontFamily = FontFamily.Serif,
-                        fontSize = 10.5.sp,
-                        lineHeight = 15.sp,
-                        maxLines = 5,
-                        overflow = TextOverflow.Ellipsis,
-                        textAlign = TextAlign.Center,
-                    )
-                }
+                        .size(34.dp)
+                        .alpha(0.13f)
+                        .graphicsLayer { rotationZ = -9f },
+                )
                 // 右上角一枚封蜡
                 Image(
                     painter = painterResource(R.drawable.rite_ring_pearl),
@@ -655,13 +1008,14 @@ private fun StickerCard(
             }
         }
 
-        // 框下的题签：名字写在框外，不塞在框里
-        Spacer(Modifier.height(6.dp))
+        // 框下的题签：名字写在框外，不塞在框里；与框的中心对齐
+        Spacer(Modifier.height(7.dp))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(1.dp))
-                .clickableNoRipple { onOpen() }
+                .clickableNoRipple { onOpen() },
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
                 text = item.displayTitle,
@@ -671,9 +1025,14 @@ private fun StickerCard(
                 letterSpacing = 0.8.sp,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(2.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Spacer(Modifier.height(3.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
                 Text(
                     text = Instant.ofEpochMilli(item.createdAt).toLocalDateTime(),
                     color = Rite.SilverDim.copy(alpha = 0.30f),
