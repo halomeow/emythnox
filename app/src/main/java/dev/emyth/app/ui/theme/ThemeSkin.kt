@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.theme
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.compositionLocalOf
 import kotlinx.serialization.Serializable
 
 /**
@@ -98,7 +100,7 @@ data class ThemeShape(
  *
  * 没选主题包 / 主题包不带 skin 时是空皮肤，所有取值都回落内置。
  */
-val LocalThemeSkin = androidx.compose.runtime.compositionLocalOf { ThemeSkin() }
+val LocalThemeSkin = compositionLocalOf { ThemeSkin() }
 
 /**
  * 按 drawable 资源名取一张图。

@@ -106,6 +106,7 @@ fun AssistantDetailPage(id: String) {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    seal = R.drawable.rite_gem_flower,
                 ) {
                     item(
                         onClick = { navController.navigate(Screen.AssistantBasic(id)) },

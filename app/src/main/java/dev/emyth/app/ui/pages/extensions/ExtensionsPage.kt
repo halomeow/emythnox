@@ -72,6 +72,7 @@ fun ExtensionsPage() {
             item {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    seal = R.drawable.rite_box_swirl,
                     title = {
                         Text(
                             text = stringResource(R.string.extensions_page_section_extensions),
