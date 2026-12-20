@@ -13,6 +13,12 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -109,8 +115,18 @@ fun VoiceOrb(
 
     // 银盘本体：中心银面 + 同心细环 + 一道游走的亮弧。
     // 全部用银，不用蓝；亮度只靠 alpha 与笔画画出来。
+    Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
+    // 盘面素材：主题包可换成唱片 / 花盘 / 月相
+    if (discArt != 0) {
+        Image(
+            painter = painterResource(discArt),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize().alpha(0.20f),
+        )
+    }
     Canvas(
-        modifier = modifier.size(size)
+        modifier = Modifier.fillMaxSize()
     ) {
         val canvasSize = this.size.minDimension
         val center = Offset(canvasSize / 2, canvasSize / 2)
@@ -123,18 +139,6 @@ fun VoiceOrb(
                 color = baseColor.copy(alpha = (0.018f / i) * (1f + intensity * 0.6f)),
                 radius = layerRadius,
                 center = center
-            )
-        }
-
-        // 盘面素材：主题包可换成唱片 / 花盘 / 月相
-        if (discArt != 0) {
-            drawImage(
-                image = androidx.compose.ui.res.painterResource(discArt),
-                dstSize = androidx.compose.ui.unit.IntSize(
-                    size.width.toInt(),
-                    size.height.toInt()
-                ),
-                alpha = 0.20f,
             )
         }
 
@@ -188,5 +192,6 @@ fun VoiceOrb(
             radius = baseRadius * (0.035f + intensity * 0.03f),
             center = center
         )
+    }
     }
 }

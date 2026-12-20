@@ -740,24 +740,13 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
                 )
                 r += max * 0.045f
             }
-            // 盘缘一圈银环（主题包可换成花边 / 珠点）
-            if (edgeArt != 0) {
-                drawImage(
-                    image = androidx.compose.ui.res.painterResource(edgeArt),
-                    dstSize = androidx.compose.ui.unit.IntSize(
-                        size.width.toInt(),
-                        size.height.toInt()
-                    ),
-                    alpha = 0.22f,
-                )
-            } else {
-                drawCircle(
-                    color = SilverLine.copy(alpha = 0.16f),
-                    radius = max * 0.955f,
-                    center = c,
-                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
-                )
-            }
+            // 盘缘一圈银环（主题包换成花边 / 珠点时，那张图叠在上面）
+            drawCircle(
+                color = SilverLine.copy(alpha = 0.16f),
+                radius = max * 0.955f,
+                center = c,
+                style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
+            )
             // 盘缘刻度：每 6 度一道短针，像刻度盘
             val tickCount = 60
             val tickLen = max * 0.028f
@@ -767,8 +756,8 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
                 val len = if (long) tickLen * 1.9f else tickLen
                 val r0 = max * 0.955f - len
                 val r1 = max * 0.955f
-                val dx = kotlin.math.cos(ang)
-                val dy = kotlin.math.sin(ang)
+                val dx = kotlin.math.cos(ang).toFloat()
+                val dy = kotlin.math.sin(ang).toFloat()
                 drawLine(
                     color = Silver.copy(alpha = if (long) 0.26f else 0.13f),
                     start = androidx.compose.ui.geometry.Offset(
@@ -782,6 +771,15 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
                     strokeWidth = if (long) 1.1.dp.toPx() else 0.7.dp.toPx(),
                 )
             }
+        }
+        // 盘缘素材：主题包可换（花边 / 珠点 / 一圈刻度）
+        if (edgeArt != 0) {
+            Image(
+                painter = painterResource(edgeArt),
+                contentDescription = null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                modifier = Modifier.fillMaxSize().alpha(0.22f),
+            )
         }
         // 唱片中央的封面素材
         Image(
