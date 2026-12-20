@@ -175,6 +175,11 @@ fun RikkahubTheme(
         resolvedPack?.tokens ?: DefaultThemeTokens
     }
 
+    // 皮肤段：素材 / 动效 / 形状。老包没有这一段 → 空皮肤，行为零变化
+    val resolvedSkin = remember(resolvedPack) {
+        resolvedPack?.skin ?: ThemeSkin()
+    }
+
     // 更新状态栏图标颜色
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -192,6 +197,7 @@ fun RikkahubTheme(
         LocalMaterialMode provides resolvedMaterialMode,
         LocalExtendColors provides extendColors,
         LocalThemeTokens provides resolvedTokens,
+        LocalThemeSkin provides resolvedSkin,
         LocalOverscrollFactory provides null
     ) {
         MaterialExpressiveTheme(

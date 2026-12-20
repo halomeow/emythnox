@@ -76,7 +76,6 @@ import me.rerere.hugeicons.stroke.Sun01
 import me.rerere.hugeicons.stroke.WavingHand01
 import me.rerere.hugeicons.stroke.MessageMultiple01
 import me.rerere.hugeicons.stroke.Message01
-import dev.emyth.app.R
 import dev.emyth.app.Screen
 import dev.emyth.app.data.datastore.isNotConfigured
 import dev.emyth.app.data.files.FilesManager
@@ -105,6 +104,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.components.rite.RiteHeader
+import dev.emyth.app.ui.components.rite.RiteFlowerTail
+import dev.emyth.app.R
 import dev.emyth.app.ui.components.rite.riteEdgeLine
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RitePanelShape
@@ -201,6 +202,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 }
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    seal = R.drawable.rite_gem_flower,
                     title = {
                         Text(
                             text = stringResource(R.string.setting_page_general_settings),
@@ -280,6 +282,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
             item("modelServices") {
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    seal = R.drawable.rite_key_old,
                     title = {
                         Text(
                             text = stringResource(R.string.setting_page_model_and_services),
@@ -377,6 +380,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 }
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    seal = R.drawable.rite_box_swirl,
                     title = {
                         Text(
                             text = stringResource(R.string.setting_page_data_settings),
@@ -421,6 +425,7 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                 val noShareApp = stringResource(R.string.setting_page_no_share_app)
                 CardGroup(
                     modifier = Modifier.padding(horizontal = 8.dp),
+                    seal = R.drawable.rite_quill,
                     title = {
                         Text(
                             text = stringResource(R.string.setting_page_about),

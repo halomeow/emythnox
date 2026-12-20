@@ -32,6 +32,7 @@ class ThemePackRepository(
         val BUILTIN_PACK_ASSETS = listOf(
             DEFAULT_PACK_ASSET,
             "themes/coquette.json",
+            "themes/plain.json",
         )
     }
 

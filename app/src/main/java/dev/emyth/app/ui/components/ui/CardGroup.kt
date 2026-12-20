@@ -49,6 +49,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.components.rite.RiteSealMark
 
 // 神圣优雅版：放弃 20dp 的大圆角卡片，收成一块几乎直角的石板，
 // 行与行之间不再靠圆角分隔，而是一条极淡的银线。
@@ -159,10 +160,17 @@ private fun CardGroupListItem(
     )
 }
 
+/**
+ * 一组设置行。
+ *
+ * seal：分区标题旁的一枚墨章（黑墨落在浅纸上）。全站 30 多处 CardGroup 共用这一个组件，
+ * 所以只要给分区传一枚 seal，整页就多了一个记号，而不用逐行去改。
+ */
 @Composable
 fun CardGroup(
     modifier: Modifier = Modifier,
     title: (@Composable () -> Unit)? = null,
+    seal: Int? = null,
     content: @Composable CardGroupScope.() -> Unit,
 ) {
     val scope = CardGroupScope()
@@ -184,28 +192,34 @@ fun CardGroup(
                         modifier = Modifier.padding(start = 4.dp, top = 22.dp, bottom = 9.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     ) {
-                        // 标题前：一小段银线 + 一枚菱形，像陈列柜的铜牌
-                        Box(
-                            modifier = Modifier
-                                .width(16.dp)
-                                .height(1.dp)
-                                .background(
-                                    androidx.compose.ui.graphics.Brush.horizontalGradient(
-                                        listOf(
-                                            Rite.SilverLine.copy(alpha = 0.52f),
-                                            Rite.SilverLine.copy(alpha = 0.08f),
+                        if (seal != null) {
+                            // 有墨章：黑墨落在浅纸上，是这一节唯一的亮斑
+                            RiteSealMark(drawable = seal, size = 19.dp)
+                            Spacer(modifier = Modifier.width(9.dp))
+                        } else {
+                            // 标题前：一小段银线 + 一枚菱形，像陈列柜的铜牌
+                            Box(
+                                modifier = Modifier
+                                    .width(16.dp)
+                                    .height(1.dp)
+                                    .background(
+                                        androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                            listOf(
+                                                Rite.SilverLine.copy(alpha = 0.52f),
+                                                Rite.SilverLine.copy(alpha = 0.08f),
+                                            )
                                         )
                                     )
-                                )
-                        )
-                        Spacer(modifier = Modifier.width(7.dp))
-                        Box(
-                            modifier = Modifier
-                                .size(3.4.dp)
-                                .rotate(45f)
-                                .background(Rite.SilverLine.copy(alpha = 0.60f))
-                        )
-                        Spacer(modifier = Modifier.width(9.dp))
+                            )
+                            Spacer(modifier = Modifier.width(7.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(3.4.dp)
+                                    .rotate(45f)
+                                    .background(Rite.SilverLine.copy(alpha = 0.60f))
+                            )
+                            Spacer(modifier = Modifier.width(9.dp))
+                        }
                         title()
                     }
                 }

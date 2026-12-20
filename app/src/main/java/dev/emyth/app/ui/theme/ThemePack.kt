@@ -44,6 +44,11 @@ data class ThemePack(
     val decoration: String? = null,
     val tokens: ThemeTokens = ThemeTokens(),
     val appearance: ThemeAppearance = ThemeAppearance(),
+    /**
+     * 皮肤段：素材、动效、形状。换主题 = 换这一段，功能不变。
+     * 老包不带这一段时行为与之前完全一致。
+     */
+    val skin: ThemeSkin = ThemeSkin(),
     val isBuiltin: Boolean = false,
 ) {
     /** 应用级唯一 ID，分享码里不用这个，本地存储和选择用 */

@@ -7,6 +7,8 @@
 package dev.emyth.app.ui.components.ai
 
 import dev.emyth.app.ui.components.rite.RiteMotif
+import dev.emyth.app.ui.components.rite.RiteSealMark
+import dev.emyth.app.ui.components.rite.RiteDivider
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.Box
@@ -485,24 +487,39 @@ private fun ColumnScope.ModelList(
 
         providers.fastForEach { providerSetting ->
             stickyHeader(key = "header:${providerSetting.id}") {
-                Row(
+                Column(
                     modifier = Modifier
                         .padding(horizontal = 8.dp)
-                        .padding(bottom = 4.dp, top = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .padding(bottom = 2.dp, top = 8.dp),
                 ) {
-                    Text(
-                        text = providerSetting.name,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        // 厂商名旁一枚墨章：黑墨落在浅纸上，是这一行唯一的亮斑
+                        RiteSealMark(
+                            drawable = R.drawable.rite_key_old,
+                            size = 17.dp,
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = providerSetting.name,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
 
-                    Spacer(modifier = Modifier.weight(1f))
+                        Spacer(modifier = Modifier.weight(1f))
 
-                    ProviderBalanceText(
-                        providerSetting = providerSetting,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        ProviderBalanceText(
+                            providerSetting = providerSetting,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                    // 厂商名下面压一道花边：主题包可换成银线或珠点
+                    RiteDivider(
+                        modifier = Modifier.padding(top = 5.dp, bottom = 3.dp),
+                        alpha = 0.26f,
                     )
                 }
             }

@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.emyth.app.R
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.LocalThemeSkin
+import dev.emyth.app.ui.theme.drawableByName
 
 /* ---------------------------------------------------------------------------
  * 银件
@@ -248,6 +250,22 @@ private fun relicFor(imageVector: ImageVector): Int? {
     return RiteGlyphRelics[tail]
 }
 
+/**
+ * 按当前主题包查这张图标该用哪张素材。
+ *
+ * 查表顺序：主题包 skin.glyphs（矢量名 -> drawable 名） → 内置映射。
+ * 主题包没写就沿用内置，行为与之前完全一致。
+ */
+@Composable
+private fun skinRelicFor(imageVector: ImageVector): Int? {
+    val raw = imageVector.name
+    if (raw.isBlank()) return null
+    val tail = raw.substringAfterLast('.').substringAfterLast('/').substringAfterLast(':')
+    val override = LocalThemeSkin.current.glyphs[tail] ?: return relicFor(imageVector)
+    // 资源名由主题包 JSON 提供，反查 R.drawable 的整数 id；写错就回落内置
+    return drawableByName(override) ?: relicFor(imageVector)
+}
+
 @Composable
 fun RiteGlyph(
     imageVector: ImageVector,
@@ -256,7 +274,7 @@ fun RiteGlyph(
     tint: Color = Color.Unspecified,
     size: Dp = 24.dp,
 ) {
-    val relic = relicFor(imageVector)
+    val relic = skinRelicFor(imageVector)
     if (relic != null) {
         // 素材件：原样使用，不叠加渐变，也不接受调用点的 tint。
         //

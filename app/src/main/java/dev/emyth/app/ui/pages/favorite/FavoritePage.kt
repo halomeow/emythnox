@@ -94,6 +94,9 @@ import dev.emyth.app.ui.components.rite.BeadRule
 import dev.emyth.app.ui.components.rite.BreathingOrnament
 import dev.emyth.app.ui.components.rite.Colophon
 import dev.emyth.app.ui.components.rite.RiteHeader
+import dev.emyth.app.ui.components.rite.RiteFrameBox
+import dev.emyth.app.ui.components.rite.RiteInkSeal
+import dev.emyth.app.ui.theme.themeFrame
 import dev.emyth.app.ui.components.rite.clickableNoRipple
 import dev.emyth.app.ui.theme.Rite
 
@@ -293,6 +296,12 @@ private fun EmptyCabinet() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // 空态：一枚落在纸上的花束（主题包可换）+ 底下极慢呼吸的相框
+        RiteInkSeal(
+            drawable = themeFrame("emptySeal", R.drawable.rite_bouquet),
+            size = 92.dp,
+        )
+        Spacer(Modifier.height(12.dp))
         BreathingOrnament(R.drawable.rite_frame_baroque_silver, 84.dp, base = 0.10f, swing = 0.07f)
         Spacer(Modifier.height(14.dp))
         Text(
@@ -368,7 +377,20 @@ private fun SwipeableSeal(
         enableDismissFromStartToEnd = false,
         modifier = modifier,
     ) {
-        SealCard(item = item, onClick = onClick)
+        // 相框盒：收藏卡外面套一个空心珍珠框。
+        // 框本身是空心的（中间透明），正好把卡片装进去；
+        // 厚度靠同一张框原样复制几份、每份右下挪一点做出来——
+        // 只位移不改色，所以素材还是那张素材。
+        RiteFrameBox(
+            frame = themeFrame("favoriteFrame", R.drawable.rite_frame_pearlsq),
+            thickness = 2,
+            thicknessStep = 1.dp,
+            sheen = true,
+            contentPadding = 10.dp,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            SealCard(item = item, onClick = onClick)
+        }
     }
 }
 

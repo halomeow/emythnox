@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.R
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.LocalThemeSkin
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.CompositionLocalProvider
 
@@ -520,11 +521,15 @@ fun BreathingOrnament(
     period: Int = 5200,
     rotate: Float = 0f,
 ) {
+    // 主题包可改呼吸的快慢与幅度；没写就用调用点的值。
+    val motion = LocalThemeSkin.current.motion
+    val effPeriod = motion.breathPeriodMs?.takeIf { it > 0 } ?: period
+    val effSwing = motion.breathSwing ?: swing
     val t = rememberInfiniteTransition(label = "orn")
     val a by t.animateFloat(
         initialValue = base,
-        targetValue = base + swing,
-        animationSpec = infiniteRepeatable(tween(period, easing = LinearEasing), RepeatMode.Reverse),
+        targetValue = base + effSwing,
+        animationSpec = infiniteRepeatable(tween(effPeriod, easing = LinearEasing), RepeatMode.Reverse),
         label = "orn-alpha",
     )
     Image(
