@@ -133,6 +133,8 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
     var openedItem by remember { mutableStateOf<NodeFavoriteListItem?>(null) }
     // 正在改名的条目
     var renamingItem by remember { mutableStateOf<NodeFavoriteListItem?>(null) }
+    // 长按弹出的操作菜单针对的条目
+    var actioningItem by remember { mutableStateOf<NodeFavoriteListItem?>(null) }
     // 标签管理
     var managingTags by remember { mutableStateOf(false) }
     var creatingTag by remember { mutableStateOf(false) }
@@ -236,14 +238,7 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                             item = item,
                             frame = themeFrame("favoriteFrame", R.drawable.rite_frame_case),
                             onOpen = { openedItem = item },
-                            onLongPress = {
-                                // 长按：定位到聊天记录里那一条
-                                navigateToChatPage(
-                                    navController,
-                                    chatId = item.conversationId,
-                                    nodeId = item.nodeId,
-                                )
-                            },
+                            onLongPress = { actioningItem = item },
                             allTags = allTags,
                         )
                     }
@@ -254,6 +249,99 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                 }
             }
         }
+    }
+
+    /* ---------------- 长按操作菜单 ---------------- */
+
+    actioningItem?.let { item ->
+        AlertDialog(
+            onDismissRequest = { actioningItem = null },
+            title = {
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                    text = item.displayTitle,
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(
+                        text = item.preview.ifBlank { "（没有正文）" },
+                        color = Rite.SilverDim.copy(alpha = 0.70f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 11.5.sp,
+                        lineHeight = 18.sp,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    RiteDivider(alpha = 0.2f)
+                    Text(
+                        text = "加入分类标签",
+                        color = Rite.SilverDim.copy(alpha = 0.62f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 11.sp,
+                        letterSpacing = 1.6.sp,
+                    )
+                    TagPickRow(
+                        allTags = allTags,
+                        selected = item.tags,
+                        onToggle = { tag -> vm.toggleTag(item.refKey, tag) },
+                    )
+                    Text(
+                        text = "来自「${item.conversationTitle.ifBlank { "未命名会话" }}」",
+                        color = Rite.SilverDim.copy(alpha = 0.36f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 9.5.sp,
+                        letterSpacing = 0.6.sp,
+                    )
+                }
+            },
+            confirmButton = {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    GhostKey(
+                        text = "去聊天",
+                        onClick = {
+                            actioningItem = null
+                            navigateToChatPage(navController, chatId = item.conversationId, nodeId = item.nodeId)
+                        },
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                    GhostKey(
+                        text = "改名",
+                        onClick = {
+                            actioningItem = null
+                            renamingItem = item
+                        },
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                }
+            },
+            dismissButton = {
+                GhostKey(
+                    text = "取消收藏",
+                    danger = true,
+                    onClick = {
+                        actioningItem = null
+                        scope.launch {
+                            val entity = vm.getEntityByRefKey(item.refKey)
+                            vm.removeFavorite(item.refKey)
+                            val result = snackbarHostState.showSnackbar(
+                                message = favoriteRemovedText,
+                                actionLabel = undoText,
+                                withDismissAction = true,
+                            )
+                            if (result == SnackbarResult.ActionPerformed && entity != null) {
+                                vm.restoreFavorite(entity)
+                            }
+                        }
+                    },
+                )
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
+        )
     }
 
     /* ---------------- 详情卡 ---------------- */
@@ -684,7 +772,7 @@ private fun FavoriteDetailDialog(
                 )
 
                 Text(
-                    text = "长按贴纸可直接跳到聊天里的那一条。",
+                    text = "长按贴纸可打开操作菜单：去聊天定位 / 加分类标签 / 改名 / 取消收藏。",
                     color = Rite.SilverDim.copy(alpha = 0.32f),
                     fontFamily = FontFamily.Serif,
                     fontSize = 9.5.sp,

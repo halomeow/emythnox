@@ -218,7 +218,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                     }
                     // ===== 聊天壁纸：与主题包共存，可选自定义图片，清掉后回落主题包自带壁纸 =====
                     val currentAssistant = settings.getCurrentAssistant()
-                    val activePack = settings.themePacks.firstOrNull { it.id == settings.themePackId }
+                    val activePack = ThemePackRepository.resolve(appContext, settings.themePackId, settings.themePacks)
                     val packWallpaperName = activePack?.let { pack -> pack.name.ifBlank { pack.shortId() } }
                     val backgroundPercent =
                         (currentAssistant.backgroundOpacity.coerceIn(0f, 1f) * 100).roundToInt()

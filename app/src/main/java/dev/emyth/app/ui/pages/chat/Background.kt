@@ -19,11 +19,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.data.datastore.getCurrentAssistant
+import dev.emyth.app.data.repository.ThemePackRepository
 import dev.emyth.app.ui.theme.ThemePack
 
 /** 聊天图片背景的共享视觉参数（气泡实时模糊与页面背景共用，保证逐像素一致） */
@@ -38,11 +40,17 @@ data class ChatBackgroundVisuals(
     }
 }
 
-/** 当前选中的主题包（未选 / 被删 / 找不到返回 null） */
+/**
+ * 当前选中的主题包（未选 / 被删 / 找不到返回 null）。
+ *
+ * 回落内置包：内置包播种可能被启动期其它写入冲掉，
+ * 只查 setting.themePacks 会让内置包「看得见、选不中」。
+ */
 @Composable
 fun rememberActiveThemePack(setting: Settings): ThemePack? {
-    return remember(setting.themePackId, setting.themePacks) {
-        setting.themePackId?.let { id -> setting.themePacks.firstOrNull { it.id == id } }
+    val context = LocalContext.current.applicationContext
+    return remember(setting.themePackId, setting.themePacks, context) {
+        ThemePackRepository.resolve(context, setting.themePackId, setting.themePacks)
     }
 }
 

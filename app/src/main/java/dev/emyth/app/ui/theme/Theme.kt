@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import kotlinx.serialization.Serializable
 import dev.emyth.app.data.datastore.DisplayMaterialMode
+import dev.emyth.app.data.repository.ThemePackRepository
 import dev.emyth.app.ui.components.ui.toComposeColor
 import dev.emyth.app.ui.hooks.rememberAmoledDarkMode
 import dev.emyth.app.ui.hooks.rememberColorMode
@@ -109,13 +110,18 @@ fun RikkahubTheme(
     val extendColors = if (darkTheme) ExtendDarkColors else ExtendLightColors
 
     // 主题包解析：命中 → 用 pack；没选或没命中 → null，全部走 DisplaySetting 原逻辑
+    // 主题包解析：命中 → 用 pack；没选或没命中 → null，全部走 DisplaySetting 原逻辑。
+    //
+    // 回落内置包：播种是冷启动写一次，可能被启动期其它写入冲掉。
+    // 如果只查 settings.themePacks，选中内置包（如「素笺」）时会查不到，
+    // 皮肤段就整段失效——列表里看得见、点了不换皮。
+    val packContext = LocalContext.current.applicationContext
     val resolvedPack = remember(
         settings.themePackId,
         settings.themePacks,
+        packContext,
     ) {
-        settings.themePackId?.let { id ->
-            settings.themePacks.firstOrNull { it.id == id }
-        }
+        ThemePackRepository.resolve(packContext, settings.themePackId, settings.themePacks)
     }
 
     // 颜色自定义覆盖

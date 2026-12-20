@@ -42,6 +42,18 @@ class ThemePackRepository(
         private var cachedBuiltin: List<ThemePack>? = null
 
         /**
+         * 按 id 解析一个主题包：先查已存储的，再回落到内置包。
+         *
+         * 内置包播种是「冷启动写一次」，可能被启动期其它写入冲掉；
+         * 所以运行时解析也回落内置包，选中内置包时皮肤一定生效。
+         */
+        fun resolve(context: Context, id: String?, stored: List<ThemePack>): ThemePack? {
+            if (id.isNullOrBlank()) return null
+            stored.firstOrNull { it.id == id }?.let { return it }
+            return builtinPacks(context).firstOrNull { it.id == id }
+        }
+
+        /**
          * 取全部内置包（带缓存）。
          *
          * 做成静态入口，界面层直接调它合并列表，不需要自己拿 Context。
