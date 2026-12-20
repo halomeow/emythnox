@@ -61,6 +61,16 @@ data class ThemeFrames(
     val divider: String? = null,
     /** 加载 / 思考中的呼吸记号。 */
     val thinking: String? = null,
+    /** 音乐盒唱片的盘缘刻度环。 */
+    val discEdge: String? = null,
+    /** 通话页的银盘。 */
+    val voiceDisc: String? = null,
+    /** 空态中央的那件东西。 */
+    val emptyMark: String? = null,
+    /** 主页的吊牌。 */
+    val homeCharm: String? = null,
+    /** 收藏册贴纸底下的题签纸。 */
+    val labelPaper: String? = null,
 )
 
 /**
@@ -138,6 +148,26 @@ fun themeFrame(slot: String, default: Int): Int {
         "favoriteFrame" -> frames.favoriteFrame
         "divider" -> frames.divider
         "thinking" -> frames.thinking
+        else -> null
+    }
+    return drawableByName(name) ?: default
+}
+
+/**
+ * 取一件「通用」素材：主题包指定了就用主题包的，没写用调用点的默认值。
+ *
+ * 与 themeFrame 同源，但槽位名不固定——给那些不属于固定语法层、
+ * 只是「这一页想用哪张图」的地方用（例如收藏册题签的底纸）。
+ */
+@Composable
+fun themeArt(slot: String, default: Int): Int {
+    val skin = LocalThemeSkin.current
+    val name = when (slot) {
+        "discEdge" -> skin.frames.discEdge
+        "voiceDisc" -> skin.frames.voiceDisc
+        "emptyMark" -> skin.frames.emptyMark
+        "homeCharm" -> skin.frames.homeCharm
+        "labelPaper" -> skin.frames.labelPaper
         else -> null
     }
     return drawableByName(name) ?: default

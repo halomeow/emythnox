@@ -427,6 +427,7 @@ private fun ExternalMemoryPickerDialog(
                         latin = "NIHIL",
                         text = "暂无可用的外置记忆库",
                         hint = "请先在扩展管理中创建",
+                        seal = R.drawable.rite_leaf_skeleton,
                     )
                 } else {
                     externalMemories.forEach { memory ->

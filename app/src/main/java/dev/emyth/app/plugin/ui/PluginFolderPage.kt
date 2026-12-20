@@ -40,6 +40,7 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.compose.foundation.shape.RoundedCornerShape
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.R
 import dev.emyth.app.ui.components.rite.EmptyMark
 import dev.emyth.app.ui.components.rite.RiteGlyph
 
@@ -118,6 +119,7 @@ fun PluginFolderPage(
                         latin = "VACANT",
                         text = "此文件夹暂无插件",
                         hint = "点击右下角导入插件到此文件夹",
+                        seal = R.drawable.rite_box_swirl,
                     )
                 }
             } else {

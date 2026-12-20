@@ -70,6 +70,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -101,6 +102,7 @@ import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.themeArt
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import kotlin.math.abs
@@ -678,18 +680,53 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
     }
     val rotation = if (isPlaying) angle else frozen
 
+    // 盘缘素材：主题包可换（themeArt 是 @Composable，必须在 Canvas 外面取）
+    val edgeArt = themeArt("discEdge", 0)
+
+    // 盘外那圈银雾：唱针落下去时整张唱片是「在唱」的，不是一块静态圆片
+    val halo = rememberInfiniteTransition(label = "disc-halo")
+    val haloBreath by halo.animateFloat(
+        initialValue = 0.0f,
+        targetValue = 1.0f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(5200, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "halo-breath",
+    )
+
     Box(
         modifier = modifier
-            .graphicsLayer { rotationZ = rotation }
-            .clip(RoundedCornerShape(percent = 50))
-            .background(
-                Brush.radialGradient(
-                    listOf(Color(0xFF232024), Color(0xFF0B0A0C))
+            .drawBehind {
+                // 银雾：极淡的一圈光晕，随呼吸明灭
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Silver.copy(alpha = 0.055f + haloBreath * 0.035f),
+                            Color.Transparent,
+                        ),
+                        center = center,
+                        radius = size.minDimension * 0.72f,
+                    ),
+                    radius = size.minDimension * 0.62f,
+                    center = center,
                 )
-            ),
+            },
         contentAlignment = Alignment.Center,
     ) {
-        // 黑胶纹路
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .graphicsLayer { rotationZ = rotation }
+                .clip(RoundedCornerShape(percent = 50))
+                .background(
+                    Brush.radialGradient(
+                        listOf(Color(0xFF232024), Color(0xFF0B0A0C))
+                    )
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+        // 黑胶纹路 + 盘缘刻度
         Canvas(modifier = Modifier.fillMaxSize()) {
             val c = center
             val max = size.minDimension / 2f
@@ -702,6 +739,48 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
                     style = androidx.compose.ui.graphics.drawscope.Stroke(width = 0.7.dp.toPx())
                 )
                 r += max * 0.045f
+            }
+            // 盘缘一圈银环（主题包可换成花边 / 珠点）
+            if (edgeArt != 0) {
+                drawImage(
+                    image = androidx.compose.ui.res.painterResource(edgeArt),
+                    dstSize = androidx.compose.ui.unit.IntSize(
+                        size.width.toInt(),
+                        size.height.toInt()
+                    ),
+                    alpha = 0.22f,
+                )
+            } else {
+                drawCircle(
+                    color = SilverLine.copy(alpha = 0.16f),
+                    radius = max * 0.955f,
+                    center = c,
+                    style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
+                )
+            }
+            // 盘缘刻度：每 6 度一道短针，像刻度盘
+            val tickCount = 60
+            val tickLen = max * 0.028f
+            for (i in 0 until tickCount) {
+                val ang = Math.toRadians((i * (360.0 / tickCount)))
+                val long = i % 5 == 0
+                val len = if (long) tickLen * 1.9f else tickLen
+                val r0 = max * 0.955f - len
+                val r1 = max * 0.955f
+                val dx = kotlin.math.cos(ang)
+                val dy = kotlin.math.sin(ang)
+                drawLine(
+                    color = Silver.copy(alpha = if (long) 0.26f else 0.13f),
+                    start = androidx.compose.ui.geometry.Offset(
+                        c.x + dx * r0,
+                        c.y + dy * r0
+                    ),
+                    end = androidx.compose.ui.geometry.Offset(
+                        c.x + dx * r1,
+                        c.y + dy * r1
+                    ),
+                    strokeWidth = if (long) 1.1.dp.toPx() else 0.7.dp.toPx(),
+                )
             }
         }
         // 唱片中央的封面素材
@@ -718,6 +797,7 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
                 .clip(RoundedCornerShape(percent = 50))
                 .background(Ink),
         )
+        }
     }
 }
 

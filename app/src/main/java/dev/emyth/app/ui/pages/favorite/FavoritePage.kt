@@ -1012,7 +1012,9 @@ private fun StickerCard(
             }
         }
 
-        // 框下的题签：名字写在框外，不塞在框里；与框的中心对齐
+        // 框下的题签：名字写在框外，不塞在框里；与框的中心对齐。
+        // 题签底下垫一张极淡的纸签：一条极细的横线 + 中间一点，
+        // 像是贴在册子上的标签，而不是悬空的文字。
         Spacer(Modifier.height(7.dp))
         Column(
             modifier = Modifier
@@ -1021,6 +1023,42 @@ private fun StickerCard(
                 .clickableNoRipple { onOpen() },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            // 题签上的那道细线：左右渐隐，中间是一枚小菱形
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                Box(
+                    Modifier
+                        .width(16.dp)
+                        .height(0.7.dp)
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.26f))
+                            )
+                        )
+                )
+                Spacer(Modifier.width(4.dp))
+                Box(
+                    Modifier
+                        .size(2.5.dp)
+                        .background(Rite.SilverLine.copy(alpha = 0.42f))
+                        .graphicsLayer { rotationZ = 45f }
+                )
+                Spacer(Modifier.width(4.dp))
+                Box(
+                    Modifier
+                        .width(16.dp)
+                        .height(0.7.dp)
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(Rite.SilverLine.copy(alpha = 0.26f), Color.Transparent)
+                            )
+                        )
+                )
+            }
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = item.displayTitle,
                 color = Rite.Silver,
@@ -1349,6 +1387,23 @@ private fun CabinetBackdrop() {
                     .offset(x = maxWidth * 0.80f, y = maxHeight * 0.42f)
                     .alpha(0.05f),
             )
+            // 书脊：左侧一道极淡的竖线，把这一页读成「一本册子」而不是一张列表
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                drawLine(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Color.Transparent,
+                            Rite.SilverLine.copy(alpha = 0.10f),
+                            Rite.SilverLine.copy(alpha = 0.14f),
+                            Rite.SilverLine.copy(alpha = 0.10f),
+                            Color.Transparent,
+                        )
+                    ),
+                    start = androidx.compose.ui.geometry.Offset(9.dp.toPx(), 0f),
+                    end = androidx.compose.ui.geometry.Offset(9.dp.toPx(), size.height),
+                    strokeWidth = 1.dp.toPx(),
+                )
+            }
         }
     }
 }

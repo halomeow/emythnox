@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.R
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.themeArt
 import dev.emyth.app.ui.theme.LocalThemeSkin
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.CompositionLocalProvider
@@ -896,11 +897,21 @@ fun EmptyMark(
             .padding(horizontal = 40.dp, vertical = 56.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // 墨件：黑墨落在浅纸上，是空态里唯一的亮斑
+        // 墨件：黑墨落在浅纸上，是空态里唯一的亮斑。
+        // 底下压一枚极慢呼吸的相框：空的时候不是「什么都没有」，
+        // 是一件摆在那儿等你放东西进去的器物。
         if (seal != null) {
+            BreathingOrnament(
+                drawable = R.drawable.rite_frame_oval_thin_silver,
+                size = 96.dp,
+                base = 0.09f,
+                swing = 0.05f,
+            )
+            Spacer(Modifier.height(10.dp))
             RiteInkSeal(
-                drawable = seal,
-                size = 74.dp,
+                // 主题包可用 skin.frames.emptyMark 换掉这一枚
+                drawable = themeArt("emptyMark", seal),
+                size = 68.dp,
             )
             Spacer(Modifier.height(18.dp))
         }

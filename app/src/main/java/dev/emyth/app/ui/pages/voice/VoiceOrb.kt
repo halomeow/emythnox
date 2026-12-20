@@ -25,25 +25,31 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.emyth.app.ui.theme.themeArt
 import kotlin.math.abs
 import kotlin.math.sin
 
 /**
- * 流动光球 (ChatGPT 独立语音模式风格)
+ * 银盘 (通话页的光轮)
  *
- * - 纯色深色背景上, 一个发光的、流动感的圆形光斑
- * - 用 sweepGradient (天蓝色 ↔ 白色) 持续旋转/偏移, 制造"流动"观感
- * - 可选 blur 效果 (Android 12+), 低版本降级为不加 blur
- * - 说话/聆听时球体有呼吸缩放, Processing 时流动速度变快
- * - 不再用正弦波浪线叠加
+ * 原来这里是一只天蓝色的流动光球（ChatGPT 语音模式那一套），
+ * 在整页冷银的圣仪里，它像贴上去的一颗塑料糖。
+ *
+ * 现在改成一枚银盘：
+ *   - 中心是一面银面（径向高光，从左上受光）
+ *   - 外面套几道极细的同心银环，环上有一道缓慢游走的亮弧
+ *   - 最外是极淡的银雾，不发光，只把周围的暗压下去一点
+ *
+ * 说话时银面随音量起伏，聆听时环转快一点，
+ * 安静时几乎不动——整页因此有了"一件器物在听你说话"的感觉。
  */
 @Composable
 fun VoiceOrb(
     modifier: Modifier = Modifier,
     amplitudes: List<Float> = emptyList(),
     status: VoiceCallStatus = VoiceCallStatus.Idle,
-    baseColor: Color = Color(0xFF4FC3F7), // 天蓝色
-    accentColor: Color = Color.White,
+    baseColor: Color = Color(0xFFABB0B8), // 银蓝（全站唯一强调色）
+    accentColor: Color = Color(0xFFF2F2F4), // 银面
     size: Dp = 240.dp,
 ) {
     val infiniteTransition = rememberInfiniteTransition(label = "voice_orb")
@@ -82,17 +88,6 @@ fun VoiceOrb(
         label = "breathe"
     )
 
-    // 第二层偏移动画, 让渐变停止点位置持续缓慢变化, 制造"流动"而非简单旋转
-    val shift by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(rotationDurationMs * 2, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "shift"
-    )
-
     // 振幅 -> 强度
     val currentAmplitude = if (amplitudes.isNotEmpty()) {
         amplitudes.takeLast(4).average().toFloat()
@@ -109,77 +104,89 @@ fun VoiceOrb(
 
     val scale = breathe + intensity * 0.3f
 
-    // 不再用 Modifier.blur 把整个 Canvas 糊掉 —— 那是球发虚难看的元凶.
-    // 发光感由外层多层半透明圆自然实现, 球体本体保持清晰锐利.
+    // 盘面素材：主题包可换（themeArt 是 @Composable，必须在 Canvas 外面取）
+    val discArt = themeArt("voiceDisc", 0)
+
+    // 银盘本体：中心银面 + 同心细环 + 一道游走的亮弧。
+    // 全部用银，不用蓝；亮度只靠 alpha 与笔画画出来。
     Canvas(
         modifier = modifier.size(size)
     ) {
         val canvasSize = this.size.minDimension
         val center = Offset(canvasSize / 2, canvasSize / 2)
-        val baseRadius = canvasSize / 2 * 0.65f
+        val baseRadius = canvasSize / 2 * 0.52f
 
-        // 外层光晕 (多层半透明圆, 制造发光感, 替代原来的整体 blur)
-        for (i in 5 downTo 1) {
-            val layerRadius = baseRadius * scale * (1f + i * 0.22f)
-            val alpha = (0.05f / i) * (1f + intensity)
+        // 最外：银雾。只把周围压暗，不发光。
+        for (i in 4 downTo 1) {
+            val layerRadius = baseRadius * scale * (1f + i * 0.30f)
             drawCircle(
-                color = baseColor.copy(alpha = alpha.coerceAtMost(0.25f)),
+                color = baseColor.copy(alpha = (0.018f / i) * (1f + intensity * 0.6f)),
                 radius = layerRadius,
                 center = center
             )
         }
 
-        // 主球体: 旋转的 sweepGradient
-        val mainRadius = baseRadius * scale
-        rotate(degrees = rotation, pivot = center) {
-            // sweepGradient 的颜色数组, shift 参数让停止点位置缓慢变化, 制造流动感
-            val colorStops = arrayOf(
-                0.0f to accentColor.copy(alpha = 0.9f),
-                (0.2f + shift * 0.3f) % 1f to baseColor.copy(alpha = 0.85f),
-                (0.5f + shift * 0.2f) % 1f to accentColor.copy(alpha = 0.7f),
-                (0.8f + shift * 0.25f) % 1f to baseColor.copy(alpha = 0.8f),
-                1.0f to accentColor.copy(alpha = 0.9f)
-            ).sortedBy { it.first }
-
-            drawCircle(
-                brush = Brush.sweepGradient(
-                    colors = colorStops.map { it.second },
-                    center = center
+        // 盘面素材：主题包可换成唱片 / 花盘 / 月相
+        if (discArt != 0) {
+            drawImage(
+                image = androidx.compose.ui.res.painterResource(discArt),
+                dstSize = androidx.compose.ui.unit.IntSize(
+                    size.width.toInt(),
+                    size.height.toInt()
                 ),
-                radius = mainRadius,
-                center = center
+                alpha = 0.20f,
             )
         }
 
-        // 中心高亮 (径向渐变, 白色 -> 透明, 制造"光斑"核心)
+        // 中心银面：径向高光，左上受光
         drawCircle(
             brush = Brush.radialGradient(
                 colors = listOf(
-                    accentColor.copy(alpha = 0.6f * (0.5f + intensity)),
-                    accentColor.copy(alpha = 0.2f),
+                    accentColor.copy(alpha = 0.16f + intensity * 0.16f),
+                    baseColor.copy(alpha = 0.09f),
                     Color.Transparent
                 ),
-                center = center,
-                radius = mainRadius * 0.6f
+                center = Offset(
+                    center.x - baseRadius * 0.26f,
+                    center.y - baseRadius * 0.30f
+                ),
+                radius = baseRadius * 1.5f
             ),
-            radius = mainRadius * 0.6f,
+            radius = baseRadius * scale,
             center = center
         )
 
-        // 外圈细环 (有强度时显示, 增强动感)
-        if (intensity > 0.15f) {
-            val ringCount = 2
-            for (i in 0 until ringCount) {
-                val phase = ((rotation / 360f + i.toFloat() / ringCount) % 1f)
-                val ringRadius = baseRadius * (1.15f + phase * 0.5f)
-                val ringAlpha = (1f - phase) * 0.35f * intensity
-                drawCircle(
-                    color = baseColor.copy(alpha = ringAlpha),
-                    radius = ringRadius,
-                    center = center,
-                    style = Stroke(width = 2f)
-                )
-            }
+        // 同心银环：三道，越外越淡
+        val ringRadii = listOf(1.02f, 1.16f, 1.32f)
+        ringRadii.forEachIndexed { idx, factor ->
+            drawCircle(
+                color = baseColor.copy(alpha = 0.26f - idx * 0.07f),
+                radius = baseRadius * factor * scale,
+                center = center,
+                style = Stroke(width = 1f + idx * 0.4f)
+            )
         }
+
+        // 一道游走的亮弧：环上只亮一小段，像指针扫过
+        val arcRadius = baseRadius * 1.16f * scale
+        val sweep = (rotation % 360f)
+        rotate(degrees = sweep, pivot = center) {
+            drawArc(
+                color = accentColor.copy(alpha = 0.42f * (0.35f + intensity)),
+                startAngle = -26f,
+                sweepAngle = 52f,
+                useCenter = false,
+                topLeft = Offset(center.x - arcRadius, center.y - arcRadius),
+                size = androidx.compose.ui.geometry.Size(arcRadius * 2f, arcRadius * 2f),
+                style = Stroke(width = 2f)
+            )
+        }
+
+        // 盘心一枚极小的银点：视线落点
+        drawCircle(
+            color = accentColor.copy(alpha = 0.30f + intensity * 0.22f),
+            radius = baseRadius * (0.035f + intensity * 0.03f),
+            center = center
+        )
     }
 }
