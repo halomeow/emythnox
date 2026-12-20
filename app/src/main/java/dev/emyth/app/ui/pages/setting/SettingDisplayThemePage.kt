@@ -65,6 +65,7 @@ import org.koin.androidx.compose.koinViewModel
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.drawableByName
 import dev.emyth.app.data.repository.ThemePackRepository
@@ -111,6 +112,7 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
     }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val appContext = LocalContext.current.applicationContext
 
     Scaffold(
         topBar = {
@@ -198,8 +200,9 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                             packs = remember(settings.themePacks) {
                                 // 内置包永远在：播种可能被启动期其它写入冲掉，
                                 // 读的时候再合一次，界面上就不会少包。
-                                ThemePackRepository(context.applicationContext)
-                                    .mergeBuiltin(settings.themePacks)
+                                val builtin = ThemePackRepository.builtinPacks(appContext)
+                                val builtinIds = builtin.map { it.id }.toSet()
+                                builtin + settings.themePacks.filter { it.id !in builtinIds }
                             },
                             selectedId = settings.themePackId,
                             onSelect = { id -> vm.updateSettings(settings.copy(themePackId = id)) },

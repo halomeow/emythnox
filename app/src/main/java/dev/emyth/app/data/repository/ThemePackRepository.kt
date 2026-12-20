@@ -34,6 +34,31 @@ class ThemePackRepository(
             "themes/coquette.json",
             "themes/plain.json",
         )
+
+        /**
+         * 内置包解析结果缓存：asset 读一次就够，不用每次进页面都重读。
+         */
+        @Volatile
+        private var cachedBuiltin: List<ThemePack>? = null
+
+        /**
+         * 取全部内置包（带缓存）。
+         *
+         * 做成静态入口，界面层直接调它合并列表，不需要自己拿 Context。
+         */
+        fun builtinPacks(context: Context): List<ThemePack> {
+            cachedBuiltin?.let { return it }
+            val packs = BUILTIN_PACK_ASSETS.mapNotNull { path ->
+                runCatching {
+                    val json = context.assets.open(path).bufferedReader().use { it.readText() }
+                    JsonInstant.decodeFromString(ThemePack.serializer(), json).copy(isBuiltin = true)
+                }.onFailure {
+                    Log.w(TAG, "readBuiltinPack failed: $path", it)
+                }.getOrNull()
+            }
+            cachedBuiltin = packs
+            return packs
+        }
     }
 
     fun readBuiltinPack(assetPath: String = DEFAULT_PACK_ASSET): ThemePack? = runCatching {
@@ -42,6 +67,9 @@ class ThemePackRepository(
     }.onFailure {
         Log.w(TAG, "readBuiltinPack failed: $assetPath", it)
     }.getOrNull()
+
+    /** 全部内置包（实例版，带缓存）。 */
+    fun builtinPacks(): List<ThemePack> = builtinPacks(context)
 
     suspend fun seedBuiltinPacks() {
         val packs = BUILTIN_PACK_ASSETS.mapNotNull { readBuiltinPack(it) }
@@ -67,7 +95,7 @@ class ThemePackRepository(
      * 这样即使播种被别的写入冲掉，界面上也不会少包。
      */
     fun mergeBuiltin(stored: List<ThemePack>): List<ThemePack> {
-        val builtin = BUILTIN_PACK_ASSETS.mapNotNull { readBuiltinPack(it) }
+        val builtin = builtinPacks()
         if (builtin.isEmpty()) return stored
         val builtinIds = builtin.map { it.id }.toSet()
         // 内置包排前面，用户自建包保持原有顺序跟在后面

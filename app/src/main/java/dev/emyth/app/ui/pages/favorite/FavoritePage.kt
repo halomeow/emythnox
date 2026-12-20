@@ -230,7 +230,8 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                         }
                     }
 
-                    items(visible, key = { it.id }) { item ->
+                    items(visible.size) { index ->
+                        val item = visible[index]
                         StickerCard(
                             item = item,
                             frame = themeFrame("favoriteFrame", R.drawable.rite_frame_case),
