@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.extensions
 
+import dev.emyth.app.R
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -119,7 +121,7 @@ fun ExternalMemoriesPage(vm: ExternalMemoriesVM = koinViewModel()) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        EmptyMark(latin = "NIHIL MEMORIAE", text = "暂无进阶记忆")
+                        EmptyMark(latin = "NIHIL MEMORIAE", text = "暂无进阶记忆", seal = R.drawable.rite_leaf_skeleton)
                     }
                 }
             }

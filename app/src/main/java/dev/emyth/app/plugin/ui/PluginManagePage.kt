@@ -472,7 +472,7 @@ private fun PluginFolderContent(
                 RiteCard(
                     modifier = Modifier.fillMaxWidth(),
                                     ) {
-                    EmptyMark(latin = "UNSORTED", text = "暂无未分组插件")
+                    EmptyMark(latin = "UNSORTED", text = "暂无未分组插件", seal = R.drawable.rite_box_swirl)
                 }
             }
         }

@@ -884,6 +884,11 @@ fun EmptyMark(
     text: String,
     modifier: Modifier = Modifier,
     hint: String? = null,
+    /**
+     * 空态中央的那件东西：一枚落在浅纸上的墨件。
+     * 主题包可用 skin.frames.emptySeal 换掉。
+     */
+    seal: Int? = null,
 ) {
     Column(
         modifier
@@ -891,6 +896,14 @@ fun EmptyMark(
             .padding(horizontal = 40.dp, vertical = 56.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        // 墨件：黑墨落在浅纸上，是空态里唯一的亮斑
+        if (seal != null) {
+            RiteInkSeal(
+                drawable = seal,
+                size = 74.dp,
+            )
+            Spacer(Modifier.height(18.dp))
+        }
         Box(
             Modifier
                 .width(54.dp)

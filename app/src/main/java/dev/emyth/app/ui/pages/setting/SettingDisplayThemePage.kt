@@ -66,6 +66,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.drawableByName
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.theme.RitePanelShape
 import dev.emyth.app.ui.components.rite.GhostKey
@@ -420,18 +427,37 @@ private fun ThemePackList(
                 .clip(RoundedCornerShape(1.dp))
                 .clickable { onSelect(pack.id) },
             leadingContent = {
-                Box(
-                    modifier = Modifier
-                        .size(24.dp)
-                        .clip(RoundedCornerShape(1.dp))
-                        .background(pack.primary?.let { Color(it) } ?: MaterialTheme.colorScheme.primary)
-                )
+                // 主题包的样子：一枚小色块 + 一枚该包指定的框，
+                // 这样列表里一眼能看出「哪个包换了整套素材」，而不只是换了颜色。
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(20.dp)
+                            .clip(RoundedCornerShape(1.dp))
+                            .background(pack.primary?.let { Color(it) } ?: MaterialTheme.colorScheme.primary)
+                    )
+                    val skinFrame = drawableByName(pack.skin.frames.favoriteFrame)
+                    if (skinFrame != null) {
+                        Spacer(Modifier.width(4.dp))
+                        Image(
+                            painter = painterResource(skinFrame),
+                            contentDescription = null,
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.size(18.dp).alpha(0.7f),
+                        )
+                    }
+                }
             },
             headlineContent = { Text(pack.name.ifBlank { pack.shortId() }) },
             supportingContent = {
                 val desc = buildList {
                     if (pack.author.isNotBlank()) add(pack.author)
                     if (pack.isBuiltin) add("内置")
+                    // 这包带皮肤段：告诉用户它换的不只是颜色
+                    if (pack.skin.glyphs.isNotEmpty() ||
+                        pack.skin.frames.favoriteFrame != null ||
+                        pack.skin.shape.dividerStyle != null
+                    ) add("含皮肤")
                 }
                 Text(if (desc.isEmpty()) "主题包" else desc.joinToString(" · "))
             },

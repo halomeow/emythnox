@@ -6,6 +6,8 @@
 
 package dev.emyth.app.ui.pages.security
 
+import dev.emyth.app.R
+
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -122,7 +124,7 @@ fun SecurityAuditPage(vm: SecurityAuditVM = koinViewModel()) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                EmptyMark(latin = "SILENTIUM", text = "暂无安全审计日志")
+                EmptyMark(latin = "SILENTIUM", text = "暂无安全审计日志", seal = R.drawable.rite_laurel)
             }
         } else {
             LazyColumn(

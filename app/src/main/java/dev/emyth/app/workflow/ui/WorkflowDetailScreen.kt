@@ -6,6 +6,8 @@
 
 package dev.emyth.app.workflow.ui
 
+import dev.emyth.app.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -234,7 +236,7 @@ fun WorkflowDetailScreen(
             item {
                 SectionHeader("运行历史")
                 if (history.isEmpty()) {
-                    EmptyMark(latin = "NONDUM ACTUM", text = "暂无运行记录")
+                    EmptyMark(latin = "NONDUM ACTUM", text = "暂无运行记录", seal = R.drawable.rite_coil)
                 } else {
                     val nowMs by rememberTickingNowMs()
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
