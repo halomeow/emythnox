@@ -36,6 +36,7 @@ private fun AIIcon(
     modifier: Modifier = Modifier,
     loading: Boolean = false,
     color: Color = Rite.Panel,
+    plate: Boolean = true,
 ) {
     val contentColor = LocalContentColor.current
     val context = LocalContext.current
@@ -50,6 +51,18 @@ private fun AIIcon(
             """.trimIndent()
             )
             .build()
+    }
+    // plate=false：不垫底板、不裁圆。
+    //
+    // 厂商名录和模型列表里，一屏十几个圆盘排下来像一串按钮；
+    // 标识本身已经是图形，浮在纸上就够了，不需要每枚都镶一个框。
+    if (!plate) {
+        AsyncImage(
+            model = model,
+            contentDescription = name,
+            modifier = modifier.size(24.dp),
+        )
+        return
     }
     Surface(
         modifier = modifier.size(24.dp),
@@ -70,9 +83,16 @@ fun AutoAIIcon(
     modifier: Modifier = Modifier,
     loading: Boolean = false,
     color: Color = Rite.Panel,
+    plate: Boolean = true,
 ) {
     val path = remember(name) { computeAIIconByName(name) } ?: run {
-        TextAvatar(text = name, modifier = modifier, loading = loading, color = color)
+        TextAvatar(
+            text = name,
+            modifier = modifier,
+            loading = loading,
+            color = color,
+            plate = plate,
+        )
         return
     }
     AIIcon(
@@ -81,6 +101,7 @@ fun AutoAIIcon(
         modifier = modifier,
         loading = loading,
         color = color,
+        plate = plate,
     )
 }
 
