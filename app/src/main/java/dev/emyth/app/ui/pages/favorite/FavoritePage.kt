@@ -127,7 +127,10 @@ private val SealShape = RoundedCornerShape(1.dp)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
+fun FavoritePage(
+    vm: FavoriteVM = koinViewModel(),
+    openVoiceCabinet: Boolean = false,
+) {
     val navController = LocalNavController.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -142,7 +145,8 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
     val copiedText = stringResource(R.string.favorite_page_copied)
 
     // 收藏册有两册：文字的（聊天收藏）与声音的（语音收藏）
-    var cabinet by remember { mutableStateOf(Cabinet.TEXT) }
+    // 从设置页「语音收藏」进来时直接翻到声章那一册
+    var cabinet by remember { mutableStateOf(if (openVoiceCabinet) Cabinet.VOICE else Cabinet.TEXT) }
     // 当前选中的分类标签；null = 全部
     var activeTag by remember { mutableStateOf<String?>(null) }
     // 打开的详情条目

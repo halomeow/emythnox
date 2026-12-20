@@ -64,6 +64,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -620,7 +621,12 @@ private fun ColumnScope.ModelList(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(5.dp),
                 ) {
-                    AutoAIIcon(name = provider.name, modifier = Modifier.size(14.dp))
+                    // 不垫底盘：标识浮在纸上，不镶一圈圆框
+                    AutoAIIcon(
+                        name = provider.name,
+                        modifier = Modifier.size(14.dp),
+                        plate = false,
+                    )
                     Text(
                         text = provider.name,
                         color = if (isHere) Rite.Silver else Rite.SilverDim.copy(alpha = 0.52f),

@@ -253,9 +253,9 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("插件管理") },
                     )
                     item(
-                        onClick = { navController.navigate(Screen.VoiceFavorite) },
+                        onClick = { navController.navigate(Screen.Favorite(voice = true)) },
                         leadingContent = { RiteGlyph(HugeIcons.Mic01, null) },
-                        supportingContent = { Text("收藏的 AI 语音，随时回听") },
+                        supportingContent = { Text("收藏的 AI 语音，在收藏册的声章一册里") },
                         headlineContent = { Text("语音收藏") },
                     )
                     item(
@@ -535,7 +535,7 @@ private fun SettingSearchBar(navController: Navigator) {
         listOf(
             SearchEntry("显示设置", listOf("显示", "外观", "主题", "颜色", "壁纸", "气泡", "头像", "玻璃", "模糊", "思考链"), { navController.navigate(Screen.SettingDisplay) }),
             SearchEntry("插件管理", listOf("插件", "plugin", "导入"), { navController.navigate(Screen.SettingPlugins) }),
-            SearchEntry("语音收藏", listOf("语音收藏", "收藏", "回听", "语音"), { navController.navigate(Screen.VoiceFavorite) }),
+            SearchEntry("语音收藏", listOf("语音收藏", "收藏", "回听", "语音"), { navController.navigate(Screen.Favorite(voice = true)) }),
             SearchEntry("安全设置", listOf("安全", "工具确认", "自动批准", "拦截", "权限"), { navController.navigate(Screen.SettingSecurity) }),
             SearchEntry("助手", listOf("助手", "assistant", "人设", "本地工具", "撤回", "引用", "思考链"), { navController.navigate(Screen.Assistant) }),
             SearchEntry("扩展", listOf("扩展", "extension"), { navController.navigate(Screen.Extensions) }),

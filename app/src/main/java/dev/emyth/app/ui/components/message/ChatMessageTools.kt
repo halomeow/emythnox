@@ -472,6 +472,9 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                     }
                     if (tool.toolName == ToolNames.TTS) {
                         val text = arguments.getStringContent("text") ?: ""
+                        // LocalContext.current 只能在这个 @Composable 作用域取，
+                        // 事件回调是普通 lambda，在里面取会编译不过。
+                        val appContext = LocalContext.current.applicationContext
                         TtsVoiceBar(
                             text = text,
                             onReplay = { scope.launch { eventBus.emit(AppEvent.Speak(text)) } },
@@ -484,9 +487,8 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                     val audioPath = runCatching {
                                         val provider = store.settingsFlow.value.getSelectedTTSProvider()
                                             ?: error("没有配置语音合成")
-                                        val context = LocalContext.current.applicationContext
-                                        val dir = java.io.File(context.filesDir, "voice_favorites").apply { mkdirs() }
-                                        val chunks = TTSManager(context)
+                                        val dir = java.io.File(appContext.filesDir, "voice_favorites").apply { mkdirs() }
+                                        val chunks = TTSManager(appContext)
                                             .generateSpeech(provider, TTSRequest(text)).toList()
                                         if (chunks.isEmpty()) error("没有音频")
                                         val ext = when (chunks.last().format.name.lowercase()) {
@@ -509,7 +511,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                         setting.copy(voiceFavoriteSetting = setting.voiceFavoriteSetting.copy(favorites = newList))
                                     }
                                     android.widget.Toast.makeText(
-                                        LocalContext.current,
+                                        appContext,
                                         if (audioPath.isNotEmpty()) "已收藏" else "已收藏（回听时合成）",
                                         android.widget.Toast.LENGTH_SHORT
                                     ).show()

@@ -66,6 +66,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -654,6 +655,7 @@ private fun ProviderMark(name: String, enabled: Boolean) {
                 contentDescription = name,
                 modifier = Modifier.size(26.dp),
             )
+            // 标识本身不垫底板：厂商名一行浮在纸上就够了
         }
     } else {
         Box(

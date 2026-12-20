@@ -574,8 +574,8 @@ class RouteActivity : ComponentActivity() {
                                 HistoryPage()
                             }
 
-                            entry<Screen.Favorite> {
-                                FavoritePage()
+                            entry<Screen.Favorite> { entry ->
+                                FavoritePage(openVoiceCabinet = entry.voice)
                             }
 
                             entry<Screen.Music> {
@@ -1063,6 +1063,16 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data object Favorite : Screen
+
+    /**
+     * 收藏册。
+     *
+     * voice=true 时直接翻到「声章」那一册（语音收藏），
+     * 设置页的「语音收藏」入口就是这么进来的。
+     */
+    @Serializable
+    data class Favorite(val voice: Boolean = false) : Screen
+
     data object VoiceFavorite : Screen
 
     @Serializable

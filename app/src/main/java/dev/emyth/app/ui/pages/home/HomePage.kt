@@ -139,7 +139,7 @@ private data class Charm(
 )
 
 private val charms = listOf(
-    Charm("收藏", R.drawable.home_charm_favorite, Screen.Favorite),
+    Charm("收藏", R.drawable.home_charm_favorite, Screen.Favorite()),
     Charm("玩具", R.drawable.home_charm_plugins, Screen.Toybox),
     Charm("音乐", R.drawable.home_charm_music, Screen.Music),
     Charm("咒文", R.drawable.home_charm_lore, Screen.Prompts),

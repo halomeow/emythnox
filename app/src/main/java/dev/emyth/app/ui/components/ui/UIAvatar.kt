@@ -70,12 +70,20 @@ fun TextAvatar(
     text: String,
     modifier: Modifier = Modifier,
     loading: Boolean = false,
-    color: Color = Rite.Panel
+    color: Color = Rite.Panel,
+    plate: Boolean = true,
 ) {
     Box(
         modifier = modifier
-            .clip(shape = rememberAvatarShape(loading))
-            .background(color)
+            .then(
+                if (plate) {
+                    Modifier
+                        .clip(shape = rememberAvatarShape(loading))
+                        .background(color)
+                } else {
+                    Modifier
+                }
+            )
             .size(32.dp),
         contentAlignment = Alignment.Center
     ) {
