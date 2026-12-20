@@ -399,6 +399,7 @@
   <string name="extensions_page_title">扩展管理</string>
   <string name="favorite_page_no_favorites">暂无收藏</string>
   <string name="favorite_page_removed">收藏已移除</string>
+  <string name="favorite_page_copied">已复制到剪贴板</string>
   <string name="favorite_page_title">收藏</string>
   <string name="favorite_page_untitled_conversation">未命名对话</string>
   <string name="history_page_cancel">取消</string>

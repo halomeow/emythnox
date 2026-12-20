@@ -448,6 +448,7 @@
   <string name="extensions_page_title">Extensions</string>
   <string name="favorite_page_no_favorites">No favorites yet</string>
   <string name="favorite_page_removed">Favorite removed</string>
+  <string name="favorite_page_copied">Copied to clipboard</string>
   <string name="favorite_page_title">Favorites</string>
   <string name="favorite_page_untitled_conversation">Untitled Conversation</string>
   <string name="history_page_cancel">Cancel</string>

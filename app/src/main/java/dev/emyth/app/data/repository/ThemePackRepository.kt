@@ -56,4 +56,21 @@ class ThemePackRepository(
         store.update { current -> current.copy(themePacks = current.themePacks + added) }
         added.forEach { Log.i(TAG, "seedBuiltinPacks: added ${it.name} (${it.id})") }
     }
+
+    /**
+     * 内置包 + 已存包合并。
+     *
+     * 播种是「冷启动时写一次」，但启动期有多个协程并发写设置
+     * （launchCount、记忆回填等），任何一次整份回写都可能把新包抹掉。
+     * 所以读的时候再合一次：内置包永远在，且按 id 覆盖同名的用户副本。
+     *
+     * 这样即使播种被别的写入冲掉，界面上也不会少包。
+     */
+    fun mergeBuiltin(stored: List<ThemePack>): List<ThemePack> {
+        val builtin = BUILTIN_PACK_ASSETS.mapNotNull { readBuiltinPack(it) }
+        if (builtin.isEmpty()) return stored
+        val builtinIds = builtin.map { it.id }.toSet()
+        // 内置包排前面，用户自建包保持原有顺序跟在后面
+        return builtin + stored.filter { it.id !in builtinIds }
+    }
 }

@@ -200,8 +200,13 @@ class EmythApp : Application() {
         get<AppScope>().launch {
             runCatching {
                 val store = get<SettingsStore>()
-                val current = store.settingsFlowRaw.first()
-                store.update(current.copy(launchCount = current.launchCount + 1))
+                // 必须用 update(fn) 基于「最新内存值」改。
+                //
+                // 之前这里拿 settingsFlowRaw.first() 的快照再整份回写，
+                // 而主题包播种（seedBuiltinThemePacks）是并发跑的：
+                // 快照里 themePacks 还是旧的，一旦这次回写落在播种之后，
+                // 刚播种进去的内置包就被抹掉了（用户看不到新主题包）。
+                store.update { current -> current.copy(launchCount = current.launchCount + 1) }
                 Log.i(TAG, "incrementLaunchCount: ${store.settingsFlowRaw.first().launchCount}")
             }.onFailure {
                 Log.e(TAG, "incrementLaunchCount failed", it)

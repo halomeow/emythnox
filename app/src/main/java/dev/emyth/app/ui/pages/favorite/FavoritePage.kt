@@ -6,106 +6,109 @@
 
 package dev.emyth.app.ui.pages.favorite
 
-import dev.emyth.app.ui.components.rite.riteEdgeLine
-import me.rerere.hugeicons.HugeIcons
-import me.rerere.hugeicons.stroke.Delete01
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LargeFlexibleTopAppBar
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.SwipeToDismissBox
-import androidx.compose.material3.SwipeToDismissBoxValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSwipeToDismissBoxState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import kotlinx.coroutines.launch
-import dev.emyth.app.R
-import dev.emyth.app.ui.components.nav.BackButton
-import dev.emyth.app.ui.context.LocalNavController
-import dev.emyth.app.ui.theme.CustomColors
-import dev.emyth.app.utils.navigateToChatPage
-import dev.emyth.app.utils.plus
-import dev.emyth.app.utils.toLocalDateTime
-import org.koin.androidx.compose.koinViewModel
-import java.time.Instant
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.emyth.app.ui.components.rite.BeadRule
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.emyth.app.R
+import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.components.rite.BreathingOrnament
 import dev.emyth.app.ui.components.rite.Colophon
-import dev.emyth.app.ui.components.rite.RiteHeader
+import dev.emyth.app.ui.components.rite.GhostKey
+import dev.emyth.app.ui.components.rite.RiteDivider
 import dev.emyth.app.ui.components.rite.RiteFrameBox
+import dev.emyth.app.ui.components.rite.RiteHeader
 import dev.emyth.app.ui.components.rite.RiteInkSeal
-import dev.emyth.app.ui.theme.themeFrame
 import dev.emyth.app.ui.components.rite.clickableNoRipple
+import dev.emyth.app.ui.context.LocalNavController
+import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
+import dev.emyth.app.ui.theme.RitePanelShape
+import dev.emyth.app.ui.theme.themeFrame
+import dev.emyth.app.utils.navigateToChatPage
+import dev.emyth.app.utils.plus
+import dev.emyth.app.utils.toLocalDateTime
+import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
+import java.time.Instant
 
 /**
- * 珍藏 —— 一间标本抽屉柜。
+ * 珍藏 —— 一本收藏册。
  *
- * 每条收藏是一枚被火漆封住的标签：正文写在羊皮小条上，日期压成底部蚀刻小字。
- * 条目不等高、两列错落，像柜里大小不一的格子。右上一枚火漆，点开才拆封全文。
- * 左滑拉出一道暗红封条，线上挂着封印，松手即焚。
+ * 每条收藏是一张贴在本子里的贴纸：
+ *   - 贴纸本体：一张空心相框，框有厚度、正面原样贴（只位移不改色）
+ *   - 框下面：本子上的题签，写着这条收藏的名字
+ *     （用户命名了就用用户的，没命名就取内容前五个字）
+ *   - 右上角：一枚封蜡
+ *
+ * 交互：
+ *   - 点一下贴纸 → 打开这一条的详情卡（不跳走）
+ *   - 长按贴纸 → 定位到聊天记录里那一条
+ *   - 详情卡里能复制内容、能加分类标签、能改名、能取消收藏
+ *   - 顶部一条分类标签，可新建 / 改名 / 删除；点标签筛选
  */
 private val SealShape = RoundedCornerShape(1.dp)
 
@@ -115,9 +118,29 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
     val navController = LocalNavController.current
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
+    val clipboard = LocalClipboardManager.current
+
     val favorites = vm.nodeFavorites.collectAsStateWithLifecycle().value
+    val allTags = vm.tags.collectAsStateWithLifecycle().value
+
     val favoriteRemovedText = stringResource(R.string.favorite_page_removed)
     val undoText = stringResource(R.string.history_page_undo)
+    val copiedText = stringResource(R.string.favorite_page_copied)
+
+    // 当前选中的分类标签；null = 全部
+    var activeTag by remember { mutableStateOf<String?>(null) }
+    // 打开的详情条目
+    var openedItem by remember { mutableStateOf<NodeFavoriteListItem?>(null) }
+    // 正在改名的条目
+    var renamingItem by remember { mutableStateOf<NodeFavoriteListItem?>(null) }
+    // 标签管理
+    var managingTags by remember { mutableStateOf(false) }
+    var creatingTag by remember { mutableStateOf(false) }
+    var editingTag by remember { mutableStateOf<String?>(null) }
+
+    val visible = remember(favorites, activeTag) {
+        if (activeTag == null) favorites else favorites.filter { it.tags.contains(activeTag) }
+    }
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -131,18 +154,26 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                         letterSpacing = 4.sp,
                         fontSize = 13.sp,
                         text = stringResource(R.string.favorite_page_title),
-            )
-        },
+                    )
+                },
+                actions = {
+                    GhostKey(
+                        text = "标签",
+                        onClick = { managingTags = true },
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    )
+                    Spacer(Modifier.width(4.dp))
+                },
                 colors = CustomColors.topBarColors,
             )
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-            ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
             CabinetBackdrop()
 
             if (favorites.isEmpty()) {
@@ -173,8 +204,8 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                                     modifier = Modifier.size(30.dp).alpha(0.22f),
                                 )
                                 Spacer(Modifier.width(8.dp))
-                Text(
-                                    text = "共 ${favorites.size} 件 · 均已归档",
+                                Text(
+                                    text = "共 ${visible.size} 件 · 均已归档",
                                     color = Rite.SilverDim.copy(alpha = 0.6f),
                                     fontFamily = FontFamily.Serif,
                                     fontSize = 10.sp,
@@ -186,31 +217,34 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
                                     contentDescription = null,
                                     contentScale = ContentScale.Fit,
                                     modifier = Modifier.size(26.dp).alpha(0.16f),
-                )
-            }
-                        }
-        }
-
-            items(favorites, key = { it.id }) { item ->
-                        SwipeableSeal(
-                    item = item,
-                    onClick = { navigateToChatPage(navController, item.conversationId, nodeId = item.nodeId) },
-                    onDelete = {
-                        scope.launch {
-                            val entity = vm.getEntityByRefKey(item.refKey) ?: return@launch
-                            vm.removeFavorite(item.refKey)
-                            val result = snackbarHostState.showSnackbar(
-                                message = favoriteRemovedText,
-                                actionLabel = undoText,
-                                withDismissAction = true,
-                            )
-                            if (result == SnackbarResult.ActionPerformed) {
-                                vm.restoreFavorite(entity)
+                                )
                             }
+
+                            // 分类标签：可新建 / 改名 / 删除；点一下筛选
+                            TagStrip(
+                                tags = allTags,
+                                active = activeTag,
+                                onSelect = { tag -> activeTag = if (activeTag == tag) null else tag },
+                                onManage = { managingTags = true },
+                            )
                         }
-                    },
-                            modifier = Modifier.fillMaxWidth().animateItem(),
-                )
+                    }
+
+                    items(visible, key = { it.id }) { item ->
+                        StickerCard(
+                            item = item,
+                            frame = themeFrame("favoriteFrame", R.drawable.rite_frame_case),
+                            onOpen = { openedItem = item },
+                            onLongPress = {
+                                // 长按：定位到聊天记录里那一条
+                                navigateToChatPage(
+                                    navController,
+                                    chatId = item.conversationId,
+                                    nodeId = item.nodeId,
+                                )
+                            },
+                            allTags = allTags,
+                        )
                     }
 
                     item(span = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan.FullLine) {
@@ -220,11 +254,589 @@ fun FavoritePage(vm: FavoriteVM = koinViewModel()) {
             }
         }
     }
+
+    /* ---------------- 详情卡 ---------------- */
+
+    openedItem?.let { item ->
+        FavoriteDetailDialog(
+            item = item,
+            allTags = allTags,
+            onDismiss = { openedItem = null },
+            onCopy = {
+                clipboard.setText(AnnotatedString(item.preview))
+                scope.launch { snackbarHostState.showSnackbar(copiedText) }
+            },
+            onUnfavorite = {
+                scope.launch {
+                    val entity = vm.getEntityByRefKey(item.refKey)
+                    vm.removeFavorite(item.refKey)
+                    openedItem = null
+                    val result = snackbarHostState.showSnackbar(
+                        message = favoriteRemovedText,
+                        actionLabel = undoText,
+                        withDismissAction = true,
+                    )
+                    if (result == SnackbarResult.ActionPerformed && entity != null) {
+                        vm.restoreFavorite(entity)
+                    }
+                }
+            },
+            onToggleTag = { tag -> vm.toggleTag(item.refKey, tag) },
+            onRename = {
+                openedItem = null
+                renamingItem = item
+            },
+            onGotoChat = {
+                openedItem = null
+                navigateToChatPage(navController, chatId = item.conversationId, nodeId = item.nodeId)
+            },
+        )
+    }
+
+    /* ---------------- 改名 ---------------- */
+
+    renamingItem?.let { item ->
+        var text by remember { mutableStateOf(item.customName.orEmpty()) }
+        AlertDialog(
+            onDismissRequest = { renamingItem = null },
+            title = {
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                    text = "命名这一件",
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = "留空则显示内容的前五个字：${item.preview.trim().take(5).ifBlank { "未命名" }}",
+                        color = Rite.SilverDim.copy(alpha = 0.55f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 11.sp,
+                    )
+                    OutlinedTextField(
+                        value = text,
+                        onValueChange = { text = it },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
+                    )
+                }
+            },
+            confirmButton = {
+                GhostKey(text = "保存", onClick = {
+                    vm.rename(item.refKey, text.trim())
+                    renamingItem = null
+                })
+            },
+            dismissButton = {
+                GhostKey(text = "取消", onClick = { renamingItem = null })
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
+        )
+    }
+
+    /* ---------------- 标签管理 ---------------- */
+
+    if (managingTags) {
+        AlertDialog(
+            onDismissRequest = { managingTags = false },
+            title = {
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                    text = "分类标签",
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (allTags.isEmpty()) {
+                        Text(
+                            text = "还没有标签。点下面「新建」建一个。",
+                            color = Rite.SilverDim.copy(alpha = 0.55f),
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 11.5.sp,
+                        )
+                    }
+                    allTags.forEach { tag ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = tag,
+                                color = Rite.Silver,
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 13.sp,
+                                modifier = Modifier.weight(1f),
+                            )
+                            GhostKey(
+                                text = "改名",
+                                onClick = { editingTag = tag },
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            GhostKey(
+                                text = "删除",
+                                onClick = { vm.deleteTag(tag) },
+                                danger = true,
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                GhostKey(text = "新建", onClick = { creatingTag = true })
+            },
+            dismissButton = {
+                GhostKey(text = "完成", onClick = { managingTags = false })
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
+        )
+    }
+
+    if (creatingTag) {
+        var text by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { creatingTag = false },
+            title = {
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                    text = "新建标签",
+                )
+            },
+            text = {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = { text = it },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = RiteCtl.outlined(),
+                )
+            },
+            confirmButton = {
+                GhostKey(text = "创建", onClick = {
+                    vm.createTag(text.trim())
+                    creatingTag = false
+                })
+            },
+            dismissButton = {
+                GhostKey(text = "取消", onClick = { creatingTag = false })
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
+        )
+    }
+
+    editingTag?.let { old ->
+        var text by remember { mutableStateOf(old) }
+        AlertDialog(
+            onDismissRequest = { editingTag = null },
+            title = {
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 14.sp,
+                    letterSpacing = 2.5.sp,
+                    text = "改标签名",
+                )
+            },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = "改完名，挂着这个标签的收藏会一起改。",
+                        color = Rite.SilverDim.copy(alpha = 0.55f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 11.sp,
+                    )
+                    OutlinedTextField(
+                        value = text,
+                        onValueChange = { text = it },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = RiteCtl.outlined(),
+                    )
+                }
+            },
+            confirmButton = {
+                GhostKey(text = "保存", onClick = {
+                    vm.renameTag(old, text.trim())
+                    editingTag = null
+                })
+            },
+            dismissButton = {
+                GhostKey(text = "取消", onClick = { editingTag = null })
+            },
+            shape = RitePanelShape,
+            containerColor = Rite.Panel,
+        )
+    }
 }
 
-/* ------------------------------------------------------------------------ */
+/* ---------------------------------------------------------------------------
+ * 贴纸卡：一张相框贴纸 + 框下的题签
+ * ------------------------------------------------------------------------- */
 
-/** 柜底：一整面暗墙 + 一处顶部光，两侧垂角 */
+@Composable
+private fun StickerCard(
+    item: NodeFavoriteListItem,
+    frame: Int,
+    onOpen: () -> Unit,
+    onLongPress: () -> Unit,
+    allTags: List<String>,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    // 点击时贴纸轻轻按下去一点，像真的贴纸被按到
+    val press by interactionSource.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (press) 0.97f else 1f,
+        animationSpec = tween(140),
+        label = "sticker-press",
+    )
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        // 贴纸本体
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
+                .combinedClickable(
+                    interactionSource = interactionSource,
+                    indication = null,
+                    onClick = { onOpen() },
+                    onLongClick = { onLongPress() },
+                )
+        ) {
+            RiteFrameBox(
+                frame = frame,
+                thickness = 2,
+                thicknessStep = 1.dp,
+                sheen = true,
+                contentPadding = 8.dp,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                // 贴纸里的东西：这段内容的一小截
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .clip(SealShape)
+                        .background(Brush.verticalGradient(listOf(Rite.Panel, Rite.Slate)))
+                )
+                Column(
+                    Modifier
+                        .align(Alignment.Center)
+                        .padding(horizontal = 10.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        text = item.preview.ifBlank { "…" },
+                        color = Rite.SilverDim.copy(alpha = 0.62f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 10.5.sp,
+                        lineHeight = 15.sp,
+                        maxLines = 5,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+                // 右上角一枚封蜡
+                Image(
+                    painter = painterResource(R.drawable.rite_ring_pearl),
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 6.dp, end = 6.dp)
+                        .size(12.dp)
+                        .alpha(0.5f),
+                )
+            }
+        }
+
+        // 框下的题签：名字写在框外，不塞在框里
+        Spacer(Modifier.height(6.dp))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(1.dp))
+                .clickableNoRipple { onOpen() }
+        ) {
+            Text(
+                text = item.displayTitle,
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 12.sp,
+                letterSpacing = 0.8.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = Instant.ofEpochMilli(item.createdAt).toLocalDateTime(),
+                    color = Rite.SilverDim.copy(alpha = 0.30f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 8.sp,
+                    letterSpacing = 0.6.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (item.tags.isNotEmpty()) {
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        text = "· ${item.tags.joinToString(" ")}",
+                        color = Rite.SilverDim.copy(alpha = 0.34f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 8.sp,
+                        letterSpacing = 0.6.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * 详情卡：打开收藏后看到的那一张单独的卡
+ * ------------------------------------------------------------------------- */
+
+@Composable
+private fun FavoriteDetailDialog(
+    item: NodeFavoriteListItem,
+    allTags: List<String>,
+    onDismiss: () -> Unit,
+    onCopy: () -> Unit,
+    onUnfavorite: () -> Unit,
+    onToggleTag: (String) -> Unit,
+    onRename: () -> Unit,
+    onGotoChat: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                color = Rite.Silver,
+                fontFamily = FontFamily.Serif,
+                fontSize = 14.sp,
+                letterSpacing = 2.5.sp,
+                text = item.displayTitle,
+            )
+        },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                // 原文
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(SealShape)
+                        .background(Rite.Slate.copy(alpha = 0.55f))
+                        .padding(12.dp)
+                ) {
+                    SelectionContainer {
+                        Text(
+                            text = item.preview.ifBlank { "（没有正文）" },
+                            color = Rite.SilverDim.copy(alpha = 0.78f),
+                            fontFamily = FontFamily.Serif,
+                            fontSize = 12.sp,
+                            lineHeight = 19.sp,
+                        )
+                    }
+                }
+
+                Text(
+                    text = "来自「${item.conversationTitle.ifBlank { "未命名会话" }}」",
+                    color = Rite.SilverDim.copy(alpha = 0.40f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.sp,
+                    letterSpacing = 0.8.sp,
+                )
+
+                RiteDivider(alpha = 0.2f)
+
+                // 分类标签
+                Text(
+                    text = "分类标签",
+                    color = Rite.SilverDim.copy(alpha = 0.62f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 11.sp,
+                    letterSpacing = 1.6.sp,
+                )
+                TagPickRow(
+                    allTags = allTags,
+                    selected = item.tags,
+                    onToggle = onToggleTag,
+                )
+
+                Text(
+                    text = "长按贴纸可直接跳到聊天里的那一条。",
+                    color = Rite.SilverDim.copy(alpha = 0.32f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 9.5.sp,
+                    letterSpacing = 0.6.sp,
+                )
+            }
+        },
+        confirmButton = {
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                GhostKey(text = "复制", onClick = onCopy, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp))
+                GhostKey(text = "改名", onClick = onRename, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp))
+                GhostKey(text = "去聊天", onClick = onGotoChat, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp))
+            }
+        },
+        dismissButton = {
+            GhostKey(text = "取消收藏", onClick = onUnfavorite, danger = true)
+        },
+        shape = RitePanelShape,
+        containerColor = Rite.Panel,
+    )
+}
+
+/* ---------------------------------------------------------------------------
+ * 标签条 / 标签选择
+ * ------------------------------------------------------------------------- */
+
+@Composable
+private fun TagStrip(
+    tags: List<String>,
+    active: String?,
+    onSelect: (String) -> Unit,
+    onManage: () -> Unit,
+) {
+    if (tags.isEmpty()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "还没有分类标签",
+                color = Rite.SilverDim.copy(alpha = 0.34f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 10.sp,
+                letterSpacing = 1.2.sp,
+            )
+            Spacer(Modifier.width(10.dp))
+            GhostKey(
+                text = "新建",
+                onClick = onManage,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 3.dp),
+            )
+        }
+        return
+    }
+    LazyRow(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        item {
+            TagChip(
+                text = "全部",
+                selected = active == null,
+                onClick = { onSelect("") },
+            )
+        }
+        items(tags, key = { it }) { tag ->
+            TagChip(
+                text = tag,
+                selected = active == tag,
+                onClick = { onSelect(tag) },
+            )
+        }
+        item {
+            GhostKey(
+                text = "管理",
+                onClick = onManage,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 3.dp),
+            )
+        }
+    }
+}
+
+/** 一枚标签。无边框，只靠字色与底色区分选中。 */
+@Composable
+private fun TagChip(
+    text: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(1.dp))
+            .background(if (selected) Rite.SilverBlueDeep.copy(alpha = 0.55f) else Color.Transparent)
+            .clickableNoRipple { onClick() }
+            .padding(horizontal = 10.dp, vertical = 5.dp)
+    ) {
+        Text(
+            text = text,
+            color = if (selected) Rite.Silver else Rite.SilverDim.copy(alpha = 0.58f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 11.sp,
+            letterSpacing = 1.sp,
+        )
+    }
+}
+
+/** 详情卡里的标签选择行：点一下加/去。 */
+@Composable
+private fun TagPickRow(
+    allTags: List<String>,
+    selected: List<String>,
+    onToggle: (String) -> Unit,
+) {
+    if (allTags.isEmpty()) {
+        Text(
+            text = "还没有标签，去顶栏「标签」建一个。",
+            color = Rite.SilverDim.copy(alpha = 0.34f),
+            fontFamily = FontFamily.Serif,
+            fontSize = 10.sp,
+        )
+        return
+    }
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        allTags.forEach { tag ->
+            val on = selected.contains(tag)
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(1.dp))
+                    .background(if (on) Rite.SilverBlueDeep.copy(alpha = 0.55f) else Color.Transparent)
+                    .clickableNoRipple { onToggle(tag) }
+                    .padding(horizontal = 9.dp, vertical = 4.dp)
+            ) {
+                Text(
+                    text = tag,
+                    color = if (on) Rite.Silver else Rite.SilverDim.copy(alpha = 0.52f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 10.5.sp,
+                    letterSpacing = 0.8.sp,
+                )
+            }
+        }
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * 柜底 / 空态
+ * ------------------------------------------------------------------------- */
+
 @Composable
 private fun CabinetBackdrop() {
     Box(Modifier.fillMaxSize()) {
@@ -243,7 +855,7 @@ private fun CabinetBackdrop() {
             label = "breath",
         )
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            Canvas(Modifier.fillMaxSize()) {
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
                 val c = androidx.compose.ui.geometry.Offset(size.width * 0.5f, -size.height * 0.05f)
                 drawCircle(
                     brush = Brush.radialGradient(
@@ -308,183 +920,8 @@ private fun EmptyCabinet() {
             text = stringResource(R.string.favorite_page_no_favorites),
             color = Rite.SilverDim.copy(alpha = 0.6f),
             fontFamily = FontFamily.Serif,
-            fontSize = 12.5.sp,
-            letterSpacing = 1.6.sp,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(9.dp))
-        Text(
-            text = "nothing sealed yet",
-            color = Rite.SilverDim.copy(alpha = 0.28f),
-            fontFamily = FontFamily.Serif,
-            fontSize = 8.5.sp,
-            letterSpacing = 2.6.sp,
+            fontSize = 12.sp,
+            letterSpacing = 1.4.sp,
         )
     }
 }
-
-/* ------------------------------------------------------------------------ */
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SwipeableSeal(
-    item: NodeFavoriteListItem,
-    onClick: () -> Unit,
-    onDelete: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val dismissState = rememberSwipeToDismissBoxState(initialValue = SwipeToDismissBoxValue.Settled)
-    LaunchedEffect(dismissState.currentValue) {
-        if (dismissState.currentValue == SwipeToDismissBoxValue.EndToStart) onDelete()
-    }
-
-    val swipeAlpha by androidx.compose.animation.core.animateFloatAsState(
-        targetValue = if (dismissState.targetValue == SwipeToDismissBoxValue.Settled) 0f else 1f,
-        label = "seal-swipe",
-    )
-    SwipeToDismissBox(
-        state = dismissState,
-        backgroundContent = {
-            Box(
-                Modifier
-                    .fillMaxSize()
-                    .clip(SealShape)
-                    .background(Rite.ErrorWash.copy(alpha = 0.9f * swipeAlpha))
-                    ,
-                contentAlignment = Alignment.CenterEnd,
-            ) {
-                Row(
-                    Modifier.padding(end = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = "焚",
-                        color = Rite.Error.copy(alpha = 0.85f * swipeAlpha),
-                        fontFamily = FontFamily.Serif,
-                        fontSize = 12.sp,
-                        letterSpacing = 2.sp,
-                )
-                    Spacer(Modifier.width(7.dp))
-                    Image(
-                        painter = painterResource(R.drawable.rite_ring_pearl),
-                        contentDescription = null,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(15.dp).alpha(0.6f * swipeAlpha),
-                    )
-                }
-            }
-        },
-        enableDismissFromStartToEnd = false,
-        modifier = modifier,
-    ) {
-        // 相框盒：收藏卡外面套一个空心珍珠框。
-        // 框本身是空心的（中间透明），正好把卡片装进去；
-        // 厚度靠同一张框原样复制几份、每份右下挪一点做出来——
-        // 只位移不改色，所以素材还是那张素材。
-        RiteFrameBox(
-            frame = themeFrame("favoriteFrame", R.drawable.rite_frame_pearlsq),
-            thickness = 2,
-            thicknessStep = 1.dp,
-            sheen = true,
-            contentPadding = 10.dp,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            SealCard(item = item, onClick = onClick)
-        }
-    }
-}
-
-/**
- * 一枚封缄的标签。
- * 纸面 + 左缘装订线 + 右上一道半解开的火漆（点开拆封）。
- */
-@Composable
-private fun SealCard(item: NodeFavoriteListItem, onClick: () -> Unit) {
-    var unsealed by remember { mutableStateOf(false) }
-
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .clip(SealShape)
-    ) {
-        // 石板底：不透明的冷银灰，底层壁纸的暖色透不上来
-        Box(
-            Modifier
-                .matchParentSize()
-                .background(Brush.verticalGradient(listOf(Rite.Panel, Rite.Slate)))
-        )
-        // 左缘装订线
-        Box(
-            Modifier
-                .width(1.dp)
-                .fillMaxHeight()
-                .padding(vertical = 7.dp)
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color.Transparent, Rite.SilverLine.copy(alpha = 0.42f), Color.Transparent)
-                    )
-                )
-                .align(Alignment.CenterStart)
-        )
-
-        Column(
-            Modifier
-                .clickableNoRipple { if (!unsealed) unsealed = true; onClick() }
-                .padding(start = 13.dp, end = 12.dp, top = 13.dp, bottom = 11.dp)
-        ) {
-            SelectionContainer {
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(
-                        text = item.conversationTitle.ifBlank { stringResource(R.string.favorite_page_untitled_conversation) },
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        color = Rite.Silver,
-                        fontFamily = FontFamily.Serif,
-                        fontSize = 12.sp,
-                        letterSpacing = 0.7.sp,
-                    )
-                    Text(
-                        text = item.preview,
-                        maxLines = if (unsealed) 40 else 4,
-                        overflow = TextOverflow.Ellipsis,
-                        color = Rite.SilverDim.copy(alpha = 0.72f),
-                        fontFamily = FontFamily.Serif,
-                        fontSize = 11.sp,
-                        lineHeight = 18.sp,
-                    )
-                }
-            }
-            Spacer(Modifier.height(9.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .width(9.dp)
-                        .height(0.8.dp)
-                        .background(Rite.SilverLine.copy(alpha = 0.26f))
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = Instant.ofEpochMilli(item.createdAt).toLocalDateTime(),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    color = Rite.SilverDim.copy(alpha = 0.32f),
-                    fontFamily = FontFamily.Serif,
-                    fontSize = 8.5.sp,
-                    letterSpacing = 0.8.sp,
-        )
-    }
-}
-
-        // 该条目的封蜡：未拆是实心，拆开即碎
-        Image(
-            painter = painterResource(R.drawable.rite_ring_pearl),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 8.dp, end = 8.dp)
-                .size(13.dp)
-                .alpha(if (unsealed) 0.28f else 0.55f),
-                )
-            }
-        }

@@ -87,6 +87,7 @@ class SettingsStore(
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
         val THEME_ID = stringPreferencesKey("theme_id")
         val CUSTOM_THEMES = stringPreferencesKey("custom_themes")
+        val FAVORITE_TAGS = stringPreferencesKey("favorite_tags")
         val THEME_PACKS = stringPreferencesKey("theme_packs")
         val THEME_PACK_ID = stringPreferencesKey("theme_pack_id")
         val WORKSHOP_PACKS = stringPreferencesKey("workshop_prompt_packs")
@@ -254,6 +255,9 @@ class SettingsStore(
                 dynamicColor = preferences[DYNAMIC_COLOR] != false,
                 themeId = preferences[THEME_ID] ?: PresetThemes[0].id,
                 customThemes = preferences[CUSTOM_THEMES]?.let {
+                    JsonInstant.decodeFromString(it)
+                } ?: emptyList(),
+                favoriteTags = preferences[FAVORITE_TAGS]?.let {
                     JsonInstant.decodeFromString(it)
                 } ?: emptyList(),
                 themePacks = preferences[THEME_PACKS]?.let {
@@ -477,6 +481,7 @@ class SettingsStore(
             preferences[DYNAMIC_COLOR] = settings.dynamicColor
             preferences[THEME_ID] = settings.themeId
             preferences[CUSTOM_THEMES] = JsonInstant.encodeToString(settings.customThemes)
+            preferences[FAVORITE_TAGS] = JsonInstant.encodeToString(settings.favoriteTags)
             preferences[THEME_PACKS] = JsonInstant.encodeToString(settings.themePacks)
             settings.themePackId?.let {
                 preferences[THEME_PACK_ID] = it
@@ -652,6 +657,13 @@ data class Settings(
     val displaySetting: DisplaySetting = DisplaySetting(),
     val enableWebSearch: Boolean = false,
     val favoriteModels: List<Uuid> = emptyList(),
+    /**
+     * 收藏的分类标签。用户自建，可增删改。
+     *
+     * 存字符串而不是 id：收藏项的 meta 里也存标签名，
+     * 改名后两边一起变，不用回写每一条收藏。
+     */
+    val favoriteTags: List<String> = emptyList(),
     val chatModelId: Uuid = Uuid.random(),
     val titleModelId: Uuid = Uuid.random(),
     val imageGenerationModelId: Uuid = Uuid.random(),

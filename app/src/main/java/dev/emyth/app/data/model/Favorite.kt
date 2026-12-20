@@ -32,6 +32,18 @@ data class FavoriteMeta(
     val title: String? = null,
     val subtitle: String? = null,
     val previewText: String? = null,
+    /**
+     * 用户自己起的名字。
+     *
+     * 留空时，界面上显示内容的前五个字（见 FavoriteVM 的 displayTitle）。
+     */
+    val customName: String? = null,
+    /**
+     * 所属分类标签名。用户自己建的标签集合存在 Settings.favoriteTags 里。
+     *
+     * 用字符串而不是 id：标签可改名，改名后收藏跟着走，不需要改库。
+     */
+    val tags: List<String> = emptyList(),
 )
 
 @Serializable

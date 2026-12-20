@@ -67,6 +67,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.drawableByName
+import dev.emyth.app.data.repository.ThemePackRepository
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
@@ -194,7 +195,12 @@ fun SettingDisplayThemePage(vm: SettingVM = koinViewModel()) {
                             modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 8.dp)
                         )
                         ThemePackList(
-                            packs = settings.themePacks,
+                            packs = remember(settings.themePacks) {
+                                // 内置包永远在：播种可能被启动期其它写入冲掉，
+                                // 读的时候再合一次，界面上就不会少包。
+                                ThemePackRepository(context.applicationContext)
+                                    .mergeBuiltin(settings.themePacks)
+                            },
                             selectedId = settings.themePackId,
                             onSelect = { id -> vm.updateSettings(settings.copy(themePackId = id)) },
                             onDelete = { pack ->
