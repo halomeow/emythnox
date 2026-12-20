@@ -719,6 +719,7 @@ private fun ChatPageContent(
                 onQuote = { text ->
                     inputState.setQuote(text)
                 },
+                focusNodeId = nodeId,
             )
         }
     }

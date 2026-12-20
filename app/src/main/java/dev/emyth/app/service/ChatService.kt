@@ -1488,8 +1488,12 @@ addAll(localTools.getTools(assistant.localTools, dev.emyth.app.data.ai.tools.Too
             }
             addAll(messagesToKeep.map { it.toMessageNode() })
         }
+        // 被换下的旧消息不再丢弃：归档到 archivedNodes（只用于聊天页查看/搜索，不进入模型上下文）
+        val compressNodeCount = (allMessages.size - messagesToKeep.size).coerceIn(0, conversation.messageNodes.size)
+        val newArchivedNodes = conversation.archivedNodes + conversation.messageNodes.take(compressNodeCount)
         val newConversation = conversation.copy(
             messageNodes = newMessageNodes,
+            archivedNodes = newArchivedNodes,
             chatSuggestions = emptyList(),
         )
 

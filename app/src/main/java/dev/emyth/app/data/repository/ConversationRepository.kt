@@ -330,7 +330,7 @@ class ConversationRepository(
                         conversationTitle = conversation.title,
                         updateAt = conversation.updateAt,
                         changedNodeIds = changedNodeIds,
-                        currentNodes = conversation.messageNodes,
+                        currentNodes = conversation.messageNodes + conversation.archivedNodes,
                     )
                 }
             }
@@ -393,7 +393,8 @@ class ConversationRepository(
         return ConversationEntity(
             id = conversation.id.toString(),
             title = conversation.title,
-            nodes = "[]",  // nodes 现在存储在单独的表中
+            // 活动节点存在 message_node 表；这一列现在用来存压缩前的归档节点（JSON）
+            nodes = JsonInstant.encodeToString(conversation.archivedNodes),
             createAt = conversation.createAt.toEpochMilli(),
             updateAt = conversation.updateAt.toEpochMilli(),
             assistantId = conversation.assistantId.toString(),
@@ -408,10 +409,15 @@ class ConversationRepository(
         conversationEntity: ConversationEntity,
         messageNodes: List<MessageNode>
     ): Conversation {
+        // 列表页只传空 messageNodes：这时不必解析可能很大的归档 JSON，省掉无谓开销
+        val archivedNodes = if (messageNodes.isEmpty()) emptyList() else runCatching {
+            JsonInstant.decodeFromString<List<MessageNode>>(conversationEntity.nodes)
+        }.getOrDefault(emptyList()).filter { it.messages.isNotEmpty() }
         return Conversation(
             id = Uuid.parse(conversationEntity.id),
             title = conversationEntity.title,
             messageNodes = messageNodes.filter { it.messages.isNotEmpty() },
+            archivedNodes = archivedNodes,
             createAt = Instant.ofEpochMilli(conversationEntity.createAt),
             updateAt = Instant.ofEpochMilli(conversationEntity.updateAt),
             assistantId = Uuid.parse(conversationEntity.assistantId),

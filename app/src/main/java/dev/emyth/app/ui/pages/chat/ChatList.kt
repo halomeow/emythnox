@@ -163,6 +163,7 @@ fun ChatList(
     onToggleFavorite: ((MessageNode) -> Unit)? = null,
     onConversationSystemPromptChange: ((String?) -> Unit)? = null,
     onQuote: (String) -> Unit = {},
+    focusNodeId: Uuid? = null,
 ) {
     AnimatedContent(
         targetState = previewMode,
@@ -209,6 +210,7 @@ fun ChatList(
                 onToggleFavorite = onToggleFavorite,
                 onConversationSystemPromptChange = onConversationSystemPromptChange,
                 onQuote = onQuote,
+                focusNodeId = focusNodeId,
             )
         }
     }
@@ -243,6 +245,7 @@ private fun ChatListNormal(
     onToggleFavorite: ((MessageNode) -> Unit)? = null,
     onConversationSystemPromptChange: ((String?) -> Unit)? = null,
     onQuote: (String) -> Unit = {},
+    focusNodeId: Uuid? = null,
 ) {
     val scope = rememberCoroutineScope()
     val loadingState by rememberUpdatedState(loading)
@@ -314,6 +317,22 @@ private fun ChatListNormal(
             }
         }
 
+        // 压缩前被换下的历史：只在聊天页顶部给一个入口，点开看/搜，不参与模型上下文
+        var showArchive by rememberSaveable(conversation.id) { mutableStateOf(false) }
+        // 从全局消息搜索点进来、命中的是归档节点：直接翻开归档面板
+        LaunchedEffect(focusNodeId, conversation.archivedNodes) {
+            if (focusNodeId != null && conversation.archivedNodes.any { it.id == focusNodeId }) {
+                showArchive = true
+            }
+        }
+        if (showArchive && conversation.archivedNodes.isNotEmpty()) {
+            ChatArchiveDialog(
+                nodes = conversation.archivedNodes,
+                onDismiss = { showArchive = false },
+                focusNodeId = focusNodeId,
+            )
+        }
+
         // Filter out [SKIP] messages and proactive message context markers
         val displayNodes = remember(conversation.messageNodes) {
             conversation.messageNodes.filter { node ->
@@ -335,6 +354,14 @@ private fun ChatListNormal(
                 .then(if (settings.displaySetting.enableBlurEffect) Modifier.hazeSource(state = hazeState) else Modifier)
                 .padding(top = innerPadding.calculateTopPadding()),
         ) {
+            if (conversation.archivedNodes.isNotEmpty()) {
+                item(key = "ArchivedHistoryEntry") {
+                    ArchivedHistoryEntry(
+                        count = conversation.archivedNodes.size,
+                        onClick = { showArchive = true },
+                    )
+                }
+            }
             itemsIndexed(
                 items = displayNodes,
                 key = { index, item -> item.id },

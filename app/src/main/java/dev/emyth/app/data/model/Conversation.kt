@@ -24,6 +24,9 @@ data class Conversation(
     val assistantId: Uuid,
     val title: String = "",
     val messageNodes: List<MessageNode>,
+    // 压缩上下文时被换下的旧节点：只用于查看和搜索，不进入模型上下文。
+    // 持久化在 conversationentity.nodes 列（JSON），旧数据该列为 "[]"，天然兼容。
+    val archivedNodes: List<MessageNode> = emptyList(),
     val chatSuggestions: List<String> = emptyList(),
     val isPinned: Boolean = false,
     @Serializable(with = InstantSerializer::class)
@@ -39,7 +42,7 @@ data class Conversation(
     val newConversation: Boolean = false
 ) {
     val files: List<Uri>
-        get() = messageNodes
+        get() = (messageNodes + archivedNodes)
             .flatMap { node -> node.messages.flatMap { it.parts } }
             .collectAllParts()
             .mapNotNull { it.fileUri() }

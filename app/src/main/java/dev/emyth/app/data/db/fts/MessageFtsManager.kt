@@ -47,7 +47,7 @@ class MessageFtsManager(private val database: AppDatabase) {
             database.withTransaction {
                 val conversationId = conversation.id.toString()
                 db.execSQL("DELETE FROM message_fts WHERE conversation_id = ?", arrayOf(conversationId))
-                conversation.messageNodes.forEach { node ->
+                (conversation.messageNodes + conversation.archivedNodes).forEach { node ->
                     node.messages.forEach { message ->
                         val text = message.extractFtsText()
                         if (text.isNotBlank()) {
