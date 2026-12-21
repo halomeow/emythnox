@@ -224,13 +224,13 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                 onValueChange = { value ->
                                     val minutes = value.toIntOrNull()
                                     if (minutes != null && minutes > 0) {
+                                        val updated = settings.proactiveMessageSetting.copy(minIntervalMinutes = minutes)
                                         vm.updateSettings(
-                                            settings.copy(
-                                                proactiveMessageSetting = settings.proactiveMessageSetting.copy(
-                                                    minIntervalMinutes = minutes
-                                                )
-                                            )
+                                            settings.copy(proactiveMessageSetting = updated)
                                         )
+                                        if (updated.enabled) {
+                                            ProactiveMessageService.scheduleNext(context, updated)
+                                        }
                                     }
                                 },
                                 placeholder = { Text("30") },
@@ -248,13 +248,13 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                                 onValueChange = { value ->
                                     val minutes = value.toIntOrNull()
                                     if (minutes != null && minutes >= settings.proactiveMessageSetting.minIntervalMinutes) {
+                                        val updated = settings.proactiveMessageSetting.copy(maxIntervalMinutes = minutes)
                                         vm.updateSettings(
-                                            settings.copy(
-                                                proactiveMessageSetting = settings.proactiveMessageSetting.copy(
-                                                    maxIntervalMinutes = minutes
-                                                )
-                                            )
+                                            settings.copy(proactiveMessageSetting = updated)
                                         )
+                                        if (updated.enabled) {
+                                            ProactiveMessageService.scheduleNext(context, updated)
+                                        }
                                     }
                                 },
                                 placeholder = { Text("90") },
@@ -415,13 +415,20 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                             onClick = if (!hasExactAlarm) {
                                 {
                                     try {
-                                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                        val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
                                             data = Uri.fromParts("package", context.packageName, null)
                                         }
                                         context.startActivity(intent)
                                     } catch (e: Exception) {
-                                        val intent = Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)
-                                        context.startActivity(intent)
+                                        try {
+                                            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                                data = Uri.fromParts("package", context.packageName, null)
+                                            }
+                                            context.startActivity(intent)
+                                        } catch (e2: Exception) {
+                                            val intent = Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS)
+                                            context.startActivity(intent)
+                                        }
                                     }
                                 }
                             } else null

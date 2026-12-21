@@ -113,12 +113,43 @@ class ProactiveMessageService : KoinComponent {
             val delayMinutes = Random.nextInt(minMinutes, maxMinutes + 1)
             val triggerTime = java.lang.System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(delayMinutes.toLong())
 
-            // 保存下次触发时间到SharedPreferences
+            scheduleAt(context, triggerTime)
+            Log.d(TAG, "Scheduled proactive message in $delayMinutes minutes, trigger at ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date(triggerTime))}")
+        }
+
+        /**
+         * 应用启动时调用。如果已经有一个未来的定时，就沿用它，只把闹钟/兜底 Work 重新挂上，
+         * 不重新随机。否则每冷启动一次都会把倒计时往后推 [min, max] 分钟。
+         */
+        fun ensureScheduled(context: Context, setting: ProactiveMessageSetting) {
+            if (!setting.enabled) {
+                cancel(context)
+                return
+            }
+            val existing = getNextTriggerTime(context)
+            if (existing != null && existing > System.currentTimeMillis()) {
+                armAlarm(context, existing)
+                ProactiveMessageWorker.scheduleAt(context, existing)
+                Log.d(TAG, "ensureScheduled: keep pending trigger at ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date(existing))}")
+                return
+            }
+            scheduleNext(context, setting)
+        }
+
+        /**
+         * 唯一的定时入口：AlarmManager 和 WorkManager 兜底共用同一个 triggerTime，
+         * 也只有一个地方写 next_trigger_time，UI 显示的时间就是实际会触发的时间。
+         */
+        private fun scheduleAt(context: Context, triggerTime: Long) {
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .putLong(KEY_NEXT_TRIGGER_TIME, triggerTime)
                 .apply()
+            armAlarm(context, triggerTime)
+            ProactiveMessageWorker.scheduleAt(context, triggerTime)
+        }
 
+        private fun armAlarm(context: Context, triggerTime: Long) {
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val intent = Intent(context, ProactiveMessageReceiver::class.java).apply {
                 action = ACTION_PROACTIVE_MESSAGE
@@ -158,11 +189,6 @@ class ProactiveMessageService : KoinComponent {
             } else {
                 alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerTime, pendingIntent)
             }
-
-            Log.d(TAG, "Scheduled proactive message in $delayMinutes minutes, trigger at ${java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault()).format(java.util.Date(triggerTime))}")
-
-            // Also schedule via WorkManager as a more reliable fallback
-            ProactiveMessageWorker.scheduleNext(context, setting)
         }
 
         fun getNextTriggerTime(context: Context): Long? {
@@ -298,7 +324,24 @@ class ProactiveMessageReceiver : BroadcastReceiver() {
                 if (note != null) {
                     serviceIntent.putExtra("scheduled_wake_note", note)
                 }
-                context.startForegroundService(serviceIntent)
+                try {
+                    context.startForegroundService(serviceIntent)
+                } catch (e: Exception) {
+                    // Android 12+ 后台可能拒绝启动前台服务（ForegroundServiceStartNotAllowedException）。
+                    // 这时必须自己把定时链续上，否则闹钟响了却什么都没发生，链也断了。
+                    Log.e(ProactiveMessageService.TAG, "startForegroundService failed in receiver, rescheduling", e)
+                    CoroutineScope(Dispatchers.IO).launch {
+                        try {
+                            val settingsStore = org.koin.core.context.GlobalContext.get().get<SettingsStore>()
+                            val proactiveSetting = settingsStore.settingsFlow.first().proactiveMessageSetting
+                            if (proactiveSetting.enabled) {
+                                ProactiveMessageService.scheduleNext(context, proactiveSetting)
+                            }
+                        } catch (err: Exception) {
+                            Log.e(ProactiveMessageService.TAG, "Failed to reschedule after receiver error", err)
+                        }
+                    }
+                }
             }
             Intent.ACTION_BOOT_COMPLETED -> {
                 Log.d(ProactiveMessageService.TAG, "Boot completed, rescheduling proactive message")
@@ -308,7 +351,7 @@ class ProactiveMessageReceiver : BroadcastReceiver() {
                         val settings = settingsStore.settingsFlow.first()
                         val proactiveSetting = settings.proactiveMessageSetting
                         if (proactiveSetting.enabled) {
-                            ProactiveMessageService.scheduleNext(context, proactiveSetting)
+                            ProactiveMessageService.ensureScheduled(context, proactiveSetting)
                         }
                     } catch (e: Exception) {
                         Log.e(ProactiveMessageService.TAG, "Failed to reschedule after boot", e)
@@ -390,6 +433,8 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
 
         CoroutineScope(Dispatchers.IO).launch {
             var conversationId: kotlin.uuid.Uuid? = null
+            // 被去重跳过的重复触发不能重新排下一次：主触发已经排好了，重复排会把定时再往后推一轮
+            var skipRescheduleOnFinally = false
             try {
                 val settings = settingsStore.settingsFlow.first()
                 val proactiveSetting = settings.proactiveMessageSetting
@@ -420,12 +465,13 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                     }
                     if (skipDueToInterval) {
                         Log.d(TAG, "Duplicate trigger within min interval, skipping")
-                        ProactiveMessageService.scheduleNext(this@ProactiveMessageTriggerService, proactiveSetting)
+                        skipRescheduleOnFinally = true
                         stopSelf()
                         return@launch
                     }
-                } else {
+                } else if (!isScheduledWake) {
                     // 强制触发也写入时间戳，保持与常规触发一致的状态记录
+                    // 计划唤醒（wake 工具）是独立时间线，不能动主链的节流时钟
                     synchronized(prefsLock) {
                         prefs.edit().putLong("last_triggered_time", System.currentTimeMillis()).apply()
                     }
@@ -439,7 +485,6 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
 
                 if (model == null) {
                     Log.e(ProactiveMessageService.TAG, "No model found for proactive message")
-                    ProactiveMessageService.scheduleNext(this@ProactiveMessageTriggerService, proactiveSetting)
                     stopSelf()
                     return@launch
                 }
@@ -470,7 +515,6 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                             chatService.updateConversationState(conversationId) { _ -> conversation }
                         }
                         eventBus.emit(AppEvent.RequestVoiceCall(conversationId.toString()))
-                        ProactiveMessageService.scheduleNext(this@ProactiveMessageTriggerService, proactiveSetting)
                         stopSelf()
                         return@launch
                     }
@@ -505,7 +549,6 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                 // 定时唤醒（isScheduledWake）是用户明确设置的提醒，即使刚聊过也要照常触发
                 if (!isFromDeviceEvent && !isScheduledWake && idleMinutes < 3) {
                     Log.d(TAG, "用户最近活跃（${idleMinutes}分钟前），跳过主动消息")
-                    ProactiveMessageService.scheduleNext(this@ProactiveMessageTriggerService, proactiveSetting)
                     stopSelf()
                     return@launch
                 }
@@ -574,7 +617,6 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                 val providerSetting = model.findProvider(settings.providers)
                 if (providerSetting == null) {
                     Log.e(ProactiveMessageService.TAG, "No provider found for proactive message")
-                    ProactiveMessageService.scheduleNext(this@ProactiveMessageTriggerService, proactiveSetting)
                     stopSelf()
                     return@launch
                 }
@@ -786,7 +828,7 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                 // 用 NonCancellable 包裹：协程被取消后处于已取消状态，finally 里的挂起点
                 // (settingsFlow.first()) 会立刻抛 CancellationException，导致 scheduleNext 被跳过、
                 // 定时链断裂。NonCancellable 保证这段收尾逻辑跑完。
-                if (!isFromDeviceEvent) {
+                if (!isFromDeviceEvent && !isScheduledWake && !skipRescheduleOnFinally) {
                     withContext(NonCancellable) {
                         try {
                             val currentSettings = settingsStore.settingsFlow.first()

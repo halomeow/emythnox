@@ -270,8 +270,9 @@ class EmythApp : Application() {
             runCatching {
                 val settings = get<SettingsStore>().settingsFlowRaw.first()
                 if (settings.proactiveMessageSetting.enabled) {
-                    ProactiveMessageService.scheduleNext(this@EmythApp, settings.proactiveMessageSetting)
-                    Log.i(TAG, "Rescheduled proactive message alarm on app start")
+                    // 已有未来定时就沿用，只重新挂上闹钟；没有才新随机一个。避免每次启动重置倒计时。
+                    ProactiveMessageService.ensureScheduled(this@EmythApp, settings.proactiveMessageSetting)
+                    Log.i(TAG, "Ensured proactive message alarm on app start")
                 }
             }.onFailure {
                 Log.e(TAG, "rescheduleProactiveMessageIfEnabled failed", it)
