@@ -180,7 +180,7 @@ fun createWorkshopTool(
                             if (path.isNotBlank()) {
                                 val clean = WorkshopBlueprint.sanitizePath(path)
                                 val lang = clean.substringAfterLast('.', "txt")
-                                add("```${lang}:${clean}\n$content\n```\n\n")
+                                append("```${lang}:${clean}\n$content\n```\n\n")
                             }
                         }
                     }

@@ -71,7 +71,7 @@ private fun GenMediaEntity.toGeneratedImage(filesManager: FilesManager): Generat
  * 文件名一律清洗成不含路径分隔符的形式。
  */
 private fun safeFileStem(name: String): String =
-    name.replace(Regex("[^A-Za-z0-9_\-\u4e00-\u9fa5]"), "_").trim('_').ifBlank { "image" }
+    name.replace(Regex("[^A-Za-z0-9_\\-\\u4e00-\\u9fa5]"), "_").trim('_').ifBlank { "image" }
 
 class ImgGenVM(
     context: Application,

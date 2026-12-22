@@ -2000,4 +2000,4 @@ class LocalTools(
 
 /** 文件名清洗：模型名里可能带斜杠，不能直接拼进文件名 */
 private fun safeFileStem(name: String): String =
-    name.replace(Regex("[^A-Za-z0-9_\-\u4e00-\u9fa5]"), "_").trim('_').ifBlank { "image" }
+    name.replace(Regex("[^A-Za-z0-9_\\-\\u4e00-\\u9fa5]"), "_").trim('_').ifBlank { "image" }
