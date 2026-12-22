@@ -497,6 +497,26 @@ private fun AssistantLocalToolContent(
                     )
                 }
             )
+            item(
+                headlineContent = { Text("工作间") },
+                supportingContent = {
+                    Text("让 AI 在聊天页里派单给工坊：新建施工单、把代码落进施工区、让工作间自己施工，不把代码堆进聊天页")
+                },
+                trailingContent = {
+                    Switch(
+                        checked = assistant.localTools.contains(LocalToolOption.Workshop),
+                        onCheckedChange = {
+                            val newLocalTools = if (it) {
+                                assistant.localTools + LocalToolOption.Workshop
+                            } else {
+                                assistant.localTools - LocalToolOption.Workshop
+                            }
+                            onUpdate(assistant.copy(localTools = newLocalTools))
+                        },
+                        colors = RiteCtl.switch(),
+                    )
+                }
+            )
         }
         if (showReferenceSheet) {
             ReferenceSlotSheet(onDismiss = { showReferenceSheet = false })

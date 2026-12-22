@@ -101,6 +101,10 @@ class WorkshopRepository(
         dao.getMessages(sessionId)
     }
 
+    suspend fun listSessions(): List<WorkshopSessionEntity> = withContext(Dispatchers.IO) {
+        dao.getAllSessions()
+    }
+
     // ===== 文件区 =====
 
     suspend fun listFiles(sessionId: String): List<File> = withContext(Dispatchers.IO) {

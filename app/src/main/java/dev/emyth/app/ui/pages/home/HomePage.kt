@@ -44,6 +44,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -75,9 +76,12 @@ import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.ui.context.LocalNavController
 import dev.emyth.app.ui.context.LocalSettings
+import dev.emyth.app.data.repository.ConversationRepository
+import org.koin.compose.koinInject
 import coil3.compose.AsyncImage
 import java.util.UUID
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.runtime.mutableIntStateOf
@@ -151,6 +155,8 @@ fun HomePage() {
     val nav = LocalNavController.current
     val haptic = LocalHapticFeedback.current
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val conversationRepository: ConversationRepository = koinInject()
+    val scope = rememberCoroutineScope()
 
     Box(modifier = Modifier.fillMaxSize().background(Ink)) {
         HomeGround(settings)
@@ -187,12 +193,20 @@ fun HomePage() {
             HomeDialPanel(
                 onEnterChat = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    // 回到上一次对话；没有历史对话才新开一个。
                     // 用 clearAndNavigate 的等价语义会清掉首页；这里保持首页压栈底，
                     // 从对话返回才能回到风铃，而不是把页面弹空。
-                    nav.navigate(
-                        Screen.Chat(id = UUID.randomUUID().toString()),
-                        builder = { popUpTo(Screen.Home) },
-                    )
+                    scope.launch {
+                        val assistant = settings.getCurrentAssistant()
+                        val lastId = runCatching {
+                            conversationRepository.getRecentConversations(assistant.id, 1)
+                                .firstOrNull()?.id?.toString()
+                        }.getOrNull()
+                        nav.navigate(
+                            Screen.Chat(id = lastId ?: UUID.randomUUID().toString()),
+                            builder = { popUpTo(Screen.Home) },
+                        )
+                    }
                 },
                 onOpenCharm = { charm ->
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)

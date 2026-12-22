@@ -258,117 +258,22 @@ class WorkshopVM(
         }
     }
 
+    private val runner by lazy {
+        dev.emyth.app.data.workshop.WorkshopRunner(repository, settingsStore, providerManager)
+    }
+
     private suspend fun generateReply(
         sessionId: String,
         input: String,
         attachments: List<File> = emptyList(),
-    ): String = withContext(Dispatchers.IO) {
-        val settings = settingsStore.settingsFlowRaw.first()
-        val state = _state.value
-        val assistant = settings.assistants.find { it.id == state.assistantId }
-            ?: settings.getCurrentAssistant()
-        val model = state.modelId?.let { settings.findModelById(it) }
-            ?: assistant.chatModelId?.let { settings.findModelById(it) }
-            ?: settings.getCurrentChatModel()
-            ?: settings.findModelById(settings.chatModelId)
-            ?: error("还没有可用的对话模型，先去设置里选一个")
-        val provider = model.findProvider(settings.providers)
-            ?: error("找不到模型对应的服务商，检查模型列表是否已被删除")
-
-        val history = repository.getMessages(sessionId)
-        val transcript = history
-            .filter { it.role == "user" || it.role == "assistant" }
-            .joinToString("\n\n") { message ->
-                val speaker = if (message.role == "user") "我" else "你"
-                "$speaker：${message.content.take(1500)}"
-            }
-            .takeLast(6000)
-
-        val prompt = buildString {
-            if (transcript.isNotBlank()) {
-                appendLine("【本次施工已有对话】")
-                appendLine(transcript)
-                appendLine()
-            }
-            appendLine("【本次要求】")
-            append(input)
-            if (attachments.isNotEmpty()) {
-                appendLine()
-                appendLine()
-                appendLine("【本次附件】")
-                attachments.forEach { file ->
-                    appendLine("- ${file.name}（${file.absolutePath}）")
-                }
-                append("图片已作为图像附件一起发给你；其他文件我这里读不到正文，需要的话让用户把关键内容贴出来。")
-            }
-        }
-
-        val parts = buildList<UIMessagePart> {
-            add(UIMessagePart.Text(prompt))
-            attachments
-                .filter { it.extension.lowercase() in IMAGE_EXTS }
-                .forEach { add(UIMessagePart.Image(url = "file://${it.absolutePath}")) }
-        }
-
-        val systemPrompt = buildString {
-            if (assistant.systemPrompt.isNotBlank()) {
-                appendLine(assistant.systemPrompt.trim())
-                appendLine()
-            }
-            append(WorkshopBlueprint.TEXT)
-        }
-
-        val providerImpl = providerManager.getProviderByType(provider)
-        val baseMessages = listOf(
-            UIMessage.system(systemPrompt),
-            UIMessage(
-                role = MessageRole.USER,
-                parts = parts,
-            ),
-        )
-        val params = TextGenerationParams(
-            model = model,
-            temperature = assistant.temperature,
-            topP = assistant.topP,
-            maxTokens = assistant.maxTokens ?: 8192,
-            reasoningLevel = assistant.reasoningLevel,
-            customHeaders = buildList {
-                addAll(assistant.customHeaders)
-                addAll(model.customHeaders)
-            },
-            customBody = buildList {
-                addAll(assistant.customBodies)
-                addAll(model.customBodies)
-            },
-        )
-
-        // 与聊天页一致走流式：边生成边往施工区落字，不靠超时兜底
-        var messages = baseMessages
-        var streamed = ""
-        if (assistant.streamOutput) {
-            providerImpl.streamText(
-                providerSetting = provider,
-                messages = baseMessages,
-                params = params,
-            ).collect { chunk ->
-                messages = messages.handleMessageChunk(chunk = chunk, model = model)
-                val text = messages.last().toText()
-                if (text != streamed) {
-                    streamed = text
-                    _state.update { it.copy(streaming = text) }
-                }
-            }
-        } else {
-            val chunk = providerImpl.generateText(
-                providerSetting = provider,
-                messages = baseMessages,
-                params = params,
-            )
-            messages = messages.handleMessageChunk(chunk = chunk, model = model)
-        }
-        messages.lastOrNull { it.role == MessageRole.ASSISTANT }?.toText()?.trim().orEmpty()
-            .ifBlank { error("模型返回了空内容") }
-    }
+    ): String = runner.build(
+        sessionId = sessionId,
+        input = input,
+        attachments = attachments,
+        assistantId = _state.value.assistantId,
+        modelId = _state.value.modelId,
+        onStream = { text -> _state.update { it.copy(streaming = text) } },
+    )
 
     /** 把这条回复里带路径的代码块写进文件区 */
     fun saveMessageToFiles(message: WorkshopMessageEntity) {

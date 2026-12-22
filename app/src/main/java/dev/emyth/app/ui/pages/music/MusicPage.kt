@@ -747,30 +747,6 @@ private fun SpinningDisc(isPlaying: Boolean, modifier: Modifier = Modifier) {
                 center = c,
                 style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
             )
-            // 盘缘刻度：每 6 度一道短针，像刻度盘
-            val tickCount = 60
-            val tickLen = max * 0.028f
-            for (i in 0 until tickCount) {
-                val ang = Math.toRadians((i * (360.0 / tickCount)))
-                val long = i % 5 == 0
-                val len = if (long) tickLen * 1.9f else tickLen
-                val r0 = max * 0.955f - len
-                val r1 = max * 0.955f
-                val dx = kotlin.math.cos(ang).toFloat()
-                val dy = kotlin.math.sin(ang).toFloat()
-                drawLine(
-                    color = Silver.copy(alpha = if (long) 0.26f else 0.13f),
-                    start = androidx.compose.ui.geometry.Offset(
-                        c.x + dx * r0,
-                        c.y + dy * r0
-                    ),
-                    end = androidx.compose.ui.geometry.Offset(
-                        c.x + dx * r1,
-                        c.y + dy * r1
-                    ),
-                    strokeWidth = if (long) 1.1.dp.toPx() else 0.7.dp.toPx(),
-                )
-            }
         }
         // 盘缘素材：主题包可换（花边 / 珠点 / 一圈刻度）
         if (edgeArt != 0) {

@@ -23,6 +23,9 @@ interface WorkshopDAO {
     @Query("SELECT * FROM workshop_sessions WHERE id = :id")
     suspend fun getSession(id: String): WorkshopSessionEntity?
 
+    @Query("SELECT * FROM workshop_sessions ORDER BY updated_at DESC")
+    suspend fun getAllSessions(): List<WorkshopSessionEntity>
+
     @Query("SELECT * FROM workshop_messages WHERE session_id = :sessionId ORDER BY created_at ASC")
     fun observeMessages(sessionId: String): Flow<List<WorkshopMessageEntity>>
 

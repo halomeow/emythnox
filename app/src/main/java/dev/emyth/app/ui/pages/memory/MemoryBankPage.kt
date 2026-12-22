@@ -712,16 +712,26 @@ private fun MemoryArchiveCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            val stamp = remember(entry.createdAt) {
-                SimpleDateFormat("MM/dd HH:mm", Locale.getDefault()).format(Date(entry.createdAt))
+            if (entry.createdAt > 0L) {
+                val stamp = remember(entry.createdAt) {
+                    SimpleDateFormat("MM/dd HH:mm", Locale.getDefault()).format(Date(entry.createdAt))
+                }
+                Text(
+                    text = stamp,
+                    color = Rite.SilverDim.copy(alpha = 0.5f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 9.sp,
+                    letterSpacing = 1.sp,
+                )
+            } else {
+                Text(
+                    text = "手记",
+                    color = Rite.SilverDim.copy(alpha = 0.5f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 9.sp,
+                    letterSpacing = 1.sp,
+                )
             }
-            Text(
-                text = stamp,
-                color = Rite.SilverDim.copy(alpha = 0.5f),
-                fontFamily = FontFamily.Serif,
-                fontSize = 9.sp,
-                letterSpacing = 1.sp,
-            )
             val axisTags = tags.filter { it.axis != "keyword" }.take(3)
             axisTags.forEach { tag ->
                 Text(

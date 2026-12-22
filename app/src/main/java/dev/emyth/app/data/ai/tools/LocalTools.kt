@@ -228,6 +228,14 @@ sealed class LocalToolOption {
     @Serializable
     @SerialName("local_music")
     data object LocalMusic : LocalToolOption()
+
+    /**
+     * 工作间（工坊）. 开启后注册 workshop_tool, AI 可在聊天页里
+     * 新建施工单、把代码落进施工区、派单让工作间自己施工。
+     */
+    @Serializable
+    @SerialName("workshop")
+    data object Workshop : LocalToolOption()
 }
  
 class LocalTools(
@@ -1512,9 +1520,20 @@ class LocalTools(
                 val result = providerManager.getProviderByType(provider).generateImage(providerSetting, genParams)
                 val savedPaths = result.items.mapIndexed { index, item ->
                     val imagesDir = filesManager.getImagesDir()
-                    val filename = "${System.currentTimeMillis()}_${model.displayName}_$index.png"
+                    val filename = "${System.currentTimeMillis()}_${safeFileStem(model.displayName)}_$index.png"
                     val imageFile = java.io.File(imagesDir, filename)
-                    filesManager.createImageFileFromBase64(item.data, imageFile.absolutePath).absolutePath
+                    val saved = filesManager.createImageFileFromBase64(item.data, imageFile.absolutePath)
+                    runCatching {
+                        getKoin().get<dev.emyth.app.data.repository.GenMediaRepository>().insertMedia(
+                            dev.emyth.app.data.db.entity.GenMediaEntity(
+                                path = "images/${saved.name}",
+                                modelId = model.displayName,
+                                prompt = prompt,
+                                createAt = System.currentTimeMillis(),
+                            )
+                        )
+                    }
+                    saved.absolutePath
                 }
                 val textPart = UIMessagePart.Text("""{"success":true,"count":${savedPaths.size}}""")
                 val imageParts = savedPaths.map { UIMessagePart.Image(url = "file://$it") }
@@ -1721,9 +1740,21 @@ class LocalTools(
                 val result = providerManager.getProviderByType(provider).editImage(providerSetting, editParams)
                 val savedPaths = result.items.mapIndexed { index, item ->
                     val imagesDir = filesManager.getImagesDir()
-                    val filename = "${System.currentTimeMillis()}_${model.displayName}_edit$index.png"
+                    val filename = "${System.currentTimeMillis()}_${safeFileStem(model.displayName)}_edit$index.png"
                     val imageFile = java.io.File(imagesDir, filename)
-                    filesManager.createImageFileFromBase64(item.data, imageFile.absolutePath).absolutePath
+                    val saved = filesManager.createImageFileFromBase64(item.data, imageFile.absolutePath)
+                    runCatching {
+                        getKoin().get<dev.emyth.app.data.repository.GenMediaRepository>().insertMedia(
+                            dev.emyth.app.data.db.entity.GenMediaEntity(
+                                path = "images/${saved.name}",
+                                modelId = model.displayName,
+                                prompt = prompt,
+                                createAt = System.currentTimeMillis(),
+                                type = dev.emyth.app.data.db.entity.GenMediaEntity.TYPE_IMAGE_EDIT,
+                            )
+                        )
+                    }
+                    saved.absolutePath
                 }
                 val textPart = UIMessagePart.Text("""{"success":true,"count":${savedPaths.size},"reference":"$reference","refImages":${refPaths.size}}""")
                 val imageParts = savedPaths.map { UIMessagePart.Image(url = "file://$it") }
@@ -1954,6 +1985,19 @@ class LocalTools(
                 )
             )
         }
+        if (options.contains(LocalToolOption.Workshop)) {
+            tools.add(
+                createWorkshopTool(
+                    repo = getKoin().get(),
+                    runner = getKoin().get(),
+                    scope = getKoin().get<dev.emyth.app.AppScope>(),
+                )
+            )
+        }
         return tools
     }
 }
+
+/** 文件名清洗：模型名里可能带斜杠，不能直接拼进文件名 */
+private fun safeFileStem(name: String): String =
+    name.replace(Regex("[^A-Za-z0-9_\-\u4e00-\u9fa5]"), "_").trim('_').ifBlank { "image" }

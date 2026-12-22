@@ -160,7 +160,7 @@ private val RiteGlyphRelics: Map<String, Int> = mapOf(
     "Video01" to R.drawable.rite_frame_baroque_silver,
     "Upload02" to R.drawable.rite_ribbon_arms_silver,
     "Download01" to R.drawable.rite_ribbon_arms_silver,
-    "FloppyDisk" to R.drawable.rite_tag_blank_silver,
+    "FloppyDisk" to R.drawable.rite_ribbon_arms_silver,
     // 其它
     "WavingHand01" to R.drawable.rite_sprig_silver,
     "Clapping01" to R.drawable.rite_sprig_silver,

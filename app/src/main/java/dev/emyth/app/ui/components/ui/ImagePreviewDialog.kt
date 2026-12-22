@@ -77,7 +77,16 @@ fun ImagePreviewDialog(
                 modifier = Modifier.fillMaxSize(),
                 pagerState = state,
                 imageLoader = { index ->
-                    val painter = rememberAsyncImagePainter(images[index])
+                    // 生图相册传进来的是裸绝对路径（/data/...），Coil 不认没 scheme 的串；
+                    // 聊天里是 file:// 开头，所以那边能显示。这里统一补齐。
+                    val raw = images[index]
+                    val model = when {
+                        raw.isBlank() -> raw
+                        raw.startsWith("file:") || raw.startsWith("content:") || raw.startsWith("http") -> raw
+                        raw.startsWith("/") -> "file://$raw"
+                        else -> raw
+                    }
+                    val painter = rememberAsyncImagePainter(model)
                     return@ImagePager Pair(painter, painter.intrinsicSize)
                 },
             )

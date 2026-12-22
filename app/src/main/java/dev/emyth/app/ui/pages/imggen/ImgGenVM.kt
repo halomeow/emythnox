@@ -48,16 +48,30 @@ data class GeneratedImage(
 
 private fun GenMediaEntity.toGeneratedImage(filesManager: FilesManager): GeneratedImage {
     val imagesDir = filesManager.getImagesDir()
-    val fullPath = File(imagesDir, this.path.removePrefix("images/")).absolutePath
+    val direct = File(imagesDir, this.path.removePrefix("images/"))
+    // 旧数据的文件名曾经带过模型名里的斜杠（Qwen/Qwen-Image-2.1），
+    // 落盘进了子目录，库里只记到最末一段。这里找不到就按文件名在 images/ 下递归找回来。
+    val resolved = if (direct.exists()) direct else runCatching {
+        imagesDir.walkTopDown().firstOrNull { it.isFile && it.name == direct.name }
+    }.getOrNull() ?: direct
 
     return GeneratedImage(
         id = this.id,
         prompt = this.prompt,
-        filePath = fullPath,
+        filePath = resolved.absolutePath,
         timestamp = this.createAt,
         model = this.modelId
     )
 }
+
+/**
+ * 模型名可能带斜杠（Qwen/Qwen-Image-2.1）。之前直接拼进文件名，
+ * 结果落盘的是 <images>/Qwen/Qwen-Image-2.1_0.png（进子目录），
+ * 库里记的却是 images/Qwen/Qwen-Image-2.1_0.png → 在 images/ 下找不到 → 相册一片空白。
+ * 文件名一律清洗成不含路径分隔符的形式。
+ */
+private fun safeFileStem(name: String): String =
+    name.replace(Regex("[^A-Za-z0-9_\-\u4e00-\u9fa5]"), "_").trim('_').ifBlank { "image" }
 
 class ImgGenVM(
     context: Application,
@@ -342,7 +356,7 @@ class ImgGenVM(
         val imagesDir = filesManager.getImagesDir()
 
         val timestamp = System.currentTimeMillis()
-        val filename = "${timestamp}_${modelName}_$index.png"
+        val filename = "${timestamp}_${safeFileStem(modelName)}_$index.png"
         val imageFile = File(imagesDir, filename)
 
         val createdFile = filesManager.createImageFileFromBase64(item.data, imageFile.absolutePath)

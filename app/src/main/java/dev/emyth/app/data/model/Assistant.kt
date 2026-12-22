@@ -46,6 +46,7 @@ data class Assistant(
     val localTools: List<LocalToolOption> = listOf(
         LocalToolOption.TimeInfo,
         LocalToolOption.LocalMusic,
+        LocalToolOption.Workshop,
     ),
     val workspaceId: Uuid? = null,
     val background: String? = null,

@@ -46,6 +46,13 @@ val appModule = module {
         )
     }
     single {
+        dev.emyth.app.data.workshop.WorkshopRunner(
+            repository = get(),
+            settingsStore = get(),
+            providerManager = get(),
+        )
+    }
+    single {
         dev.emyth.app.workflow.repository.WorkflowRepository(
             workflowDao = get<dev.emyth.app.data.db.AppDatabase>().workflowDao(),
             workflowRunDao = get<dev.emyth.app.data.db.AppDatabase>().workflowRunDao(),
