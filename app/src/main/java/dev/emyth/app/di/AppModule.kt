@@ -156,6 +156,7 @@ val appModule = module {
             workspaceRepository = get(),
             memoryBankService = get(),
             folderRepository = get(),
+            xinchaoClient = get(),
         )
     }
 
