@@ -26,4 +26,6 @@ data class XinchaoSetting(
     val injectToProactive: Boolean = true,
     /** 是否把「此刻」注入正常聊天 */
     val injectToChat: Boolean = true,
+    /** 看板令牌：读小屋来信、开锁要用。对应心潮的 DASHBOARD_ACCESS_TOKEN。 */
+    val dashboardToken: String = "nox-kikiri-dashboard-token-20261123-7e4a1c93f0d2",
 )

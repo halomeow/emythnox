@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.XinchaoSetting
+import dev.emyth.app.data.xinchao.XinchaoCabinSnapshot
 import dev.emyth.app.data.xinchao.XinchaoClient
 import dev.emyth.app.data.xinchao.XinchaoNow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,6 +29,9 @@ data class XinchaoUiState(
     val setting: XinchaoSetting = XinchaoSetting(),
     val loading: Boolean = false,
     val notice: String? = null,
+    val cabin: XinchaoCabinSnapshot? = null,
+    val cabinLoading: Boolean = false,
+    val cabinNotice: String? = null,
 )
 
 class XinchaoVM(
@@ -45,6 +49,7 @@ class XinchaoVM(
             }
         }
         refresh()
+        refreshCabin()
     }
 
     fun refresh() {
@@ -52,6 +57,32 @@ class XinchaoVM(
             _state.update { it.copy(loading = true) }
             val now = runCatching { client.now() }.getOrDefault(XinchaoNow(available = false, error = "连接失败"))
             _state.update { it.copy(now = now, loading = false) }
+        }
+    }
+
+    fun refreshCabin() {
+        viewModelScope.launch {
+            _state.update { it.copy(cabinLoading = true, cabinNotice = null) }
+            val snap = runCatching { client.cabinSnapshot() }.getOrNull()
+            _state.update {
+                it.copy(
+                    cabin = snap,
+                    cabinLoading = false,
+                    cabinNotice = if (snap == null) "小屋读不到（看板令牌没填或服务没开）" else null,
+                )
+            }
+        }
+    }
+
+    fun unlockNote(noteId: String, locked: Boolean = false) {
+        val id = noteId.trim()
+        if (id.isBlank()) return
+        viewModelScope.launch {
+            val result = client.cabinUnlock(id, locked)
+            val msg = result.map { if (locked) "已重新锁上" else "锁已打开" }
+                .getOrElse { e -> "失败：${e.message ?: ""}" }
+            _state.update { it.copy(cabinNotice = msg) }
+            refreshCabin()
         }
     }
 

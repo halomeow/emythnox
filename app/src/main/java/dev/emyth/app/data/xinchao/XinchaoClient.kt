@@ -32,6 +32,45 @@ data class XinchaoDrive(
     val level: String,
 )
 
+/** 小屋里的一封信 */
+@kotlinx.serialization.Serializable
+data class XinchaoCabinNote(
+    val id: String = "",
+    val eventId: String = "",
+    val from: String = "",
+    val content: String = "",
+    val locked: Boolean = false,
+    val createdAt: String = "",
+    val unlockedAt: String? = null,
+)
+
+/** 小屋快照 */
+@kotlinx.serialization.Serializable
+data class XinchaoCabinSnapshot(
+    val notes: List<XinchaoCabinNote> = emptyList(),
+    val ledger: List<XinchaoCabinLedgerEntry> = emptyList(),
+    val unreadAiNotes: Int = 0,
+    val aiUnreadUserNotes: Int = 0,
+    val totals: XinchaoCabinTotals = XinchaoCabinTotals(),
+)
+
+@kotlinx.serialization.Serializable
+data class XinchaoCabinLedgerEntry(
+    val id: String = "",
+    val item: String = "",
+    val type: String = "",
+    val amount: Double = 0.0,
+    val date: String = "",
+    val createdAt: String = "",
+)
+
+@kotlinx.serialization.Serializable
+data class XinchaoCabinTotals(
+    val expense: Double = 0.0,
+    val income: Double = 0.0,
+    val net: Double = 0.0,
+)
+
 /** 「此刻」快照：页面展示与注入共用同一份数据 */
 data class XinchaoNow(
     val available: Boolean = false,
@@ -126,6 +165,57 @@ class XinchaoClient(
         }
     }
 
+    /** 小屋快照：来信、自己写的信、账本。
+     *
+     * 心潮的 `/v1/dashboard/cabin` 是「主人视角」：你本人写的信无论上没上锁，
+     * 正文都照常返回（锁是给 AI 看的，不是给你）。鉴权用的是 SERVICE_TOKEN。
+     */
+    suspend fun cabinSnapshot(): Result<XinchaoCabinSnapshot> = withContext(Dispatchers.IO) {
+        val cfg = settingsStore.settingsFlow.value.xinchaoSetting
+        if (!cfg.enabled || cfg.endpoint.isBlank() || cfg.token.isBlank()) {
+            return@withContext Result.failure(IllegalStateException("心潮未开启或令牌没填"))
+        }
+        runCatching {
+            val obj = get("${cfg.endpoint.trimEnd('/')}/v1/dashboard/cabin", cfg.token)
+            Json.decodeFromString<XinchaoCabinSnapshot>(obj.toString())
+        }
+    }
+
+    /** 开锁/上锁：只有你自己写的信才能改锁状态。
+     *
+     * 写操作走看板 API，需要先用看板令牌换一枚短期会话 token：
+     * POST /dashboard/session (mode=header) → 拿到 token →
+     * PATCH /dashboard/api/cabin/note {id, locked}。
+     */
+    suspend fun cabinUnlock(noteId: String, locked: Boolean = false): Result<XinchaoCabinNote> = withContext(Dispatchers.IO) {
+        val cfg = settingsStore.settingsFlow.value.xinchaoSetting
+        if (!cfg.enabled || cfg.endpoint.isBlank() || cfg.token.isBlank() || cfg.dashboardToken.isBlank()) {
+            return@withContext Result.failure(IllegalStateException("心潮未开启或看板令牌没填"))
+        }
+        runCatching {
+            val base = cfg.endpoint.trimEnd('/')
+            val session = post(
+                "$base/dashboard/session",
+                cfg.token,
+                buildJsonObject {
+                    put("mode", JsonPrimitive("header"))
+                    put("accessToken", JsonPrimitive(cfg.dashboardToken))
+                }.toString(),
+            )["token"]?.jsonPrimitive?.contentOrNull
+                ?: error("换不到看板会话")
+            val obj = post(
+                "$base/dashboard/api/cabin/note",
+                session,
+                buildJsonObject {
+                    put("id", JsonPrimitive(noteId))
+                    put("locked", JsonPrimitive(locked))
+                }.toString(),
+                method = "PATCH",
+            )
+            Json.decodeFromString<XinchaoCabinNote>(obj["note"]?.toString() ?: "{}")
+        }
+    }
+
     /** 上报一条互动，让心潮知道刚刚发生过什么 */
     suspend fun reportEvent(kind: String): Result<Unit> = withContext(Dispatchers.IO) {
         val cfg = settingsStore.settingsFlow.value.xinchaoSetting
@@ -155,9 +245,9 @@ class XinchaoClient(
         }
     }
 
-    private fun post(url: String, token: String, body: String = "{}"): JsonObject {
+    private fun post(url: String, token: String, body: String = "{}", method: String = "POST"): JsonObject {
         val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-            requestMethod = "POST"
+            requestMethod = method
             connectTimeout = 2000
             readTimeout = 5000
             doOutput = true
