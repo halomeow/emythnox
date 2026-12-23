@@ -99,6 +99,25 @@ sealed class McpServerConfig {
     }
 }
 
+/**
+ * 心潮念的 MCP 接入点。
+ *
+ * 心潮是本机自托管的状态服务，默认监听 127.0.0.1:18110，
+ * 它同时挂了一套 MCP 工具（上下文 / 互动事件 / 意识觉知 / 小屋信 / 记忆沉淀）。
+ * 这里是全局默认配置：每个助手默认都连上它，AI 在聊天里就能直接调用这些工具。
+ * 用户在设置里关掉或删掉服务器，助手的引用会被 PreferencesStore 的过滤清掉。
+ */
+val DEFAULT_MCP_SERVER = McpServerConfig.StreamableHTTPServer(
+    id = Uuid.parse("9f3c7b2e-4f51-4b6c-5e4a-1d0f20261123"),
+    commonOptions = McpCommonOptions(
+        name = "心潮念",
+        headers = listOf(
+            "Authorization" to "Bearer 224738db746170656cf788f7847e9782250229ca56f1840885218d308582b68c",
+        ),
+    ),
+    url = "http://127.0.0.1:18110/mcp",
+)
+
 /** MCP Server 的连接地址（作为 OAuth 的 canonical resource 标识）。 */
 val McpServerConfig.serverUrl: String
     get() = when (this) {

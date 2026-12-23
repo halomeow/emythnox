@@ -33,6 +33,7 @@ import dev.emyth.app.data.datastore.migration.PreferenceStoreV1Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV2Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV3Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV4Migration
+import dev.emyth.app.data.ai.mcp.DEFAULT_MCP_SERVER
 import dev.emyth.app.data.ai.mcp.McpServerConfig
 import dev.emyth.app.data.ai.prompts.DEFAULT_COMPRESS_PROMPT
 import dev.emyth.app.data.ai.prompts.DEFAULT_OCR_PROMPT
@@ -406,12 +407,22 @@ class SettingsStore(
         }
         .map { settings ->
             // 去重并清理无效引用
-            val validMcpServerIds = settings.mcpServers.map { it.id }.toSet()
+            // 存量迁移：用户还没有任何 MCP 服务器（或默认的心潮念不在列表里）、
+            // 且开启了自动连接时，把心潮念的 MCP 接入点补进服务器列表。
+            val mcpServersWithDefault = if (settings.xinchaoMcpAutoConnect &&
+                settings.mcpServers.none { it.id == DEFAULT_MCP_SERVER.id }
+            ) {
+                settings.mcpServers + DEFAULT_MCP_SERVER
+            } else {
+                settings.mcpServers
+            }
+            val validMcpServerIds = mcpServersWithDefault.map { it.id }.toSet()
             val validModeInjectionIds = settings.modeInjections.map { it.id }.toSet()
             val validLorebookIds = settings.lorebooks.map { it.id }.toSet()
             val validQuickMessageIds = settings.quickMessages.map { it.id }.toSet()
             val asrProviders = settings.asrProviders.distinctBy { it.id }
             settings.copy(
+                mcpServers = mcpServersWithDefault,
                 providers = settings.providers.distinctBy { it.id }.map { provider ->
                     when (provider) {
                         is ProviderSetting.OpenAI -> provider.copy(
@@ -428,9 +439,19 @@ class SettingsStore(
                     }
                 },
                 assistants = settings.assistants.distinctBy { it.id }.map { assistant ->
+                    // 心潮念：默认把本机 MCP 接到每个助手上，
+                    // 这样 AI 调用工具时能直接读写它（上下文/事件/记忆/小屋信）。
+                    // 用户在设置里关掉或删掉服务器，助手的引用会被下面的过滤清掉。
+                    val assistantMcpServers = if (settings.xinchaoMcpAutoConnect &&
+                        DEFAULT_MCP_SERVER.id !in assistant.mcpServers
+                    ) {
+                        assistant.mcpServers + DEFAULT_MCP_SERVER.id
+                    } else {
+                        assistant.mcpServers
+                    }
                     assistant.copy(
                         // 过滤掉不存在的 MCP 服务器 ID
-                        mcpServers = assistant.mcpServers.filter { serverId ->
+                        mcpServers = assistantMcpServers.filter { serverId ->
                             serverId in validMcpServerIds
                         }.toSet(),
                         // 过滤掉不存在的模式注入 ID
@@ -699,7 +720,8 @@ data class Settings(
     val searchServices: List<SearchServiceOptions> = listOf(SearchServiceOptions.DEFAULT),
     val searchCommonOptions: SearchCommonOptions = SearchCommonOptions(),
     val searchServiceSelected: Int = 0,
-    val mcpServers: List<McpServerConfig> = emptyList(),
+    val mcpServers: List<McpServerConfig> = listOf(DEFAULT_MCP_SERVER),
+    val xinchaoMcpAutoConnect: Boolean = true,
     val webDavConfig: WebDavConfig = WebDavConfig(),
     val s3Config: S3Config = S3Config(),
     val ttsProviders: List<TTSProviderSetting> = DEFAULT_TTS_PROVIDERS,
