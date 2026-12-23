@@ -33,6 +33,7 @@ import dev.emyth.app.ui.pages.setting.SettingVM
 import dev.emyth.app.ui.pages.share.handler.ShareHandlerVM
 import dev.emyth.app.ui.pages.translator.TranslatorVM
 import dev.emyth.app.ui.pages.workshop.WorkshopVM
+import dev.emyth.app.ui.pages.xinchao.XinchaoVM
 import dev.emyth.app.workflow.ui.WorkflowsViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -92,5 +93,5 @@ val viewModelModule = module {
     viewModelOf(::WorkflowsViewModel)
     viewModelOf(::SecurityAuditVM)
     viewModelOf(::WorkshopVM)
-    viewModelOf(::dev.emyth.app.ui.pages.xinchao.XinchaoVM)
+    viewModelOf(::XinchaoVM)
 }
