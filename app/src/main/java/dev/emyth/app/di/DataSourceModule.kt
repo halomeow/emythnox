@@ -65,6 +65,10 @@ val dataSourceModule = module {
     }
 
     single {
+        dev.emyth.app.data.xinchao.XinchaoClient(settingsStore = get())
+    }
+
+    single {
         val context: Context = get()
         Room.databaseBuilder(context, AppDatabase::class.java, "rikka_hub")
             .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)

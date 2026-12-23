@@ -990,6 +990,10 @@ entry<Screen.Extensions> {
                                 dev.emyth.app.ui.pages.workshop.WorkshopPage()
                             }
 
+                            entry<Screen.Xinchao> {
+                                dev.emyth.app.ui.pages.xinchao.XinchaoPage()
+                            }
+
                             entry<Screen.Legal> { key ->
                                 LegalPage(
                                     titleRes = key.titleRes,
@@ -1294,6 +1298,8 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data object Workshop : Screen
+
+    data object Xinchao : Screen
 
     @Serializable
     data class MiniAppEdit(val id: String?) : Screen

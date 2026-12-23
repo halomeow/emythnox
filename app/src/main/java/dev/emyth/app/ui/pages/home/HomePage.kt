@@ -519,6 +519,90 @@ private fun ScrapLayer() {
             bobDp = -3.dp,
             period = 8400,
         )
+
+        // 心潮：半开的叶簇，点一下进去看它此刻的天气
+        XinchaoLeaf(
+            x = w * 0.785f,
+            y = h * 0.585f,
+        )
+    }
+}
+
+/**
+ * 主页上的心潮入口。
+ *
+ * 复用那片叶子素材，只提亮一点点、加一枚细字，不做出按钮的样子：
+ * 它和周围的纸屑是同一层东西，只是这一片可以点。
+ */
+@Composable
+private fun XinchaoLeaf(x: Dp, y: Dp) {
+    val nav = LocalNavController.current
+    val haptic = LocalHapticFeedback.current
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.92f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "xinchao-leaf-press",
+    )
+
+    var shown by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(880)
+        shown = true
+    }
+    val reveal by animateFloatAsState(
+        targetValue = if (shown) 1f else 0f,
+        animationSpec = tween(1000, easing = FastOutSlowInEasing),
+        label = "xinchao-leaf-reveal",
+    )
+
+    val drift = rememberInfiniteTransition(label = "xinchao-leaf-drift")
+    val bob by drift.animateFloat(
+        initialValue = -1f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(6800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "xinchao-leaf-bob",
+    )
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = Modifier
+            .offset(x = x, y = y + 4.dp * bob)
+            .graphicsLayer {
+                alpha = reveal * 0.92f
+                scaleX = scale
+                scaleY = scale
+            }
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+            ) {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                nav.navigate(Screen.Xinchao)
+            },
+    ) {
+        Image(
+            painter = painterResource(R.drawable.home_deco_leaf),
+            contentDescription = "心潮",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .width(50.dp)
+                .graphicsLayer { rotationZ = -22f },
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = "心潮",
+            color = Silver.copy(alpha = 0.86f),
+            fontSize = 9.sp,
+            fontFamily = FontFamily.Serif,
+            letterSpacing = 2.sp,
+            maxLines = 1,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

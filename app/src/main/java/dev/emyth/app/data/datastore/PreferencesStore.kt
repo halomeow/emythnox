@@ -204,6 +204,7 @@ class SettingsStore(
 
         // 灵动岛（常驻药丸悬浮窗）
         val ISLAND_ENABLED = booleanPreferencesKey("island_enabled")
+        val XINCHAO_SETTING = stringPreferencesKey("xinchao_setting")
         val ISLAND_PULL_BACK_PROBABILITY = intPreferencesKey("island_pull_back_probability")
     }
 
@@ -327,6 +328,9 @@ class SettingsStore(
                 } ?: VoiceFavoriteSetting(),
                 allowAssistantDelete = preferences[ALLOW_ASSISTANT_DELETE] ?: false,
                 islandEnabled = preferences[ISLAND_ENABLED] ?: false,
+                xinchaoSetting = preferences[XINCHAO_SETTING]?.let {
+                    runCatching { JsonInstant.decodeFromString<XinchaoSetting>(it) }.getOrNull()
+                } ?: XinchaoSetting(),
                 islandPullBackProbability = preferences[ISLAND_PULL_BACK_PROBABILITY] ?: 15,
                 taskSetting = preferences[TASK_SETTING]?.let {
                     JsonInstant.decodeFromString(it)
@@ -550,6 +554,7 @@ class SettingsStore(
             preferences[VOICE_FAVORITE_SETTING] = JsonInstant.encodeToString(settings.voiceFavoriteSetting)
             preferences[ALLOW_ASSISTANT_DELETE] = settings.allowAssistantDelete
             preferences[ISLAND_ENABLED] = settings.islandEnabled
+            preferences[XINCHAO_SETTING] = JsonInstant.encodeToString(settings.xinchaoSetting)
             preferences[ISLAND_PULL_BACK_PROBABILITY] = settings.islandPullBackProbability
             preferences[TASK_SETTING] = JsonInstant.encodeToString(settings.taskSetting)
             preferences[WAKES_SETTING] = JsonInstant.encodeToString(settings.wakeSetting)
@@ -709,6 +714,8 @@ data class Settings(
     val allowAssistantDelete: Boolean = false,
     val islandEnabled: Boolean = false,
     val islandPullBackProbability: Int = 15,
+    /** 心潮状态服务（本机自托管，见 XinchaoSetting） */
+    val xinchaoSetting: XinchaoSetting = XinchaoSetting(),
     val taskSetting: TaskSetting = TaskSetting(),
     val wakeSetting: WakeSetting = WakeSetting(),
     val voiceCallSetting: VoiceCallSetting = VoiceCallSetting(),

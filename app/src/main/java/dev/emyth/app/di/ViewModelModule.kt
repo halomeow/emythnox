@@ -92,4 +92,5 @@ val viewModelModule = module {
     viewModelOf(::WorkflowsViewModel)
     viewModelOf(::SecurityAuditVM)
     viewModelOf(::WorkshopVM)
+    viewModelOf(::dev.emyth.app.ui.pages.xinchao.XinchaoVM)
 }
