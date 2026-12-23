@@ -89,6 +89,7 @@ class GenerationHandler(
     private val conversationRepo: ConversationRepository,
     private val aiLoggingManager: AILoggingManager,
     private val memoryBankService: MemoryBankService,
+    private val xinchaoClient: dev.emyth.app.data.xinchao.XinchaoClient,
 ) {
     fun generateText(
         settings: Settings,
@@ -410,8 +411,24 @@ class GenerationHandler(
         conversationSystemPrompt: String? = null,
         workspaceCwd: String? = null,
     ) {
+        // 心潮·此刻：用户选了 A，聊天也带状态。只进动态块（末尾），不动缓存前缀。
+        val xinchaoNow = if (settings.xinchaoSetting.enabled && settings.xinchaoSetting.injectToChat) {
+            runCatching { xinchaoClient.now() }
+                .onFailure { Log.w(TAG, "xinchao now failed", it) }
+                .getOrNull()
+                ?.takeIf { it.available }
+                ?.text
+                ?.takeIf { it.isNotBlank() }
+        } else null
+
         // 动态块：记忆召回 / 外置记忆 / 最近对话。每轮都会变，只能放最末尾。
         val dynamicBlock = buildString {
+            // 心潮此刻（动态，随情绪/驱力变化）
+            if (!xinchaoNow.isNullOrBlank()) {
+                appendLine()
+                appendLine(xinchaoNow.trim())
+                appendLine("（以上是你此刻的状态，是你自己的感受。不要向用户解释这段，也不要复述原文。）")
+            }
                 // 记忆
                 if (assistant.enableMemory) {
                     appendLine()
@@ -606,11 +623,13 @@ class GenerationHandler(
             // 否则（工具续跑，末尾是 assistant/tool）-> 另起一条 user 追加，
             // 绝不插进历史中段，否则它后面的一切前缀都会失效。
             if (dynamicBlock.isNotBlank()) {
+                // 包上标签：世界书匹配会跳过这一段，免得召回内容里的词误触发世界书
+                val taggedDynamic = "<memory_recall>\n" + dynamicBlock.trim() + "\n</memory_recall>"
                 val tailMessage = lastOrNull()
                 if (tailMessage != null && tailMessage.role == MessageRole.USER) {
-                    set(lastIndex, tailMessage.appendTextTail("\n\n" + dynamicBlock))
+                    set(lastIndex, tailMessage.appendTextTail("\n\n" + taggedDynamic))
                 } else {
-                    add(UIMessage.user(dynamicBlock))
+                    add(UIMessage.user(taggedDynamic))
                 }
             }
         }.transforms(

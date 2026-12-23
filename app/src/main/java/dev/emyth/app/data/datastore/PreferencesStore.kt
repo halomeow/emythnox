@@ -32,6 +32,7 @@ import dev.emyth.app.AppScope
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV1Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV2Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV3Migration
+import dev.emyth.app.data.datastore.migration.PreferenceStoreV4Migration
 import dev.emyth.app.data.ai.mcp.McpServerConfig
 import dev.emyth.app.data.ai.prompts.DEFAULT_COMPRESS_PROMPT
 import dev.emyth.app.data.ai.prompts.DEFAULT_OCR_PROMPT
@@ -70,7 +71,8 @@ private val Context.settingsStore by preferencesDataStore(
         listOf(
             PreferenceStoreV1Migration(),
             PreferenceStoreV2Migration(),
-            PreferenceStoreV3Migration()
+            PreferenceStoreV3Migration(),
+            PreferenceStoreV4Migration()
         )
     }
 )

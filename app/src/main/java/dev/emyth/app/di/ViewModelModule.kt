@@ -65,6 +65,7 @@ val viewModelModule = module {
             filesManager = get(),
             skillManager = get(),
             workspaceRepository = get(),
+            memoryBankService = get(),
         )
     }
     viewModelOf(::TranslatorVM)

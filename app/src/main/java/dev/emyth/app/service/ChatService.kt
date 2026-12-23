@@ -174,6 +174,7 @@ class ChatService(
     private val workspaceRepository: WorkspaceRepository,
     private val memoryBankService: MemoryBankService,
     private val folderRepository: FolderRepository,
+    private val xinchaoClient: dev.emyth.app.data.xinchao.XinchaoClient,
 ) {
     // workspace 系统提示注入 (依赖 workspaceRepository, 故在类内构造)
     private val workspaceReminderTransformer = WorkspaceReminderTransformer(workspaceRepository)
@@ -467,6 +468,18 @@ class ChatService(
                             Log.w(TAG, "Failed to trigger message_sent event", e)
                         }
                     }
+                    // 心潮：告诉她这次你说了什么。
+                    // 她要靠这个知道「刚有人来过、说了这句话」，驱力才会动。
+                    // 上报失败一律忽略，绝不拖慢发消息。
+                    val userText = processedContent.mapNotNull { part ->
+                        if (part is UIMessagePart.Text) part.text else null
+                    }.joinToString("\n").trim()
+                    if (userText.isNotEmpty() && settings.xinchaoSetting.enabled) {
+                        appScope.launch {
+                            runCatching { xinchaoClient.say(userText.take(2000)) }
+                        }
+                    }
+
                 }.onFailure { e ->
                     Log.w(TAG, "Failed to trigger message_sent event", e)
                 }

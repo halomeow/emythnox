@@ -249,8 +249,30 @@ fun extractContextForMatching(
 ): String {
     return messages
         .takeLast(scanDepth)
-        .joinToString("\n") { it.toText() }
+        .joinToString("\n") { message ->
+            stripInjectedBlocks(message.toText())
+        }
 }
+
+/**
+ * 剔除注入块，只留双方真正说过的话。
+ *
+ * 记忆召回、心潮状态这些是系统塞进去的，不该参与世界书关键词匹配：
+ * 否则召回里碰巧出现某个触发词，就会把一条世界书无端点亮。
+ */
+internal fun stripInjectedBlocks(text: String): String {
+    var result = text
+    INJECTED_BLOCK_PATTERNS.forEach { regex ->
+        result = regex.replace(result, " ")
+    }
+    return result
+}
+
+private val INJECTED_BLOCK_PATTERNS = listOf(
+    Regex("<memory_recall>.*?</memory_recall>", RegexOption.DOT_MATCHES_ALL),
+    Regex("<xinchao_now>.*?</xinchao_now>", RegexOption.DOT_MATCHES_ALL),
+    Regex("<time_reminder>.*?</time_reminder>", RegexOption.DOT_MATCHES_ALL),
+)
  
 /**
  * 获取所有被触发的注入，按优先级排序

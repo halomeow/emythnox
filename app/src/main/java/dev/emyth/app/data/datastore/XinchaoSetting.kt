@@ -25,5 +25,5 @@ data class XinchaoSetting(
     /** 是否把「此刻」注入主动消息，让它带着当下的状态来找人 */
     val injectToProactive: Boolean = true,
     /** 是否把「此刻」注入正常聊天 */
-    val injectToChat: Boolean = false,
+    val injectToChat: Boolean = true,
 )

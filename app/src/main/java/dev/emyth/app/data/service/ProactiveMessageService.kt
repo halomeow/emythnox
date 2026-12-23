@@ -366,6 +366,7 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
     private val settingsStore: SettingsStore by inject()
     private val conversationRepository: ConversationRepository by inject()
     private val memoryRepository: MemoryRepository by inject()
+    private val memoryBankService: dev.emyth.app.data.service.MemoryBankService by inject()
     private val providerManager: ProviderManager by inject()
     private val templateTransformer: TemplateTransformer by inject()
     private val localTools: LocalTools by inject()
@@ -578,13 +579,14 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                 )
 
                 // 构建系统提示词（包含记忆 + 上下文，都放在最后面避免被网关淹没）
-                val systemPrompt = buildSystemPrompt(assistant, settings, idleMinutes, proactiveSetting.jumpIdleThresholdMinutes, isFromDeviceEvent, if (isFromDeviceEvent) deviceEventContext else contextStr)
+                val systemPrompt = buildSystemPrompt(assistant, settings)
+                val dynamicBlock = buildDynamicBlock(assistant, settings, idleMinutes, proactiveSetting.jumpIdleThresholdMinutes, isFromDeviceEvent, if (isFromDeviceEvent) deviceEventContext else contextStr)
 
-                // user message 只放简短指令（上下文已在系统提示词中）
+                // 动态内容挂到最后一条 user 上：system 保持稳定，缓存前缀不被每轮的上下文打断
                 val userMessage = UIMessage(
                     role = MessageRole.USER,
                     parts = listOf(UIMessagePart.Text(
-                        when {
+                        dynamicBlock + "\n\n" + when {
                             isFromDeviceEvent -> "请根据以上用户动向决定是否发消息。没什么好说的就回复 [PASS]。"
                             isScheduledWake -> "这是你之前主动设置的定时唤醒。请务必根据唤醒备注，主动给用户发一条自然、关心的消息。不要回复 [PASS]，你设这个唤醒就是为了在这个时刻找用户。"
                             else -> "请根据以上上下文决定是否发消息。没什么好说的就回复 [PASS] 即可，不要强行找话题。"
@@ -854,17 +856,14 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
      * 构建系统提示词，包含记忆等内容
      * isFromDeviceEvent: 是否由激进模式设备事件触发
      */
-    private suspend fun buildSystemPrompt(assistant: Assistant, settings: Settings, idleMinutes: Int = 0, jumpThreshold: Int = 120, isFromDeviceEvent: Boolean = false, deviceEventContext: String? = null): String {
+    private fun buildSystemPrompt(assistant: Assistant, settings: Settings): String {
+        // 只放人设：这段逐字节不变，主动消息才能吃到缓存前缀。
+        // 会变的东西（记忆 / 上下文 / 心潮）全部放到 buildDynamicBlock，挂到最后一条 user 上。
+        return assistant.systemPrompt
+    }
+
+    private suspend fun buildDynamicBlock(assistant: Assistant, settings: Settings, idleMinutes: Int = 0, jumpThreshold: Int = 120, isFromDeviceEvent: Boolean = false, deviceEventContext: String? = null): String {
         return buildString {
-            // 基础系统提示词
-            val effectiveSystemPrompt = if (assistant.allowConversationSystemPrompt) {
-                assistant.systemPrompt
-            } else {
-                assistant.systemPrompt
-            }
-            if (effectiveSystemPrompt.isNotBlank()) {
-                append(effectiveSystemPrompt)
-            }
 
             // 记忆（设备事件上下文移到最后面，避免被网关注入的内容淹没）
             if (assistant.enableMemory) {
@@ -883,6 +882,22 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                         appendLine("- ${memory.content.take(300)}")
                     }
                 }
+            }
+
+            // 星海档案（memory_entries）：主动消息以前只读旧卡，
+            // 于是它主动开口时手里几乎是空的。这里按当前情况召回几条相关的。
+            if (assistant.enableMemory) {
+                runCatching {
+                    val block = memoryBankService.buildRecallBlock(
+                        query = "",
+                        assistantId = if (assistant.useGlobalMemory) null else assistant.id.toString(),
+                    )
+                    if (block.isNotBlank()) {
+                        appendLine()
+                        appendLine()
+                        append(block)
+                    }
+                }.onFailure { android.util.Log.w("ProactiveMessage", "recall block failed", it) }
             }
 
             if (isFromDeviceEvent) {

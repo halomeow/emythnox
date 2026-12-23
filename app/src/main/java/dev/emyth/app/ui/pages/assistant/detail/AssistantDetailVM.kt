@@ -42,6 +42,7 @@ class AssistantDetailVM(
     private val filesManager: FilesManager,
     private val skillManager: SkillManager,
     private val workspaceRepository: WorkspaceRepository,
+    private val memoryBankService: dev.emyth.app.data.service.MemoryBankService,
 ) : ViewModel() {
     private val assistantId = Uuid.parse(id)
 
@@ -51,9 +52,51 @@ class AssistantDetailVM(
     val workspaces: StateFlow<List<WorkspaceEntity>> = workspaceRepository.listFlow()
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
+    // 星海档案（memory_entries）：和记忆柜同一张表，聊天里召回的就是这些
+    private val _memoryEntries = MutableStateFlow<List<dev.emyth.app.data.db.entity.MemoryEntryEntity>>(emptyList())
+    val memoryEntries = _memoryEntries.asStateFlow()
+
     init {
         viewModelScope.launch(Dispatchers.IO) {
             _skills.value = skillManager.listSkills()
+        }
+        refreshMemories()
+    }
+
+    fun refreshMemories() {
+        viewModelScope.launch {
+            val useGlobal = settingsStore.settingsFlow.value.assistants
+                .find { it.id == assistantId }?.useGlobalMemory == true
+            val aid = if (useGlobal) {
+                dev.emyth.app.data.service.MemoryBankService.GLOBAL_FILTER
+            } else {
+                assistantId.toString()
+            }
+            _memoryEntries.value = runCatching {
+                memoryBankService.listEntriesForUi(aid, 300)
+            }.getOrElse { emptyList() }
+        }
+    }
+
+    fun addEntry(detail: String) {
+        viewModelScope.launch {
+            val aid = if (assistant.value.useGlobalMemory) null else assistantId.toString()
+            memoryBankService.rememberEntry(detail = detail, assistantId = aid, sourceType = "manual")
+            refreshMemories()
+        }
+    }
+
+    fun updateEntry(id: Int, detail: String) {
+        viewModelScope.launch {
+            memoryBankService.editEntry(id, detail)
+            refreshMemories()
+        }
+    }
+
+    fun deleteEntry(id: Int) {
+        viewModelScope.launch {
+            memoryBankService.forgetEntry(id)
+            refreshMemories()
         }
     }
 

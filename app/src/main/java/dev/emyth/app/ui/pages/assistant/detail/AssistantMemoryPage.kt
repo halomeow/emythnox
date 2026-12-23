@@ -86,9 +86,10 @@ fun AssistantMemoryPage(id: String) {
         }
     )
     val assistant by vm.assistant.collectAsStateWithLifecycle()
-    val memories by vm.memories.collectAsStateWithLifecycle()
+    val entries by vm.memoryEntries.collectAsStateWithLifecycle()
     val externalMemories by vm.externalMemories.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    androidx.compose.runtime.LaunchedEffect(Unit) { vm.refreshMemories() }
 
     Scaffold(
         topBar = {
@@ -114,12 +115,12 @@ fun AssistantMemoryPage(id: String) {
         AssistantMemoryContent(
             modifier = Modifier.padding(innerPadding),
             assistant = assistant,
-            memories = memories,
+            memories = entries.map { AssistantMemory(it.id, it.detail) },
             externalMemories = externalMemories,
             onUpdateAssistant = { vm.update(it) },
-            onDeleteMemory = { vm.deleteMemory(it) },
-            onAddMemory = { vm.addMemory(it) },
-            onUpdateMemory = { vm.updateMemory(it) },
+            onDeleteMemory = { vm.deleteEntry(it.id) },
+            onAddMemory = { vm.addEntry(it.content) },
+            onUpdateMemory = { vm.updateEntry(it.id, it.content) },
             onUpdateExternalMemoryIds = { vm.updateExternalMemoryIds(it) }
         )
     }
