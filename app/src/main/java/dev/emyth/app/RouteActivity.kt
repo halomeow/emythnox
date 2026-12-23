@@ -1299,6 +1299,7 @@ sealed interface Screen : NavKey {
     @Serializable
     data object Workshop : Screen
 
+    @Serializable
     data object Xinchao : Screen
 
     @Serializable
