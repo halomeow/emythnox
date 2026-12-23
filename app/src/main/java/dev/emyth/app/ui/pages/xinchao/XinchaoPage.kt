@@ -39,7 +39,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.ui.components.nav.BackButton
+import dev.emyth.app.ui.context.LocalSettings
+import dev.emyth.app.ui.pages.chat.AssistantBackground
 import dev.emyth.app.ui.components.rite.SolidKey
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.SolidColor
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
 import org.koin.androidx.compose.koinViewModel
@@ -56,9 +73,15 @@ fun XinchaoPage() {
     val vm: XinchaoVM = koinViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
     val now = state.now
+    val setting = LocalSettings.current
 
-    Scaffold(
-        containerColor = Rite.Void,
+    // 底和聊天页同源：全局壁纸 / 主题包壁纸 / 纯色，全跟设置走，
+    // 不再写死一块黑底——否则一换壁纸这里就成了孤岛。
+    Box(modifier = Modifier.fillMaxSize()) {
+        AssistantBackground(setting = setting)
+
+        Scaffold(
+            containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 title = {
@@ -89,6 +112,9 @@ fun XinchaoPage() {
                 .fillMaxSize()
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
+                // 壁纸上直接排字会糊，垫一层极淡的暗色，
+                // 只到能读清为止，不做卡片也不做渐变。
+                .background(Color.Black.copy(alpha = 0.30f))
                 .padding(horizontal = 22.dp),
         ) {
             Spacer(Modifier.height(6.dp))
@@ -158,6 +184,16 @@ fun XinchaoPage() {
                 Spacer(Modifier.width(14.dp))
                 SolidKey(text = "结算一回", onClick = { vm.settle() })
             }
+
+            Spacer(Modifier.height(22.dp))
+            Hairline()
+            Spacer(Modifier.height(16.dp))
+            TokenField(
+                token = state.setting.token,
+                onTokenChange = { t -> vm.updateSetting { it.copy(token = t) } },
+                endpoint = state.setting.endpoint,
+                onEndpointChange = { e -> vm.updateSetting { it.copy(endpoint = e) } },
+            )
             state.notice?.let { notice ->
                 Spacer(Modifier.height(10.dp))
                 Text(
@@ -184,6 +220,7 @@ fun XinchaoPage() {
                 fontFamily = FontFamily.Serif,
             )
             Spacer(Modifier.height(40.dp))
+            }
         }
     }
 }
@@ -266,4 +303,89 @@ private fun Hairline() {
                 )
             )
     )
+}
+
+/**
+ * 令牌与地址。
+ *
+ * 不用 TextField：输入框在这种页面里太像表单。
+ * 一条横线、一行字，输完就收起来。
+ */
+@Composable
+private fun TokenField(
+    token: String,
+    onTokenChange: (String) -> Unit,
+    endpoint: String,
+    onEndpointChange: (String) -> Unit,
+) {
+    var editing by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf(token) }
+    var addrDraft by remember { mutableStateOf(endpoint) }
+
+    if (!editing) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = if (token.isBlank()) "未填令牌" else "已填令牌",
+                color = Rite.SilverDim.copy(alpha = 0.60f),
+                fontSize = 10.sp,
+                fontFamily = FontFamily.Serif,
+            )
+            Spacer(Modifier.width(12.dp))
+            SolidKey(text = "改", onClick = { editing = true })
+        }
+    } else {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            FieldLine(
+                label = "地址",
+                value = addrDraft,
+                onValueChange = { addrDraft = it },
+            )
+            Spacer(Modifier.height(14.dp))
+            FieldLine(
+                label = "令牌",
+                value = draft,
+                onValueChange = { draft = it },
+            )
+            Spacer(Modifier.height(16.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SolidKey(text = "存", onClick = {
+                    onEndpointChange(addrDraft.trim())
+                    onTokenChange(draft.trim())
+                    editing = false
+                })
+                Spacer(Modifier.width(14.dp))
+                SolidKey(text = "收起", onClick = { editing = false })
+            }
+        }
+    }
+}
+
+/** 一行无框输入：小标签 + 字 + 底线 */
+@Composable
+private fun FieldLine(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = label,
+            color = Rite.SilverDim.copy(alpha = 0.55f),
+            fontSize = 9.sp,
+            letterSpacing = 2.sp,
+            fontFamily = FontFamily.Serif,
+        )
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            textStyle = androidx.compose.ui.text.TextStyle(
+                color = Rite.Silver.copy(alpha = 0.90f),
+                fontSize = 11.5.sp,
+            ),
+            cursorBrush = SolidColor(Rite.SilverDim),
+            modifier = Modifier.fillMaxWidth().padding(vertical = 7.dp),
+        )
+        Hairline()
+    }
 }
