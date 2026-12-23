@@ -34,32 +34,34 @@ object TimeReminderTransformer : InputMessageTransformer {
     }
 }
 
+/**
+ * 时间提醒注入。
+ *
+ * 原实现会在历史中段插入 <time_reminder> 消息，还会改写「第一次出现的那条」——
+ * 这两件事都会让其后所有前缀每轮失效，缓存命中率直接崩掉。
+ * 现在只做末尾注入：历史原封不动，时间信息挂在本轮最后一条上。
+ */
 internal fun applyTimeReminder(messages: List<UIMessage>): List<UIMessage> {
-    val result = mutableListOf<UIMessage>()
     val tz = TimeZone.currentSystemDefault()
+    val tail = messages.lastOrNull()
 
-    var firstUserFound = false
-    for (i in messages.indices) {
-        val current = messages[i]
-        if (current.role == MessageRole.USER) {
-            val currInstant = current.createdAt.toInstant(tz)
-            if (!firstUserFound) {
-                firstUserFound = true
-                result.add(buildTimeReminderMessage(null, currInstant))
-            } else {
-                val previous = messages[i - 1]
-                val prevInstant = previous.createdAt.toInstant(tz)
-                val gapSeconds = (currInstant - prevInstant).inWholeSeconds
+    // 只有末尾是用户消息时才注入，避免打断工具续跑（其末尾为 assistant/tool）
+    if (tail == null || tail.role != MessageRole.USER) return messages
 
-                if (gapSeconds > TIME_GAP_THRESHOLD_SECONDS) {
-                    result.add(buildTimeReminderMessage(gapSeconds, currInstant))
-                }
-            }
-        }
-        result.add(current)
+    val currInstant = tail.createdAt.toInstant(tz)
+    val prevInstant = messages.getOrNull(messages.lastIndex - 1)
+        ?.createdAt?.toInstant(tz)
+    val gapSeconds = prevInstant?.let { (currInstant - it).inWholeSeconds }
+
+    // 间隔不到一小时就不再重复报时：时间信息本就几乎没变化，
+    // 少写一段就等于多留一段可复用的前缀。
+    val needsReminder = gapSeconds == null || gapSeconds > TIME_GAP_THRESHOLD_SECONDS
+    if (!needsReminder) return messages
+
+    val reminder = buildTimeReminderMessage(gapSeconds, currInstant)
+    return messages.toMutableList().apply {
+        this[lastIndex] = tail.copy(parts = tail.parts + reminder.parts)
     }
-
-    return result
 }
 
 private fun buildTimeReminderMessage(gapSeconds: Long?, instant: Instant): UIMessage {

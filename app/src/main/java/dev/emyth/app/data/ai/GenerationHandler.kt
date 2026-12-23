@@ -410,18 +410,8 @@ class GenerationHandler(
         conversationSystemPrompt: String? = null,
         workspaceCwd: String? = null,
     ) {
-        val internalMessages = buildList {
-            val system = buildString {
-                val effectiveSystemPrompt =
-                    if (assistant.allowConversationSystemPrompt && !conversationSystemPrompt.isNullOrBlank()) {
-                        conversationSystemPrompt
-                    } else {
-                        assistant.systemPrompt
-                    }
-                if (effectiveSystemPrompt.isNotBlank()) {
-                    append(effectiveSystemPrompt)
-                }
- 
+        // 动态块：记忆召回 / 外置记忆 / 最近对话。每轮都会变，只能放最末尾。
+        val dynamicBlock = buildString {
                 // 记忆
                 if (assistant.enableMemory) {
                     appendLine()
@@ -543,7 +533,22 @@ class GenerationHandler(
                     appendLine()
                     append(buildRecentChatsPrompt(assistant, conversationRepo))
                 }
- 
+        }
+
+        val internalMessages = buildList {
+            // 缓存前缀：人设 / 代码块规则 / 工具说明 / 固定开关。这一块逐字节不变，
+            // 后面的历史才能整段命中。动态内容一律不进这里。
+            val stableSystem = buildString {
+                val effectiveSystemPrompt =
+                    if (assistant.allowConversationSystemPrompt && !conversationSystemPrompt.isNullOrBlank()) {
+                        conversationSystemPrompt
+                    } else {
+                        assistant.systemPrompt
+                    }
+                if (effectiveSystemPrompt.isNotBlank()) {
+                    append(effectiveSystemPrompt)
+                }
+
                 // 代码文件命名和ZIP打包功能说明
                 appendLine()
                 append(buildCodeBlockPrompt())
@@ -595,8 +600,19 @@ class GenerationHandler(
                 }
  
             }
-            if (system.isNotBlank()) add(UIMessage.system(prompt = system))
+            if (stableSystem.isNotBlank()) add(UIMessage.system(prompt = stableSystem))
             addAll(messages.limitContext(assistant.contextMessageSize))
+            // 动态内容只能出现在最末尾：本轮最后一条就是用户消息 -> 接到它后面；
+            // 否则（工具续跑，末尾是 assistant/tool）-> 另起一条 user 追加，
+            // 绝不插进历史中段，否则它后面的一切前缀都会失效。
+            if (dynamicBlock.isNotBlank()) {
+                val tailMessage = lastOrNull()
+                if (tailMessage != null && tailMessage.role == MessageRole.USER) {
+                    set(lastIndex, tailMessage.appendTextTail("\n\n" + dynamicBlock))
+                } else {
+                    add(UIMessage.user(dynamicBlock))
+                }
+            }
         }.transforms(
             transformers = transformers,
             context = context,
@@ -798,4 +814,19 @@ private fun buildCodeBlockPrompt(): String = buildString {
     appendLine("   - The `edits` mode applies search/replace to the files from your previous `write_files` call. Files not mentioned in `edits` keep their content unchanged.")
     appendLine("   - Always use actual filenames (e.g. `MainActivity.kt`) as code block language tags, not just language names (e.g. `kotlin`).")
 }
- 
+
+/**
+ * 把额外文本接到消息里第一段文本后面。
+ * 只用于「末尾追加动态块」这种不改动历史中段的安全场景。
+ */
+private fun UIMessage.appendTextTail(extra: String): UIMessage {
+    val updated = parts.toMutableList()
+    val firstTextIndex = updated.indexOfFirst { it is UIMessagePart.Text }
+    return if (firstTextIndex >= 0) {
+        val text = updated[firstTextIndex] as UIMessagePart.Text
+        updated[firstTextIndex] = text.copy(text = text.text + extra)
+        copy(parts = updated)
+    } else {
+        copy(parts = updated + UIMessagePart.Text(extra))
+    }
+}
