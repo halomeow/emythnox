@@ -63,12 +63,13 @@ class XinchaoVM(
     fun refreshCabin() {
         viewModelScope.launch {
             _state.update { it.copy(cabinLoading = true, cabinNotice = null) }
-            val snap = runCatching { client.cabinSnapshot() }.getOrNull() ?: XinchaoCabinSnapshot()
+            val result = runCatching { client.cabinSnapshot() }
+            val snap = result.getOrNull()?.getOrNull() ?: XinchaoCabinSnapshot()
             _state.update {
                 it.copy(
                     cabin = snap,
                     cabinLoading = false,
-                    cabinNotice = if (snap == null) "小屋读不到（看板令牌没填或服务没开）" else null,
+                    cabinNotice = if (result.isFailure) "小屋读不到（看板令牌没填或服务没开）" else null,
                 )
             }
         }
