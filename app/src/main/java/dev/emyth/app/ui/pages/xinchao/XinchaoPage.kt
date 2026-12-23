@@ -338,6 +338,7 @@ fun XinchaoPage() {
             Spacer(Modifier.height(40.dp))
         }
     }
+    }
 }
 
 /** 一条驱力：左边名字带序号，右边一字判语 */

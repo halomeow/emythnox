@@ -63,7 +63,7 @@ class XinchaoVM(
     fun refreshCabin() {
         viewModelScope.launch {
             _state.update { it.copy(cabinLoading = true, cabinNotice = null) }
-            val snap = runCatching { client.cabinSnapshot() }.getOrNull()
+            val snap = runCatching { client.cabinSnapshot() }.getOrNull() ?: XinchaoCabinSnapshot()
             _state.update {
                 it.copy(
                     cabin = snap,
