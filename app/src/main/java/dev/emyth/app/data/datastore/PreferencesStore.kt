@@ -330,9 +330,17 @@ class SettingsStore(
                 } ?: VoiceFavoriteSetting(),
                 allowAssistantDelete = preferences[ALLOW_ASSISTANT_DELETE] ?: false,
                 islandEnabled = preferences[ISLAND_ENABLED] ?: false,
-                xinchaoSetting = preferences[XINCHAO_SETTING]?.let {
+                xinchaoSetting = (preferences[XINCHAO_SETTING]?.let {
                     runCatching { JsonInstant.decodeFromString<XinchaoSetting>(it) }.getOrNull()
-                } ?: XinchaoSetting(),
+                } ?: XinchaoSetting()).let { saved ->
+                    // 旧版本存过一次空令牌，会把新默认值顶掉，页面显示「未填令牌」。
+                    // 空地址/空令牌一律回退到默认，用户手动改过的非空值照旧。
+                    val def = XinchaoSetting()
+                    saved.copy(
+                        endpoint = saved.endpoint.ifBlank { def.endpoint },
+                        token = saved.token.ifBlank { def.token },
+                    )
+                },
                 islandPullBackProbability = preferences[ISLAND_PULL_BACK_PROBABILITY] ?: 15,
                 taskSetting = preferences[TASK_SETTING]?.let {
                     JsonInstant.decodeFromString(it)
