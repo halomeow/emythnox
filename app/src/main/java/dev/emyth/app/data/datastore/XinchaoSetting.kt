@@ -17,11 +17,11 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class XinchaoSetting(
     /** 是否接入：关掉之后页面只显示引导，不影响聊天 */
-    val enabled: Boolean = false,
+    val enabled: Boolean = true,
     /** 服务地址，默认本机 */
     val endpoint: String = "http://127.0.0.1:18110",
     /** 服务令牌，对应心潮的 SERVICE_TOKEN */
-    val token: String = "",
+    val token: String = "224738db746170656cf788f7847e9782250229ca56f1840885218d308582b68c",
     /** 是否把「此刻」注入主动消息，让它带着当下的状态来找人 */
     val injectToProactive: Boolean = true,
     /** 是否把「此刻」注入正常聊天 */

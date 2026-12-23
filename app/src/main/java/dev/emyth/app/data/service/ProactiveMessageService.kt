@@ -369,6 +369,7 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
     private val providerManager: ProviderManager by inject()
     private val templateTransformer: TemplateTransformer by inject()
     private val localTools: LocalTools by inject()
+    private val xinchaoClient: dev.emyth.app.data.xinchao.XinchaoClient by inject()
     private val skillManager: SkillManager by inject()
     private val mcpManager: McpManager by inject()
     private val pluginToolProvider: PluginToolProvider by inject()
@@ -912,6 +913,20 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                     appendLine()
                     appendLine(deviceEventContext)
                 }
+            }
+
+            // 心潮：它自己的内在状态。只有开启时才拉，连不上就算了，
+            // 不能因为一个可选的状态层让主动消息发不出来。
+            if (settings.xinchaoSetting.enabled && settings.xinchaoSetting.injectToProactive) {
+                runCatching { xinchaoClient.now() }
+                    .getOrNull()
+                    ?.takeIf { it.available && it.text.isNotBlank() }
+                    ?.let { now ->
+                        appendLine()
+                        appendLine()
+                        appendLine(now.text)
+                        appendLine("以上是你此刻的状态，是你自己想说话的由头；不要向用户解释这段。")
+                    }
             }
         }
     }

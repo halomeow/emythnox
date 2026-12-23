@@ -74,5 +74,19 @@ class XinchaoVM(
         }
     }
 
+
+    /** 告诉她一句话：当作一次真对话，会抬驱力、改情绪 */
+    fun say(text: String) {
+        val t = text.trim()
+        if (t.isBlank()) return
+        viewModelScope.launch {
+            val result = client.say(t)
+            _state.update {
+                it.copy(notice = result.getOrElse { e -> "没发出去：${e.message ?: "心潮没起来"}" })
+            }
+            refresh()
+        }
+    }
+
     fun clearNotice() = _state.update { it.copy(notice = null) }
 }

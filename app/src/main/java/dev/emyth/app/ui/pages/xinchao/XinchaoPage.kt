@@ -184,6 +184,11 @@ fun XinchaoPage() {
                 endpoint = state.setting.endpoint,
                 onEndpointChange = { e -> vm.updateSetting { it.copy(endpoint = e) } },
             )
+            Spacer(Modifier.height(18.dp))
+            Hairline()
+            Spacer(Modifier.height(14.dp))
+            SayLine(onSay = { vm.say(it) })
+
             state.notice?.let { notice ->
                 Spacer(Modifier.height(10.dp))
                 Text(
@@ -377,5 +382,48 @@ private fun FieldLine(
             modifier = Modifier.fillMaxWidth().padding(vertical = 7.dp),
         )
         Hairline()
+    }
+}
+
+/** 一句话输入：说给她听，回车即送 */
+@Composable
+private fun SayLine(onSay: (String) -> Unit) {
+    var text by remember { mutableStateOf("") }
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BasicTextField(
+            value = text,
+            onValueChange = { text = it },
+            singleLine = true,
+            textStyle = androidx.compose.ui.text.TextStyle(
+                color = Rite.Silver.copy(alpha = 0.90f),
+                fontSize = 12.sp,
+                fontFamily = FontFamily.Serif,
+            ),
+            cursorBrush = SolidColor(Rite.SilverDim),
+            decorationBox = { inner ->
+                Box {
+                    if (text.isBlank()) {
+                        Text(
+                            text = "跟她说句话…",
+                            color = Rite.SilverDim.copy(alpha = 0.35f),
+                            fontSize = 12.sp,
+                            fontFamily = FontFamily.Serif,
+                        )
+                    }
+                    inner()
+                }
+            },
+            modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+        )
+        Spacer(Modifier.width(12.dp))
+        SolidKey(text = "说", onClick = {
+            if (text.isNotBlank()) {
+                onSay(text)
+                text = ""
+            }
+        })
     }
 }

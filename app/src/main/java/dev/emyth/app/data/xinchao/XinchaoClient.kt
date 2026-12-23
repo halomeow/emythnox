@@ -12,6 +12,9 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -106,6 +109,20 @@ class XinchaoClient(
             val obj = post("${cfg.endpoint.trimEnd('/')}/v1/settle", cfg.token)
             val rev = obj["revision"]?.jsonPrimitive?.contentOrNull ?: "?"
             "已结算到 revision $rev"
+        }
+    }
+
+    /** 告诉她一句话，当作一次真实的对话事件（会抬驱力、改情绪） */
+    suspend fun say(text: String): Result<String> = withContext(Dispatchers.IO) {
+        val cfg = settingsStore.settingsFlow.value.xinchaoSetting
+        if (!cfg.enabled || cfg.endpoint.isBlank()) return@withContext Result.failure(IllegalStateException("心潮未开启"))
+        runCatching {
+            val body = buildJsonObject {
+                put("recent", JsonPrimitive(text))
+                put("eventId", JsonPrimitive(java.util.UUID.randomUUID().toString()))
+            }.toString()
+            post(cfg.endpoint.trimEnd('/') + "/v1/conversation-event", cfg.token, body)
+            "已告诉它：" + text
         }
     }
 
