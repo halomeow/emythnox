@@ -80,6 +80,17 @@ data class XinchaoNow(
     val consciousness: String = "",
     val revision: Int = 0,
     val error: String? = null,
+    /** 梦境的情绪坐标：心潮 recentDreams[0].mood */
+    val mood: XinchaoMood = XinchaoMood(),
+    /** 最近一场梦的余韵：醒来后残留的一句话 */
+    val dreamResidue: String = "",
+)
+
+/** 梦境的情绪坐标。心潮 recentDreams[0].mood 里带。 */
+@kotlinx.serialization.Serializable
+data class XinchaoMood(
+    val valence: Double = 0.0,
+    val arousal: Double = 0.0,
 )
 
 /**
@@ -131,12 +142,20 @@ class XinchaoClient(
             .onFailure { Log.w(TAG, "state failed", it) }
             .getOrNull()
 
+        val recentDream = (state?.get("recentDreams") as? kotlinx.serialization.json.JsonArray)
+            ?.firstOrNull() as? kotlinx.serialization.json.JsonObject
+        val moodObj = recentDream?.get("mood") as? kotlinx.serialization.json.JsonObject
         XinchaoNow(
             available = nowText.isNotBlank() || drives.isNotEmpty(),
             text = nowText,
             drives = drives,
             consciousness = state?.get("consciousness")?.jsonPrimitive?.contentOrNull.orEmpty(),
             revision = state?.get("revision")?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 0,
+            mood = XinchaoMood(
+                valence = moodObj?.get("valence")?.jsonPrimitive?.contentOrNull?.toDoubleOrNull() ?: 0.0,
+                arousal = moodObj?.get("arousal")?.jsonPrimitive?.contentOrNull?.toDoubleOrNull() ?: 0.0,
+            ),
+            dreamResidue = recentDream?.get("residue")?.jsonPrimitive?.contentOrNull.orEmpty(),
         )
     }
 

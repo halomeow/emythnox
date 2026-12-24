@@ -23,15 +23,19 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icons
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.icons.Icons.Default.ExpandLess
+import androidx.compose.material3.icons.Icons.Default.ExpandMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -321,6 +325,9 @@ fun XinchaoPage() {
             }
 
             Spacer(Modifier.height(20.dp))
+            DataFold(now = now)
+
+            Spacer(Modifier.height(20.dp))
             Text(
                 text = buildString {
                     append("revision ")
@@ -375,6 +382,142 @@ private fun DriveRow(name: String, level: String, index: Int) {
             fontFamily = FontFamily.Serif,
         )
     }
+}
+
+// ---------------------------------------------------------------------------
+// 数据折叠条
+//
+// 心潮递过来的不只是「此刻」那一句话：revision、情绪坐标、每一股驱力的
+// 具体数值、最近一场梦的余韵，都在 state 里。页面正文不堆这些，
+// 这里收成一行：默认只露 revision + 情绪 + 顶部三条驱力，
+// 点一下展开看全列表和梦。用 RiteSeal 做展开箭头，无底盘无边框。
+// ------------------------------------------------------------------------- */
+@Composable
+private fun DataFold(now: XinchaoNow) {
+    var expanded by remember { mutableStateOf(false) }
+    val topDrives = now.drives.take(3)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickableNoRipple { expanded = !expanded },
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "数据",
+                color = Rite.SilverDim,
+                fontSize = 9.sp,
+                letterSpacing = 3.sp,
+                fontFamily = FontFamily.Serif,
+            )
+            Spacer(Modifier.width(10.dp))
+            MoodLine(now = now, compact = true)
+            Spacer(Modifier.weight(1f))
+            topDrives.forEach { drive ->
+                Text(
+                    text = "${drive.name} ${drive.level}",
+                    color = Rite.Silver.copy(alpha = 0.72f),
+                    fontSize = 10.sp,
+                    letterSpacing = 1.sp,
+                    fontFamily = FontFamily.Serif,
+                )
+                Spacer(Modifier.width(10.dp))
+            }
+            RiteSeal(
+                imageVector = if (expanded) ExpandLess else ExpandMore,
+                onClick = { expanded = !expanded },
+                tint = Rite.SilverDim.copy(alpha = 0.55f),
+            )
+        }
+        Hairline()
+        if (expanded) {
+            Spacer(Modifier.height(14.dp))
+            now.drives.forEachIndexed { index, drive ->
+                DriveRow(name = drive.name, level = drive.level, index = index)
+            }
+            Spacer(Modifier.height(14.dp))
+            Hairline()
+            Spacer(Modifier.height(14.dp))
+            Text(
+                text = "情绪坐标",
+                color = Rite.SilverDim,
+                fontSize = 9.sp,
+                letterSpacing = 3.sp,
+                fontFamily = FontFamily.Serif,
+            )
+            Spacer(Modifier.height(8.dp))
+            MoodLine(now = now, compact = false)
+            if (now.dreamResidue.isNotBlank()) {
+                Spacer(Modifier.height(16.dp))
+                Hairline()
+                Spacer(Modifier.height(14.dp))
+                DreamLine(residue = now.dreamResidue)
+            }
+        }
+    }
+}
+
+/** 一行情绪：valence / arousal，可压缩到一字带过 */
+@Composable
+private fun MoodLine(now: XinchaoNow, compact: Boolean) {
+    val v = now.mood.valence
+    val a = now.mood.arousal
+    val vWord = when {
+        v >= 0.6 -> "愉"
+        v >= 0.2 -> "平"
+        v > -0.2 -> "淡"
+        v > -0.6 -> "低"
+        else -> " Sad"
+    }
+    val aWord = when {
+        a >= 0.6 -> "高"
+        a >= 0.3 -> "中"
+        else -> "静"
+    }
+    if (compact) {
+        Text(
+            text = "$vWord$aWord",
+            color = Rite.Silver.copy(alpha = 0.70f),
+            fontSize = 10.sp,
+            letterSpacing = 1.sp,
+            fontFamily = FontFamily.Serif,
+        )
+    } else {
+        Text(
+            text = buildString {
+                append("valence ")
+                append("%.2f".format(v))
+                append("  ")
+                append(vWord)
+                append("   arousal ")
+                append("%.2f".format(a))
+                append("  ")
+                append(aWord)
+            },
+            color = Rite.Silver.copy(alpha = 0.85f),
+            fontSize = 11.sp,
+            letterSpacing = 1.sp,
+            fontFamily = FontFamily.Serif,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+/** 梦的余韵：一行斜体小字，像夹在账页里的便签 */
+@Composable
+private fun DreamLine(residue: String) {
+    Text(
+        text = "梦 · $residue",
+        color = Rite.SilverBlue.copy(alpha = 0.78f),
+        fontSize = 11.sp,
+        lineHeight = 20.sp,
+        fontFamily = FontFamily.Serif,
+        fontStyle = androidx.compose.ui.text.font.FontStyleItalic,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 /** 未开启时的引导：只说一步，不摆卡片 */
