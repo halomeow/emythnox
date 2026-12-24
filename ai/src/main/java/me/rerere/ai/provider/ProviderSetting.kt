@@ -70,6 +70,9 @@ sealed class ProviderSetting {
         var baseUrl: String = "https://api.openai.com/v1",
         var chatCompletionsPath: String = "/chat/completions",
         var useResponseApi: Boolean = false,
+        // 回传历史思考：续轮把上一轮的 reasoning_content 一起发回去。
+        // 关掉可以省 token、也能避开个别网关不认这个字段。
+        var includeHistoryReasoning: Boolean = true,
     ) : ProviderSetting() {
         override fun addModel(model: Model): ProviderSetting {
             return copy(models = models + model)

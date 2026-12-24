@@ -1,8 +1,9 @@
 name: Build Debug APK
 
+# 只在手动点「Run workflow」时编译：push 不再自动烧一次仓库（公开仓库虽免费，
+# 但每条改动都触发一次编译会淹没真正的打包节点）。
 on:
   workflow_dispatch:
-  push:
 
 permissions:
   contents: write

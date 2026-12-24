@@ -75,6 +75,8 @@ import dev.emyth.app.data.ai.tools.LocalTools
 import dev.emyth.app.data.ai.tools.SystemTools
 import dev.emyth.app.data.ai.tools.ToolNaming
 import dev.emyth.app.data.ai.tools.createSearchTools
+import dev.emyth.app.data.dream.DreamEngine
+import dev.emyth.app.data.ai.tools.createSleepNowTool
 import dev.emyth.app.data.ai.tools.createSkillTools
 import dev.emyth.app.data.ai.tools.createWorkspaceTools
 import dev.emyth.app.data.files.SkillManager
@@ -110,6 +112,7 @@ import dev.emyth.app.data.model.toMessageNode
 import dev.emyth.app.data.repository.ConversationRepository
 import dev.emyth.app.data.repository.FolderRepository
 import dev.emyth.app.data.repository.MemoryRepository
+import dev.emyth.app.data.service.MemoryIntake
 import dev.emyth.app.web.BadRequestException
 import dev.emyth.app.web.NotFoundException
 import dev.emyth.app.utils.applyPlaceholders
@@ -423,6 +426,63 @@ class ChatService(
                     android.util.Log.w("ChatService", "Failed to reset proactive timer", e)
                 }
 
+                // 梦乡：睡着时不回复。命中紧急关键词或小概率才醒，否则把话攒着，醒来一起看。
+                val dreamSetting = settings.dreamSetting
+                val sleepState = settings.sleepState
+                if (dreamSetting.enabled && sleepState.asleep) {
+                    val messageText = content.filterIsInstance<UIMessagePart.Text>().joinToString("\n")
+                    val shouldWake = DreamEngine(context).shouldWakeUp(messageText, dreamSetting, sleepState)
+                    if (!shouldWake) {
+                        session.saveMutex.withLock {
+                            val latest = session.state.value
+                            val withUser = latest.copy(
+                                messageNodes = latest.messageNodes + UIMessage(
+                                    role = MessageRole.USER,
+                                    parts = content,
+                                ).toMessageNode(),
+                            )
+                            saveConversation(
+                                conversationId,
+                                withUser.copy(
+                                    messageNodes = withUser.messageNodes + UIMessage(
+                                        role = MessageRole.SYSTEM,
+                                        parts = listOf(UIMessagePart.Text("（睡着了。你的话被攒在手边，醒来一起看。）")),
+                                    ).toMessageNode(),
+                                ),
+                            )
+                        }
+                        settingsStore.update { st ->
+                            st.copy(
+                                sleepState = st.sleepState.copy(
+                                    pendingMessages = st.sleepState.pendingMessages + messageText,
+                                ),
+                            )
+                        }
+                        return@launch
+                    }
+                    // 被吵醒：先清醒，把睡着时攒下的话补成一条上下文，再走正常回复
+                    val pending = sleepState.pendingMessages
+                    settingsStore.update { st ->
+                        st.copy(sleepState = st.sleepState.copy(asleep = false, pendingMessages = emptyList()))
+                    }
+                    if (pending.isNotEmpty()) {
+                        session.saveMutex.withLock {
+                            val latest = session.state.value
+                            saveConversation(
+                                conversationId,
+                                latest.copy(
+                                    messageNodes = latest.messageNodes + UIMessage(
+                                        role = MessageRole.SYSTEM,
+                                        parts = listOf(
+                                            UIMessagePart.Text("【睡着时她说过的话】\n" + pending.joinToString("\n"))
+                                        ),
+                                    ).toMessageNode(),
+                                ),
+                            )
+                        }
+                    }
+                }
+
                 // 读取最新状态 -> 追加用户消息 -> 落库，整体加锁。
                 // 防止跟同一时刻可能在跑的标题生成/建议生成/语音通话挂断反馈互相覆盖对方刚写入的消息。
                 val (assistant, processedContent) = session.saveMutex.withLock {
@@ -468,15 +528,35 @@ class ChatService(
                             Log.w(TAG, "Failed to trigger message_sent event", e)
                         }
                     }
-                    // 心潮：告诉她这次你说了什么。
-                    // 她要靠这个知道「刚有人来过、说了这句话」，驱力才会动。
-                    // 上报失败一律忽略，绝不拖慢发消息。
+                    // 心潮：告诉她这一轮算什么互动。
+                    // 3.x 只收互动类型、不收正文，所以先离线猜一个类型；
+                    // 猜不出就不发。上报失败一律忽略，绝不拖慢发消息。
                     val userText = processedContent.mapNotNull { part ->
                         if (part is UIMessagePart.Text) part.text else null
                     }.joinToString("\n").trim()
                     if (userText.isNotEmpty() && settings.xinchaoSetting.enabled) {
+                        val type = xinchaoClient.guessInteractionType(userText)
+                        if (type != null) {
+                            appScope.launch {
+                                runCatching { xinchaoClient.event(type) }
+                            }
+                        }
+                    }
+
+                    // 记忆自动记入：只收「有信息」的句子，寒暄与纯情绪放过。
+                    // 助手的长回复不入库——那是对话，不是记忆。失败一律忽略。
+                    if (userText.isNotEmpty() && assistant.enableMemory && MemoryIntake.worthRemembering(userText)) {
+                        val memoryAssistantId = if (assistant.useGlobalMemory) null else assistant.id.toString()
                         appScope.launch {
-                            runCatching { xinchaoClient.say(userText.take(2000)) }
+                            runCatching {
+                                memoryBankService.rememberEntry(
+                                    detail = userText.take(500),
+                                    assistantId = memoryAssistantId,
+                                    sourceType = "message",
+                                    conversationId = conversationId.toString(),
+                                    role = "user",
+                                )
+                            }.onFailure { Log.w(TAG, "memory intake failed", it) }
                         }
                     }
 
@@ -531,6 +611,17 @@ class ChatService(
     }
 
     // ---- 添加主动消息 ----
+
+    /**
+     * 往对话里补一条 system 消息：通话开始/结束这类"发生过的事"，
+     * 下一轮它读上下文时就能看见，不用猜刚才是不是聊过。
+     */
+    fun appendSystemMessage(conversationId: Uuid, text: String) {
+        addProactiveMessage(
+            conversationId,
+            UIMessage(role = MessageRole.SYSTEM, parts = listOf(UIMessagePart.Text(text))),
+        )
+    }
 
     fun addProactiveMessage(conversationId: Uuid, aiMessage: UIMessage) {
         launchWithConversationReference(conversationId) {
@@ -1025,6 +1116,9 @@ class ChatService(
                 tools = buildList {
                     if (settings.enableWebSearch) {
                         addAll(createSearchTools(settings))
+                    }
+                    if (settings.dreamSetting.enabled) {
+                        add(createSleepNowTool(context))
                     }
 addAll(localTools.getTools(assistant.localTools, dev.emyth.app.data.ai.tools.ToolInvocationContext(
     callerAssistantId = assistant.id.toString(),

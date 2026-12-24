@@ -76,6 +76,7 @@ import dev.emyth.app.ui.components.rite.RiteGlyph
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -288,8 +289,10 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
 
         ToolNames.ZIP_FILES, ToolNames.WRITE_FILES -> {
             val zipName = arguments.getStringContent("zip_name") ?: ""
-            val fileCount = arguments.jsonObject.get("files")?.jsonArray?.size ?: 0
-            val editCount = arguments.jsonObject.get("edits")?.jsonArray?.size ?: 0
+            // 参数是模型给的自由 JSON：把对象/字符串当数组硬取会抛 IllegalArgumentException，
+            // 所以一律走安全转型，取不到就当 0（上游 5b4e676 同款修复）。
+            val fileCount = (arguments.jsonObject.get("files") as? JsonArray)?.size ?: 0
+            val editCount = (arguments.jsonObject.get("edits") as? JsonArray)?.size ?: 0
             val isEdit = arguments.getStringContent("base_files") == "previous" && editCount > 0
             when {
                 isEdit && zipName.isNotBlank() -> "✏️ $zipName ($editCount edits)"
@@ -523,7 +526,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                         val context = LocalContext.current
                         val zipName = content.getStringContent("zip_name") ?: "files.zip"
                         val totalFiles = content.jsonObject.get("total_files")?.jsonPrimitive?.contentOrNull?.toIntOrNull()
-                            ?: content.jsonObject.get("files")?.jsonArray?.size ?: 0
+                            ?: (content.jsonObject.get("files") as? JsonArray)?.size ?: 0
 
                         // 从工具执行结果中读取确切文件内容（不再猜数据源）
                         // write_files 工具现在在输出 JSON 中包含 files_content 字段
@@ -537,7 +540,7 @@ fun ChainOfThoughtScope.ChatMessageToolStep(
                                 }
                             } else {
                                 // 向后兼容: 如果工具结果中没有 files_content, 尝试从 arguments 提取 (full write 模式)
-                                arguments.jsonObject.get("files")?.jsonArray?.mapNotNull { fileElement ->
+                                (arguments.jsonObject.get("files") as? JsonArray)?.mapNotNull { fileElement ->
                                     runCatching {
                                         val obj = fileElement.jsonObject
                                         val name = obj["name"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null

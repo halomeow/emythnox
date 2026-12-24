@@ -342,6 +342,18 @@ fun SettingPage(vm: SettingVM = koinViewModel()) {
                         headlineContent = { Text("语音唤醒") },
                     )
                     item(
+                        onClick = { navController.navigate(Screen.Dream) },
+                        leadingContent = {
+                            Image(
+                                painter = painterResource(R.drawable.rite_disc_moon_silver),
+                                contentDescription = null,
+                                modifier = Modifier.size(22.dp),
+                            )
+                        },
+                        supportingContent = { Text("到点它会问自己困不困；睡着后不回复、攒着话，醒来合着答，睡着时做梦") },
+                        headlineContent = { Text("梦乡") },
+                    )
+                    item(
                         onClick = { navController.navigate(Screen.SettingProactiveMessage) },
                         leadingContent = { RiteGlyph(HugeIcons.WavingHand01, null) },
                         supportingContent = { Text("AI 在设定间隔内主动发消息，有记忆有上下文") },

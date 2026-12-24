@@ -18,7 +18,6 @@ import dev.emyth.app.data.db.dao.FolderDAO
 import dev.emyth.app.data.db.dao.GenMediaDAO
 import dev.emyth.app.data.db.dao.ManagedFileDAO
 import dev.emyth.app.data.db.dao.MemoryBankDAO
-import dev.emyth.app.data.db.dao.MemoryDAO
 import dev.emyth.app.data.db.dao.MemoryEntryDAO
 import dev.emyth.app.data.db.dao.MessageNodeDAO
 import dev.emyth.app.data.db.dao.WorkshopDAO
@@ -29,7 +28,6 @@ import dev.emyth.app.data.db.entity.FolderEntity
 import dev.emyth.app.data.db.entity.GenMediaEntity
 import dev.emyth.app.data.db.entity.ManagedFileEntity
 import dev.emyth.app.data.db.entity.MemoryBankEntity
-import dev.emyth.app.data.db.entity.MemoryEntity
 import dev.emyth.app.data.db.entity.MemoryEntryEntity
 import dev.emyth.app.data.db.entity.MemoryTagEntity
 import dev.emyth.app.data.db.entity.MessageNodeEntity
@@ -47,13 +45,14 @@ import dev.emyth.app.workflow.db.WorkflowRunDao
 import dev.emyth.app.workflow.db.WorkflowRunEntity
 import dev.emyth.app.data.db.migrations.Migration_16_17
 import dev.emyth.app.data.db.migrations.Migration_24_25
+import dev.emyth.app.data.db.migrations.Migration_30_31
+import dev.emyth.app.data.db.migrations.Migration_31_32
 import dev.emyth.app.data.db.migrations.Migration_8_9
 import dev.emyth.app.utils.JsonInstant
 
 @Database(
     entities = [
         ConversationEntity::class,
-        MemoryEntity::class,
         GenMediaEntity::class,
         MessageNodeEntity::class,
         ManagedFileEntity::class,
@@ -71,7 +70,7 @@ import dev.emyth.app.utils.JsonInstant
         WorkshopSessionEntity::class,
         WorkshopMessageEntity::class,
     ],
-    version = 30,
+    version = 32,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -95,8 +94,6 @@ import dev.emyth.app.utils.JsonInstant
 @TypeConverters(TokenUsageConverter::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun conversationDao(): ConversationDAO
-
-    abstract fun memoryDao(): MemoryDAO
 
     abstract fun genMediaDao(): GenMediaDAO
 

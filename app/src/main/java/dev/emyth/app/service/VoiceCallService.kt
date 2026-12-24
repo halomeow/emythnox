@@ -82,6 +82,8 @@ class VoiceCallService : Service(), KoinComponent {
     )
 
     private lateinit var conversationId: Uuid
+    /** 这通电话是什么时候开始的（毫秒）；0 表示没在通话 */
+    private var callStartTime: Long = 0L
     private lateinit var asr: CustomAsrState
     private lateinit var tts: CustomTtsState
 
@@ -218,6 +220,10 @@ class VoiceCallService : Service(), KoinComponent {
 
         _activeConversationId.value = convIdStr
         instance = this
+
+        // 告诉她这通电话开始了
+        callStartTime = System.currentTimeMillis()
+        runCatching { chatService.appendSystemMessage(conversationId, "语音通话开始了") }
 
         // 关键修复: 必须先同步调用 startForeground, 用一个初始状态的通知占位.
         // Android 要求 startForegroundService() 调用后 5 秒内必须调用 startForeground(),
@@ -1083,6 +1089,17 @@ class VoiceCallService : Service(), KoinComponent {
         _uiState.update {
             it.copy(status = VoiceCallStatus.Idle)
         }
+        // 挂断时补一条带时长的 system 消息；重复挂断（onDestroy 里再调一次）不会重复记
+        if (::conversationId.isInitialized && callStartTime > 0) {
+            val seconds = (System.currentTimeMillis() - callStartTime) / 1000
+            callStartTime = 0L
+            runCatching {
+                chatService.appendSystemMessage(
+                    conversationId,
+                    "语音通话结束，时长 ${formatCallDuration(seconds)}",
+                )
+            }
+        }
         suppressReplyTts = false
         toolAudioStarted = false
         if (instance === this) instance = null
@@ -1092,6 +1109,13 @@ class VoiceCallService : Service(), KoinComponent {
         } catch (e: Exception) {
             Log.e(TAG, "stopForeground 失败", e)
         }
+    }
+
+    private fun formatCallDuration(seconds: Long): String {
+        if (seconds < 60) return "${seconds}秒"
+        val minutes = seconds / 60
+        val rest = seconds % 60
+        return if (rest == 0L) "${minutes}分钟" else "${minutes}分${rest}秒"
     }
 
     /**

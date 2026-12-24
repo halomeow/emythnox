@@ -15,7 +15,6 @@ import dev.emyth.app.data.ai.mcp.McpManager
 import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.files.SkillManager
-import dev.emyth.app.data.repository.MemoryRepository
 import dev.emyth.app.data.repository.WorkspaceRepository
 import dev.emyth.app.plugin.provider.PluginToolProvider
 
@@ -48,22 +47,12 @@ class ToolSurfaceBuilder(
         recentMessages: List<UIMessage> = emptyList(),
         workspaceCwd: String? = null,
     ): List<Tool> = buildList {
-        // Memory tools - mirror GenerationHandler: only when the assistant has memory enabled.
-        if (assistant.enableMemory) {
-            val memoryAssistantId = if (assistant.useGlobalMemory) {
-                MemoryRepository.GLOBAL_MEMORY_ID
-            } else {
-                assistant.id.toString()
-            }
-            addAll(buildMemoryTools(
-                json = json,
-                onCreation = { content -> memoryRepository.addMemory(memoryAssistantId, content) },
-                onUpdate = { id, content -> memoryRepository.updateContent(id, content) },
-                onDelete = { id -> memoryRepository.deleteMemory(id) },
-            ))
-        }
+        // 记忆工具不在这里挂：GenerationHandler 统一给 memory_bank_tool，避免两处各挂一套。
         if (settings.enableWebSearch) {
             addAll(createSearchTools(settings))
+        }
+        if (settings.dreamSetting.enabled) {
+            add(createSleepNowTool(context))
         }
         addAll(localTools.getTools(assistant.localTools, invocationContext))
         val systemToolsOptions = settings.systemToolsSetting.getEnabledOptions()

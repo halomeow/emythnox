@@ -265,7 +265,8 @@ private suspend fun importAssistantFromUri(
                     val result = ImageUtils.getTavernCharacterMeta(context, uri)
                     result.map { base64Data ->
                         val json = String(Base64.decode(base64Data, Base64.DEFAULT))
-                        val bg = filesManager.createChatFilesByContents(listOf(uri)).first().toString()
+                        // 复制失败会回空列表，first() 直接崩；取不到就不带背景，别让导入整个失败
+                        val bg = filesManager.createChatFilesByContents(listOf(uri)).firstOrNull()?.toString().orEmpty()
                         json to bg
                     }.getOrElse { throw it }
                 }

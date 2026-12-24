@@ -471,8 +471,11 @@ fun ChatInput(
                             fileName.endsWith(".yml", ignoreCase = true) ||
                             fileName.endsWith(".yaml", ignoreCase = true)
                         if (isAllowed) {
-                            val localUri = filesManager.createChatFilesByContents(listOf(uri))[0]
-                            allDocuments.add(UIMessagePart.Document(url = localUri.toString(), fileName = fileName, mime = mime))
+                            // 复制失败时上游返回空列表，直接取 [0] 会崩；取不到就跳过这一份文件
+                            val localUri = filesManager.createChatFilesByContents(listOf(uri)).firstOrNull()
+                            if (localUri != null) {
+                                allDocuments.add(UIMessagePart.Document(url = localUri.toString(), fileName = fileName, mime = mime))
+                            }
                         } else {
                             toaster.show(
                                 context.getString(R.string.chat_input_unsupported_file_type, fileName),

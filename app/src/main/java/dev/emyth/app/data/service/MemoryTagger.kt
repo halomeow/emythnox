@@ -25,6 +25,9 @@ object MemoryTagger {
     const val AXIS_EMOTION = "emotion"
     const val AXIS_PERSON = "person"
 
+    /** 四个轴，顺序即页面上的展示顺序 */
+    val AXES = listOf(AXIS_KEYWORD, AXIS_TOPIC, AXIS_EMOTION, AXIS_PERSON)
+
     private val STOPWORDS = setOf(
         "的", "了", "着", "是", "在", "有", "和", "与", "就", "都", "也", "很", "还",
         "不", "没", "我", "你", "他", "她", "它", "我们", "你们", "他们", "这", "那",

@@ -13,6 +13,7 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -163,6 +164,97 @@ fun SettingProactiveMessagePage(vm: SettingVM = koinInject()) {
                             }
                         )
                     }
+                    // 小纸条：自定义主动消息的指令。独立 item，多行输入框不塞进 supportingContent
+                    if (settings.proactiveMessageSetting.enabled) {
+                        item {
+                            androidx.compose.foundation.layout.Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                            ) {
+                                Text(
+                                    text = "主动消息提示词（小纸条）",
+                                    color = Rite.Silver,
+                                    fontFamily = FontFamily.Serif,
+                                    fontSize = 12.sp,
+                                    letterSpacing = 1.2.sp,
+                                )
+                                Text(
+                                    text = "自定义主动发消息时的指令，留空用系统默认；想让它可以选择不吭声，写上 [PASS]。",
+                                    color = Rite.SilverDim.copy(alpha = 0.7f),
+                                    fontFamily = FontFamily.Serif,
+                                    fontSize = 9.sp,
+                                    modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
+                                )
+                                OutlinedTextField(
+                                    value = settings.proactiveMessageSetting.proactivePrompt,
+                                    onValueChange = { value ->
+                                        vm.updateSettings(
+                                            settings.copy(
+                                                proactiveMessageSetting = settings.proactiveMessageSetting.copy(
+                                                    proactivePrompt = value
+                                                )
+                                            )
+                                        )
+                                    },
+                                    placeholder = { Text("例：你现在就想跟她说一句话，别提要求、别复述上下文", fontSize = 11.sp) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                    minLines = 3,
+                                    maxLines = 8,
+                                )
+                            }
+                        }
+
+                        // 专用 provider：开关 + 选中列表（只在开着时显示）
+                        item(
+                            headlineContent = { Text("主动消息专用 Provider") },
+                            supportingContent = {
+                                Text("开启后主动消息直连选中的 provider，不走模型默认那条链路（记忆/工具网关可能把它压住）")
+                            },
+                            trailingContent = {
+                                Switch(
+                                    checked = settings.proactiveMessageSetting.proactiveProviderEnabled,
+                                    onCheckedChange = { enabled ->
+                                        vm.updateSettings(
+                                            settings.copy(
+                                                proactiveMessageSetting = settings.proactiveMessageSetting.copy(
+                                                    proactiveProviderEnabled = enabled
+                                                )
+                                            )
+                                        )
+                                    },
+                                    colors = RiteCtl.switch(),
+                                )
+                            }
+                        )
+                        if (settings.proactiveMessageSetting.proactiveProviderEnabled) {
+                            settings.providers.forEach { provider ->
+                                val selected = settings.proactiveMessageSetting.proactiveProviderId == provider.id.toString()
+                                item(
+                                    headlineContent = { Text(provider.name) },
+                                    supportingContent = {
+                                        Text(provider.models.take(2).joinToString("、") { it.modelId })
+                                    },
+                                    trailingContent = {
+                                        if (selected) {
+                                            Text("已选", color = Rite.SilverBlue, fontSize = 10.sp)
+                                        } else {
+                                            androidx.compose.material3.TextButton(onClick = {
+                                                vm.updateSettings(
+                                                    settings.copy(
+                                                        proactiveMessageSetting = settings.proactiveMessageSetting.copy(
+                                                            proactiveProviderId = provider.id.toString()
+                                                        )
+                                                    )
+                                                )
+                                            }) { Text("用它", fontSize = 10.sp) }
+                                        }
+                                    }
+                                )
+                            }
+                        }
+                    }
+
                     // 悬浮球开关（仅在主动消息启用时显示）
                     if (settings.proactiveMessageSetting.enabled) {
                         val overlayPermissionLauncher = rememberLauncherForActivityResult(

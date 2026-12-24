@@ -10,29 +10,9 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import dev.emyth.app.data.model.Assistant
-import dev.emyth.app.data.model.AssistantMemory
 import dev.emyth.app.data.repository.ConversationRepository
 import dev.emyth.app.utils.JsonInstantPretty
 import dev.emyth.app.utils.toLocalDate
-
-internal fun buildMemoryPrompt(memories: List<AssistantMemory>) =
-    buildString {
-        appendLine()
-        append("**Memories**")
-        appendLine()
-        append("These are memories stored via the memory_tool that you can reference in future conversations.")
-        appendLine()
-        val json = buildJsonArray {
-            memories.forEach { memory ->
-                add(buildJsonObject {
-                    put("id", memory.id)
-                    put("content", memory.content)
-                })
-            }
-        }
-        append(JsonInstantPretty.encodeToString(json))
-        appendLine()
-    }
 
 internal suspend fun buildRecentChatsPrompt(
     assistant: Assistant,

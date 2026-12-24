@@ -12,13 +12,13 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.addJsonObject
+import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
 import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
 import java.net.HttpURLConnection
 import java.net.URL
 
@@ -28,47 +28,8 @@ private const val TAG = "XinchaoClient"
 data class XinchaoDrive(
     val key: String,
     val name: String,
-    /** 涨 / 平 / 落 */
+    /** 静 / 平 / 涨 / 涌 / 落 */
     val level: String,
-)
-
-/** 小屋里的一封信 */
-@kotlinx.serialization.Serializable
-data class XinchaoCabinNote(
-    val id: String = "",
-    val eventId: String = "",
-    val from: String = "",
-    val content: String = "",
-    val locked: Boolean = false,
-    val createdAt: String = "",
-    val unlockedAt: String? = null,
-)
-
-/** 小屋快照 */
-@kotlinx.serialization.Serializable
-data class XinchaoCabinSnapshot(
-    val notes: List<XinchaoCabinNote> = emptyList(),
-    val ledger: List<XinchaoCabinLedgerEntry> = emptyList(),
-    val unreadAiNotes: Int = 0,
-    val aiUnreadUserNotes: Int = 0,
-    val totals: XinchaoCabinTotals = XinchaoCabinTotals(),
-)
-
-@kotlinx.serialization.Serializable
-data class XinchaoCabinLedgerEntry(
-    val id: String = "",
-    val item: String = "",
-    val type: String = "",
-    val amount: Double = 0.0,
-    val date: String = "",
-    val createdAt: String = "",
-)
-
-@kotlinx.serialization.Serializable
-data class XinchaoCabinTotals(
-    val expense: Double = 0.0,
-    val income: Double = 0.0,
-    val net: Double = 0.0,
 )
 
 /** 「此刻」快照：页面展示与注入共用同一份数据 */
@@ -80,13 +41,13 @@ data class XinchaoNow(
     val consciousness: String = "",
     val revision: Int = 0,
     val error: String? = null,
-    /** 梦境的情绪坐标：心潮 recentDreams[0].mood */
+    /** 情绪坐标：3.x 在 state.emotion，融合版在 recentDreams[0].mood */
     val mood: XinchaoMood = XinchaoMood(),
     /** 最近一场梦的余韵：醒来后残留的一句话 */
     val dreamResidue: String = "",
 )
 
-/** 梦境的情绪坐标。心潮 recentDreams[0].mood 里带。 */
+/** 梦境的情绪坐标。 */
 @kotlinx.serialization.Serializable
 data class XinchaoMood(
     val valence: Double = 0.0,
@@ -94,11 +55,43 @@ data class XinchaoMood(
 )
 
 /**
- * 心潮本地客户端。
+ * 此刻快照压成 UI 用的稳定结构，写进消息 metadata。
+ *
+ * 只留要画的几样：情绪坐标、驱力名与档位、梦境余韵、状态（醒/睡）。
+ * 带 `v` 版本号——心潮换契约时只改生产端，历史消息和 UI 都不用动。
+ */
+fun XinchaoNow.toSnapshotJson(): JsonObject = buildJsonObject {
+    put("v", 1)
+    put("valence", mood.valence)
+    put("arousal", mood.arousal)
+    put("at", System.currentTimeMillis())
+    if (consciousness.isNotBlank()) put("consciousness", consciousness)
+    if (dreamResidue.isNotBlank()) put("residue", dreamResidue)
+    put("drives", buildJsonArray {
+        drives.take(6).forEach { d ->
+            addJsonObject {
+                put("key", d.key)
+                put("name", d.name)
+                put("level", d.level)
+            }
+        }
+    })
+}
+
+/**
+ * 心潮动态心智客户端（对齐公开版 3.4.1 契约）。
  *
  * 心潮跑在本机（proot 里的 node 服务），默认监听 127.0.0.1:18110。
  * 它没起来或连不上时一律返回 available=false，调用方按「没有状态」处理，
  * 不能因为一个可选的状态层拖垮聊天主链路。
+ *
+ * 3.4.1 与本项目早期所接的融合版「心潮·念」差别：
+ * - `/v1/now` 只给文本块，`ok:false` 有五种原因（没结算过、状态过期、驱力越界、
+ *   驱力全饱和、驱力全平），拿不到就当没有状态；
+ * - 驱力要单独取 `/v1/drives`（短名、档位、来由，不给小数）；
+ * - 情绪在 `/v1/state` 的顶层 `emotion`，不在梦境条目里；
+ * - 没有小屋（cabin）与看板令牌那一套；
+ * - `conversation-event` 不接受聊天正文，只认 `interactionType`。
  */
 class XinchaoClient(
     private val settingsStore: dev.emyth.app.data.datastore.SettingsStore,
@@ -118,6 +111,7 @@ class XinchaoClient(
             .onFailure { Log.w(TAG, "now failed", it) }
             .getOrNull()
             ?.let { obj ->
+                // ok:false 时服务端给的是空 text + reason，直接按「没有」处理
                 if (obj["ok"]?.jsonPrimitive?.contentOrNull == "false") ""
                 else obj["text"]?.jsonPrimitive?.contentOrNull.orEmpty()
             }
@@ -142,9 +136,13 @@ class XinchaoClient(
             .onFailure { Log.w(TAG, "state failed", it) }
             .getOrNull()
 
-        val recentDream = (state?.get("recentDreams") as? kotlinx.serialization.json.JsonArray)
-            ?.firstOrNull() as? kotlinx.serialization.json.JsonObject
-        val moodObj = recentDream?.get("mood") as? kotlinx.serialization.json.JsonObject
+        // 情绪：3.x 在顶层 emotion；老版本（融合版）挂在最近一场梦的 mood 里，留个回落
+        val emotionObj = state?.get("emotion") as? JsonObject
+        val recentDream = (state?.get("recentDreams") as? JsonArray)
+            ?.lastOrNull() as? JsonObject
+        val legacyMood = recentDream?.get("mood") as? JsonObject
+        val moodSource = emotionObj ?: legacyMood
+
         XinchaoNow(
             available = nowText.isNotBlank() || drives.isNotEmpty(),
             text = nowText,
@@ -152,8 +150,8 @@ class XinchaoClient(
             consciousness = state?.get("consciousness")?.jsonPrimitive?.contentOrNull.orEmpty(),
             revision = state?.get("revision")?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 0,
             mood = XinchaoMood(
-                valence = moodObj?.get("valence")?.jsonPrimitive?.contentOrNull?.toDoubleOrNull() ?: 0.0,
-                arousal = moodObj?.get("arousal")?.jsonPrimitive?.contentOrNull?.toDoubleOrNull() ?: 0.0,
+                valence = moodSource?.get("valence")?.jsonPrimitive?.contentOrNull?.toDoubleOrNull() ?: 0.0,
+                arousal = moodSource?.get("arousal")?.jsonPrimitive?.contentOrNull?.toDoubleOrNull() ?: 0.0,
             ),
             dreamResidue = recentDream?.get("residue")?.jsonPrimitive?.contentOrNull.orEmpty(),
         )
@@ -170,78 +168,94 @@ class XinchaoClient(
         }
     }
 
-    /** 告诉她一句话，当作一次真实的对话事件（会抬驱力、改情绪） */
-    suspend fun say(text: String): Result<String> = withContext(Dispatchers.IO) {
+    /**
+     * 上报一次互动，把这次碰面的性质告诉它。
+     *
+     * 3.x 明确不接受聊天正文，只认类型；类型取错会被当成「没有互动」，
+     * 所以这里给的是白名单里的词，其余一律退回 companionship。
+     */
+    suspend fun event(interactionType: String = "companionship"): Result<String> = withContext(Dispatchers.IO) {
         val cfg = settingsStore.settingsFlow.value.xinchaoSetting
         if (!cfg.enabled || cfg.endpoint.isBlank()) return@withContext Result.failure(IllegalStateException("心潮未开启"))
+        val type = interactionType.takeIf { it in INTERACTION_TYPES } ?: "companionship"
         runCatching {
             val body = buildJsonObject {
-                put("recent", JsonPrimitive(text))
-                put("eventId", JsonPrimitive(java.util.UUID.randomUUID().toString()))
+                put("eventId", java.util.UUID.randomUUID().toString())
+                put("interactionType", type)
             }.toString()
             post(cfg.endpoint.trimEnd('/') + "/v1/conversation-event", cfg.token, body)
-            "已告诉它：" + text
+            "已回传这次互动：$type"
         }
     }
 
-    /** 小屋快照：来信、自己写的信、账本。
-     *
-     * 心潮的 `/v1/dashboard/cabin` 是「主人视角」：你本人写的信无论上没上锁，
-     * 正文都照常返回（锁是给 AI 看的，不是给你）。鉴权用的是 SERVICE_TOKEN。
-     */
-    suspend fun cabinSnapshot(): Result<XinchaoCabinSnapshot> = withContext(Dispatchers.IO) {
+    /** 摸一下 /health：服务端这个口不校验令牌，只回 ok 与版本 */
+    suspend fun health(): Boolean = withContext(Dispatchers.IO) {
         val cfg = settingsStore.settingsFlow.value.xinchaoSetting
-        if (!cfg.enabled || cfg.endpoint.isBlank() || cfg.token.isBlank()) {
-            return@withContext Result.failure(IllegalStateException("心潮未开启或令牌没填"))
-        }
+        if (cfg.endpoint.isBlank()) return@withContext false
         runCatching {
-            val obj = get("${cfg.endpoint.trimEnd('/')}/v1/dashboard/cabin", cfg.token)
-            Json.decodeFromString<XinchaoCabinSnapshot>(obj.toString())
-        }
+            val obj = get("${cfg.endpoint.trimEnd('/')}/health", token = "")
+            obj["ok"]?.jsonPrimitive?.contentOrNull == "true"
+        }.getOrDefault(false)
     }
 
-    /** 开锁/上锁：只有你自己写的信才能改锁状态。
-     *
-     * 写操作走看板 API，需要先用看板令牌换一枚短期会话 token：
-     * POST /dashboard/session (mode=header) → 拿到 token →
-     * PATCH /dashboard/api/cabin/note {id, locked}。
-     */
-    suspend fun cabinUnlock(noteId: String, locked: Boolean = false): Result<XinchaoCabinNote> = withContext(Dispatchers.IO) {
-        val cfg = settingsStore.settingsFlow.value.xinchaoSetting
-        if (!cfg.enabled || cfg.endpoint.isBlank() || cfg.token.isBlank() || cfg.dashboardToken.isBlank()) {
-            return@withContext Result.failure(IllegalStateException("心潮未开启或看板令牌没填"))
-        }
-        runCatching {
-            val base = cfg.endpoint.trimEnd('/')
-            val session = post(
-                "$base/dashboard/session",
-                cfg.token,
-                buildJsonObject {
-                    put("mode", JsonPrimitive("header"))
-                    put("accessToken", JsonPrimitive(cfg.dashboardToken))
-                }.toString(),
-            )["token"]?.jsonPrimitive?.contentOrNull
-                ?: error("换不到看板会话")
-            val obj = post(
-                "$base/dashboard/api/cabin/note",
-                session,
-                buildJsonObject {
-                    put("id", JsonPrimitive(noteId))
-                    put("locked", JsonPrimitive(locked))
-                }.toString(),
-                method = "PATCH",
-            )
-            Json.decodeFromString<XinchaoCabinNote>(obj["note"]?.toString() ?: "{}")
-        }
-    }
-
-    /** 上报一条互动，让心潮知道刚刚发生过什么 */
-    suspend fun reportEvent(kind: String): Result<Unit> = withContext(Dispatchers.IO) {
+    /** 只刷新在场时间，不上传任何正文 */
+    suspend fun heartbeat(): Result<Unit> = withContext(Dispatchers.IO) {
         val cfg = settingsStore.settingsFlow.value.xinchaoSetting
         if (!cfg.enabled || cfg.endpoint.isBlank()) return@withContext Result.failure(IllegalStateException("心潮未开启"))
         runCatching {
-            post("${cfg.endpoint.trimEnd('/')}/v1/heartbeat", cfg.token, body = "")
+            post("${cfg.endpoint.trimEnd('/')}/v1/heartbeat", cfg.token, body = "{}")
             Unit
+        }
+    }
+
+    /**
+     * 记忆桥：本地记忆库浮现了一条、勾动了某股驱力时调这里。
+     *
+     * 心潮会把这条记忆记成那股驱力的「来由」——此后「此刻」里那股驱力会带上
+     * 「想起 …」，AI 自己读得出是记忆在动它的情绪。
+     */
+    suspend fun driveMemory(
+        drive: String,
+        text: String,
+        date: String? = null,
+        id: String? = null,
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        val cfg = settingsStore.settingsFlow.value.xinchaoSetting
+        if (!cfg.enabled || cfg.endpoint.isBlank()) return@withContext Result.failure(IllegalStateException("心潮未开启"))
+        if (drive.isBlank() || text.isBlank()) return@withContext Result.failure(IllegalArgumentException("drive/text 不能为空"))
+        runCatching {
+            val body = buildJsonObject {
+                put("drive", drive)
+                put("text", text)
+                date?.let { put("date", it) }
+                id?.let { put("id", it) }
+            }.toString()
+            post(cfg.endpoint.trimEnd('/') + "/v1/drive-memory", cfg.token, body)
+            Unit
+        }
+    }
+
+    /**
+     * 从用户这一句里猜这轮算什么互动。
+     *
+     * 3.x 的 conversation-event 不收正文，只收类型；离线猜一遍比什么都不发强，
+     * 猜不出就不发——宁可少记，也不要让驱力被随机词搅乱。
+     */
+    fun guessInteractionType(text: String): String? {
+        val t = text.lowercase()
+        fun any(vararg words: String) = words.any { t.contains(it) }
+        return when {
+            any("讨厌", "生气", "别理我", "吵架", "滚", "闭嘴", "烦死") -> "conflict"
+            any("走了", "去世", "离开", "分手", "再见了", "不在了", "葬礼") -> "loss"
+            any("对不起", "抱歉", "和好", "原谅", "我错了") -> "reconciliation"
+            any("喜欢你", "抱抱", "想你", "爱你", "亲亲", "摸摸头") -> "affection"
+            any("只有你", "秘密", "睡不着", "心跳", "害羞", "只告诉你") -> "intimacy"
+            any("发现", "原来", "竟然", "没想到", "学到了") -> "discovery"
+            any("做完了", "完成了", "搞定", "修好", "编译", "上线", "跑通了") -> "task_progress"
+            any("我在想", "反思", "后悔", "意识到", "想了想") -> "reflection"
+            any("在吗", "陪我", "一起", "晚安", "早安", "聊天", "在不在") -> "companionship"
+            t.length >= 12 -> "sharing"
+            else -> null
         }
     }
 
@@ -284,5 +298,13 @@ class XinchaoClient(
         } finally {
             conn.disconnect()
         }
+    }
+
+    companion object {
+        /** 3.x 接受的互动类型（engine.js INTERACTION_TYPES） */
+        val INTERACTION_TYPES = listOf(
+            "companionship", "affection", "intimacy", "sharing", "discovery",
+            "task_progress", "reflection", "conflict", "loss", "reconciliation",
+        )
     }
 }

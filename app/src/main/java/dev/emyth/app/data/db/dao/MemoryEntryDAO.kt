@@ -6,6 +6,7 @@
 
 package dev.emyth.app.data.db.dao
 
+import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
@@ -72,6 +73,10 @@ interface MemoryEntryDAO {
     @Query("UPDATE memory_entries SET active = 0, updated_at = :updatedAt WHERE id = :id")
     suspend fun softDelete(id: Int, updatedAt: Long)
 
+    /** 删助手时连带软删它名下的记忆 */
+    @Query("UPDATE memory_entries SET active = 0, updated_at = :updatedAt WHERE active = 1 AND assistant_id = :assistantId")
+    suspend fun softDeleteByAssistant(assistantId: String, updatedAt: Long)
+
     @Query("UPDATE memory_entries SET detail = :detail, summary = :summary, updated_at = :updatedAt WHERE id = :id")
     suspend fun updateDetail(id: Int, detail: String, summary: String, updatedAt: Long)
 
@@ -137,6 +142,41 @@ interface MemoryEntryDAO {
     @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 1")
     suspend fun countActive(): Int
 
+    // ===== 日记 =====
+
+    /** 某一天写下的记忆条目（按创建时间，含自动记入与手工记入） */
+    @Query(
+        """
+        SELECT * FROM memory_entries
+        WHERE active = 1
+          AND created_at >= :start AND created_at < :end
+          AND source_type IN ('message', 'manual', 'legacy', 'auto_summary')
+        ORDER BY created_at ASC
+        """
+    )
+    suspend fun getEntriesBetween(start: Long, end: Long): List<MemoryEntryEntity>
+
+    /** 某天的日记是否已经写过（日期写在 summary 前缀） */
+    @Query(
+        """
+        SELECT * FROM memory_entries
+        WHERE active = 1 AND source_type = 'diary' AND summary LIKE :datePrefix || '%'
+        LIMIT 1
+        """
+    )
+    suspend fun getDiaryOfDate(datePrefix: String): MemoryEntryEntity?
+
+    /** 最近几篇日记，按创建时间倒序 */
+    @Query(
+        """
+        SELECT * FROM memory_entries
+        WHERE active = 1 AND source_type = 'diary'
+        ORDER BY created_at DESC
+        LIMIT :limit
+        """
+    )
+    suspend fun getRecentDiaries(limit: Int = 30): List<MemoryEntryEntity>
+
     @Query("SELECT COUNT(*) FROM memory_entries WHERE active = 0")
     suspend fun countArchived(): Int
 
@@ -155,8 +195,56 @@ interface MemoryEntryDAO {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertTags(tags: List<MemoryTagEntity>)
 
+    /**
+     * 把一条已有的标签升成手改（manual = 1）。
+     *
+     * 唯一索引挡着，同一条记忆上已存在的自动标签再 insert 会被 IGNORE 掉，
+     * 只 insert 等于用户点了「加标签」却什么也没发生，所以先借这一句升格。
+     */
+    @Query("UPDATE memory_tags SET manual = 1 WHERE entry_id = :entryId AND axis = :axis AND tag = :tag")
+    suspend fun markTagManual(entryId: Int, axis: String, tag: String): Int
+
     @Query("DELETE FROM memory_tags WHERE entry_id = :entryId")
     suspend fun deleteTagsOfEntry(entryId: Int)
+
+    /** 重新打标前只清自动标签，manual = 1 的手改标签留着 */
+    @Query("DELETE FROM memory_tags WHERE entry_id = :entryId AND manual = 0")
+    suspend fun deleteAutoTagsOfEntry(entryId: Int)
+
+    @Query("DELETE FROM memory_tags WHERE id = :tagId")
+    suspend fun deleteTagById(tagId: Int)
+
+    /** 批量解绑：把某个标签值从所有条目上摘掉，返回摘了几条 */
+    @Query("DELETE FROM memory_tags WHERE axis = :axis AND tag = :tag")
+    suspend fun deleteTagsByValue(axis: String, tag: String): Int
+
+    @Query("UPDATE memory_tags SET tag = :to WHERE axis = :axis AND tag = :from")
+    suspend fun renameTagsByValue(axis: String, from: String, to: String): Int
+
+    @Query("SELECT * FROM memory_tags WHERE manual = 1 AND axis = :axis AND tag = :tag LIMIT 1")
+    suspend fun getManualTag(axis: String, tag: String): MemoryTagEntity?
+
+    /** 标签体系：每个轴上有哪些标签、各挂了几条 */
+    @Query(
+        """
+        SELECT axis, tag, COUNT(*) AS entry_count, SUM(manual) AS manual_count
+        FROM memory_tags
+        GROUP BY axis, tag
+        ORDER BY axis ASC, entry_count DESC
+        """
+    )
+    suspend fun getTagStats(): List<TagStat>
+
+    /** 按某个标签筛记忆 */
+    @Query(
+        """
+        SELECT * FROM memory_entries
+        WHERE active = 1 AND id IN (SELECT entry_id FROM memory_tags WHERE axis = :axis AND tag = :tag)
+        ORDER BY created_at DESC
+        LIMIT :limit
+        """
+    )
+    suspend fun getEntriesByTag(axis: String, tag: String, limit: Int): List<MemoryEntryEntity>
 
     @Query("SELECT * FROM memory_tags WHERE entry_id = :entryId")
     suspend fun getTagsOfEntry(entryId: Int): List<MemoryTagEntity>
@@ -181,3 +269,11 @@ interface MemoryEntryDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertWatermark(watermark: TaggerWatermarkEntity)
 }
+
+/** 标签体系一行的投影 */
+data class TagStat(
+    @ColumnInfo("axis") val axis: String,
+    @ColumnInfo("tag") val tag: String,
+    @ColumnInfo("entry_count") val entryCount: Int,
+    @ColumnInfo("manual_count") val manualCount: Int,
+)

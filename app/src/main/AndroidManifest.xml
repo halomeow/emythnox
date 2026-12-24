@@ -301,6 +301,16 @@
         android:value="device event ai trigger for proactive messaging" />
     </service>
 
+    <!-- 心潮守护：前台服务，每 30 秒摸 /health 并替它续心跳 -->
+    <service
+      android:name=".data.service.XinchaoKeepAliveService"
+      android:exported="false"
+      android:foregroundServiceType="specialUse">
+      <property
+        android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+        android:value="keep local xinchao service alive and fresh" />
+    </service>
+
     <!-- Screen Capture Service (看屏：MediaProjection 前台服务，Android 10+ 强制要求) -->
     <service
       android:name=".data.service.ScreenCaptureService"
@@ -324,6 +334,17 @@
     </receiver>
 
     <!-- Daily Cron Receiver (handles daily_cron alarm and boot completed) -->
+    <!-- 梦乡：入睡检查 / 做梦 -->
+    <receiver
+      android:name=".data.dream.DreamReceiver"
+      android:exported="false">
+      <intent-filter>
+        <action android:name="dev.emyth.app.dream.CHECK_SLEEP" />
+        <action android:name="dev.emyth.app.dream.DREAM" />
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+      </intent-filter>
+    </receiver>
+
     <receiver
       android:name=".data.service.DailySummaryReceiver"
       android:exported="true">

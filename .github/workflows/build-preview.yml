@@ -1,13 +1,8 @@
 name: Build Preview APK
 
+# 同上：只在手动触发时出预览包。UI 分支仍由 ui-compile-check 自动把关。
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'app/**'
-      - 'build.gradle.kts'
-      - 'gradle/**'
-      - '.github/workflows/build-preview.yml'
 
 permissions:
   contents: read

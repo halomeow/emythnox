@@ -14,6 +14,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import dev.emyth.app.data.db.dao.MemoryBankDAO
 import dev.emyth.app.data.db.dao.MemoryEntryDAO
+import dev.emyth.app.data.db.dao.TagStat
 import dev.emyth.app.data.db.entity.MemoryBankEntity
 import dev.emyth.app.data.db.entity.MemoryEntryEntity
 import dev.emyth.app.data.db.entity.MemoryTagEntity
@@ -414,6 +415,69 @@ class MemoryBankService(
     }
 
     /** 编辑记忆：重写正文并重新打标 */
+    /** 日记：最近几篇，按日期倒序 */
+    suspend fun listDiaries(limit: Int = 30): List<MemoryEntryEntity> = withContext(Dispatchers.IO) {
+        memoryEntryDAO.getRecentDiaries(limit)
+    }
+
+    // ===== 标签：手改 / 换轴 / 批删 / 按标签筛 =====
+
+    /** 标签体系：每个轴上的标签与条数 */
+    suspend fun tagStats(): List<TagStat> = withContext(Dispatchers.IO) {
+        memoryEntryDAO.getTagStats()
+    }
+
+    /** 按某个标签筛记忆 */
+    suspend fun entriesByTag(axis: String, tag: String, limit: Int = 300): List<MemoryEntryEntity> =
+        withContext(Dispatchers.IO) {
+            memoryEntryDAO.getEntriesByTag(axis, tag, limit)
+        }
+
+    /** 手动给一条记忆加标签：标 manual = 1，之后重打标不会把它冲掉 */
+    suspend fun addManualTag(entryId: Int, axis: String, tag: String): Boolean =
+        withContext(Dispatchers.IO) {
+            val value = tag.trim()
+            if (value.isBlank() || axis !in MemoryTagger.AXES) return@withContext false
+            if (memoryEntryDAO.getEntryById(entryId) == null) return@withContext false
+            runCatching {
+                // 已经有同名字的自动标签：把它升成手改，否则唯一索引会把手动标签 IGNORE 掉
+                val upgraded = memoryEntryDAO.markTagManual(entryId, axis, value)
+                if (upgraded == 0) {
+                    memoryEntryDAO.insertTags(
+                        listOf(
+                            MemoryTagEntity(
+                                entryId = entryId,
+                                axis = axis,
+                                tag = value,
+                                weight = 1f,
+                                manual = 1,
+                            )
+                        )
+                    )
+                }
+                true
+            }.getOrDefault(false)
+        }
+
+    /** 删一个标签（单条记忆上的那一个） */
+    suspend fun removeTag(tagId: Int) = withContext(Dispatchers.IO) {
+        memoryEntryDAO.deleteTagById(tagId)
+    }
+
+    /** 删一个标签值：所有记忆上都摘掉，返回影响条数 */
+    suspend fun deleteTagValue(axis: String, tag: String): Int = withContext(Dispatchers.IO) {
+        memoryEntryDAO.deleteTagsByValue(axis, tag)
+    }
+
+    /** 改名一个标签值：所有记忆上一起改 */
+    suspend fun renameTagValue(axis: String, from: String, to: String): Boolean =
+        withContext(Dispatchers.IO) {
+            val value = to.trim()
+            if (value.isBlank() || value == from) return@withContext false
+            runCatching { memoryEntryDAO.renameTagsByValue(axis, from, value) }
+                .getOrDefault(0) > 0
+        }
+
     suspend fun editEntry(id: Int, detail: String): Boolean = withContext(Dispatchers.IO) {
         if (detail.isBlank()) return@withContext false
         try {
@@ -423,7 +487,7 @@ class MemoryBankService(
                 summary = MemoryTagger.summarize(detail),
                 updatedAt = System.currentTimeMillis(),
             )
-            memoryEntryDAO.deleteTagsOfEntry(id)
+            memoryEntryDAO.deleteAutoTagsOfEntry(id)
             tagEntry(id, detail)
             true
         } catch (e: Exception) {
@@ -488,6 +552,36 @@ class MemoryBankService(
      * 生成注入到系统提示词的分层记忆块。
      * 空层整块消失；块头带指纹，方便判断这次注入是否变化。
      */
+    /**
+     * 这一轮最该被想起的那条（磁铁分数最高者，分数为 0 视为没有）。
+     * 只给「记忆 → 心潮」那条桥用，不参与提示词拼装。
+     */
+    suspend fun bestRecallHit(
+        query: String,
+        assistantId: String? = null,
+    ): MemoryEntryEntity? = withContext(Dispatchers.IO) {
+        val tokens = MemoryMagnet.tokenize(query)
+        if (tokens.isEmpty()) return@withContext null
+        val candidates = memoryEntryDAO.getActiveEntriesLimit(assistantId, 300)
+        if (candidates.isEmpty()) return@withContext null
+        val tagMap = memoryEntryDAO.getTagsOfEntries(candidates.map { it.id }).groupBy { it.entryId }
+        val now = System.currentTimeMillis()
+        candidates
+            .map { entry ->
+                entry to MemoryMagnet.score(
+                    entry.detail,
+                    entry.summary,
+                    tagMap[entry.id].orEmpty(),
+                    tokens,
+                    entry.createdAt,
+                    now,
+                )
+            }
+            .filter { it.second > 0.0 }
+            .maxByOrNull { it.second }
+            ?.first
+    }
+
     suspend fun buildRecallBlock(
         query: String,
         assistantId: String? = null,

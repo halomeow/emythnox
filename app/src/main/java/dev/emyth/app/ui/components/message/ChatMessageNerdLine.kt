@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.toJavaLocalDateTime
 import me.rerere.ai.ui.UIMessage
+import me.rerere.ai.ui.UIMessagePart
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Clock02
 import me.rerere.hugeicons.stroke.Download04
@@ -55,6 +56,18 @@ fun ChatMessageNerdLine(
                 itemVerticalAlignment = Alignment.CenterVertically,
                 modifier = modifier.padding(horizontal = 4.dp),
             ) {
+                // 字数：只数真正说出口的字，附件占位（[zip:...]）不算
+                if (settings.showCharCount) {
+                    val charCount = message.parts
+                        .filterIsInstance<UIMessagePart.Text>()
+                        .joinToString("") { it.text }
+                        .replace(Regex("\\[zip:[^\\]]*]"), "")
+                        .trim()
+                        .length
+                    if (charCount > 0) {
+                        Text(text = "$charCount 字")
+                    }
+                }
                 val usage = message.usage
                 if (settings.showTokenUsage && usage != null) {
                     // Input tokens

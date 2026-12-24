@@ -29,4 +29,9 @@ data class ProactiveMessageSetting(
     // 主动打语音：用户多久没来找我(分钟)，超过就主动弹来电界面邀请通话
     val voiceCallEnabled: Boolean = false,
     val voiceCallIdleThresholdMinutes: Int = 60,
+    // 主动消息专用 provider：开着才用下面选的 provider（绕过模型默认 provider / 记忆网关）
+    val proactiveProviderEnabled: Boolean = false,
+    val proactiveProviderId: String = "",
+    // 主动消息自定义提示词（像留给机的小纸条）；留空用系统默认，写 [PASS] 表示允许不吭声
+    val proactivePrompt: String = "",
 )

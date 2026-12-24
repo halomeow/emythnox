@@ -352,6 +352,12 @@ fun ChatMessage(
                 onUserMessageClick = if (message.role == MessageRole.USER) onEdit else null,
                 onQuote = onQuote,
             )
+            // 内心独白：只说完了才带快照，收起来是回答末尾一枚银件
+            if (message.role == MessageRole.ASSISTANT) {
+                message.parts.xinchaoSnapshot()?.let { snapshot ->
+                    InnerMonologue(snapshot = snapshot)
+                }
+            }
             message.translation?.let { translation ->
                 CollapsibleTranslationText(
                     content = translation,

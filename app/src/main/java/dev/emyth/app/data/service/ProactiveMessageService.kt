@@ -441,6 +441,13 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                 val settings = settingsStore.settingsFlow.first()
                 val proactiveSetting = settings.proactiveMessageSetting
 
+                // 睡着的时候不主动发消息——梦乡里它不开口，话都攒到手边
+                if (settings.dreamSetting.enabled && settings.sleepState.asleep) {
+                    Log.i(ProactiveMessageService.TAG, "Asleep in dream, skip proactive message")
+                    stopSelf()
+                    return@launch
+                }
+
                 // 激进模式设备事件触发时，不检查主动消息开关（可独立工作）
                 if (!proactiveSetting.enabled && !isFromDeviceEvent && !isScheduledWake) {
                     stopSelf()
@@ -589,7 +596,16 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                         dynamicBlock + "\n\n" + when {
                             isFromDeviceEvent -> "请根据以上用户动向决定是否发消息。没什么好说的就回复 [PASS]。"
                             isScheduledWake -> "这是你之前主动设置的定时唤醒。请务必根据唤醒备注，主动给用户发一条自然、关心的消息。不要回复 [PASS]，你设这个唤醒就是为了在这个时刻找用户。"
-                            else -> "请根据以上上下文决定是否发消息。没什么好说的就回复 [PASS] 即可，不要强行找话题。"
+                            else -> {
+                                // 用户留给它的小纸条优先；没写就沿用系统那句
+                                val custom = proactiveSetting.proactivePrompt.trim()
+                                if (custom.isNotBlank()) {
+                                    if (custom.contains("[PASS]")) custom
+                                    else custom + "\n（如果没什么想说的，就回复 [PASS]）"
+                                } else {
+                                    "请根据以上上下文决定是否发消息。没什么好说的就回复 [PASS] 即可，不要强行找话题。"
+                                }
+                            }
                         }
                     ))
                 )
@@ -617,7 +633,15 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
                 )
 
                 // 直接调用 AI API 生成消息
-                val providerSetting = model.findProvider(settings.providers)
+                // 选了专用 provider 就用它：有些模型走网关会被记忆/工具压住，直连更稳
+                val providerSetting = if (proactiveSetting.proactiveProviderEnabled &&
+                    proactiveSetting.proactiveProviderId.isNotBlank()
+                ) {
+                    settings.providers.firstOrNull { it.id.toString() == proactiveSetting.proactiveProviderId }
+                        ?: model.findProvider(settings.providers)
+                } else {
+                    model.findProvider(settings.providers)
+                }
                 if (providerSetting == null) {
                     Log.e(ProactiveMessageService.TAG, "No provider found for proactive message")
                     stopSelf()
@@ -865,24 +889,8 @@ class ProactiveMessageTriggerService : android.app.Service(), KoinComponent {
     private suspend fun buildDynamicBlock(assistant: Assistant, settings: Settings, idleMinutes: Int = 0, jumpThreshold: Int = 120, isFromDeviceEvent: Boolean = false, deviceEventContext: String? = null): String {
         return buildString {
 
-            // 记忆（设备事件上下文移到最后面，避免被网关注入的内容淹没）
-            if (assistant.enableMemory) {
-                val memories = if (assistant.useGlobalMemory) {
-                    memoryRepository.getGlobalMemories()
-                } else {
-                    memoryRepository.getMemoriesOfAssistant(assistant.id.toString())
-                }
-                if (memories.isNotEmpty()) {
-                    // 主动消息：限制记忆条数与每条长度，避免上下文过长导致生成变慢
-                    val limitedMemories = memories.sortedByDescending { it.id }.take(15)
-                    appendLine()
-                    appendLine()
-                    appendLine("## 记忆（最近 ${limitedMemories.size} 条，已精简）")
-                    limitedMemories.forEach { memory ->
-                        appendLine("- ${memory.content.take(300)}")
-                    }
-                }
-            }
+            // 记忆只有一套：下面的星海档案召回块就是全部记忆来源，
+            // 不再另拼一段「最近 N 条」，免得同一批记忆在上下文里出现两次。
 
             // 星海档案（memory_entries）：主动消息以前只读旧卡，
             // 于是它主动开口时手里几乎是空的。这里按当前情况召回几条相关的。

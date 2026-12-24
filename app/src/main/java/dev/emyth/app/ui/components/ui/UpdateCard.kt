@@ -115,7 +115,9 @@ fun UpdateCard(vm: ChatVM) {
     state.onSuccess { info ->
         var showDetail by remember { mutableStateOf(false) }
         var dismissed by remember { mutableStateOf(false) }
-        val current = remember { Version(BuildConfig.VERSION_NAME) }
+        // versionName 带 "Emyth 1.1.5" 这种前缀，直接喂 semver 会解析失败，
+        // 取最后一个空格之后的部分（上游 a73332b 同款修复）。
+        val current = remember { Version(BuildConfig.VERSION_NAME.substringAfterLast(' ')) }
         val latest = remember(info) { Version(info.version) }
         if (latest > current && !dismissed) {
             NoticeSlab(

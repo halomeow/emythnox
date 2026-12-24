@@ -26,6 +26,11 @@ data class XinchaoSetting(
     val injectToProactive: Boolean = true,
     /** 是否把「此刻」注入正常聊天 */
     val injectToChat: Boolean = true,
-    /** 看板令牌：读小屋来信、开锁要用。对应心潮的 DASHBOARD_ACCESS_TOKEN。 */
-    val dashboardToken: String = "nox-kikiri-dashboard-token-20261123-7e4a1c93f0d2",
+    /**
+     * 守护：前台服务每 30 秒摸一次 /health，顺手替它按心跳续在场。
+     * 掉线会提醒一次，并尝试执行 [keepAliveCommand] 把服务拉起来。
+     */
+    val keepAlive: Boolean = false,
+    /** 拉起命令，留空则只提醒不动手（心潮跑在 proot / Termux，命令由用户自己给） */
+    val keepAliveCommand: String = "",
 )

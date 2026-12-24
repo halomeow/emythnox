@@ -55,8 +55,10 @@ import me.rerere.hugeicons.stroke.DatabaseSync
 import me.rerere.hugeicons.stroke.Delete02
 import me.rerere.hugeicons.stroke.Refresh01
 import me.rerere.hugeicons.stroke.Search01
+import dev.emyth.app.data.db.dao.TagStat
 import dev.emyth.app.data.db.entity.MemoryBankEntity
 import dev.emyth.app.data.service.MemoryBankService
+import dev.emyth.app.data.service.MemoryTagger
 import org.koin.androidx.compose.koinViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -130,12 +132,21 @@ fun MemoryBankPage(
     val loading by vm.loading.collectAsStateWithLifecycle()
     val total by vm.total.collectAsStateWithLifecycle()
     val todayCount by vm.todayCount.collectAsStateWithLifecycle()
+    val view by vm.view.collectAsStateWithLifecycle()
+    val diaries by vm.diaries.collectAsStateWithLifecycle()
+    val tagStats by vm.tagStats.collectAsStateWithLifecycle()
+    val tagFilter by vm.tagFilter.collectAsStateWithLifecycle()
 
     var showDelete by remember { mutableStateOf<MemoryEntryEntity?>(null) }
     var editing by remember { mutableStateOf<MemoryEntryEntity?>(null) }
     var editText by remember { mutableStateOf("") }
     var writing by remember { mutableStateOf(false) }
     var writeText by remember { mutableStateOf("") }
+    var tagging by remember { mutableStateOf<MemoryEntryEntity?>(null) }
+    var tagAxis by remember { mutableStateOf(MemoryTagger.AXIS_TOPIC) }
+    var tagDraft by remember { mutableStateOf("") }
+    var renamingTag by remember { mutableStateOf<TagStat?>(null) }
+    var renameDraft by remember { mutableStateOf("") }
 
     Scaffold(
         containerColor = Color.Transparent,
@@ -207,22 +218,103 @@ fun MemoryBankPage(
                 }
             }
 
-                if (entries.isEmpty() && !loading) {
-                    item("empty") {
-                        EmptyArchive(searchQuery.isNotBlank())
+                item("mode") {
+                    MemoryModeSwitch(
+                        view = view,
+                        onSwitch = { vm.setView(it) },
+                    )
+                }
+
+                tagFilter?.let { filter ->
+                    item("tagFilter") {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "筛：${axisLabel(filter.axis)} · ${filter.tag}",
+                                color = Rite.SilverBlue.copy(alpha = 0.85f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 10.sp,
+                                letterSpacing = 1.sp,
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                text = "取消",
+                                color = Rite.SilverDim.copy(alpha = 0.6f),
+                                fontFamily = FontFamily.Serif,
+                                fontSize = 10.sp,
+                                letterSpacing = 1.sp,
+                                modifier = Modifier.clickable { vm.clearTagFilter() },
+                            )
+                        }
                     }
                 }
 
-                items(entries, key = { it.id }) { entry ->
-                    MemoryArchiveCard(
-                        entry = entry,
-                        tags = tags[entry.id].orEmpty(),
-                        onEdit = {
-                            editText = entry.detail
-                            editing = entry
-                        },
-                        onForget = { showDelete = entry },
-                    )
+                if (view == MemoryBankVM.View.TAGS) {
+                    if (tagStats.isEmpty() && !loading) {
+                        item("emptyTags") {
+                            Text(
+                                text = "还没有标签。记忆入库时会给它打上主题、情绪、人物。",
+                                color = Rite.SilverDim.copy(alpha = 0.55f),
+                                fontSize = 11.5.sp,
+                                fontFamily = FontFamily.Serif,
+                            )
+                        }
+                    }
+                    items(tagStats, key = { "tag_${it.axis}_${it.tag}" }) { stat ->
+                        TagStatRow(
+                            stat = stat,
+                            onFilter = { vm.filterByTag(stat.axis, stat.tag) },
+                            onRename = {
+                                renameDraft = stat.tag
+                                renamingTag = stat
+                            },
+                            onDelete = { vm.deleteTagValue(stat.axis, stat.tag) },
+                        )
+                    }
+                } else if (view == MemoryBankVM.View.DIARY) {
+                    if (diaries.isEmpty() && !loading) {
+                        item("emptyDiary") {
+                            Text(
+                                text = "还没有日记。只写过完的日子，当天没往记忆里留下东西就不写。",
+                                color = Rite.SilverDim.copy(alpha = 0.55f),
+                                fontSize = 11.5.sp,
+                                fontFamily = FontFamily.Serif,
+                            )
+                        }
+                    }
+                    items(diaries, key = { "diary_${it.id}" }) { diary ->
+                        DiaryCard(
+                            entry = diary,
+                            onEdit = {
+                                editText = diary.detail
+                                editing = diary
+                            },
+                            onForget = { showDelete = diary },
+                        )
+                    }
+                } else {
+                    if (entries.isEmpty() && !loading) {
+                        item("empty") {
+                            EmptyArchive(searchQuery.isNotBlank())
+                        }
+                    }
+
+                    items(entries, key = { it.id }) { entry ->
+                        MemoryArchiveCard(
+                            entry = entry,
+                            tags = tags[entry.id].orEmpty(),
+                            onEdit = {
+                                editText = entry.detail
+                                editing = entry
+                            },
+                            onForget = { showDelete = entry },
+                            onAddTag = {
+                                tagAxis = MemoryTagger.AXIS_TOPIC
+                                tagDraft = ""
+                                tagging = entry
+                            },
+                            onRemoveTag = { tag -> vm.removeTag(tag.id) },
+                        )
+                    }
                 }
             }
         }
@@ -366,6 +458,133 @@ fun MemoryBankPage(
                     )
                 }
             }
+
+    // 给一条记忆加标签：轴选一个，值自己填
+    tagging?.let { entry ->
+        AlertDialog(
+            onDismissRequest = { tagging = null },
+            containerColor = Rite.Float,
+            shape = MemoryShape,
+            title = {
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = "加一个标签",
+                )
+            },
+            text = {
+                Column {
+                    Text(
+                        text = "标签是以后想起这条记忆的钩子。手加的标签不会被重新打标冲掉。",
+                        fontFamily = FontFamily.Serif,
+                        color = Rite.SilverDim,
+                        fontSize = 12.sp,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        listOf(
+                            MemoryTagger.AXIS_TOPIC,
+                            MemoryTagger.AXIS_EMOTION,
+                            MemoryTagger.AXIS_PERSON,
+                        ).forEach { axis ->
+                            AssistantChip(
+                                label = axisLabel(axis),
+                                active = tagAxis == axis,
+                                onClick = { tagAxis = axis },
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = tagDraft,
+                        onValueChange = { tagDraft = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        placeholder = {
+                            Text(
+                                "例如：工作、妈妈、失眠",
+                                fontFamily = FontFamily.Serif,
+                                color = Rite.SilverDim.copy(alpha = 0.5f),
+                            )
+                        },
+                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                        ),
+                        colors = RiteCtl.outlined(),
+                    )
+                }
+            },
+            confirmButton = {
+                GhostKeyContent(onClick = {
+                    val value = tagDraft.trim()
+                    if (value.isNotEmpty()) vm.addTag(entry.id, tagAxis, value)
+                    tagging = null
+                }) {
+                    Text("加上", color = Rite.Silver, fontFamily = FontFamily.Serif)
+                }
+            },
+            dismissButton = {
+                GhostKeyContent(onClick = { tagging = null }) {
+                    Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
+                }
+            },
+        )
+    }
+
+    // 标签体系里改名：所有挂着它的记忆一起改
+    renamingTag?.let { stat ->
+        AlertDialog(
+            onDismissRequest = { renamingTag = null },
+            containerColor = Rite.Float,
+            shape = MemoryShape,
+            title = {
+                Text(
+                    color = Rite.Silver,
+                    fontFamily = FontFamily.Serif,
+                    letterSpacing = 3.sp,
+                    fontSize = 18.sp,
+                    text = "改这个标签",
+                )
+            },
+            text = {
+                Column {
+                    Text(
+                        text = "挂在「${stat.tag}」上的 ${stat.entryCount} 条记忆会一起改名。",
+                        fontFamily = FontFamily.Serif,
+                        color = Rite.SilverDim,
+                        fontSize = 12.sp,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = renameDraft,
+                        onValueChange = { renameDraft = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        textStyle = MaterialTheme.typography.bodySmall.copy(
+                            color = Rite.Silver,
+                            fontFamily = FontFamily.Serif,
+                        ),
+                        colors = RiteCtl.outlined(),
+                    )
+                }
+            },
+            confirmButton = {
+                GhostKeyContent(onClick = {
+                    val value = renameDraft.trim()
+                    if (value.isNotEmpty()) vm.renameTagValue(stat.axis, stat.tag, value)
+                    renamingTag = null
+                }) {
+                    Text("改名", color = Rite.Silver, fontFamily = FontFamily.Serif)
+                }
+            },
+            dismissButton = {
+                GhostKeyContent(onClick = { renamingTag = null }) {
+                    Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
+                }
+            },
+        )
+    }
 
 /** 星海底：一道极暗的银蓝径向光 + 一层细密的点，像远处的星 */
 @Composable
@@ -645,12 +864,15 @@ private fun AssistantChip(label: String, active: Boolean, onClick: () -> Unit) {
  * 左侧是一颗银蓝小水晶（随呼吸明暗），右侧从上到下：摘要（没有摘要就用正文开头）、
  * 四轴标签、时间。长按可以改写或抹去——不挂常驻按钮，列表更干净。
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MemoryArchiveCard(
     entry: MemoryEntryEntity,
     tags: List<MemoryTagEntity>,
     onEdit: () -> Unit,
     onForget: () -> Unit,
+    onAddTag: (() -> Unit)? = null,
+    onRemoveTag: ((MemoryTagEntity) -> Unit)? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     val headline = entry.summary.ifBlank { entry.detail.take(40) }
@@ -700,6 +922,44 @@ private fun MemoryArchiveCard(
                         fontFamily = FontFamily.Serif,
                         fontSize = 12.sp,
                         lineHeight = 19.sp,
+                    )
+                }
+            }
+        }
+
+        // 展开后：标签可以就地摘掉，也可以加一个新的
+        AnimatedVisibility(
+            visible = expanded && (onAddTag != null || onRemoveTag != null),
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            FlowRow(
+                modifier = Modifier.padding(start = 22.dp, top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                tags.filter { it.axis != "keyword" }.forEach { tag ->
+                    Text(
+                        text = "${tag.tag} ×",
+                        color = Rite.SilverBlue.copy(alpha = 0.8f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 9.5.sp,
+                        letterSpacing = 0.8.sp,
+                        modifier = Modifier
+                            .clickable(enabled = onRemoveTag != null) { onRemoveTag?.invoke(tag) }
+                            .padding(vertical = 3.dp),
+                    )
+                }
+                if (onAddTag != null) {
+                    Text(
+                        text = "＋ 加标签",
+                        color = Rite.SilverDim.copy(alpha = 0.55f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 9.5.sp,
+                        letterSpacing = 0.8.sp,
+                        modifier = Modifier
+                            .clickable(onClick = onAddTag)
+                            .padding(vertical = 3.dp),
                     )
                 }
             }
@@ -859,3 +1119,215 @@ private fun EmptyArchive(searched: Boolean) {
             )
         }
     }
+
+/** 顶部的「记忆 / 日记 / 标签」开关：沿用助手筛选那一档字，选中的那条带银线 */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MemoryModeSwitch(view: MemoryBankVM.View, onSwitch: (MemoryBankVM.View) -> Unit) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        AssistantChip(label = "记忆", active = view == MemoryBankVM.View.MEMORY, onClick = { onSwitch(MemoryBankVM.View.MEMORY) })
+        AssistantChip(label = "日记", active = view == MemoryBankVM.View.DIARY, onClick = { onSwitch(MemoryBankVM.View.DIARY) })
+        AssistantChip(label = "标签", active = view == MemoryBankVM.View.TAGS, onClick = { onSwitch(MemoryBankVM.View.TAGS) })
+    }
+}
+
+/** 轴的显示名 */
+private fun axisLabel(axis: String): String = when (axis) {
+    MemoryTagger.AXIS_TOPIC -> "主题"
+    MemoryTagger.AXIS_EMOTION -> "情绪"
+    MemoryTagger.AXIS_PERSON -> "人物"
+    MemoryTagger.AXIS_KEYWORD -> "关键词"
+    else -> axis
+}
+
+/** 标签体系的一行：轴 · 标签 · 条数；点一下筛出它们，点右边两个小图标改名/删掉 */
+@Composable
+private fun TagStatRow(
+    stat: TagStat,
+    onFilter: () -> Unit,
+    onRename: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 7.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = axisLabel(stat.axis),
+                color = Rite.SilverDim.copy(alpha = 0.45f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.sp,
+                letterSpacing = 2.sp,
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = stat.tag,
+                color = Rite.Silver.copy(alpha = 0.92f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 12.5.sp,
+                letterSpacing = 0.6.sp,
+                modifier = Modifier.clickable { expanded = !expanded },
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = stat.entryCount.toString(),
+                color = Rite.SilverBlue.copy(alpha = 0.75f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = "筛",
+                color = Rite.SilverDim.copy(alpha = 0.55f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.5.sp,
+                letterSpacing = 1.sp,
+                modifier = Modifier.clickable(onClick = onFilter),
+            )
+            Spacer(Modifier.weight(1f))
+            AnimatedVisibility(
+                visible = expanded,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically(),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    RiteGlyph(
+                        imageVector = HugeIcons.PencilEdit01,
+                        contentDescription = "改标签",
+                        tint = Rite.SilverDim.copy(alpha = 0.7f),
+                        modifier = Modifier
+                            .size(15.dp)
+                            .clickable(onClick = onRename),
+                    )
+                    RiteGlyph(
+                        imageVector = HugeIcons.Delete02,
+                        contentDescription = "删标签",
+                        tint = Rite.Error.copy(alpha = 0.8f),
+                        modifier = Modifier
+                            .size(15.dp)
+                            .clickable(onClick = onDelete),
+                    )
+                }
+            }
+        }
+        Spacer(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 7.dp)
+                .height(0.6.dp)
+                .background(Rite.SilverLine.copy(alpha = 0.14f))
+        )
+    }
+}
+
+/**
+ * 一篇日记。
+ *
+ * 和记忆卡同一套骨架：左边一颗小水晶，左缘一道银线；点一下展开，
+ * 展开后才在右下角出「改写 / 抹去」两枚小图标——不挂常驻按钮。
+ */
+@Composable
+private fun DiaryCard(
+    entry: MemoryEntryEntity,
+    onEdit: () -> Unit,
+    onForget: () -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val dateLabel = entry.summary.ifBlank { "日记" }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(MemoryShape)
+            .drawBehind {
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(
+                            Rite.SilverBlue.copy(alpha = 0.55f),
+                            Rite.SilverBlue.copy(alpha = 0.08f),
+                        )
+                    ),
+                    topLeft = Offset(0f, 0f),
+                    size = androidx.compose.ui.geometry.Size(1.dp.toPx(), size.height),
+                )
+            }
+            .padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
+    ) {
+        Row(verticalAlignment = Alignment.Top) {
+            CrystalMark(active = !expanded)
+            Spacer(Modifier.width(10.dp))
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable { expanded = !expanded },
+            ) {
+                Text(
+                    text = dateLabel,
+                    color = Rite.Silver.copy(alpha = 0.94f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    letterSpacing = 0.4.sp,
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = entry.detail,
+                    color = Rite.SilverDim.copy(alpha = 0.85f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 12.sp,
+                    lineHeight = 19.sp,
+                )
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier.padding(start = 22.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "日记",
+                color = Rite.SilverBlue.copy(alpha = 0.8f),
+                fontFamily = FontFamily.Serif,
+                fontSize = 9.sp,
+                letterSpacing = 0.8.sp,
+            )
+            Spacer(Modifier.weight(1f))
+            AnimatedVisibility(
+                visible = expanded,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically(),
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    RiteGlyph(
+                        imageVector = HugeIcons.PencilEdit01,
+                        contentDescription = "改写日记",
+                        tint = Rite.SilverDim.copy(alpha = 0.7f),
+                        modifier = Modifier
+                            .size(15.dp)
+                            .clickable(onClick = onEdit),
+                    )
+                    RiteGlyph(
+                        imageVector = HugeIcons.Delete02,
+                        contentDescription = "抹去日记",
+                        tint = Rite.Error.copy(alpha = 0.8f),
+                        modifier = Modifier
+                            .size(15.dp)
+                            .clickable(onClick = onForget),
+                    )
+                }
+            }
+        }
+    }
+}
+

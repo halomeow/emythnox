@@ -41,6 +41,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlin.reflect.KClass
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.ui.theme.Rite
 import dev.emyth.app.ui.theme.RiteCtl
@@ -349,6 +350,28 @@ private fun ColumnScope.ProviderConfigureOpenAI(
                         type = ToastType.Warning
                     )
                 }
+            },
+            colors = RiteCtl.checkbox(),
+        )
+    }
+
+    // 回传历史思考：关掉就不把上一轮的 reasoning_content 再发回去（省 token、兼容怪网关）
+    Row(
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text("回传历史思考")
+            Text(
+                text = "续轮把上一轮的思考内容一起发回去。关掉更省 token，个别网关不认这个字段时也可以关",
+                color = Rite.SilverDim.copy(alpha = 0.55f),
+                fontSize = 9.sp,
+                fontFamily = FontFamily.Serif,
+            )
+        }
+        Checkbox(
+            checked = provider.includeHistoryReasoning,
+            onCheckedChange = {
+                onEdit(provider.copy(includeHistoryReasoning = it))
             },
             colors = RiteCtl.checkbox(),
         )

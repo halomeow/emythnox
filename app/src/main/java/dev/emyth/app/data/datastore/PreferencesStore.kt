@@ -29,10 +29,13 @@ import me.rerere.ai.provider.Model
 import me.rerere.ai.provider.ProviderSetting
 import me.rerere.asr.ASRProviderSetting
 import dev.emyth.app.AppScope
+import dev.emyth.app.data.dream.DreamSetting
+import dev.emyth.app.data.dream.SleepState
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV1Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV2Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV3Migration
 import dev.emyth.app.data.datastore.migration.PreferenceStoreV4Migration
+import dev.emyth.app.data.datastore.migration.PreferenceStoreV5Migration
 import dev.emyth.app.data.ai.mcp.DEFAULT_MCP_SERVER
 import dev.emyth.app.data.ai.mcp.McpServerConfig
 import dev.emyth.app.data.ai.prompts.DEFAULT_COMPRESS_PROMPT
@@ -73,7 +76,8 @@ private val Context.settingsStore by preferencesDataStore(
             PreferenceStoreV1Migration(),
             PreferenceStoreV2Migration(),
             PreferenceStoreV3Migration(),
-            PreferenceStoreV4Migration()
+            PreferenceStoreV4Migration(),
+            PreferenceStoreV5Migration()
         )
     }
 )
@@ -754,6 +758,9 @@ data class Settings(
     val wechatBotSetting: WechatBotSetting = WechatBotSetting(),
     val qqBotSetting: QqBotSetting = QqBotSetting(),
     val keepAliveEnabled: Boolean = false,
+    /** 梦乡：入睡、做梦、梦痕（见 data/dream/DreamSetting.kt） */
+    val dreamSetting: DreamSetting = DreamSetting(),
+    val sleepState: SleepState = SleepState(),
     val externalMemories: List<ExternalMemory> = emptyList(),
     val miniApps: List<MiniApp> = emptyList(),
     val forceConfirmToolCalls: Boolean = true,
@@ -799,6 +806,8 @@ enum class BubbleCornerStyle {
 
 @Serializable
 data class DisplaySetting(
+    // 消息字数显示（字符数，写在脚注那一行）
+    val showCharCount: Boolean = true,
     val userAvatar: Avatar = Avatar.Dummy,
     val userNickname: String = "",
     val useAppIconStyleLoadingIndicator: Boolean = true,

@@ -38,6 +38,7 @@ import dev.emyth.app.data.repository.ThemePackRepository
 import dev.emyth.app.data.service.DailySummaryService
 import dev.emyth.app.data.service.DeviceEventAiTriggerService
 import dev.emyth.app.data.service.DeviceEventTrackingService
+import dev.emyth.app.data.service.DiaryService
 import dev.emyth.app.data.service.MemoryBankService
 import dev.emyth.app.data.service.ProactiveMessageService
 import dev.emyth.app.data.service.SupabaseSyncService
@@ -71,6 +72,7 @@ const val MUSIC_PLAYER_NOTIFICATION_CHANNEL_ID = "music_player"
 const val DEVICE_EVENT_NOTIFICATION_CHANNEL_ID = "device_event_tracking"
 const val VOICE_CALL_NOTIFICATION_CHANNEL_ID = "voice_call"
 const val ANNOUNCEMENT_NOTIFICATION_CHANNEL_ID = "announcement"
+const val XINCHAO_KEEPALIVE_NOTIFICATION_CHANNEL_ID = "xinchao_keepalive"
 
 class EmythApp : Application() {
     companion object {
@@ -178,6 +180,12 @@ class EmythApp : Application() {
         // Start aggressive mode (device event AI trigger) if enabled
         startAggressiveModeIfEnabled()
 
+        // 心潮守护（前台保活）
+        startXinchaoKeepAliveIfEnabled()
+
+        // 梦乡的闹钟在进程里，重启后要重新排一次
+        rescheduleDreamIfEnabled()
+
         // Reschedule daily_cron alarm if plugins need it
         rescheduleDailyCronIfEnabled()
 
@@ -192,6 +200,9 @@ class EmythApp : Application() {
 
         // Backfill memory tags for entries written before the tagger existed
         backfillMemoryTags()
+
+        // 补写最近几天缺的日记（只写已经过完的日子，当天不写）
+        catchUpDiaries()
 
         // Composer.setDiagnosticStackTraceMode(ComposeStackTraceMode.Auto)
     }
@@ -220,6 +231,17 @@ class EmythApp : Application() {
                 get<ThemePackRepository>().seedBuiltinPacks()
             }.onFailure {
                 Log.e(TAG, "seedBuiltinThemePacks failed", it)
+            }
+        }
+    }
+
+    private fun catchUpDiaries() {
+        get<AppScope>().launch(Dispatchers.IO) {
+            runCatching {
+                val written = get<DiaryService>().catchUp()
+                if (written > 0) Log.i(TAG, "catchUpDiaries: wrote $written")
+            }.onFailure {
+                Log.w(TAG, "catchUpDiaries failed", it)
             }
         }
     }
@@ -316,6 +338,53 @@ class EmythApp : Application() {
             dev.emyth.app.data.service.AppLockGuard.init(this)
         }.onFailure {
             Log.e(TAG, "startAppLockGuardIfEnabled failed", it)
+        }
+    }
+
+    /**
+     * 梦乡的 AlarmManager 定时在进程被杀后仍然有效，但手机重启会清掉，
+     * 所以每次启动都按当前设置重排一次：还在睡就补一个做梦，否则排下一次入睡检查。
+     */
+    private fun rescheduleDreamIfEnabled() {
+        runCatching {
+            val appScope = get<AppScope>()
+            val store = get<dev.emyth.app.data.datastore.SettingsStore>()
+            appScope.launch {
+                runCatching {
+                    val settings = store.settingsFlow.first()
+                    val dream = settings.dreamSetting
+                    if (!dream.enabled) return@runCatching
+                    val sleepState = settings.sleepState
+                    if (sleepState.asleep) {
+                        val sleptFor = ((System.currentTimeMillis() - sleepState.sleptAt) / 60_000L)
+                        val wait = (30L - sleptFor).coerceAtLeast(1L) * 60_000L
+                        dev.emyth.app.data.dream.DreamScheduler.scheduleDream(this@EmythApp, wait)
+                    } else {
+                        dev.emyth.app.data.dream.DreamScheduler.scheduleSleepCheck(
+                            this@EmythApp,
+                            dream.sleepHour,
+                            dream.sleepMinute,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun startXinchaoKeepAliveIfEnabled() {
+        runCatching {
+            val appScope = get<AppScope>()
+            val store = get<dev.emyth.app.data.datastore.SettingsStore>()
+            appScope.launch {
+                runCatching {
+                    val setting = store.settingsFlow.first().xinchaoSetting
+                    if (setting.enabled && setting.keepAlive) {
+                        dev.emyth.app.data.service.XinchaoKeepAliveService.start(this@EmythApp)
+                    }
+                }.onFailure { Log.e(TAG, "startXinchaoKeepAliveIfEnabled failed", it) }
+            }
+        }.onFailure {
+            Log.e(TAG, "startXinchaoKeepAliveIfEnabled failed", it)
         }
     }
 
@@ -437,6 +506,15 @@ class EmythApp : Application() {
             .setVibrationEnabled(true)
             .build()
         notificationManager.createNotificationChannel(announcementChannel)
+
+        val xinchaoKeepAliveChannel = NotificationChannelCompat
+            .Builder(XINCHAO_KEEPALIVE_NOTIFICATION_CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_LOW)
+            .setName("守着心潮")
+            .setDescription("心潮掉线时提醒，并在开着守护时保持它算在场")
+            .setVibrationEnabled(false)
+            .setShowBadge(false)
+            .build()
+        notificationManager.createNotificationChannel(xinchaoKeepAliveChannel)
     }
 
     override fun onTerminate() {

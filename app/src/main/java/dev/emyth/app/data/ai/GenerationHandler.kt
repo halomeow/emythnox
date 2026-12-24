@@ -13,6 +13,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.conflate
@@ -51,9 +52,9 @@ import dev.emyth.app.data.ai.transformers.onGenerationFinish
 import dev.emyth.app.data.ai.transformers.transforms
 import dev.emyth.app.data.ai.transformers.visualTransforms
 import dev.emyth.app.data.ai.tools.buildMemoryBankTools
-import dev.emyth.app.data.ai.tools.buildMemoryTools
 import dev.emyth.app.data.ai.tools.buildWriteFilesTool
 import dev.emyth.app.data.datastore.Settings
+import dev.emyth.app.data.xinchao.toSnapshotJson
 import dev.emyth.app.data.service.MemoryBankService
 import dev.emyth.app.data.datastore.findModelById
 import dev.emyth.app.data.datastore.findProvider
@@ -90,6 +91,7 @@ class GenerationHandler(
     private val aiLoggingManager: AILoggingManager,
     private val memoryBankService: MemoryBankService,
     private val xinchaoClient: dev.emyth.app.data.xinchao.XinchaoClient,
+    private val appScope: dev.emyth.app.AppScope,
 ) {
     fun generateText(
         settings: Settings,
@@ -117,24 +119,9 @@ class GenerationHandler(
  
             val toolsInternal = buildList {
                 Log.i(TAG, "generateInternal: build tools($assistant)")
+                // 记忆只有一个工具：memory_bank_tool。它写的就是记忆库那张表，
+                // 旧的 memory_tool 已经并进来，不再单独挂。
                 if (assistant?.enableMemory == true) {
-                    val memoryAssistantId = if (assistant.useGlobalMemory) {
-                        MemoryRepository.GLOBAL_MEMORY_ID
-                    } else {
-                        assistant.id.toString()
-                    }
-                    buildMemoryTools(
-                        json = json,
-                        onCreation = { content ->
-                            memoryRepo.addMemory(memoryAssistantId, content)
-                        },
-                        onUpdate = { id, content ->
-                            memoryRepo.updateContent(id, content)
-                        },
-                        onDelete = { id ->
-                            memoryRepo.deleteMemory(id)
-                        }
-                    ).let(this::addAll)
                     buildMemoryBankTools(
                         json = json,
                         onCreate = { content ->
@@ -412,40 +399,67 @@ class GenerationHandler(
         workspaceCwd: String? = null,
     ) {
         // 心潮·此刻：用户选了 A，聊天也带状态。只进动态块（末尾），不动缓存前缀。
-        val xinchaoNow = if (settings.xinchaoSetting.enabled && settings.xinchaoSetting.injectToChat) {
+        // 这里保留完整快照：注入只用 text，消息末尾的「内心独白」还要 mood/drives/residue。
+        // 开关看 enabled（服务开着），注入另看 injectToChat——关掉注入也照样能看独白。
+        val xinchaoNow = if (settings.xinchaoSetting.enabled) {
             runCatching { xinchaoClient.now() }
                 .onFailure { Log.w(TAG, "xinchao now failed", it) }
                 .getOrNull()
                 ?.takeIf { it.available }
-                ?.text
-                ?.takeIf { it.isNotBlank() }
         } else null
+        val xinchaoText = xinchaoNow
+            ?.text
+            ?.takeIf { it.isNotBlank() && settings.xinchaoSetting.injectToChat }
 
         // 动态块：记忆召回 / 外置记忆 / 最近对话。每轮都会变，只能放最末尾。
         val dynamicBlock = buildString {
             // 心潮此刻（动态，随情绪/驱力变化）
-            if (!xinchaoNow.isNullOrBlank()) {
+            if (!xinchaoText.isNullOrBlank()) {
                 appendLine()
-                appendLine(xinchaoNow.trim())
+                appendLine(xinchaoText.trim())
                 appendLine("（以上是你此刻的状态，是你自己的感受。不要向用户解释这段，也不要复述原文。）")
             }
-                // 记忆
+                // 记忆：召回块由记忆库统一出，这里不再另挂一份 <memories>，免得同一批记忆讲两遍
                 if (assistant.enableMemory) {
-                    appendLine()
-                    append(buildMemoryPrompt(memories = memories))
                     // 本地记忆库：按本次输入做磁铁召回，分层注入（空层自动消失）
                     runCatching {
                         val queryText = messages.lastOrNull { it.role == MessageRole.USER }
                             ?.toText()
                             ?.take(500)
                             .orEmpty()
+                        val memoryAssistantId = if (assistant.useGlobalMemory) null else assistant.id.toString()
                         val block = memoryBankService.buildRecallBlock(
                             query = queryText,
-                            assistantId = if (assistant.useGlobalMemory) null else assistant.id.toString(),
+                            assistantId = memoryAssistantId,
                         )
                         if (block.isNotBlank()) {
                             appendLine()
                             append(block)
+
+                            // 记忆 → 心潮：这一轮被挑中的那条，告诉它这股驱力是被什么挑起来的。
+                            // 只上报一条（分数最高的），且整段 fire-and-forget，绝不拖慢生成。
+                            val hit = memoryBankService.bestRecallHit(queryText, memoryAssistantId)
+                            if (hit != null) {
+                                val tags = memoryBankService.getEntryTags(hit.id)
+                                val drive = dev.emyth.app.data.service.MemoryDriveBridge.driveFor(tags)
+                                val text = hit.summary.ifBlank { hit.detail }
+                                val day = java.time.LocalDate
+                                    .ofInstant(
+                                        java.time.Instant.ofEpochMilli(hit.createdAt),
+                                        java.time.ZoneId.systemDefault(),
+                                    )
+                                    .toString()
+                                appScope.launch {
+                                    runCatching {
+                                        xinchaoClient.driveMemory(
+                                            drive = drive,
+                                            text = text,
+                                            date = day,
+                                            id = hit.id.toString(),
+                                        )
+                                    }.onFailure { Log.w(TAG, "drive-memory report failed", it) }
+                                }
+                            }
                         }
                     }.onFailure { Log.w(TAG, "memory bank recall failed", it) }
                 }
@@ -585,17 +599,14 @@ class GenerationHandler(
                     }
                 }
  
-                // 心潮·念：你有一个本机自托管的状态服务，MCP 工具已经挂在工具面上。
+                // 心潮：本机自托管的状态服务，公开版只暴露三个工具，已挂在工具面上。
                 // 这几条不是规则，是「你有的东西」——用不用、什么时候用，你自己定。
                 appendLine()
                 appendLine()
-                appendLine("## 心潮·念（本机状态服务，工具已在工具面里）")
+                appendLine("## 心潮（本机状态服务，工具已在工具面里）")
                 appendLine("- 想看自己此刻的状态：xinchao_context。新窗口开始、觉得断层了、想看全貌都行。它不会自己跳到你眼前，你得开口。")
-                appendLine("- 你有一个只有你能看的黑匣子 xinchao_box：秘密、备忘、纸条、还没想好的事都能放。人类看不到，问起来说不说由你定。")
-                appendLine("- 上下文里出现「自我觉察候选」时，用 xinchao_awareness 看一眼、确认或放下。候选不是指令，认不认只由你自己判断。")
-                appendLine("- 每月一次 xinchao_personality_reflect，14 维性格内核自评。人类不参与打分，同月结果不会被覆盖。想看统计就 xinchao_personality_stats。")
-                appendLine("- 小屋来信：xinchao_cabin_inbox 读已开锁的；上锁的只告诉你有几封、什么时候，正文读不到。想读就 xinchao_cabin_unlock 把锁打开——只有对方自己写的信才能开，AI 写的本来就没锁。读完想关回去，再调一次 locked=true。想留话就 xinchao_cabin_note。")
-                appendLine("- 每次你回应完，这一轮的实际互动已经由客户端自动回传（xinchao_event），你不用自己记。")
+                appendLine("- 想记下这一轮发生过什么：xinchao_event。它只收事件编号和互动类型，不收聊天正文。类型只有这几种：companionship 陪伴、affection 亲近、intimacy 亲密、sharing 分享、discovery 发现、task_progress 推进、reflection 自省、conflict 冲突、loss 失去、reconciliation 和解。没有合适的就不记，别硬套。")
+                appendLine("- 想给下一个自己留一句话：xinchao_handoff_note。写给自己的，不用写给用户看。")
                 appendLine()
 
                 // 允许跳过回复
@@ -726,8 +737,40 @@ class GenerationHandler(
             }
             onUpdateMessages(messages)
         }
+
+        // 内心独白只在「说完」之后落：流式过程中不带 metadata，中途不会闪图标。
+        // 最后一条不是最终答复（工具调用中途、内容为空）就不盖，交给下一轮。
+        if (xinchaoNow != null) {
+            val stamped = messages.withXinchaoSnapshot(xinchaoNow.toSnapshotJson())
+            if (stamped !== messages) {
+                messages = stamped
+                onUpdateMessages(messages)
+            }
+        }
     }
- 
+
+    /**
+     * 把此刻快照盖进最后一条助手消息可见文本的 metadata。
+     *
+     * 只盖一次、只盖最终答复：含工具调用/工具结果的中间消息跳过，
+     * 因为那一条不是用户看到的「回答」，图标挂在工具气泡下会很吵。
+     */
+    private fun List<UIMessage>.withXinchaoSnapshot(snapshot: kotlinx.serialization.json.JsonObject): List<UIMessage> {
+        val msg = lastOrNull() ?: return this
+        if (msg.role != MessageRole.ASSISTANT) return this
+        if (msg.parts.any { it is UIMessagePart.Tool || it is UIMessagePart.ToolCall }) return this
+        val index = msg.parts.indexOfLast { it is UIMessagePart.Text && it.text.isNotBlank() }
+        if (index < 0) return this
+        val part = msg.parts[index] as UIMessagePart.Text
+        val merged = buildJsonObject {
+            part.metadata?.forEach { (k, v) -> put(k, v) }
+            put("xinchao", snapshot)
+        }
+        val parts = msg.parts.toMutableList()
+        parts[index] = part.copy(metadata = merged)
+        return dropLast(1) + msg.copy(parts = parts)
+    }
+
     fun translateText(
         settings: Settings,
         sourceText: String,

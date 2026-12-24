@@ -239,6 +239,19 @@ fun SettingDisplayMessagePage(vm: SettingVM = koinViewModel()) {
                         },
                     )
                     item(
+                        headlineContent = { Text(stringResource(R.string.setting_display_page_show_char_count_title)) },
+                        supportingContent = { Text(stringResource(R.string.setting_display_page_show_char_count_desc)) },
+                        trailingContent = {
+                            Switch(
+                                checked = displaySetting.showCharCount,
+                                onCheckedChange = {
+                                    updateDisplaySetting(displaySetting.copy(showCharCount = it))
+                                },
+                                colors = RiteCtl.switch(),
+                            )
+                        },
+                    )
+                    item(
                         headlineContent = { Text(stringResource(R.string.setting_display_page_show_thinking_content_title)) },
                         supportingContent = { Text(stringResource(R.string.setting_display_page_show_thinking_content_desc)) },
                         trailingContent = {

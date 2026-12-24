@@ -994,6 +994,14 @@ entry<Screen.Extensions> {
                                 dev.emyth.app.ui.pages.xinchao.XinchaoPage()
                             }
 
+                            entry<Screen.Dream> {
+                                dev.emyth.app.ui.pages.dream.DreamPage()
+                            }
+
+                            entry<Screen.SettingDream> {
+                                dev.emyth.app.ui.pages.dream.SettingDreamPage()
+                            }
+
                             entry<Screen.Legal> { key ->
                                 LegalPage(
                                     titleRes = key.titleRes,
@@ -1298,6 +1306,12 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data object Workshop : Screen
+
+    @Serializable
+    data object Dream : Screen
+
+    @Serializable
+    data object SettingDream : Screen
 
     @Serializable
     data object Xinchao : Screen

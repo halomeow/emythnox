@@ -46,4 +46,8 @@ data class MemoryTagEntity(
     /** 轴内权重，0f~1f */
     @ColumnInfo("weight")
     val weight: Float = 1f,
+
+    /** 1 = 用户手改过的标签，重新打标时不删、不覆盖 */
+    @ColumnInfo("manual")
+    val manual: Int = 0,
 )

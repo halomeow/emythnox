@@ -33,6 +33,9 @@ _chk.zip
 *.aab
 _projB_*.txt
 .projB_*.txt
+compile_errors.txt
+test_write.txt
+tmp_*.py
 gen_*.py
 _gen.py
 

@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -46,13 +47,14 @@ import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.pages.chat.AssistantBackground
 import dev.emyth.app.ui.components.rite.SolidKey
-import dev.emyth.app.data.xinchao.XinchaoCabinNote
+import dev.emyth.app.data.xinchao.XinchaoNow
 import dev.emyth.app.ui.pages.xinchao.XinchaoUiState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalContext
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.ui.theme.Rite
 import org.koin.androidx.compose.koinViewModel
@@ -68,6 +70,7 @@ import org.koin.androidx.compose.koinViewModel
 fun XinchaoPage() {
     val vm: XinchaoVM = koinViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     val now = state.now
     val setting = LocalSettings.current
 
@@ -181,6 +184,18 @@ fun XinchaoPage() {
                 SolidKey(text = "结算一回", onClick = { vm.settle() })
             }
 
+            // 结算/刷新的回话：一句话，说完就留在那儿，下次动作再换
+            state.notice?.let { notice ->
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = notice,
+                    color = Rite.SilverDim.copy(alpha = 0.70f),
+                    fontSize = 10.sp,
+                    letterSpacing = 0.6.sp,
+                    fontFamily = FontFamily.Serif,
+                )
+            }
+
             Spacer(Modifier.height(22.dp))
             Hairline()
             Spacer(Modifier.height(16.dp))
@@ -189,142 +204,27 @@ fun XinchaoPage() {
                 onTokenChange = { t -> vm.updateSetting { it.copy(token = t) } },
                 endpoint = state.setting.endpoint,
                 onEndpointChange = { e -> vm.updateSetting { it.copy(endpoint = e) } },
-                dashboardToken = state.setting.dashboardToken,
-                onDashboardTokenChange = { d -> vm.updateSetting { it.copy(dashboardToken = d) } },
             )
-            Spacer(Modifier.height(18.dp))
-            Hairline()
-            Spacer(Modifier.height(14.dp))
-            SayLine(onSay = { vm.say(it) })
-
-            state.cabinNotice?.let { notice ->
-                Spacer(Modifier.height(10.dp))
-                Text(
-                    text = notice,
-                    color = Rite.SilverDim.copy(alpha = 0.70f),
-                    fontSize = 10.5.sp,
-                    fontFamily = FontFamily.Serif,
-                )
-            }
-
             Spacer(Modifier.height(20.dp))
             Hairline()
             Spacer(Modifier.height(16.dp))
-
-            // 小屋：来信、自己写的信、账本。没有看板令牌就不显示正文，只给一句提示。
-            Text(
-                text = "小屋",
-                color = Rite.SilverDim,
-                fontSize = 9.sp,
-                letterSpacing = 3.sp,
-                fontFamily = FontFamily.Serif,
+            KeepAliveRow(
+                keepAlive = state.setting.keepAlive,
+                command = state.setting.keepAliveCommand,
+                onKeepAliveChange = { on ->
+                    vm.updateSetting { it.copy(keepAlive = on) }
+                    val ctx = context
+                    if (on) {
+                        dev.emyth.app.data.service.XinchaoKeepAliveService.start(ctx)
+                    } else {
+                        dev.emyth.app.data.service.XinchaoKeepAliveService.stop(ctx)
+                    }
+                },
+                onCommandChange = { c -> vm.updateSetting { it.copy(keepAliveCommand = c.trim()) } },
             )
-            Spacer(Modifier.height(12.dp))
-            if (state.cabinLoading) {
-                Text(
-                    text = "正在读小屋…",
-                    color = Rite.SilverDim.copy(alpha = 0.55f),
-                    fontSize = 11.sp,
-                    fontFamily = FontFamily.Serif,
-                )
-            } else {
-                val cabin = state.cabin
-                if (cabin == null) {
-                    Text(
-                        text = "小屋读不到：看板令牌没填，或者心潮服务没开。在上面的「改」里把令牌填上。",
-                        color = Rite.SilverDim.copy(alpha = 0.55f),
-                        fontSize = 11.sp,
-                        lineHeight = 19.sp,
-                        fontFamily = FontFamily.Serif,
-                    )
-                } else {
-                    // 小屋里的信分三种：对方（AI）写给你、已开锁的；
-                    // 对方写给你、还上着锁的；你自己写过去的。
-                    val unlocked = cabin.notes.filter { it.from == "ai" && !it.locked }
-                    val locked = cabin.notes.filter { it.from == "ai" && it.locked }
-                    val mine = cabin.notes.filter { it.from == "user" }
-                    if (unlocked.isEmpty() && locked.isEmpty() && mine.isEmpty()) {
-                        Text(
-                            text = "小屋里还没有信。你先去跟她说点什么吧。",
-                            color = Rite.SilverDim.copy(alpha = 0.55f),
-                            fontSize = 11.sp,
-                            fontFamily = FontFamily.Serif,
-                        )
-                    }
-                    if (locked.isNotEmpty()) {
-                        Text(
-                            text = "有 ${locked.size} 封上锁的信（最近 ${locked.first().createdAt.ifBlank { "—" }}），正文读不到。",
-                            color = Rite.Silver.copy(alpha = 0.78f),
-                            fontSize = 11.5.sp,
-                            fontFamily = FontFamily.Serif,
-                        )
-                        locked.forEach { note ->
-                            Spacer(Modifier.height(6.dp))
-                            SolidKey(
-                                text = "开锁 ${note.id.take(8)}",
-                                onClick = { vm.unlockNote(note.id) },
-                            )
-                        }
-                        Spacer(Modifier.height(10.dp))
-                    }
-                    if (unlocked.isNotEmpty()) {
-                        Text(
-                            text = "来信（已开锁）",
-                            color = Rite.SilverDim,
-                            fontSize = 9.sp,
-                            letterSpacing = 2.sp,
-                            fontFamily = FontFamily.Serif,
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        unlocked.forEach { note ->
-                            CabinLetter(note = note, onLock = { vm.unlockNote(it, true) })
-                        }
-                    }
-                    if (mine.isNotEmpty()) {
-                        Spacer(Modifier.height(14.dp))
-                        Text(
-                            text = "你自己写过的信",
-                            color = Rite.SilverDim,
-                            fontSize = 9.sp,
-                            letterSpacing = 2.sp,
-                            fontFamily = FontFamily.Serif,
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        mine.forEach { note ->
-                            CabinLetter(note = note, onLock = null, mine = true)
-                        }
-                    }
-                    if (cabin.ledger.isNotEmpty()) {
-                        Spacer(Modifier.height(16.dp))
-                        Hairline()
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            text = "恋爱账本",
-                            color = Rite.SilverDim,
-                            fontSize = 9.sp,
-                            letterSpacing = 2.sp,
-                            fontFamily = FontFamily.Serif,
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            text = "支出 ${cabin.totals.expense}　收入 ${cabin.totals.income}　净额 ${cabin.totals.net}",
-                            color = Rite.Silver.copy(alpha = 0.80f),
-                            fontSize = 11.sp,
-                            fontFamily = FontFamily.Serif,
-                        )
-                        cabin.ledger.forEach { entry ->
-                            Text(
-                                text = "${entry.date.ifBlank { "—" }} ${entry.item}  ${entry.type} ${entry.amount}",
-                                color = Rite.SilverDim.copy(alpha = 0.65f),
-                                fontSize = 10.5.sp,
-                                fontFamily = FontFamily.Serif,
-                            )
-                        }
-                    }
-                }
-            }
-
             Spacer(Modifier.height(20.dp))
+            Hairline()
+            Spacer(Modifier.height(16.dp))
             DataFold(now = now)
 
             Spacer(Modifier.height(20.dp))
@@ -470,7 +370,7 @@ private fun MoodLine(now: XinchaoNow, compact: Boolean) {
         v >= 0.2 -> "平"
         v > -0.2 -> "淡"
         v > -0.6 -> "低"
-        else -> " Sad"
+        else -> "沉"
     }
     val aWord = when {
         a >= 0.6 -> "高"
@@ -515,7 +415,7 @@ private fun DreamLine(residue: String) {
         fontSize = 11.sp,
         lineHeight = 20.sp,
         fontFamily = FontFamily.Serif,
-        fontStyle = androidx.compose.ui.text.font.FontStyleItalic,
+        fontStyle = FontStyle.Italic,
         modifier = Modifier.fillMaxWidth(),
     )
 }
@@ -576,12 +476,9 @@ private fun TokenField(
     onTokenChange: (String) -> Unit,
     endpoint: String,
     onEndpointChange: (String) -> Unit,
-    dashboardToken: String = "",
-    onDashboardTokenChange: (String) -> Unit = {},
 ) {
     var editing by remember { mutableStateOf(false) }
     var draft by remember { mutableStateOf(token) }
-    var dashboardDraft by remember { mutableStateOf(dashboardToken) }
     var addrDraft by remember { mutableStateOf(endpoint) }
 
     if (!editing) {
@@ -609,17 +506,10 @@ private fun TokenField(
                 onValueChange = { draft = it },
             )
             Spacer(Modifier.height(16.dp))
-            FieldLine(
-                label = "看板令牌（读小屋用）",
-                value = dashboardDraft,
-                onValueChange = { dashboardDraft = it },
-            )
-            Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SolidKey(text = "存", onClick = {
                     onEndpointChange(addrDraft.trim())
                     onTokenChange(draft.trim())
-                    onDashboardTokenChange(dashboardDraft.trim())
                     editing = false
                 })
                 Spacer(Modifier.width(14.dp))
@@ -659,83 +549,69 @@ private fun FieldLine(
     }
 }
 
-/** 一句话输入：说给她听，回车即送 */
+/**
+ * 守护一行：开着/关着 + 一条拉起命令。
+ * 命令留空才是常态——心潮跑在 proot 里，怎么拉起来只有用户自己知道。
+ */
 @Composable
-private fun SayLine(onSay: (String) -> Unit) {
-    var text by remember { mutableStateOf("") }
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BasicTextField(
-            value = text,
-            onValueChange = { text = it },
-            singleLine = true,
-            textStyle = androidx.compose.ui.text.TextStyle(
-                color = Rite.Silver.copy(alpha = 0.90f),
-                fontSize = 12.sp,
-                fontFamily = FontFamily.Serif,
-            ),
-            cursorBrush = SolidColor(Rite.SilverDim),
-            decorationBox = { inner ->
-                Box {
-                    if (text.isBlank()) {
-                        Text(
-                            text = "跟她说句话…",
-                            color = Rite.SilverDim.copy(alpha = 0.35f),
-                            fontSize = 12.sp,
-                            fontFamily = FontFamily.Serif,
-                        )
-                    }
-                    inner()
-                }
-            },
-            modifier = Modifier.weight(1f).padding(vertical = 8.dp),
-        )
-        Spacer(Modifier.width(12.dp))
-        SolidKey(text = "说", onClick = {
-            if (text.isNotBlank()) {
-                onSay(text)
-                text = ""
-            }
-        })
-    }
-}
-
-/** 一封信：左正文，右上锁/开锁按钮。 */
-@Composable
-private fun CabinLetter(
-    note: XinchaoCabinNote,
-    onLock: ((String) -> Unit)?,
-    mine: Boolean = false,
+private fun KeepAliveRow(
+    keepAlive: Boolean,
+    command: String,
+    onKeepAliveChange: (Boolean) -> Unit,
+    onCommandChange: (String) -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 6.dp),
-    ) {
-        Text(
-            text = note.createdAt.ifBlank { "—" },
-            color = Rite.SilverDim.copy(alpha = 0.45f),
-            fontSize = 9.sp,
-            letterSpacing = 1.sp,
-            fontFamily = FontFamily.Serif,
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = note.content,
-            color = Rite.Silver.copy(alpha = 0.88f),
-            fontSize = 12.sp,
-            lineHeight = 21.sp,
-            fontFamily = FontFamily.Serif,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        if (onLock != null && !mine) {
-            Spacer(Modifier.height(6.dp))
-            SolidKey(
-                text = if (note.locked) "开锁" else "重新锁上",
-                onClick = { onLock(note.id) },
+    var editing by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf(command) }
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "守护",
+                color = Rite.SilverDim.copy(alpha = 0.55f),
+                fontSize = 9.sp,
+                letterSpacing = 2.sp,
+                fontFamily = FontFamily.Serif,
+                modifier = Modifier.weight(1f),
             )
+            Text(
+                text = if (keepAlive) "开着" else "关着",
+                color = if (keepAlive) Rite.Silver.copy(alpha = 0.9f) else Rite.SilverDim.copy(alpha = 0.5f),
+                fontSize = 10.sp,
+                fontFamily = FontFamily.Serif,
+            )
+            Spacer(Modifier.width(12.dp))
+            SolidKey(text = if (keepAlive) "关" else "开", onClick = { onKeepAliveChange(!keepAlive) })
+        }
+
+        if (keepAlive) {
+            Spacer(Modifier.height(14.dp))
+            if (!editing) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = if (command.isBlank()) "未填拉起命令" else "已填拉起命令",
+                        color = Rite.SilverDim.copy(alpha = 0.60f),
+                        fontSize = 10.sp,
+                        fontFamily = FontFamily.Serif,
+                        modifier = Modifier.weight(1f),
+                    )
+                    SolidKey(text = "改", onClick = { draft = command; editing = true })
+                }
+            } else {
+                FieldLine(
+                    label = "拉起命令",
+                    value = draft,
+                    onValueChange = { draft = it },
+                )
+                Spacer(Modifier.height(16.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SolidKey(text = "存", onClick = {
+                        onCommandChange(draft.trim())
+                        editing = false
+                    })
+                    Spacer(Modifier.width(14.dp))
+                    SolidKey(text = "收起", onClick = { editing = false })
+                }
+            }
         }
     }
 }
