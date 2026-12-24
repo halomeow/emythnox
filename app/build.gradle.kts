@@ -23,10 +23,6 @@ android {
         versionName = "Emyth 1.1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        ndk {
-            abiFilters += listOf("arm64-v8a")
-        }
     }
 
     splits {
