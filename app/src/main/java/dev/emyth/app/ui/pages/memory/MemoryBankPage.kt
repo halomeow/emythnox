@@ -455,9 +455,8 @@ fun MemoryBankPage(
                     Text("取消", color = Rite.SilverDim, fontFamily = FontFamily.Serif)
                 }
             },
-                    )
-                }
-            }
+        )
+    }
 
     // 给一条记忆加标签：轴选一个，值自己填
     tagging?.let { entry ->
@@ -585,6 +584,7 @@ fun MemoryBankPage(
             },
         )
     }
+}
 
 /** 星海底：一道极暗的银蓝径向光 + 一层细密的点，像远处的星 */
 @Composable
