@@ -23,12 +23,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icons
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.icons.Icons.Default.ExpandLess
-import androidx.compose.material3.icons.Icons.Default.ExpandMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -46,9 +43,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.emyth.app.ui.components.nav.BackButton
 import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.pages.chat.AssistantBackground
+import dev.emyth.app.ui.components.rite.RiteSeal
 import dev.emyth.app.ui.components.rite.SolidKey
+import dev.emyth.app.ui.components.rite.clickableNoRipple
 import dev.emyth.app.data.xinchao.XinchaoNow
 import dev.emyth.app.ui.pages.xinchao.XinchaoUiState
+import me.rerere.hugeicons.HugeIcons
+import me.rerere.hugeicons.stroke.ArrowDown01
+import me.rerere.hugeicons.stroke.ArrowUp01
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -327,7 +329,7 @@ private fun DataFold(now: XinchaoNow) {
                 Spacer(Modifier.width(10.dp))
             }
             RiteSeal(
-                imageVector = if (expanded) ExpandLess else ExpandMore,
+                imageVector = if (expanded) HugeIcons.ArrowUp01 else HugeIcons.ArrowDown01,
                 onClick = { expanded = !expanded },
                 tint = Rite.SilverDim.copy(alpha = 0.55f),
             )

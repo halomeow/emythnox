@@ -15,6 +15,7 @@ import dev.emyth.app.data.ai.mcp.McpManager
 import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.files.SkillManager
+import dev.emyth.app.data.repository.MemoryRepository
 import dev.emyth.app.data.repository.WorkspaceRepository
 import dev.emyth.app.plugin.provider.PluginToolProvider
 
