@@ -77,6 +77,7 @@ import dev.emyth.app.data.ai.tools.ToolNaming
 import dev.emyth.app.data.ai.tools.createSearchTools
 import dev.emyth.app.data.dream.DreamEngine
 import dev.emyth.app.data.ai.tools.createSleepNowTool
+import dev.emyth.app.data.ai.tools.createAmbientTool
 import dev.emyth.app.data.ai.tools.createSkillTools
 import dev.emyth.app.data.ai.tools.createWorkspaceTools
 import dev.emyth.app.data.files.SkillManager
@@ -1120,6 +1121,13 @@ class ChatService(
                     if (settings.dreamSetting.enabled) {
                         add(createSleepNowTool(context))
                     }
+                    // 雾室：氛围声，永远挂在工具面上（跟 local_music 并行，可 0）
+                    add(
+                        createAmbientTool(
+                            player = org.koin.java.KoinJavaComponent.getKoin().get(),
+                            store = org.koin.java.KoinJavaComponent.getKoin().get(),
+                        )
+                    )
 addAll(localTools.getTools(assistant.localTools, dev.emyth.app.data.ai.tools.ToolInvocationContext(
     callerAssistantId = assistant.id.toString(),
     callerConversationId = conversationId.toString(),

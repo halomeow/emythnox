@@ -582,6 +582,10 @@ class RouteActivity : ComponentActivity() {
                                 dev.emyth.app.ui.pages.music.MusicPage()
                             }
 
+                            entry<Screen.Ambient> {
+                                dev.emyth.app.ui.pages.ambient.AmbientPage()
+                            }
+
                             entry<Screen.Assistant> {
                                 AssistantPage()
                             }
@@ -1315,6 +1319,10 @@ sealed interface Screen : NavKey {
 
     @Serializable
     data object Xinchao : Screen
+
+    /** 雾室：氛围声（见 data/ambient） */
+    @Serializable
+    data object Ambient : Screen
 
     @Serializable
     data class MiniAppEdit(val id: String?) : Screen

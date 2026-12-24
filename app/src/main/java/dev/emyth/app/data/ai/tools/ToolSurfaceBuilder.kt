@@ -18,6 +18,7 @@ import dev.emyth.app.data.files.SkillManager
 import dev.emyth.app.data.repository.MemoryRepository
 import dev.emyth.app.data.repository.WorkspaceRepository
 import dev.emyth.app.plugin.provider.PluginToolProvider
+import org.koin.java.KoinJavaComponent.getKoin
 
 /**
  * Builds the full tool surface for an assistant: search + local + system + workspace + skill
@@ -55,6 +56,13 @@ class ToolSurfaceBuilder(
         if (settings.dreamSetting.enabled) {
             add(createSleepNowTool(context))
         }
+        // 雾室：氛围声，跟 local_music 并行，不需要助手开任何开关
+        add(
+            createAmbientTool(
+                player = getKoin().get<dev.emyth.app.data.ambient.AmbientPlayer>(),
+                store = getKoin().get<dev.emyth.app.data.datastore.SettingsStore>(),
+            )
+        )
         addAll(localTools.getTools(assistant.localTools, invocationContext))
         val systemToolsOptions = settings.systemToolsSetting.getEnabledOptions()
         if (systemToolsOptions.isNotEmpty()) {

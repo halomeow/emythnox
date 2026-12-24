@@ -86,6 +86,9 @@ val appModule = module {
     // 本地音乐库：index.json 存在 filesDir/music，播放器全 App 共用一个
     single { dev.emyth.app.data.music.MusicStore(get()) }
     single { dev.emyth.app.data.music.MusicPlayer(get(), get()) }
+
+    // 雾室：氛围声是个独立的 AudioTrack，跟 MusicPlayer 两路并行
+    single { dev.emyth.app.data.ambient.AmbientPlayer(get()) }
     single {
         dev.emyth.app.data.music.MusicRepository(
             store = get(),

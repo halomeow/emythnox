@@ -761,6 +761,8 @@ data class Settings(
     /** 梦乡：入睡、做梦、梦痕（见 data/dream/DreamSetting.kt） */
     val dreamSetting: DreamSetting = DreamSetting(),
     val sleepState: SleepState = SleepState(),
+    /** 雾室：氛围声（见 data/ambient） */
+    val ambientSetting: AmbientSetting = AmbientSetting(),
     val externalMemories: List<ExternalMemory> = emptyList(),
     val miniApps: List<MiniApp> = emptyList(),
     val forceConfirmToolCalls: Boolean = true,
