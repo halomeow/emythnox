@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
@@ -44,7 +45,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.emyth.app.data.model.Assistant
 import dev.emyth.app.ui.components.ui.UIAvatar
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -53,6 +53,7 @@ private val MoonSilver = Color(0xFFE8E5FF)
 private val MoonLilac = Color(0xFFB8A8F2)
 private val DreamViolet = Color(0xFF6F5BA8)
 private val CandleRose = Color(0xFFE6B6A6)
+private const val Tau = 6.2831855f
 
 /** 数字庄园场景：所有图形均由 Canvas 绘制，不依赖大图，能随屏幕比例自适应。 */
 @Composable
@@ -179,11 +180,11 @@ private fun DrawScope.drawManorScene(phase: Float) {
 
 private fun DrawScope.drawMoonAndStars(phase: Float, w: Float, h: Float, unit: Float) {
     repeat(54) { i ->
-        val seed = i * 12.9898
+        val seed = i * 12.9898f
         val x = (abs(sin(seed)) * 0.94f + 0.03f) * w
-        val baseY = abs(cos(seed * 1.73)) * h * 0.64f
-        val twinkle = 0.5f + 0.5f * sin(phase * PI * 2f + i * 1.91f)
-        val y = baseY + sin(phase * PI * 2f + i) * 2.dp.toPx()
+        val baseY = abs(cos(seed * 1.73f)) * h * 0.64f
+        val twinkle = 0.5f + 0.5f * sin(phase * Tau + i * 1.91f)
+        val y = baseY + sin(phase * Tau + i) * 2.dp.toPx()
         drawCircle(
             color = MoonSilver.copy(alpha = 0.16f + twinkle * 0.52f),
             radius = (0.55f + (i % 4) * 0.28f).dp.toPx(),
@@ -208,7 +209,7 @@ private fun DrawScope.drawMoonAndStars(phase: Float, w: Float, h: Float, unit: F
 
     val moon = Offset(w * 0.5f, h * 0.345f)
     val radius = unit * 0.071f
-    val breath = 1f + sin(phase * PI * 2f) * 0.025f
+    val breath = 1f + sin(phase * Tau) * 0.025f
     drawCircle(
         brush = Brush.radialGradient(
             listOf(MoonLilac.copy(alpha = 0.24f), DreamViolet.copy(alpha = 0.05f), Color.Transparent),
@@ -340,7 +341,7 @@ private fun DrawScope.drawDistantGrounds(w: Float, h: Float, phase: Float) {
 
     repeat(5) { i ->
         val x = w * (0.055f + i * 0.225f)
-        val top = h * (0.51f + abs(sin(i * 2.1)) * 0.065f)
+        val top = h * (0.51f + abs(sin(i * 2.1f)) * 0.065f)
         val tree = Path().apply {
             moveTo(x, horizon)
             lineTo(x - w * 0.012f, top)
@@ -351,7 +352,7 @@ private fun DrawScope.drawDistantGrounds(w: Float, h: Float, phase: Float) {
         drawPath(tree, Color(0xFF090810).copy(alpha = 0.88f))
     }
 
-    val mistY = horizon + sin(phase * PI * 2f) * 3.dp.toPx()
+    val mistY = horizon + sin(phase * Tau) * 3.dp.toPx()
     drawRect(
         brush = Brush.verticalGradient(
             listOf(Color.Transparent, MoonLilac.copy(alpha = 0.055f), Color.Transparent),
@@ -364,7 +365,7 @@ private fun DrawScope.drawDistantGrounds(w: Float, h: Float, phase: Float) {
 }
 
 private fun DrawScope.drawLightShafts(w: Float, h: Float, phase: Float) {
-    val pulse = 0.7f + sin(phase * PI * 2f) * 0.3f
+    val pulse = 0.7f + sin(phase * Tau) * 0.3f
     val shafts = listOf(
         Triple(Offset(w * 0.46f, h * 0.25f), Offset(w * 0.13f, h * 0.86f), w * 0.09f),
         Triple(Offset(w * 0.54f, h * 0.25f), Offset(w * 0.88f, h * 0.86f), w * 0.065f),
@@ -425,9 +426,9 @@ private fun DrawScope.drawFloatingDust(phase: Float, w: Float, h: Float) {
         val speed = 0.35f + (i % 5) * 0.11f
         val progress = (phase * speed + i * 0.173f) % 1f
         val x = (abs(sin(i * 19.19f)) * 0.94f + 0.03f) * w +
-            sin(phase * PI * 2f + i * 0.8f) * 9.dp.toPx()
+            sin(phase * Tau + i * 0.8f) * 9.dp.toPx()
         val y = h * (0.94f - progress * 0.82f)
-        val glow = sin(progress * PI).toFloat()
+        val glow = sin(progress * Tau)
         val radius = (0.7f + (i % 3) * 0.45f).dp.toPx()
         if (i % 7 == 0) {
             drawCircle(
