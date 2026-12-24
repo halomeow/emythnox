@@ -18,6 +18,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -53,6 +54,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
@@ -70,6 +72,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.abs
+import kotlin.math.sin
 import dev.emyth.app.R
 import dev.emyth.app.Screen
 import dev.emyth.app.data.datastore.Settings
@@ -99,13 +102,16 @@ import androidx.compose.ui.unit.TextUnit
  * 视觉取自 user 素材库（app/src/main/res/drawable-nodpi/home_*.webp）。
  */
 
-private val Silver = Color(0xFFE8ECF4)
-private val SilverDim = Color(0xFF9AA3B4)
-private val SilverLine = Color(0xFFCBD3E2)
-private val Ink = Color(0xFF0A0B0E)
+private val Silver = Color(0xFFF5F1E8)
+private val SilverDim = Color(0xFFB8B2A6)
+private val SilverLine = Color(0xFFD8C8A0)
+private val Champagne = Color(0xFFD8B56A)
+private val PaleGold = Color(0xFFF3D99A)
+private val DeepGold = Color(0xFF6E5324)
+private val Ink = Color(0xFF07090D)
 
 /** 无自定义壁纸时的冷调纯底 */
-private val HomeBase = Color(0xFF101219)
+private val HomeBase = Color(0xFF0B0F14)
 
 /** 英文花体：主入口与手账盖印共用 */
 private val ScriptFont = FontFamily(Font(R.font.great_vibes))
@@ -128,11 +134,11 @@ private data class Chime(
 )
 
 private val chimes = listOf(
-    Chime("记忆柜", "MEMORY", R.drawable.home_tag_memory, 28.dp, 62.dp, -7f, 2650, 1.9f, 1.02f, 0.dp, Screen.MemoryBank),
-    Chime("烛火账", "LEDGER", R.drawable.home_tag_stats, 108.dp, 56.dp, 4f, 3180, 2.4f, 0.84f, 6.dp, Screen.Stats),
-    Chime("工坊", "WORKSHOP", R.drawable.home_tag_workspace, 14.dp, 72.dp, -2.5f, 2400, 1.6f, 1.18f, (-4).dp, Screen.Workspaces),
-    Chime("机枢", "PACT", R.drawable.home_tag_settings, 126.dp, 54.dp, 6f, 2960, 2.6f, 0.78f, 8.dp, Screen.Setting),
-    Chime("伴生", "COMPANION", R.drawable.home_tag_assistant, 62.dp, 58.dp, -4.5f, 2760, 2.1f, 1.00f, (-3).dp, Screen.Assistant),
+    Chime("记忆柜", "MEMORY", R.drawable.home_tag_memory, 22.dp, 62.dp, -7f, 2650, 1.9f, 1.02f, 0.dp, Screen.MemoryBank),
+    Chime("烛火账", "LEDGER", R.drawable.home_tag_stats, 82.dp, 56.dp, 4f, 3180, 2.4f, 0.84f, 6.dp, Screen.Stats),
+    Chime("工坊", "WORKSHOP", R.drawable.home_tag_workspace, 10.dp, 72.dp, -2.5f, 2400, 1.6f, 1.18f, (-4).dp, Screen.Workspaces),
+    Chime("机枢", "PACT", R.drawable.home_tag_settings, 96.dp, 54.dp, 6f, 2960, 2.6f, 0.78f, 8.dp, Screen.Setting),
+    Chime("伴生", "COMPANION", R.drawable.home_tag_assistant, 50.dp, 58.dp, -4.5f, 2760, 2.1f, 1.00f, (-3).dp, Screen.Assistant),
 )
 
 /** 底部挂坠：收藏 / 玩具箱 / 音乐 / 咒文 */
@@ -248,16 +254,16 @@ private fun HomeGround(settings: Settings) {
                 modifier = Modifier.fillMaxSize().alpha(wallpaperAlpha),
             )
         } else {
-            // 没有壁纸：纯黑深灰 + 一线极暗的银蓝，冷到底
+            // 没有壁纸：黑钻底 + 极淡的香槟金光
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                Color(0xFF0B0C10),
-                                Color(0xFF111214),
-                                Color(0xFF08080A),
+                                Color(0xFF07090D),
+                                Color(0xFF0E151A),
+                                Color(0xFF08090C),
                             )
                         )
                     )
@@ -269,15 +275,15 @@ private fun HomeGround(settings: Settings) {
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize().alpha(0.05f),
             )
-            // 银蓝冷光：从右上角斜下来的一层，极暗
+            // 香槟金微光：从右上角斜下来的一层，极暗
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.radialGradient(
                             colors = listOf(
-                                Color(0xFF2C2E33).copy(alpha = 0.28f),
-                                Color(0xFF17181B).copy(alpha = 0.10f),
+                                DeepGold.copy(alpha = 0.30f),
+                                Color(0xFF17181B).copy(alpha = 0.08f),
                                 Color.Transparent,
                             ),
                             center = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, 0f),
@@ -320,13 +326,13 @@ private fun MidLayers() {
         val w = maxWidth
         val h = maxHeight
 
-        // 冷光：两团极暗的银蓝雾，只在暗底上留一点起伏
+        // 暖光：两团极暗的香槟金雾，只在暗底上留一点起伏
         Canvas(modifier = Modifier.fillMaxSize()) {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFF3C3E44).copy(alpha = 0.18f),
-                        Color(0xFF1E2024).copy(alpha = 0.07f),
+                        DeepGold.copy(alpha = 0.20f),
+                        Color(0xFF1E2024).copy(alpha = 0.06f),
                         Color.Transparent,
                     ),
                     center = Offset(size.width * 0.22f, size.height * 0.54f),
@@ -338,7 +344,7 @@ private fun MidLayers() {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFF4C4F56).copy(alpha = 0.12f),
+                        Champagne.copy(alpha = 0.10f),
                         Color.Transparent,
                     ),
                     center = Offset(size.width * 0.86f, size.height * 0.34f),
@@ -736,6 +742,29 @@ private fun ChimeTag(
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
         label = "chime-press-$index",
     )
+    val pressGlow by animateFloatAsState(
+        targetValue = if (pressed) 1f else 0f,
+        animationSpec = tween(180),
+        label = "chime-press-glow-$index",
+    )
+    val glow by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2200 + index * 280, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "chime-glow-$index",
+    )
+    val glint by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(3600 + index * 430, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "chime-glint-$index",
+    )
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -758,21 +787,85 @@ private fun ChimeTag(
     ) {
         SilverThread(length = chime.threadLength, seed = index)
 
-        Image(
-            painter = painterResource(chime.drawable),
-            contentDescription = chime.label,
-            contentScale = ContentScale.Fit,
+        Box(
             modifier = Modifier
-                .width(chime.width)
-                .heightIn(max = 96.dp)
-                .graphicsLayer { rotationZ = chime.tilt },
+                .width(chime.width + 28.dp)
+                .height(104.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            val auraAlpha = 0.08f + glow * 0.07f + pressGlow * 0.20f
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.radialGradient(
+                            listOf(
+                                PaleGold.copy(alpha = auraAlpha),
+                                Champagne.copy(alpha = auraAlpha * 0.35f),
+                                Color.Transparent,
+                            )
+                        ),
+                        RoundedCornerShape(50),
+                    )
+                    .border(
+                        1.dp,
+                        Champagne.copy(alpha = 0.10f + glow * 0.08f + pressGlow * 0.22f),
+                        RoundedCornerShape(50),
+                    ),
+            )
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val sparkAlpha = sin(glint * 6.2831855f).coerceAtLeast(0f)
+                val sparkX = size.width * (0.18f + glint * 0.64f)
+                val sparkY = size.height * (0.24f + sin(glint * 6.2831855f * 2f) * 0.08f)
+                val ray = (4.5f + sparkAlpha * 3.5f).dp.toPx()
+                drawCircle(
+                    PaleGold.copy(alpha = sparkAlpha * 0.16f),
+                    radius = ray * 2.4f,
+                    center = Offset(sparkX, sparkY),
+                )
+                drawLine(
+                    PaleGold.copy(alpha = sparkAlpha * 0.86f),
+                    Offset(sparkX - ray, sparkY),
+                    Offset(sparkX + ray, sparkY),
+                    strokeWidth = 0.8.dp.toPx(),
+                )
+                drawLine(
+                    PaleGold.copy(alpha = sparkAlpha * 0.86f),
+                    Offset(sparkX, sparkY - ray),
+                    Offset(sparkX, sparkY + ray),
+                    strokeWidth = 0.8.dp.toPx(),
+                )
+            }
+            Image(
+                painter = painterResource(chime.drawable),
+                contentDescription = chime.label,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .width(chime.width)
+                    .heightIn(max = 96.dp)
+                    .graphicsLayer { rotationZ = chime.tilt },
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(7.dp)
+                .background(Champagne.copy(alpha = 0.72f)),
+        )
+        Box(
+            modifier = Modifier
+                .size(7.dp)
+                .graphicsLayer { rotationZ = 45f }
+                .background(PaleGold.copy(alpha = 0.88f))
+                .border(1.dp, DeepGold, RoundedCornerShape(1.dp)),
         )
 
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = chime.label,
             color = Silver,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             fontFamily = FontFamily.Serif,
             letterSpacing = 2.sp,
             maxLines = 1,
@@ -781,7 +874,7 @@ private fun ChimeTag(
         Text(
             text = chime.caption,
             color = SilverDim.copy(alpha = 0.72f),
-            fontSize = 6.5.sp,
+            fontSize = 7.2.sp,
             letterSpacing = 1.2.sp,
             maxLines = 1,
             textAlign = TextAlign.Center,
@@ -804,9 +897,9 @@ private fun SilverThread(length: Dp, seed: Int) {
             path = line,
             brush = Brush.verticalGradient(
                 listOf(
-                    SilverLine.copy(alpha = 0.30f),
-                    SilverLine.copy(alpha = 0.92f),
-                    SilverLine.copy(alpha = 0.55f),
+                    Champagne.copy(alpha = 0.26f),
+                    PaleGold.copy(alpha = 0.92f),
+                    SilverLine.copy(alpha = 0.48f),
                 )
             ),
             style = Stroke(width = 1.1.dp.toPx(), cap = StrokeCap.Round),
@@ -815,7 +908,7 @@ private fun SilverThread(length: Dp, seed: Int) {
         repeat(3) { i ->
             val t = (i + 1) / 4f
             drawCircle(
-                color = Silver.copy(alpha = 0.85f - i * 0.18f),
+                color = PaleGold.copy(alpha = 0.90f - i * 0.18f),
                 radius = (1.5f - i * 0.15f).dp.toPx(),
                 center = Offset(w / 2f + sag * (1f - abs(2f * t - 1f)), h * t),
             )
@@ -857,10 +950,23 @@ private fun HomeDialPanel(
         // 金属相框 = 进入对话的主入口
         Box(
             modifier = Modifier
-                .width(300.dp)
-                .height(164.dp),
+                .width(336.dp)
+                .height(190.dp),
             contentAlignment = Alignment.Center,
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.radialGradient(
+                            listOf(
+                                DeepGold.copy(alpha = 0.24f),
+                                Champagne.copy(alpha = 0.06f),
+                                Color.Transparent,
+                            )
+                        )
+                    ),
+            )
             val interaction = remember { MutableInteractionSource() }
             val pressed by interaction.collectIsPressedAsState()
             val pressScale by animateFloatAsState(
@@ -873,7 +979,21 @@ private fun HomeDialPanel(
                 painter = painterResource(R.drawable.home_plate_chat),
                 contentDescription = null,
                 contentScale = ContentScale.FillBounds,
-                modifier = Modifier.fillMaxSize().alpha(0.84f),
+                modifier = Modifier
+                    .width(300.dp)
+                    .height(164.dp)
+                    .alpha(0.92f),
+            )
+            Image(
+                painter = painterResource(R.drawable.rite_sparkles_silver),
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(PaleGold),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 8.dp, y = (-2).dp)
+                    .width(82.dp)
+                    .alpha(0.34f),
             )
             // 蝴蝶结骑在相框上沿，靠金属高光衬出黑色缎面的轮廓
             Image(
@@ -892,11 +1012,12 @@ private fun HomeDialPanel(
                     .fillMaxSize()
                     .padding(horizontal = 26.dp, vertical = 20.dp)
                     .clip(RoundedCornerShape(1.dp))
+                    .border(1.dp, Champagne.copy(alpha = 0.46f), RoundedCornerShape(1.dp))
                     .background(
                         Brush.verticalGradient(
                             listOf(
-                                Color(0xFF242528).copy(alpha = 0.86f),
-                                Color(0xFF0E0F11).copy(alpha = 0.94f),
+                                Color(0xFF141B20).copy(alpha = 0.90f),
+                                Color(0xFF070A0D).copy(alpha = 0.96f),
                             )
                         )
                     )
@@ -912,7 +1033,7 @@ private fun HomeDialPanel(
                 ) {
                     Text(
                         text = "Enter the Dream",
-                        color = Silver,
+                        color = PaleGold,
                         fontSize = 30.sp,
                         fontFamily = ScriptFont,
                         maxLines = 1,
