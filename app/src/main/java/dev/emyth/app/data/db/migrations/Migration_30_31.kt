@@ -18,6 +18,11 @@ import androidx.sqlite.db.SupportSQLiteDatabase
  */
 object Migration_30_31 : Migration(30, 31) {
     override fun migrate(db: SupportSQLiteDatabase) {
+        val hasLegacyMemories = db.query(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'memories' LIMIT 1"
+        ).use { it.moveToFirst() }
+        if (!hasLegacyMemories) return
+
         val now = System.currentTimeMillis()
         db.execSQL(
             """
