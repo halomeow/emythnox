@@ -160,6 +160,11 @@ fun HomePage() {
 
     Box(modifier = Modifier.fillMaxSize().background(Ink)) {
         HomeGround(settings)
+        val hasWallpaper = !settings.getCurrentAssistant().background.isNullOrBlank()
+        ManorDreamLayer(
+            assistant = settings.getCurrentAssistant(),
+            sceneAlpha = if (hasWallpaper) 0.62f else 1f,
+        )
         MidLayers()
         ScrapLayer()
 
