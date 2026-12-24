@@ -213,6 +213,7 @@ class SettingsStore(
         val ISLAND_ENABLED = booleanPreferencesKey("island_enabled")
         val XINCHAO_SETTING = stringPreferencesKey("xinchao_setting")
         val ISLAND_PULL_BACK_PROBABILITY = intPreferencesKey("island_pull_back_probability")
+        val AMBIENT_SETTING = stringPreferencesKey("ambient_setting")
     }
 
     private val dataStore = context.settingsStore
@@ -335,6 +336,9 @@ class SettingsStore(
                 } ?: VoiceFavoriteSetting(),
                 allowAssistantDelete = preferences[ALLOW_ASSISTANT_DELETE] ?: false,
                 islandEnabled = preferences[ISLAND_ENABLED] ?: false,
+                ambientSetting = (preferences[AMBIENT_SETTING]?.let {
+                    runCatching { JsonInstant.decodeFromString<AmbientSetting>(it) }.getOrNull()
+                } ?: AmbientSetting()),
                 xinchaoSetting = (preferences[XINCHAO_SETTING]?.let {
                     runCatching { JsonInstant.decodeFromString<XinchaoSetting>(it) }.getOrNull()
                 } ?: XinchaoSetting()).let { saved ->
@@ -589,6 +593,7 @@ class SettingsStore(
             preferences[VOICE_FAVORITE_SETTING] = JsonInstant.encodeToString(settings.voiceFavoriteSetting)
             preferences[ALLOW_ASSISTANT_DELETE] = settings.allowAssistantDelete
             preferences[ISLAND_ENABLED] = settings.islandEnabled
+            preferences[AMBIENT_SETTING] = JsonInstant.encodeToString(settings.ambientSetting)
             preferences[XINCHAO_SETTING] = JsonInstant.encodeToString(settings.xinchaoSetting)
             preferences[ISLAND_PULL_BACK_PROBABILITY] = settings.islandPullBackProbability
             preferences[TASK_SETTING] = JsonInstant.encodeToString(settings.taskSetting)

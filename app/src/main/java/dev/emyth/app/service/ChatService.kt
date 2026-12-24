@@ -113,6 +113,7 @@ import dev.emyth.app.data.model.toMessageNode
 import dev.emyth.app.data.repository.ConversationRepository
 import dev.emyth.app.data.repository.FolderRepository
 import dev.emyth.app.data.repository.MemoryRepository
+import dev.emyth.app.data.service.MemoryDigest
 import dev.emyth.app.data.service.MemoryIntake
 import dev.emyth.app.web.BadRequestException
 import dev.emyth.app.web.NotFoundException
@@ -544,20 +545,24 @@ class ChatService(
                         }
                     }
 
-                    // 记忆自动记入：只收「有信息」的句子，寒暄与纯情绪放过。
-                    // 助手的长回复不入库——那是对话，不是记忆。失败一律忽略。
+                    // 记忆自动记入：先筛"有信息"的句子，再攒段——攒够四句或过了半小时才写一条。
+                    // 一句一条会碎得没法召回，也会把库塞满。助手的长回复不入库，
+                    // 那是对话，不是记忆。失败一律忽略。
                     if (userText.isNotEmpty() && assistant.enableMemory && MemoryIntake.worthRemembering(userText)) {
                         val memoryAssistantId = if (assistant.useGlobalMemory) null else assistant.id.toString()
-                        appScope.launch {
-                            runCatching {
-                                memoryBankService.rememberEntry(
-                                    detail = userText.take(500),
-                                    assistantId = memoryAssistantId,
-                                    sourceType = "message",
-                                    conversationId = conversationId.toString(),
-                                    role = "user",
-                                )
-                            }.onFailure { Log.w(TAG, "memory intake failed", it) }
+                        val merged = MemoryDigest.feed(conversationId.toString(), userText)
+                        if (merged != null) {
+                            appScope.launch {
+                                runCatching {
+                                    memoryBankService.rememberEntry(
+                                        detail = merged.take(500),
+                                        assistantId = memoryAssistantId,
+                                        sourceType = "message",
+                                        conversationId = conversationId.toString(),
+                                        role = "user",
+                                    )
+                                }.onFailure { Log.w(TAG, "memory intake failed", it) }
+                            }
                         }
                     }
 

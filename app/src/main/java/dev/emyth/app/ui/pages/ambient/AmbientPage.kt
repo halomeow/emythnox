@@ -16,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,7 +53,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -68,16 +68,17 @@ import dev.emyth.app.data.ambient.AmbientRecipes
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.getCurrentAssistant
 import dev.emyth.app.data.music.MusicPlayer
-import dev.emyth.app.ui.context.LocalNavController
-import dev.emyth.app.ui.context.LocalSettings
-import dev.emyth.app.ui.theme.CustomColors
-import dev.emyth.app.ui.theme.Rite
-import dev.emyth.app.ui.theme.RiteCtl
 import dev.emyth.app.ui.components.rite.Colophon
 import dev.emyth.app.ui.components.rite.GhostKey
 import dev.emyth.app.ui.components.rite.RiteGlyph
 import dev.emyth.app.ui.components.rite.SolidKey
 import dev.emyth.app.ui.components.rite.clickableNoRipple
+import dev.emyth.app.ui.context.LocalNavController
+import dev.emyth.app.ui.context.LocalSettings
+import dev.emyth.app.ui.theme.CustomColors
+import dev.emyth.app.ui.theme.Rite
+import dev.emyth.app.ui.theme.RiteCtl
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.HugeIcons
 import me.rerere.hugeicons.stroke.Pause
@@ -87,9 +88,9 @@ import org.koin.compose.koinInject
 /**
  * 雾室：氛围声。
  *
- * 一句话的定调：这里不是"另一个音乐页"，是给现有的歌加一层空气。
- * 每张唱片是一组噪声层的叠法（雨幕/雨点/屋檐这样的三层），
- * 每层的权重都能单独推；全部归零就是什么都没有——所以"可以加，也可以不加"。
+ * 这里不是"另一个音乐页"，是给正在放的那首歌加一层空气。
+ * 六张唱片就是六段真实的现场录音（雨、海、林、雷、夜车、后院），
+ * 音量调到 0 就是不加——所以"可以加，也可以不加"。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -105,27 +106,25 @@ fun AmbientPage() {
     val recipe = AmbientRecipes.byId(state.recipeId)
     val duckWithMusic = settings.ambientSetting.duckWithMusic
 
-    // 进来先按上次的样子摆好，但默认不出声
+    // 进来按上次的样子摆好，默认不出声
     LaunchedEffect(Unit) {
         val saved = settings.ambientSetting
-        ambient.restore(saved.recipeId, saved.gains, saved.master)
+        ambient.restore(saved.recipeId, saved.master)
         if (saved.autoStart) ambient.start()
     }
 
-    // 放歌的时候氛围让一点，音乐一停就回来
+    // 放歌时氛围让一点，音乐一停就回来
     LaunchedEffect(musicState.isPlaying, duckWithMusic) {
         ambient.setDuck(if (duckWithMusic && musicState.isPlaying) 0.4f else 1f)
     }
 
-    // 改了就记下来（换唱片、推权重、拧总音量都算）
-    LaunchedEffect(state.recipeId, state.gains, state.master) {
-        // 推滑杆时会连续变，稍等一下再落盘，别把 DataStore 写爆
-        kotlinx.coroutines.delay(180)
+    // 换唱片/拧音量就记下来（推滑杆时会连续变，等一下再落盘）
+    LaunchedEffect(state.recipeId, state.master) {
+        delay(180)
         store.update { current ->
             current.copy(
                 ambientSetting = current.ambientSetting.copy(
                     recipeId = state.recipeId,
-                    gains = state.gains,
                     master = state.master,
                 )
             )
@@ -175,14 +174,11 @@ fun AmbientPage() {
                     .verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-                FogDisc(
-                    recipe = recipe,
-                    playing = state.playing,
-                )
+                FogDisc(recipe = recipe, playing = state.playing)
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
                 Text(
                     text = recipe.name,
@@ -211,7 +207,7 @@ fun AmbientPage() {
                     modifier = Modifier.padding(horizontal = 40.dp),
                 )
 
-                Spacer(modifier = Modifier.height(22.dp))
+                Spacer(modifier = Modifier.height(24.dp))
                 Hairline()
                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -230,56 +226,44 @@ fun AmbientPage() {
                     onSelect = { ambient.selectRecipe(it) },
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(24.dp))
                 Hairline()
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 26.dp),
+                        .padding(horizontal = 28.dp),
                 ) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().height(46.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "层",
-                            color = Rite.SilverDim.copy(alpha = 0.5f),
+                            text = "音量",
+                            color = Rite.Silver.copy(alpha = 0.86f),
                             fontFamily = FontFamily.Serif,
-                            fontSize = 9.sp,
-                            letterSpacing = 2.5.sp,
+                            fontSize = 11.5.sp,
+                            letterSpacing = 1.4.sp,
+                            modifier = Modifier.width(46.dp),
                         )
-                        Spacer(modifier = Modifier.weight(1f))
+                        Slider(
+                            value = state.master.coerceIn(0f, 1f),
+                            onValueChange = { ambient.setMaster(it) },
+                            colors = RiteCtl.slider(),
+                            modifier = Modifier.weight(1f),
+                        )
                         Text(
-                            text = "合起来就是这张唱片",
-                            color = Rite.SilverDim.copy(alpha = 0.34f),
-                            fontFamily = FontFamily.Serif,
-                            fontStyle = FontStyle.Italic,
+                            text = "${(state.master * 100).toInt()}",
+                            color = Rite.SilverDim.copy(alpha = 0.6f),
+                            fontFamily = FontFamily.Monospace,
                             fontSize = 9.sp,
-                            letterSpacing = 0.8.sp,
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    recipe.layers.forEach { layer ->
-                        val weight = state.gains[layer.id] ?: layer.gain
-                        LayerRow(
-                            label = layer.label,
-                            weight = weight,
-                            onWeight = { ambient.setLayerGain(layer.id, it) },
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.width(26.dp),
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(10.dp))
-
-                    LayerRow(
-                        label = "总音量",
-                        weight = state.master,
-                        onWeight = { ambient.setMaster(it) },
-                    )
-
-                    Spacer(modifier = Modifier.height(22.dp))
+                    Spacer(modifier = Modifier.height(18.dp))
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -292,11 +276,8 @@ fun AmbientPage() {
                             modifier = Modifier.weight(1f),
                         )
                         GhostKey(
-                            text = "归 零",
-                            onClick = {
-                                recipe.layers.forEach { ambient.setLayerGain(it.id, 0f) }
-                                if (state.playing) ambient.stop()
-                            },
+                            text = "静 音",
+                            onClick = { ambient.stop() },
                         )
                     }
 
@@ -316,7 +297,9 @@ fun AmbientPage() {
                             )
                             Spacer(modifier = Modifier.height(3.dp))
                             Text(
-                                text = if (musicState.isPlaying) "现在私语唱片在放，雾室压到四成" else "私语唱片在放的时候，雾室压到四成",
+                                text = if (musicState.isPlaying)
+                                    "现在私语唱片在放，雾室压到四成"
+                                else "私语唱片在放的时候，雾室压到四成",
                                 color = Rite.SilverDim.copy(alpha = 0.5f),
                                 fontFamily = FontFamily.Serif,
                                 fontSize = 9.sp,
@@ -340,6 +323,18 @@ fun AmbientPage() {
                         )
                     }
                 }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // 素材出处：CC0 不必署名，但写出来能追溯
+                Text(
+                    text = "录音：${recipe.author} · Freesound · CC0",
+                    color = Rite.SilverDim.copy(alpha = 0.34f),
+                    fontFamily = FontFamily.Serif,
+                    fontSize = 8.5.sp,
+                    letterSpacing = 1.4.sp,
+                    modifier = Modifier.padding(horizontal = 28.dp),
+                )
 
                 Colophon(latin = "THE FOG ROOM \u00B7 N\u00BA 07")
             }
@@ -430,12 +425,12 @@ private fun FogDisc(recipe: AmbientRecipe, playing: Boolean) {
     }
 }
 
-/** 唱片架：六张，横着排开，选中的只是提亮，不做选中框 */
+/** 唱片架：六张横着排开，选中的只是提亮，不做选中框 */
 @Composable
 private fun RecipeRack(current: String, onSelect: (String) -> Unit) {
     LazyRow(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 22.dp),
+        contentPadding = PaddingValues(horizontal = 22.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         items(AmbientRecipes.ALL, key = { it.id }) { item ->
@@ -470,38 +465,6 @@ private fun RecipeRack(current: String, onSelect: (String) -> Unit) {
     }
 }
 
-/** 一行权重：名字在左，滑杆在中，百分比在最右 */
-@Composable
-private fun LayerRow(label: String, weight: Float, onWeight: (Float) -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().height(52.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = label,
-            color = Rite.Silver.copy(alpha = 0.86f),
-            fontFamily = FontFamily.Serif,
-            fontSize = 11.5.sp,
-            letterSpacing = 1.4.sp,
-            modifier = Modifier.width(58.dp),
-        )
-        Slider(
-            value = weight.coerceIn(0f, 1f),
-            onValueChange = onWeight,
-            colors = RiteCtl.slider(),
-            modifier = Modifier.weight(1f),
-        )
-        Text(
-            text = "${(weight * 100).toInt()}",
-            color = Rite.SilverDim.copy(alpha = 0.6f),
-            fontFamily = FontFamily.Monospace,
-            fontSize = 9.sp,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(26.dp),
-        )
-    }
-}
-
 /** 银线：两端渐隐，一页只用它切段 */
 @Composable
 private fun Hairline() {
@@ -521,7 +484,7 @@ private fun Hairline() {
     )
 }
 
-/** 底色：比音乐页再暗一档，雾是雾，唱片要跳出来 */
+/** 底色：比音乐页再暗一档，唱片要跳出来 */
 @Composable
 private fun FogBackdrop() {
     val wallpaper = LocalSettings.current.getCurrentAssistant().background

@@ -150,6 +150,7 @@ fun MusicPage() {
     val repo: MusicRepository = koinInject()
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
+    val nav = LocalNavController.current
 
     val state by player.state.collectAsStateWithLifecycle()
     var playlists by remember { mutableStateOf<List<Playlist>>(emptyList()) }
@@ -244,6 +245,18 @@ fun MusicPage() {
                 },
                 navigationIcon = { BowBack() },
                 actions = {
+                    // 雾室：氛围声。放在这里而不是歌单上方——那一行会挤掉歌单的位置
+                    Text(
+                        text = "雾 室",
+                        color = Rite.SilverDim.copy(alpha = 0.86f),
+                        fontFamily = FontFamily.Serif,
+                        fontSize = 11.sp,
+                        letterSpacing = 2.sp,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(1.dp))
+                            .clickableNoRipple { nav.navigate(dev.emyth.app.Screen.Ambient) }
+                            .padding(horizontal = 10.dp, vertical = 9.dp),
+                    )
                     IconButton(shape = RoundedCornerShape(1.dp), onClick = {
                         val perm = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
                             Manifest.permission.READ_MEDIA_AUDIO
@@ -370,10 +383,6 @@ fun MusicPage() {
                         }
                     },
                 )
-
-                Spacer(modifier = Modifier.height(14.dp))
-
-                FogRoomDoor()
 
                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -1327,61 +1336,6 @@ private fun ItemMenu(
     }
 }
 
-/**
- * 雾室的门：一行银线小条，通向氛围声。
- *
- * 放在播放控下面而不是顶栏——它是"给正在放的这张唱片加一层空气"，
- * 属于这一页的延伸，不是另一个独立入口。
- */
-@Composable
-private fun FogRoomDoor(modifier: Modifier = Modifier) {
-    val nav = LocalNavController.current
-    val ambient: dev.emyth.app.data.ambient.AmbientPlayer = koinInject()
-    val ambientState by ambient.state.collectAsStateWithLifecycle()
-    val recipe = dev.emyth.app.data.ambient.AmbientRecipes.byId(ambientState.recipeId)
-
-    Row(
-        modifier = modifier
-            .fillMaxWidth(0.88f)
-            .clip(RoundedCornerShape(1.dp))
-            .clickableNoRipple { nav.navigate(dev.emyth.app.Screen.Ambient) }
-            .padding(vertical = 9.dp, horizontal = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Image(
-            painter = painterResource(R.drawable.rite_stars),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier.size(18.dp).alpha(0.5f),
-        )
-        Spacer(modifier = Modifier.width(10.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "雾 室",
-                color = Rite.Silver.copy(alpha = 0.86f),
-                fontFamily = FontFamily.Serif,
-                fontSize = 11.sp,
-                letterSpacing = 2.4.sp,
-            )
-            Spacer(modifier = Modifier.height(2.dp))
-            Text(
-                text = if (ambientState.playing) "正响着《${recipe.name}》，可以叠在这首歌上" else "给歌加一层空气：雨、海、林、远雷、夜车、后院",
-                color = Rite.SilverDim.copy(alpha = 0.5f),
-                fontFamily = FontFamily.Serif,
-                fontSize = 9.sp,
-                letterSpacing = 0.7.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        RiteGlyph(
-            imageVector = HugeIcons.ArrowRight01,
-            contentDescription = "进雾室",
-            tint = Rite.SilverDim.copy(alpha = 0.5f),
-            modifier = Modifier.size(15.dp),
-        )
-    }
-}
 
 /**
  * 返回键：素材库里的那只蝴蝶结。
