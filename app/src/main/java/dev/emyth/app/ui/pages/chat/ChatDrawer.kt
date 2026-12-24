@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import dev.emyth.app.ui.components.rite.paperBackground
 import androidx.activity.ComponentActivity
 import android.graphics.BitmapFactory
+import coil3.compose.AsyncImage
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -116,6 +117,7 @@ import dev.emyth.app.utils.toDp
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.uuid.Uuid
+import java.io.File
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -221,6 +223,12 @@ fun ChatDrawerContent(
 
     // 只有声明了装饰层的主题包才画侧栏花边和珍珠点；普通主题包 decoration 为 null，零影响
     val decoration = rememberActiveDecoration()
+    val drawerBackground = remember(settings.displaySetting.drawerBackgroundPath) {
+        settings.displaySetting.drawerBackgroundPath
+            .takeIf { it.isNotBlank() }
+            ?.let(::File)
+            ?.takeIf { it.exists() }
+    }
 
     ModalDrawerSheet(
         modifier = Modifier
@@ -243,9 +251,27 @@ fun ChatDrawerContent(
                     .fillMaxSize()
                     .background(Color(0xFF050506))
             )
-            // 侧栏不铺任何图。之前那张背景图即使压到 0.08，
-            // 叠在 300dp 宽的竖条里仍然是一块洗不掉的脏色；
-            // 深色底上真正的质感应该来自留白与银线，不是贴图。
+            drawerBackground?.let { background ->
+                AsyncImage(
+                    model = background,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    Color.Black.copy(alpha = 0.30f),
+                                    Color.Black.copy(alpha = 0.18f),
+                                    Color.Black.copy(alpha = 0.62f),
+                                )
+                            )
+                        ),
+                )
+            }
 
             Column(
                 modifier = Modifier.padding(8.dp),
@@ -938,6 +964,39 @@ private fun DrawerActions(
                 painter = painterResource(R.drawable.rite_key_old_silver),
                 contentDescription = null,
                 modifier = modifier.size(20.dp).alpha(0.76f),
+            )
+        }
+        RiteEntryRow(
+            label = "梦乡",
+            alpha = drawerItemAlpha,
+            onClick = { navController.navigate(Screen.Dream) },
+        ) { _, modifier ->
+            Image(
+                painter = painterResource(R.drawable.rite_disc_moon_silver),
+                contentDescription = null,
+                modifier = modifier.size(20.dp).alpha(0.80f),
+            )
+        }
+        RiteEntryRow(
+            label = "心潮",
+            alpha = drawerItemAlpha,
+            onClick = { navController.navigate(Screen.Xinchao) },
+        ) { _, modifier ->
+            Image(
+                painter = painterResource(R.drawable.home_deco_leaf),
+                contentDescription = null,
+                modifier = modifier.size(20.dp).alpha(0.80f),
+            )
+        }
+        RiteEntryRow(
+            label = "主动消息",
+            alpha = drawerItemAlpha,
+            onClick = { navController.navigate(Screen.SettingProactiveMessage) },
+        ) { _, modifier ->
+            Image(
+                painter = painterResource(R.drawable.rite_nib_silver),
+                contentDescription = null,
+                modifier = modifier.size(20.dp).alpha(0.80f),
             )
         }
     }

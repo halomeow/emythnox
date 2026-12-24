@@ -559,6 +559,7 @@ private fun SettingSearchBar(navController: Navigator) {
             SearchEntry("Web 服务器", listOf("web", "服务器", "网页", "局域网"), { navController.navigate(Screen.SettingWeb) }),
             SearchEntry("系统工具", listOf("系统工具", "位置", "通知", "日历", "闹钟", "工具", "定位", "灵动岛", "截屏", "查岗", "拉回"), { navController.navigate(Screen.SettingSystemTools) }),
             SearchEntry("语音唤醒", listOf("唤醒", "唤醒词", "语音唤醒"), { navController.navigate(Screen.SettingVoiceWake) }),
+            SearchEntry("梦乡", listOf("梦乡", "做梦", "睡眠", "梦境"), { navController.navigate(Screen.Dream) }),
             SearchEntry("主动消息", listOf("主动消息", "主动发消息", "主动"), { navController.navigate(Screen.SettingProactiveMessage) }),
             SearchEntry("微信 Bot", listOf("微信", "weixin", "bot", "机器人", "微信机器人"), { navController.navigate(Screen.SettingWeixinBot) }),
             SearchEntry("QQ Bot", listOf("qq", "bot", "qq机器人"), { navController.navigate(Screen.SettingQqBot) }),
