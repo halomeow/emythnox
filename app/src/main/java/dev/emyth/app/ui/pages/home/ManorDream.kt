@@ -7,6 +7,7 @@
 package dev.emyth.app.ui.pages.home
 
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -54,6 +55,61 @@ private val MoonLilac = Color(0xFFB8A8F2)
 private val DreamViolet = Color(0xFF6F5BA8)
 private val CandleRose = Color(0xFFE6B6A6)
 private const val Tau = 6.2831855f
+
+/**
+ * 只有尘的一层。
+ *
+ * 设了自定义壁纸时，庄园场景整个不画（拱窗、月亮、帷幕、角色球都不留），
+ * 只把这层浮尘单独铺在壁纸上：颜色改成中性银，透明度压到壁纸能透出来的程度，
+ * 颗数也从场景里的 34 减到 20，免得花纹上再长一层噪点。
+ */
+@Composable
+fun DreamDustLayer(
+    modifier: Modifier = Modifier,
+    count: Int = 20,
+    tint: Color = Color(0xFFF2F2F4),
+    alphaScale: Float = 0.55f,
+) {
+    val transition = rememberInfiniteTransition(label = "dream-dust")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(34_000, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "dust-time",
+    )
+
+    Canvas(modifier = modifier.fillMaxSize()) {
+        drawDust(phase, size.width, size.height, count, tint, alphaScale)
+    }
+}
+
+private fun DrawScope.drawDust(
+    phase: Float,
+    w: Float,
+    h: Float,
+    count: Int,
+    tint: Color,
+    alphaScale: Float,
+) {
+    if (w <= 0f || h <= 0f) return
+    repeat(count) { i ->
+        val speed = 0.30f + (i % 5) * 0.10f
+        val progress = (phase * speed + i * 0.173f) % 1f
+        val x = (abs(sin(i * 19.19f)) * 0.94f + 0.03f) * w +
+            sin(phase * Tau + i * 0.8f) * 7.dp.toPx()
+        val y = h * (0.94f - progress * 0.82f)
+        val glow = sin(progress * Tau)
+        val radius = (0.6f + (i % 3) * 0.4f).dp.toPx()
+        drawCircle(
+            color = tint.copy(alpha = (0.10f + glow * 0.26f) * alphaScale),
+            radius = radius,
+            center = Offset(x, y),
+        )
+    }
+}
 
 /** 数字庄园场景：所有图形均由 Canvas 绘制，不依赖大图，能随屏幕比例自适应。 */
 @Composable

@@ -160,11 +160,14 @@ fun HomePage() {
 
     Box(modifier = Modifier.fillMaxSize().background(Ink)) {
         HomeGround(settings)
+        // 有自定义壁纸时，庄园场景（拱窗/月亮/帷幕/角色球）整层不画，
+        // 只留浮尘压在壁纸上——两套背景叠在一起会互相糊掉。
         val hasWallpaper = !settings.getCurrentAssistant().background.isNullOrBlank()
-        ManorDreamLayer(
-            assistant = settings.getCurrentAssistant(),
-            sceneAlpha = if (hasWallpaper) 0.62f else 1f,
-        )
+        if (hasWallpaper) {
+            DreamDustLayer()
+        } else {
+            ManorDreamLayer(assistant = settings.getCurrentAssistant())
+        }
         MidLayers()
         ScrapLayer()
 
