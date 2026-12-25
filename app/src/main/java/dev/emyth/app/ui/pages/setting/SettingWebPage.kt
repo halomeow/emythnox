@@ -72,6 +72,7 @@ import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
+import dev.emyth.app.web.PairCode
 import dev.emyth.app.web.WebServerManager
 import org.koin.compose.koinInject
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -96,6 +97,7 @@ fun SettingWebPage() {
     var portText by remember(settings.webServerPort) {
         mutableStateOf(settings.webServerPort.toString())
     }
+    var pairNonce by remember { mutableStateOf(0) }
     var accessPasswordText by remember(settings.webServerAccessPassword) {
         mutableStateOf(settings.webServerAccessPassword)
     }
@@ -425,6 +427,57 @@ fun SettingWebPage() {
                                     color = MaterialTheme.colorScheme.error
                                 )
                             },
+                        )
+                    }
+                }
+            }
+            item {
+                val address = serverState.address
+                val canPair = serverState.isRunning && !serverState.localhostOnly && !address.isNullOrBlank()
+                val pairCode = remember(
+                    pairNonce,
+                    address,
+                    serverState.port,
+                    settings.webServerAccessPassword,
+                    canPair,
+                ) {
+                    if (!canPair) {
+                        ""
+                    } else {
+                        PairCode.encode(
+                            endpoints = listOf("$address:${serverState.port}"),
+                            password = settings.webServerAccessPassword,
+                            deviceName = Build.MODEL ?: "",
+                        )
+                    }
+                }
+                CardGroup(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp),
+                    title = { Text(stringResource(R.string.setting_page_web_server_pair_title)) },
+                ) {
+                    if (pairCode.isNotBlank()) {
+                        item(
+                            onClick = { copyUrl(pairCode) },
+                            headlineContent = { Text(stringResource(R.string.setting_page_web_server_pair_code)) },
+                            supportingContent = {
+                                Text(
+                                    text = pairCode,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontFamily = FontFamily.Monospace,
+                                )
+                            },
+                        )
+                        item(
+                            onClick = { pairNonce++ },
+                            headlineContent = { Text(stringResource(R.string.setting_page_web_server_pair_regen)) },
+                            supportingContent = { Text(stringResource(R.string.setting_page_web_server_pair_desc)) },
+                        )
+                    } else {
+                        item(
+                            headlineContent = { Text(stringResource(R.string.setting_page_web_server_pair_title)) },
+                            supportingContent = { Text(stringResource(R.string.setting_page_web_server_pair_hint)) },
                         )
                     }
                 }
