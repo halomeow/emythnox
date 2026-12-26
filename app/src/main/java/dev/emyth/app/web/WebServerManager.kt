@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Emyth
  * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
  * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
@@ -21,6 +21,8 @@ import dev.emyth.app.AppScope
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.repository.ConversationRepository
+import dev.emyth.app.data.repository.FavoriteRepository
+import dev.emyth.app.data.repository.MemoryRepository
 import dev.emyth.app.service.ChatService
 import dev.emyth.app.web.startWebServer
 import java.net.ServerSocket
@@ -46,7 +48,9 @@ class WebServerManager(
     private val chatService: ChatService,
     private val conversationRepo: ConversationRepository,
     private val settingsStore: SettingsStore,
-    private val filesManager: FilesManager
+    private val filesManager: FilesManager,
+    private val memoryRepo: MemoryRepository,
+    private val favoriteRepo: FavoriteRepository,
 ) {
     private var server: EmbeddedServer<CIOApplicationEngine, CIOApplicationEngine.Configuration>? = null
     private val nsdRegistrar = NsdServiceRegistrar(context)
@@ -81,7 +85,15 @@ class WebServerManager(
                     return@launch
                 }
                 server = startWebServer(port = port, host = host) {
-                    configureWebApi(context, chatService, conversationRepo, settingsStore, filesManager)
+                    configureWebApi(
+                        context,
+                        chatService,
+                        conversationRepo,
+                        settingsStore,
+                        filesManager,
+                        memoryRepo,
+                        favoriteRepo,
+                    )
                 }.start(wait = false)
 
                 _state.value = baseState.copy(isRunning = true)

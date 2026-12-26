@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Emyth
  * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
  * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
@@ -169,6 +169,7 @@ fun Route.filesRoutes(
                     "mp4" -> ContentType("video", "mp4").toString()
                     "webm" -> ContentType("video", "webm").toString()
                     "mp3" -> ContentType.Audio.MPEG.toString()
+                    "m4a", "mp4a" -> ContentType("audio", "mp4").toString()
                     "wav" -> ContentType("audio", "wav").toString()
                     "ogg" -> ContentType("audio", "ogg").toString()
                     else -> ContentType.Application.OctetStream.toString()
@@ -201,6 +202,11 @@ fun Route.assetsRoutes(context: Context) {
                 "json" -> ContentType.Application.Json
                 "html" -> ContentType.Text.Html
                 "txt" -> ContentType.Text.Plain
+                // 雾室那六条氛围声：桌面端直接当音轨播，得给对 audio/mp4，否则只有 octet-stream
+                "m4a", "mp4a" -> ContentType("audio", "mp4")
+                "mp3" -> ContentType("audio", "mpeg")
+                "wav" -> ContentType("audio", "wav")
+                "ogg", "opus" -> ContentType("audio", "ogg")
                 else -> ContentType.Application.OctetStream
             }
 

@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Emyth
  * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
  * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
@@ -7,6 +7,7 @@
 package dev.emyth.app.data.repository
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import dev.emyth.app.data.db.dao.FavoriteDAO
 import dev.emyth.app.utils.JsonInstant
 import dev.emyth.app.data.db.entity.FavoriteEntity
@@ -19,6 +20,9 @@ class FavoriteRepository(
     private val dao: FavoriteDAO,
 ) {
     fun listAll(): Flow<List<FavoriteEntity>> = dao.listAll()
+
+    /** 一次性取全量：桌面端收藏页用，不想为它开一条 SSE */
+    suspend fun listAllOnce(): List<FavoriteEntity> = dao.listAll().first()
 
     fun listByType(type: FavoriteType): Flow<List<FavoriteEntity>> = dao.listByType(type.value)
 

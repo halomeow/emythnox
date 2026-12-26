@@ -180,7 +180,7 @@ class IslandService : Service() {
 
     private fun startForegroundCompat() {
         val notification = NotificationCompat.Builder(this, CHAT_COMPLETED_NOTIFICATION_CHANNEL_ID)
-            .setContentTitle("Emyth")
+            .setContentTitle("Silvermint")
             .setContentText("灵动岛运行中")
             .setSmallIcon(R.drawable.small_icon)
             .setPriority(NotificationCompat.PRIORITY_MIN)

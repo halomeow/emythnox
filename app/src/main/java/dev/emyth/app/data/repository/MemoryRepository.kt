@@ -67,6 +67,11 @@ class MemoryRepository(
         entryDAO.softDeleteByAssistant(assistantId, System.currentTimeMillis())
     }
 
+    /** 单条软删：桌面端记忆柜的删除按钮走这里 */
+    suspend fun deleteMemory(id: Int) {
+        entryDAO.softDelete(id, System.currentTimeMillis())
+    }
+
     suspend fun updateContent(id: Int, content: String): AssistantMemory {
         if (!memoryBankService.editEntry(id, content)) {
             error("Memory record #$id update failed")

@@ -182,7 +182,7 @@ private fun DreamPresence(
                 }
             }
             Text(
-                text = assistant.name.ifBlank { "Emyth" },
+                text = assistant.name.ifBlank { "Silvermint" },
                 color = MoonSilver,
                 fontFamily = FontFamily.Serif,
                 fontSize = 19.sp,

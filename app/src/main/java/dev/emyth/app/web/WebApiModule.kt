@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Emyth
  * 衍生自 RikkaHub (https://github.com/rikkahub/rikkahub)，原作者 RE
  * 本项目基于 GNU AGPL v3 开源，详见根目录 LICENSE 文件
@@ -29,6 +29,8 @@ import io.ktor.server.routing.routing
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.files.FilesManager
 import dev.emyth.app.data.repository.ConversationRepository
+import dev.emyth.app.data.repository.FavoriteRepository
+import dev.emyth.app.data.repository.MemoryRepository
 import dev.emyth.app.service.ChatService
 import dev.emyth.app.utils.JsonInstant
 import dev.emyth.app.web.dto.ErrorResponse
@@ -38,6 +40,7 @@ import dev.emyth.app.web.routes.aiIconRoutes
 import dev.emyth.app.web.routes.assetsRoutes
 import dev.emyth.app.web.routes.conversationRoutes
 import dev.emyth.app.web.routes.filesRoutes
+import dev.emyth.app.web.routes.libraryRoutes
 import dev.emyth.app.web.routes.settingsRoutes
 import java.security.MessageDigest
 import java.util.Date
@@ -66,7 +69,9 @@ fun Application.configureWebApi(
     chatService: ChatService,
     conversationRepo: ConversationRepository,
     settingsStore: SettingsStore,
-    filesManager: FilesManager
+    filesManager: FilesManager,
+    memoryRepo: MemoryRepository,
+    favoriteRepo: FavoriteRepository,
 ) {
     val jwtEnabled = settingsStore.settingsFlow.value.webServerJwtEnabled
 
@@ -175,12 +180,14 @@ fun Application.configureWebApi(
                     settingsRoutes(settingsStore, context.filesDir)
                     filesRoutes(filesManager, context)
                     assetsRoutes(context)
+                    libraryRoutes(settingsStore, conversationRepo, memoryRepo, favoriteRepo)
                 }
             } else {
                 conversationRoutes(chatService, conversationRepo, settingsStore)
                 settingsRoutes(settingsStore, context.filesDir)
                 filesRoutes(filesManager, context)
                 assetsRoutes(context)
+                libraryRoutes(settingsStore, conversationRepo, memoryRepo, favoriteRepo)
             }
         }
     }

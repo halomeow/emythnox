@@ -193,5 +193,5 @@ private fun sanitizeImageName(name: String, ext: String): String {
     val cleaned = base.replace(Regex("[^A-Za-z0-9_\\-\\u4e00-\\u9fa5]"), "_")
         .trim('_')
         .take(60)
-    return "${cleaned.ifBlank { "Emyth" }}.$ext"
+    return "${cleaned.ifBlank { "Silvermint" }}.$ext"
 }
