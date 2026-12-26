@@ -84,7 +84,6 @@ import dev.emyth.app.ui.components.ui.QRCode
 import dev.emyth.app.web.PairCode
 import dev.emyth.app.web.WebServerManager
 import org.koin.compose.koinInject
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.TopAppBar
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
