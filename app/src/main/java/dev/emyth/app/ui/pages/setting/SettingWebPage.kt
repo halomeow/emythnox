@@ -16,7 +16,11 @@ import me.rerere.hugeicons.stroke.View
 import me.rerere.hugeicons.stroke.ViewOff
 import me.rerere.hugeicons.stroke.Play
 import me.rerere.hugeicons.stroke.StopCircle
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -44,6 +48,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -54,7 +59,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import me.rerere.hugeicons.stroke.Stop
@@ -72,6 +80,7 @@ import dev.emyth.app.ui.context.LocalSettings
 import dev.emyth.app.ui.context.LocalToaster
 import dev.emyth.app.ui.theme.CustomColors
 import dev.emyth.app.utils.plus
+import dev.emyth.app.ui.components.ui.QRCode
 import dev.emyth.app.web.PairCode
 import dev.emyth.app.web.WebServerManager
 import org.koin.compose.koinInject
@@ -458,6 +467,32 @@ fun SettingWebPage() {
                     title = { Text(stringResource(R.string.setting_page_web_server_pair_title)) },
                 ) {
                     if (pairCode.isNotBlank()) {
+                        // 码有 200 来个字符，手输不现实：这里给一张能扫的方片
+                        item(
+                            headlineContent = {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    QRCode(
+                                        value = pairCode,
+                                        size = 640,
+                                        color = Color(0xFF101219),
+                                        backgroundColor = Color(0xFFEDEDE9),
+                                        modifier = Modifier
+                                            .size(180.dp)
+                                            .clip(RoundedCornerShape(1.dp))
+                                            .background(Color(0xFFEDEDE9)),
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                    Text(
+                                        text = stringResource(R.string.setting_page_web_server_pair_qr),
+                                        fontSize = 11.sp,
+                                        color = Color(0xFF9AA3B4),
+                                    )
+                                }
+                            },
+                        )
                         item(
                             onClick = { copyUrl(pairCode) },
                             headlineContent = { Text(stringResource(R.string.setting_page_web_server_pair_code)) },

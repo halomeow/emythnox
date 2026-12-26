@@ -172,13 +172,13 @@ fun Application.configureWebApi(
             if (jwtEnabled) {
                 authenticate("auth-jwt") {
                     conversationRoutes(chatService, conversationRepo, settingsStore)
-                    settingsRoutes(settingsStore)
+                    settingsRoutes(settingsStore, context.filesDir)
                     filesRoutes(filesManager, context)
                     assetsRoutes(context)
                 }
             } else {
                 conversationRoutes(chatService, conversationRepo, settingsStore)
-                settingsRoutes(settingsStore)
+                settingsRoutes(settingsStore, context.filesDir)
                 filesRoutes(filesManager, context)
                 assetsRoutes(context)
             }

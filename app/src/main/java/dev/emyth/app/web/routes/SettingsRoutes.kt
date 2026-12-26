@@ -9,6 +9,7 @@ package dev.emyth.app.web.routes
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.request.receive
 import io.ktor.server.response.respond
+import io.ktor.server.routing.get
 import io.ktor.server.routing.post
 import io.ktor.server.routing.Route
 import io.ktor.server.routing.route
@@ -25,18 +26,53 @@ import dev.emyth.app.web.dto.UpdateAssistantModelRequest
 import dev.emyth.app.web.dto.UpdateAssistantRequest
 import dev.emyth.app.web.dto.UpdateAssistantReasoningLevelRequest
 import dev.emyth.app.web.dto.UpdateAssistantMcpServersRequest
+import dev.emyth.app.web.dto.WebAssistantDto
 import dev.emyth.app.web.dto.UpdateAssistantInjectionsRequest
 import dev.emyth.app.web.dto.UpdateBuiltInToolRequest
 import dev.emyth.app.web.dto.UpdateFavoriteModelsRequest
 import dev.emyth.app.web.dto.UpdateSearchEnabledRequest
 import dev.emyth.app.web.dto.UpdateSearchServiceRequest
+import java.io.File
 import java.util.Locale
 import kotlin.time.Duration.Companion.seconds
 
 fun Route.settingsRoutes(
-    settingsStore: SettingsStore
+    settingsStore: SettingsStore,
+    filesDir: File? = null
 ) {
     route("/settings") {
+        // 桌面端要拿当前助手的壁纸：壁纸存的是 filesDir 下的绝对路径，
+        // 这里换成相对路径，客户端拼 /api/files/path/<相对路径> 就能取到图。
+        get("/assistant") {
+            val settings = settingsStore.settingsFlow.value
+            val assistant = settings.assistants.firstOrNull { it.id == settings.assistantId }
+                ?: settings.assistants.firstOrNull()
+                ?: throw NotFoundException("No assistant")
+            val bg = assistant.background
+            val relative = when {
+                bg.isNullOrBlank() -> null
+                bg.startsWith("http://") || bg.startsWith("https://") -> bg
+                filesDir == null -> null
+                else -> {
+                    val f = File(bg)
+                    val root = filesDir.canonicalPath
+                    val path = runCatching { f.canonicalPath }.getOrNull()
+                    if (path != null && path.startsWith(root) && f.isFile) {
+                        path.removePrefix(root).trimStart('/')
+                    } else null
+                }
+            }
+            call.respond(
+                HttpStatusCode.OK,
+                WebAssistantDto(
+                    id = assistant.id.toString(),
+                    name = assistant.name,
+                    background = relative,
+                    backgroundOpacity = assistant.backgroundOpacity,
+                )
+            )
+        }
+
         post("/assistant") {
             val request = call.receive<UpdateAssistantRequest>()
             val assistantId = request.assistantId.toUuid("assistantId")

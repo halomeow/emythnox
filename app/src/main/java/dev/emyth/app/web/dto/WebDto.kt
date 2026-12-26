@@ -303,3 +303,12 @@ fun UIMessage.toDto() = MessageDto(
     usage = usage,
     translation = translation
 )
+
+/** 当前助手：桌面端只用得着名字、壁纸与透明度（壁纸给相对 filesDir 的路径，走 /api/files/path/ 取） */
+@Serializable
+data class WebAssistantDto(
+    val id: String,
+    val name: String,
+    val background: String? = null,
+    val backgroundOpacity: Float = 1.0f,
+)
