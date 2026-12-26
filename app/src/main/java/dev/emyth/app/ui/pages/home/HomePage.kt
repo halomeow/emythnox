@@ -19,6 +19,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -215,6 +216,14 @@ fun HomePage() {
                             builder = { popUpTo(Screen.Home) },
                         )
                     }
+                },
+                onNewChat = {
+                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                    // 长按相框：直接开一条新对话，不走"回上一次"那条路
+                    nav.navigate(
+                        Screen.Chat(id = UUID.randomUUID().toString()),
+                        builder = { popUpTo(Screen.Home) },
+                    )
                 },
                 onOpenCharm = { charm ->
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -833,6 +842,7 @@ private fun SilverThread(length: Dp, seed: Int) {
 @Composable
 private fun HomeDialPanel(
     onEnterChat: () -> Unit,
+    onNewChat: () -> Unit,
     onOpenCharm: (Charm) -> Unit,
 ) {
     var appeared by remember { mutableStateOf(false) }
@@ -903,7 +913,12 @@ private fun HomeDialPanel(
                             )
                         )
                     )
-                    .clickable(interactionSource = interaction, indication = null, onClick = onEnterChat)
+                    .combinedClickable(
+                        interactionSource = interaction,
+                        indication = null,
+                        onClick = onEnterChat,
+                        onLongClick = onNewChat,
+                    )
                     .graphicsLayer { scaleX = pressScale; scaleY = pressScale },
                 contentAlignment = Alignment.Center,
             ) {
@@ -930,7 +945,7 @@ private fun HomeDialPanel(
                     )
                         Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "进入对话",
+                        text = "轻点进入 · 长按开新",
                             color = SilverDim.copy(alpha = 0.9f),
                             fontSize = 9.sp,
                             letterSpacing = 3.sp,
