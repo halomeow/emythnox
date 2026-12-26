@@ -142,7 +142,7 @@ fun Route.libraryRoutes(
                 conversationCount += 1
                 messageCount += nodeMessages
                 if (c.isPinned) pinnedCount += 1
-                val createdMs: Long = c.createAt
+                val createdMs: Long = c.createAt.toEpochMilli()
                 val prevFirst = first
                 if (prevFirst == null || createdMs < prevFirst) first = createdMs
                 val prevLast = last
