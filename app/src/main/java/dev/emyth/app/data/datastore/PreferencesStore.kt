@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import dev.emyth.app.data.ai.tools.LocalToolOption
 import me.rerere.ai.core.MessageRole
 import me.rerere.ai.core.ReasoningLevel
 import me.rerere.ai.provider.Model
@@ -657,6 +658,38 @@ class SettingsStore(
                     } else {
                         assistant
                     }
+                }
+            )
+        }
+    }
+
+    /**
+     * 桌面端「伴生」页改人设。只改有值的字段，null 表示「这条别动」。
+     *
+     * 这里刻意不碰 prompt 里的模板变量，也不重算注入：
+     * 电脑只是另一扇窗，人设的语义（比如 {{ message }} 之类）还得手机上改。
+     */
+    suspend fun updateAssistantProfile(
+        assistantId: Uuid,
+        name: String? = null,
+        systemPrompt: String? = null,
+        enableMemory: Boolean? = null,
+        useGlobalMemory: Boolean? = null,
+        reasoningLevel: ReasoningLevel? = null,
+        localTools: List<LocalToolOption>? = null,
+    ) {
+        update { settings ->
+            settings.copy(
+                assistants = settings.assistants.map { assistant ->
+                    if (assistant.id != assistantId) return@map assistant
+                    assistant.copy(
+                        name = name ?: assistant.name,
+                        systemPrompt = systemPrompt ?: assistant.systemPrompt,
+                        enableMemory = enableMemory ?: assistant.enableMemory,
+                        useGlobalMemory = useGlobalMemory ?: assistant.useGlobalMemory,
+                        reasoningLevel = reasoningLevel ?: assistant.reasoningLevel,
+                        localTools = localTools ?: assistant.localTools,
+                    )
                 }
             )
         }

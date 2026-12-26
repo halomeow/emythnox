@@ -169,7 +169,8 @@ data class ConversationDto(
 data class MessageNodeDto(
     val id: String,
     val messages: List<MessageDto>,
-    val selectIndex: Int
+    val selectIndex: Int,
+    val isFavorite: Boolean = false,
 )
 
 @Serializable
@@ -289,7 +290,8 @@ fun Conversation.toDto(isGenerating: Boolean = false) = ConversationDto(
 fun MessageNode.toDto() = MessageNodeDto(
     id = id.toString(),
     messages = messages.map { it.toDto() },
-    selectIndex = selectIndex
+    selectIndex = selectIndex,
+    isFavorite = isFavorite,
 )
 
 fun UIMessage.toDto() = MessageDto(

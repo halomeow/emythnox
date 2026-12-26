@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets
  * 手机端生成、电脑端粘贴的连接码。
  *
  * 形式与 emyth-pc `src/pairing.ts` 严格对应：
- * `emyth://pair/v1/<base64url(JSON{v,e,c,x,n})>`
+ * `silvermint://pair/v1/<base64url(JSON{v,e,c,x,n})>`
  * - e：局域网地址（host:port），1–8 个
  * - c：访问口令，可空（服务端未设口令时）
  * - x：过期时间，epoch 秒
@@ -15,7 +15,7 @@ import java.nio.charset.StandardCharsets
  * 只做配对，不承载任何业务数据；口令随码换 JWT 后即作废。
  */
 object PairCode {
-    const val SCHEME = "emyth://pair/v1/"
+    const val SCHEME = "silvermint://pair/v1/"
     const val TTL_SECONDS = 600L
     private const val MAX_ENDPOINTS = 8
 

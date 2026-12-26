@@ -15,21 +15,44 @@ import io.ktor.server.routing.post
 import dev.emyth.app.data.datastore.Settings
 import dev.emyth.app.data.datastore.SettingsStore
 import dev.emyth.app.data.datastore.findModelById
+import dev.emyth.app.data.ai.tools.LocalToolCatalog
+import dev.emyth.app.data.ai.tools.LocalToolOption
+import dev.emyth.app.data.ai.tools.catalogKey
+import dev.emyth.app.data.ai.tools.localToolByKey
 import dev.emyth.app.data.favorite.NodeFavoriteAdapter
+import dev.emyth.app.data.model.NodeFavoriteTarget
 import dev.emyth.app.data.model.PromptInjection
 import dev.emyth.app.data.repository.ConversationRepository
 import dev.emyth.app.data.repository.FavoriteRepository
 import dev.emyth.app.data.repository.MemoryRepository
 import dev.emyth.app.web.BadRequestException
+import dev.emyth.app.web.dto.WebAssistantProfileRequest
 import dev.emyth.app.web.dto.WebAssistantSummaryDto
+import dev.emyth.app.web.dto.WebLocalToolDto
+import dev.emyth.app.web.dto.WebModelDto
+import dev.emyth.app.web.dto.WebNodeFavoriteRequest
+import dev.emyth.app.web.dto.WebNodeFavoriteResponse
 import dev.emyth.app.web.dto.WebFavoriteDto
 import dev.emyth.app.web.dto.WebIdRequest
 import dev.emyth.app.web.dto.WebLorebookDto
 import dev.emyth.app.web.dto.WebMemoryDto
 import dev.emyth.app.web.dto.WebRiteDto
 import dev.emyth.app.web.dto.WebRitesDto
+import dev.emyth.app.web.dto.WebConfigFieldDto
+import dev.emyth.app.web.dto.WebFavoritePatchRequest
+import dev.emyth.app.web.dto.WebMemoryWriteRequest
+import dev.emyth.app.web.dto.WebProviderDto
+import dev.emyth.app.web.dto.WebProviderPatchRequest
+import dev.emyth.app.web.dto.WebQuickMessageDto
+import dev.emyth.app.web.dto.WebRitePatchRequest
+import dev.emyth.app.web.dto.WebSpeechPatchRequest
+import dev.emyth.app.web.dto.WebSpeechProviderDto
 import dev.emyth.app.web.dto.WebStatDayDto
 import dev.emyth.app.web.dto.WebStatsDto
+import me.rerere.ai.core.ReasoningLevel
+import me.rerere.ai.provider.ModelType
+import me.rerere.ai.provider.ProviderSetting
+import me.rerere.tts.provider.TTSProviderSetting
 import java.time.Instant
 import java.time.ZoneId
 
@@ -154,6 +177,7 @@ fun Route.libraryRoutes(
         )
     }
 
+    // 伴生：电脑这一页要能把人设写完，所以把可改的字段原样带上
     get("/assistants") {
         val settings = settingsStore.settingsFlow.value
         call.respond(
@@ -164,15 +188,86 @@ fun Route.libraryRoutes(
                     id = a.id.toString(),
                     name = a.name,
                     modelName = model?.displayName,
+                    modelId = a.chatModelId?.toString(),
                     isCurrent = a.id == settings.assistantId,
                     enableMemory = a.enableMemory,
                     useGlobalMemory = a.useGlobalMemory,
                     modeInjections = a.modeInjectionIds.size,
                     lorebooks = a.lorebookIds.size,
                     systemPromptLength = a.systemPrompt.length,
+                    systemPrompt = a.systemPrompt,
+                    reasoningLevel = a.reasoningLevel.name.lowercase(),
+                    localTools = a.localTools.map { it.catalogKey() },
+                    mcpServerIds = a.mcpServers.map { it.toString() },
+                    modeInjectionIds = a.modeInjectionIds.map { it.toString() },
+                    lorebookIds = a.lorebookIds.map { it.toString() },
+                    quickMessageIds = a.quickMessageIds.map { it.toString() },
                 )
             }
         )
+    }
+
+    // 能换的聊天模型（对话框里的那个下拉）
+    get("/models") {
+        val settings = settingsStore.settingsFlow.value
+        call.respond(
+            HttpStatusCode.OK,
+            settings.providers.flatMap { provider ->
+                provider.models
+                    .filter { it.type == ModelType.CHAT }
+                    .map { model ->
+                        WebModelDto(
+                            id = model.id.toString(),
+                            name = model.displayName,
+                            provider = provider.name,
+                        )
+                    }
+            }
+        )
+    }
+
+    // 本地工具清单 + 当前这位开了哪些
+    get("/local-tools") {
+        val settings = settingsStore.settingsFlow.value
+        val assistant = currentAssistant(settings)
+        val on = assistant.localTools.map { it.catalogKey() }.toSet()
+        call.respond(
+            HttpStatusCode.OK,
+            LocalToolCatalog.all.map { entry ->
+                WebLocalToolDto(key = entry.key, label = entry.label, on = entry.key in on)
+            }
+        )
+    }
+
+    // 写回人设。只写传上来的字段，其余保持手机上的原样。
+    post("/assistant/profile") {
+        val request = call.receive<WebAssistantProfileRequest>()
+        val assistantId = request.assistantId.toUuid("assistantId")
+        val settings = settingsStore.settingsFlow.value
+        if (settings.assistants.none { it.id == assistantId }) {
+            throw BadRequestException("assistant not found")
+        }
+
+        val level = request.reasoningLevel?.let { raw ->
+            ReasoningLevel.entries.firstOrNull { it.name.equals(raw, ignoreCase = true) }
+                ?: throw BadRequestException("unknown reasoningLevel: $raw")
+        }
+
+        val tools = request.localTools?.let { keys ->
+            val normalized = LocalToolCatalog.normalize(keys)
+            normalized.mapNotNull { key -> localToolByKey(key) }
+        }
+
+        settingsStore.updateAssistantProfile(
+            assistantId = assistantId,
+            name = request.name?.trim()?.takeIf { it.isNotEmpty() },
+            systemPrompt = request.systemPrompt,
+            enableMemory = request.enableMemory,
+            useGlobalMemory = request.useGlobalMemory,
+            reasoningLevel = level,
+            localTools = tools,
+        )
+        call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
     }
 
     // 咒文：模式注入与世界书的内容，桌面端只读。哪个助手用哪几条走
@@ -195,6 +290,273 @@ fun Route.libraryRoutes(
             )
         )
     }
+    // 收藏 / 取消收藏一条消息。node 的 refKey 是「会话 + 节点」，这里现拼，
+    // 电脑不用知道 refKey 长什么样。
+    post("/favorites/node") {
+        val request = call.receive<WebNodeFavoriteRequest>()
+        val conversationId = request.conversationId.toUuid("conversationId")
+        val nodeId = request.nodeId.toUuid("nodeId")
+        val conversation = conversationRepo.getConversationById(conversationId)
+            ?: throw BadRequestException("conversation not found")
+        val node = conversation.messageNodes.firstOrNull { it.id == nodeId }
+            ?: throw BadRequestException("node not found")
+
+        if (favoriteRepo.isNodeFavorited(conversationId, nodeId)) {
+            favoriteRepo.removeNodeFavorite(conversationId, nodeId)
+            call.respond(HttpStatusCode.OK, WebNodeFavoriteResponse(favorited = false))
+        } else {
+            val favorite = favoriteRepo.addNodeFavorite(
+                NodeFavoriteTarget(
+                    conversationId = conversationId,
+                    conversationTitle = conversation.title,
+                    nodeId = nodeId,
+                    node = node,
+                )
+            )
+            call.respond(
+                HttpStatusCode.OK,
+                WebNodeFavoriteResponse(favorited = true, id = favorite.id),
+            )
+        }
+    }
+
+    // ——— 柜子能写：记忆 / 收藏名与标签 / 咒文 / 快捷消息 / 服务商 / 发声 ———
+
+    post("/memory/add") {
+        val req = call.receive<WebMemoryWriteRequest>()
+        val text = req.content.trim()
+        if (text.isEmpty()) throw BadRequestException("content is required")
+        val assistant = currentAssistant(settingsStore.settingsFlow.value)
+        memoryRepo.addMemory(assistant.id.toString(), text)
+        call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
+    }
+
+    post("/memory/{id}/update") {
+        val id = call.parameters["id"]?.trim()?.toIntOrNull()
+            ?: throw BadRequestException("id must be a number")
+        val req = call.receive<WebMemoryWriteRequest>()
+        memoryRepo.updateContent(id, req.content.trim())
+        call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
+    }
+
+    post("/favorites/update") {
+        val req = call.receive<WebFavoritePatchRequest>()
+        if (req.id.isBlank()) throw BadRequestException("id is required")
+        req.customName?.let { favoriteRepo.renameFavorite(req.id, it) }
+        req.tags?.let { favoriteRepo.setFavoriteTags(req.id, it) }
+        call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
+    }
+
+    get("/quick-messages") {
+        val settings = settingsStore.settingsFlow.value
+        call.respond(
+            HttpStatusCode.OK,
+            settings.quickMessages.map { WebQuickMessageDto(it.id.toString(), it.title, it.content) },
+        )
+    }
+
+    // 咒文：模式注入、世界书、世界书里的单条
+    post("/rites/patch") {
+        val req = call.receive<WebRitePatchRequest>()
+        settingsStore.update { st ->
+            when (req.kind) {
+                "mode" -> st.copy(
+                    modeInjections = st.modeInjections.map { mi ->
+                        if (mi.id.toString() != req.id) mi
+                        else mi.copy(
+                            name = req.name ?: mi.name,
+                            enabled = req.enabled ?: mi.enabled,
+                            content = req.content ?: mi.content,
+                        )
+                    },
+                )
+                "lorebook" -> st.copy(
+                    lorebooks = st.lorebooks.map { lb ->
+                        if (lb.id.toString() != req.id) lb
+                        else lb.copy(
+                            name = req.name ?: lb.name,
+                            description = req.description ?: lb.description,
+                            enabled = req.enabled ?: lb.enabled,
+                        )
+                    },
+                )
+                "entry" -> st.copy(
+                    lorebooks = st.lorebooks.map { lb ->
+                        if (lb.id.toString() != req.id) lb
+                        else lb.copy(
+                            entries = lb.entries.map { e ->
+                                if (e.id.toString() != req.entryId) e
+                                else e.copy(
+                                    name = req.name ?: e.name,
+                                    enabled = req.enabled ?: e.enabled,
+                                    content = req.content ?: e.content,
+                                )
+                            },
+                        )
+                    },
+                )
+                else -> throw BadRequestException("kind must be mode / lorebook / entry")
+            }
+        }
+        call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
+    }
+
+    // 服务商：名称、开关、密钥、地址
+    get("/providers") {
+        val settings = settingsStore.settingsFlow.value
+        call.respond(
+            HttpStatusCode.OK,
+            settings.providers.map { p ->
+                WebProviderDto(
+                    id = p.id.toString(),
+                    type = p::class.simpleName?.lowercase() ?: "provider",
+                    name = p.name,
+                    enabled = p.enabled,
+                    models = p.models.filter { it.type == ModelType.CHAT }.size,
+                    fields = p.editableFields(),
+                )
+            },
+        )
+    }
+
+    post("/providers/update") {
+        val req = call.receive<WebProviderPatchRequest>()
+        val id = req.id.toUuid("provider id")
+        var hit = false
+        settingsStore.update { st ->
+            st.copy(providers = st.providers.map { p ->
+                if (p.id != id) p
+                else {
+                    hit = true
+                    var next = p
+                    if (req.enabled != null) next = next.copyProvider(enabled = req.enabled)
+                    if (req.name != null) next = next.copyProvider(name = req.name)
+                    req.fields.forEach { (k, v) -> next = next.withField(k, v) }
+                    next
+                }
+            })
+        }
+        if (!hit) throw BadRequestException("provider not found")
+        call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
+    }
+
+    // 发声（TTS）：选了谁、谁的语速 / 音色 / 密钥
+    get("/speech") {
+        val settings = settingsStore.settingsFlow.value
+        call.respond(
+            HttpStatusCode.OK,
+            settings.ttsProviders.map { p ->
+                WebSpeechProviderDto(
+                    id = p.id.toString(),
+                    type = p::class.simpleName?.lowercase() ?: "tts",
+                    name = p.name,
+                    selected = p.id == settings.selectedTTSProviderId,
+                    fields = p.editableFields(),
+                )
+            },
+        )
+    }
+
+    post("/speech/update") {
+        val req = call.receive<WebSpeechPatchRequest>()
+        val id = req.id.toUuid("tts id")
+        var hit = false
+        settingsStore.update { st ->
+            var next = st
+            next = next.copy(ttsProviders = next.ttsProviders.map { p ->
+                if (p.id != id) p
+                else {
+                    hit = true
+                    var np: TTSProviderSetting = p
+                    if (req.name != null) np = np.copyProvider(name = req.name)
+                    req.fields.forEach { (k, v) -> np = np.withField(k, v) }
+                    np
+                }
+            })
+            if (req.select) next = next.copy(selectedTTSProviderId = id)
+            // 选中失败说明没这个发声器，别把 selected 写坏
+            if (req.select && !hit) st else next
+        }
+        if (!hit) throw BadRequestException("tts provider not found")
+        call.respond(HttpStatusCode.OK, mapOf("status" to "ok"))
+    }
+}
+
+private fun field(key: String, label: String, value: String, secret: Boolean = false) =
+    WebConfigFieldDto(key = key, label = label, value = value, secret = secret)
+
+private fun ProviderSetting.editableFields(): List<WebConfigFieldDto> = when (this) {
+    is ProviderSetting.OpenAI -> listOf(
+        field("apiKey", "密钥", apiKey, secret = true),
+        field("baseUrl", "地址", baseUrl),
+    )
+    is ProviderSetting.Google -> listOf(
+        field("apiKey", "密钥", apiKey, secret = true),
+        field("baseUrl", "地址", baseUrl),
+    )
+    is ProviderSetting.Claude -> listOf(
+        field("apiKey", "密钥", apiKey, secret = true),
+        field("baseUrl", "地址", baseUrl),
+    )
+    else -> emptyList()
+}
+
+private fun ProviderSetting.withField(key: String, value: String): ProviderSetting = when (this) {
+    is ProviderSetting.OpenAI -> when (key) {
+        "apiKey" -> copy(apiKey = value)
+        "baseUrl" -> copy(baseUrl = value)
+        else -> this
+    }
+    is ProviderSetting.Google -> when (key) {
+        "apiKey" -> copy(apiKey = value)
+        "baseUrl" -> copy(baseUrl = value)
+        else -> this
+    }
+    is ProviderSetting.Claude -> when (key) {
+        "apiKey" -> copy(apiKey = value)
+        "baseUrl" -> copy(baseUrl = value)
+        else -> this
+    }
+    else -> this
+}
+
+private fun TTSProviderSetting.editableFields(): List<WebConfigFieldDto> = when (this) {
+    is TTSProviderSetting.SystemTTS -> listOf(
+        field("speechRate", "语速", speechRate.toString()),
+        field("pitch", "音高", pitch.toString()),
+    )
+    is TTSProviderSetting.OpenAI -> listOf(
+        field("apiKey", "密钥", apiKey, secret = true),
+        field("baseUrl", "地址", baseUrl),
+        field("voice", "音色", voice),
+    )
+    is TTSProviderSetting.Gemini -> listOf(
+        field("apiKey", "密钥", apiKey, secret = true),
+        field("baseUrl", "地址", baseUrl),
+        field("voiceName", "音色", voiceName),
+    )
+    else -> emptyList()
+}
+
+private fun TTSProviderSetting.withField(key: String, value: String): TTSProviderSetting = when (this) {
+    is TTSProviderSetting.SystemTTS -> when (key) {
+        "speechRate" -> copy(speechRate = value.toFloatOrNull() ?: speechRate)
+        "pitch" -> copy(pitch = value.toFloatOrNull() ?: pitch)
+        else -> this
+    }
+    is TTSProviderSetting.OpenAI -> when (key) {
+        "apiKey" -> copy(apiKey = value)
+        "baseUrl" -> copy(baseUrl = value)
+        "voice" -> copy(voice = value)
+        else -> this
+    }
+    is TTSProviderSetting.Gemini -> when (key) {
+        "apiKey" -> copy(apiKey = value)
+        "baseUrl" -> copy(baseUrl = value)
+        "voiceName" -> copy(voiceName = value)
+        else -> this
+    }
+    else -> this
 }
 
 private fun currentAssistant(settings: Settings) =

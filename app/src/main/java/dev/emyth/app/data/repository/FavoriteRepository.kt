@@ -73,6 +73,21 @@ class FavoriteRepository(
     }
 
     /**
+     * 一次把标签设成这一组（电脑上勾选后整组提交，省得来回 toggle）。
+     */
+    suspend fun setFavoriteTags(refKey: String, tags: List<String>) {
+        val entity = dao.getByRefKey(refKey) ?: return
+        val meta = NodeFavoriteAdapter.decodeMeta(entity) ?: return
+        val cleaned = tags.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+        if (cleaned == meta.tags) return
+        val updated = entity.copy(
+            metaJson = JsonInstant.encodeToString(meta.copy(tags = cleaned)),
+            updatedAt = System.currentTimeMillis(),
+        )
+        dao.upsert(updated)
+    }
+
+    /**
      * 给收藏加 / 去一个分类标签。
      */
     suspend fun toggleFavoriteTag(refKey: String, tag: String) {
