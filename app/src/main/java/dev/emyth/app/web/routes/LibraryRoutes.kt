@@ -142,12 +142,12 @@ fun Route.libraryRoutes(
                 conversationCount += 1
                 messageCount += nodeMessages
                 if (c.isPinned) pinnedCount += 1
-                val ms = c.createAt
-                val f = first
-                if (f == null || ms < f) first = ms
-                val l = last
-                if (l == null || ms > l) last = ms
-                val day = Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()).toLocalDate().toString()
+                val createdMs: Long = c.createAt
+                val prevFirst = first
+                if (prevFirst == null || createdMs < prevFirst) first = createdMs
+                val prevLast = last
+                if (prevLast == null || createdMs > prevLast) last = createdMs
+                val day = Instant.ofEpochMilli(createdMs).atZone(ZoneId.systemDefault()).toLocalDate().toString()
                 val slot = byDay.getOrPut(day) { IntArray(2) }
                 slot[0] += 1
                 slot[1] += nodeMessages
